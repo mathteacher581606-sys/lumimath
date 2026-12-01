@@ -42,7 +42,28 @@ async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
   app.setGlobalPrefix('api');
-  app.enableCors();
+
+  // CORS: chỉ cho các trang web của mình gọi API từ trình duyệt.
+  // Trình duyệt thường gọi qua proxy cùng origin (/api của Next.js) nên không bị ảnh hưởng;
+  // request không có Origin (curl, server-với-server, ứng dụng di động) vẫn được xử lý như cũ.
+  // Đổi danh sách bằng biến môi trường CORS_ORIGINS (cách nhau dấu phẩy; "*" = mở hoàn toàn như trước).
+  const allowedOrigins = (
+    process.env.CORS_ORIGINS ||
+    'https://app.toanthayminhtri.io.vn,http://localhost:3000,http://127.0.0.1:3000'
+  )
+    .split(',')
+    .map((s) => s.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+  app.enableCors({
+    origin: (origin, cb) => {
+      if (!origin || allowedOrigins.includes('*') || allowedOrigins.includes(origin)) {
+        cb(null, true);
+      } else {
+        cb(null, false); // không gắn header CORS → trình duyệt tự chặn trang lạ đọc kết quả
+      }
+    },
+    exposedHeaders: ['Content-Disposition', 'X-Tex-Report'],
+  });
 
   // API chạy sau Cloudflare Tunnel (cloudflared → localhost) nên IP thật của học sinh
   // nằm ở X-Forwarded-For / CF-Connecting-IP. Bật trust proxy để rate-limit tính theo

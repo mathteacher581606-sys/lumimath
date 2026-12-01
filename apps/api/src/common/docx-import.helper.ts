@@ -7,6 +7,10 @@
 // Phương trình OMML → LaTeX ($...$); phương trình MathType (OLE) → ảnh xem trước → PNG
 
 import * as crypto from 'crypto';
+import { ZipReader } from './word/zip-read';
+import { parseXml, XNode } from './word/xml-dom';
+import { ommlNodeToLatex } from './word/omml-to-latex';
+import { cfbFindStream } from './word/cfb-read';
 
 export interface ParsedQuestion {
   type: 'MCQ' | 'TRUE_FALSE' | 'SHORT_ANSWER' | 'ESSAY';
@@ -39,70 +43,30 @@ function isRedColor(val: string | null): boolean {
   return v === 'ff0000' || v === 'c00000' || v === 'red' || v === 'ff';
 }
 
-// OMML → LaTeX (bọc $...$)
-let ommlToLatexFn: ((ommlXml: string) => string) | null = null;
-function ommlToLatex(ommlXml: string): string {
-  try {
-    if (!ommlToLatexFn) {
-      const { DOMParser } = require('@xmldom/xmldom');
-      const o2mMod = require('omml2mathml');
-      const o2m =
-        typeof o2mMod === 'function' ? o2mMod : o2mMod.default || o2mMod.omml2mathml;
-      const m2lMod = require('mathml2latex');
-      const m2l = m2lMod.convert || m2lMod;
-      const esc = (s: string) =>
-        String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      const ser = (node: any): string => {
-        if (!node) return '';
-        if (node.nodeType === 3) return esc(node.nodeValue || '');
-        if (node.nodeType !== 1) return '';
-        const attrs: string[] = [];
-        if (node.attributes) {
-          for (let i = 0; i < node.attributes.length; i++) {
-            attrs.push(node.attributes[i].name + '="' + esc(node.attributes[i].value) + '"');
-          }
-        }
-        let inner = '';
-        const kids = node.childNodes || [];
-        for (let i = 0; i < kids.length; i++) inner += ser(kids[i]);
-        const name = String(node.tagName || node.nodeName || '').toLowerCase();
-        if (!name || name.startsWith('#')) return inner;
-        return '<' + name + (attrs.length ? ' ' + attrs.join(' ') : '') + '>' + inner + '</' + name + '>';
-      };
-      ommlToLatexFn = (omml: string) => {
-        const doc = new DOMParser().parseFromString(omml, 'text/xml');
-        const mathEl = o2m(doc.documentElement);
-        const mml = ser(mathEl);
-        return m2l(mml);
-      };
-    }
-    const latex = ommlToLatexFn(ommlXml);
-    return latex && latex.trim() ? '$' + latex.trim() + '$' : '';
-  } catch {
-    return '';
-  }
+// OMML → LaTeX (bọc $...$) — bộ chuyển tự viết (word/omml-to-latex.ts)
+function ommlToLatex(node: XNode): string {
+  const latex = ommlNodeToLatex(node);
+  return latex && latex.trim() ? '$' + latex.trim() + '$' : '';
 }
 
-function serializeNode(node: any): string {
-  try {
-    const { XMLSerializer } = require('@xmldom/xmldom');
-    return new XMLSerializer().serializeToString(node);
-  } catch {
-    return '';
-  }
+// Chuẩn hoá đường dẫn trong rels ("media/x.png", "../media/x.png", "/word/media/x.png") → tên mục trong zip
+function zipEntryName(target: string): string {
+  let t = target.replace(/\\/g, '/');
+  if (t.startsWith('/')) return t.replace(/^\/+/, '');
+  while (t.startsWith('./')) t = t.slice(2);
+  while (t.startsWith('../')) t = t.slice(3);
+  return t.startsWith('word/') ? t : 'word/' + t;
 }
 
 // Đọc quan hệ rId → target từ word/_rels/document.xml.rels
-function readRels(zip: any): Map<string, string> {
+function readRels(zip: ZipReader): Map<string, string> {
   const map = new Map<string, string>();
   try {
-    const relsXml = zip.readAsText('word/_rels/document.xml.rels');
-    const { DOMParser } = require('@xmldom/xmldom');
-    const relDoc = new DOMParser().parseFromString(relsXml, 'text/xml');
+    const relDoc = parseXml(zip.readText('word/_rels/document.xml.rels'));
     const rels = relDoc.getElementsByTagName('Relationship');
-    for (let i = 0; i < rels.length; i++) {
-      const id = rels[i].getAttribute('Id');
-      const target = rels[i].getAttribute('Target');
+    for (const r of rels) {
+      const id = r.getAttribute('Id');
+      const target = r.getAttribute('Target');
       if (id && target) map.set(id, target);
     }
   } catch {
@@ -113,7 +77,7 @@ function readRels(zip: any): Map<string, string> {
 
 // Đọc paragraphs từ document.xml theo thứ tự THỊ GIÁC (bao gồm cả bên trong BẢNG)
 function readParagraphs(
-  doc: any,
+  doc: XNode,
   rels: Map<string, string>,
 ): { paras: Para[]; oleRefs: OleRef[]; imgRefs: OleRef[] } {
   const paras: Para[] = [];
@@ -167,7 +131,7 @@ function readParagraphs(
             else if (cc.nodeName === 'w:tab') rt += '\t';
             else if (cc.nodeName === 'w:br' || cc.nodeName === 'w:cr') rt += '\n';
             else if (cc.nodeName === 'm:oMath') {
-              rt += ommlToLatex(serializeNode(cc));
+              rt += ommlToLatex(cc);
             } else if (cc.nodeName === 'w:object') {
               const t = resolveTargets(cc);
               const token = `[[OLE_${oleRefs.length}]]`;
@@ -180,7 +144,9 @@ function readParagraphs(
               rt += token;
             }
           }
-          const underline = c.getElementsByTagName('w:u').length > 0;
+          const underline = c
+            .getElementsByTagName('w:u')
+            .some((u: XNode) => (u.getAttribute('w:val') || 'single') !== 'none');
           let red = false;
           const colors = c.getElementsByTagName('w:color');
           for (let k = 0; k < colors.length; k++) {
@@ -189,7 +155,7 @@ function readParagraphs(
           runs.push({ text: rt, underline, red });
           text += rt;
         } else if (name === 'm:oMath') {
-          const latex = ommlToLatex(serializeNode(c));
+          const latex = ommlToLatex(c);
           runs.push({ text: latex || '', underline: false, red: false });
           text += latex || '';
         } else if (name === 'w:object') {
@@ -204,6 +170,8 @@ function readParagraphs(
           imgRefs.push({ token, target: t.preview || '' });
           runs.push({ text: token, underline: false, red: false });
           text += token;
+        } else if (name === 'mc:Fallback' || name === 'w:rPr' || name === 'w:pPr') {
+          // bản dự phòng của AlternateContent / định dạng: bỏ qua để không nhân đôi ảnh
         } else {
           walk(c);
         }
@@ -248,11 +216,22 @@ export function parseDocx(buffer: Buffer): {
   imgRefs: OleRef[];
 } {
   const warnings: string[] = [];
-  const AdmZip = require('adm-zip');
-  const zip = new AdmZip(buffer);
-  const xml = zip.readAsText('word/document.xml');
-  const { DOMParser } = require('@xmldom/xmldom');
-  const doc = new DOMParser().parseFromString(xml, 'text/xml');
+  let zip: ZipReader;
+  try {
+    zip = new ZipReader(buffer);
+  } catch {
+    return {
+      questions: [],
+      warnings: ['File không phải Word (.docx) hợp lệ — hãy lưu lại bằng Word dạng .docx rồi thử lại.'],
+      oleRefs: [],
+      imgRefs: [],
+    };
+  }
+  const xml = zip.readText('word/document.xml');
+  if (!xml) {
+    warnings.push('Không đọc được nội dung file Word (thiếu word/document.xml).');
+  }
+  const doc = parseXml(xml);
   const rels = readRels(zip);
   const { paras, oleRefs, imgRefs } = readParagraphs(doc, rels);
 
@@ -568,15 +547,7 @@ export function wmfToPng(wmfBuffer: Buffer): Buffer | null {
 
 // Bóc stream "Equation Native" từ file OLE2 (oleObjectN.bin)
 export function mtefFromOle(oleBuffer: Buffer): Buffer | null {
-  try {
-    const CFB = require('cfb');
-    const cfb = CFB.read(oleBuffer, { type: 'buffer' });
-    const nat = CFB.find(cfb, 'Equation Native');
-    if (!nat || !nat.content) return null;
-    return Buffer.from(nat.content);
-  } catch {
-    return null;
-  }
+  return cfbFindStream(oleBuffer, 'Equation Native');
 }
 
 // MathType (bản mới) NHÚNG SẴN mã LaTeX trong stream dưới encoding "TeX Input Language"
@@ -968,16 +939,12 @@ export function extractMtefLatex(
 ): Map<string, string> {
   const map = new Map<string, string>();
   try {
-    const AdmZip = require('adm-zip');
-    const zip = new AdmZip(buffer);
+    const zip = new ZipReader(buffer);
     for (const ref of oleRefs) {
       if (!ref.binTarget) continue;
-      const entryName = ref.binTarget.startsWith('word/')
-        ? ref.binTarget
-        : 'word/' + ref.binTarget.replace(/^\//, '');
-      const entry = zip.getEntry(entryName);
-      if (!entry) continue;
-      const mtef = mtefFromOle(entry.getData() as Buffer);
+      const data = zip.read(zipEntryName(ref.binTarget));
+      if (!data) continue;
+      const mtef = mtefFromOle(data);
       if (!mtef) continue;
       // Ưu tiên 1: MathType nhúng sẵn LaTeX → chính xác tuyệt đối
       const embedded = mtefEmbeddedLatex(mtef);
@@ -1003,16 +970,10 @@ export function extractDocxImages(
 ): Map<string, { buffer: Buffer; ext: string }> {
   const map = new Map<string, { buffer: Buffer; ext: string }>();
   try {
-    const AdmZip = require('adm-zip');
-    const zip = new AdmZip(buffer);
+    const zip = new ZipReader(buffer);
     for (const ref of refs) {
       if (!ref.target) continue;
-      const entryName = ref.target.startsWith('word/')
-        ? ref.target
-        : 'word/' + ref.target.replace(/^\//, '');
-      const entry = zip.getEntry(entryName);
-      if (!entry) continue;
-      let buf: Buffer | null = entry.getData() as Buffer;
+      const buf: Buffer | null = zip.read(zipEntryName(ref.target));
       if (!buf || !buf.length) continue;
       const ext = (ref.target.toLowerCase().split('.').pop() || '').trim();
       if (ext === 'wmf') {

@@ -43,6 +43,22 @@ biên dịch bằng TeX Live + ex_test/lumimath của dự án, kiểm tra Word 
 
 ## Chưa làm / rủi ro còn lại
 - [ ] Chưa build/chạy trên VPS, chưa mở file Word bằng Microsoft Word thật (đã qua XSD + pandoc).
-- [ ] "Nhập Word" (docx-import.helper) cũng dùng thư viện chưa khai báo (cfb, @xmldom/xmldom, omml2mathml, mathml2latex).
-- [ ] ValidationPipe whitelist làm rơi các trường không khai báo trong CreateExamDto (maxAttempts, practiceMode…).
+- [x] "Nhập Word" dùng thư viện chưa khai báo → đã viết lại (Đợt 3, bên dưới).
+- [x] ValidationPipe whitelist làm rơi trường trong CreateExamDto → đã khai báo đủ (Đợt 3).
 - [ ] Câu Đúng/Sai cả 4 ý Sai: .tex không có \True nào → nhập ngược bị đánh dấu "thiếu đáp án".
+
+## Đợt 3 — Nhập Word không thư viện ngoài · DTO · CORS
+- [x] I1 `common/word/zip-read.ts` (đọc ZIP bằng zlib), `xml-dom.ts` (đọc XML), `cfb-read.ts` (đọc OLE2 của MathType,
+      cả stream nhỏ/lớn), `omml-to-latex.ts` (OMML→LaTeX). `docx-import.helper.ts` không còn `require` thư viện nào
+      ngoài Node (adm-zip, @xmldom/xmldom, omml2mathml, mathml2latex, cfb đều bỏ). Phần giải mã MTEF/nhận dạng câu giữ nguyên.
+- [x] I2 Sửa nhỏ khi đọc: gạch chân `w:u val="none"` không còn tính là đáp án đúng; bỏ `mc:Fallback` (không nhân đôi ảnh);
+      file không phải .docx trả cảnh báo tiếng Việt thay vì lỗi 500.
+      Kiểm: xuất Word → nhập lại 51 công thức, 100% biên dịch được bằng pdflatex (32/51 giống hệt sau chuẩn hoá,
+      còn lại khác cách viết tương đương: \left/\right, \heva→cases…); MathType synthetic (stream 53B và 5.5KB) giải đúng;
+      nhận đáp án gạch chân/bôi đỏ đúng; strict tsc đạt cho file mới.
+- [x] D1 `CreateExamDto` khai báo maxAttempts, passMark, practiceMode, answersAtEnd, oneTimeResults, hideAnswersAt,
+      extraTime (có giới hạn giá trị); service bỏ `(dto as any)`.
+- [x] C1 `main.ts`: CORS chỉ cho `CORS_ORIGINS` (mặc định app.toanthayminhtri.io.vn + localhost:3000). Request không có Origin
+      (curl, smoke test) và truy cập qua proxy /api cùng origin không bị ảnh hưởng. Đặt `CORS_ORIGINS=*` để quay về mở như cũ.
+- [ ] Chưa thử nhập file Word THẬT có công thức Microsoft Equation/MathType từ máy thầy (chỉ thử file tự sinh + OLE giả lập).
+- [ ] Chưa build/chạy trên VPS.

@@ -1,8 +1,12 @@
 import {
   Allow,
+  IsBoolean,
   IsInt,
+  IsNumber,
   IsOptional,
   IsString,
+  Max,
+  Min,
 } from 'class-validator';
 
 export class CreateExamDto {
@@ -54,4 +58,49 @@ export class CreateExamDto {
   @IsOptional()
   @Allow()
   strict?: boolean;
+
+  // ===== Thiết lập thi =====
+  // (Trước đây các trường này KHÔNG được khai báo nên ValidationPipe(whitelist) âm thầm xoá mất,
+  //  khiến "số lần làm bài", "chế độ luyện tập"… khi tạo đề luôn rơi về mặc định.)
+
+  // Số lần làm bài tối đa
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(100)
+  maxAttempts?: number;
+
+  // Điểm chuẩn đậu (thang 10); bỏ trống = không xét đậu
+  @IsOptional()
+  @IsNumber()
+  @Min(0)
+  @Max(10)
+  passMark?: number;
+
+  // Chế độ luyện tập: hiện đáp án từng câu ngay
+  @IsOptional()
+  @IsBoolean()
+  practiceMode?: boolean;
+
+  // true: ẩn đáp án đến hết bài; false: xem ngay từng câu
+  @IsOptional()
+  @IsBoolean()
+  answersAtEnd?: boolean;
+
+  // Kết quả/đáp án chỉ xem đúng 1 lần
+  @IsOptional()
+  @IsBoolean()
+  oneTimeResults?: boolean;
+
+  // Khoá đáp án sau mốc giờ này (chuỗi ngày giờ, ví dụ 2026-12-31T23:59)
+  @IsOptional()
+  @IsString()
+  hideAnswersAt?: string;
+
+  // Cộng thêm phút cho học sinh cần hỗ trợ
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(600)
+  extraTime?: number;
 }

@@ -456,6 +456,13 @@ export class ExamsService {
     return assisted > 0;
   }
 
+  // Chuỗi ngày giờ → Date; rỗng/sai định dạng → null (không để Prisma ném lỗi "Invalid Date" → 500)
+  private parseOptionalDate(v?: string | null): Date | null {
+    if (!v) return null;
+    const d = new Date(v);
+    return isNaN(d.getTime()) ? null : d;
+  }
+
   async create(teacherId: string, dto: CreateExamDto) {
     if (await this.isAssistantOnly(teacherId)) {
       throw new ForbiddenException('Trợ giảng không được tạo đề thi');
@@ -465,7 +472,7 @@ export class ExamsService {
 
     let examItems: { questionId: string; part: number; order: number; score: number }[];
     let totalScore: number;
-    if ((dto as any).strict && Array.isArray(dto.questionIds)) {
+    if (dto.strict && Array.isArray(dto.questionIds)) {
       // Ma trận đã DUYỆT: questionIds[i] ứng đúng ô thứ i (null = ô trống → BỎ QUA, không tự bốc)
       const r = await this.itemsFromAlignedIds(bank.id, parts, dto.questionIds as any[]);
       examItems = r.items;
@@ -497,17 +504,15 @@ export class ExamsService {
         matrix: dto.matrix ?? null,
         status: dto.published ? 'PUBLISHED' : 'DRAFT',
         topicId: dto.topicId || null,
-        folderId: (dto as any).folderId || null,
+        folderId: dto.folderId || null,
         difficulty: dto.difficulty || null,
-        maxAttempts: (dto as any).maxAttempts ?? 3,
-        passMark: (dto as any).passMark ?? null,
-        practiceMode: !!(dto as any).practiceMode,
-        answersAtEnd: (dto as any).answersAtEnd !== false,
-        oneTimeResults: !!(dto as any).oneTimeResults,
-        hideAnswersAt: (dto as any).hideAnswersAt
-          ? new Date((dto as any).hideAnswersAt)
-          : null,
-        extraTime: Number((dto as any).extraTime) || 0,
+        maxAttempts: dto.maxAttempts ?? 3,
+        passMark: dto.passMark ?? null,
+        practiceMode: !!dto.practiceMode,
+        answersAtEnd: dto.answersAtEnd !== false,
+        oneTimeResults: !!dto.oneTimeResults,
+        hideAnswersAt: this.parseOptionalDate(dto.hideAnswersAt),
+        extraTime: Number(dto.extraTime) || 0,
         items: { create: examItems },
       },
       include: {
