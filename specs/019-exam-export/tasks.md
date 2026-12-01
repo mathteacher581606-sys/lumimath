@@ -60,5 +60,10 @@ biên dịch bằng TeX Live + ex_test/lumimath của dự án, kiểm tra Word 
       extraTime (có giới hạn giá trị); service bỏ `(dto as any)`.
 - [x] C1 `main.ts`: CORS chỉ cho `CORS_ORIGINS` (mặc định app.toanthayminhtri.io.vn + localhost:3000). Request không có Origin
       (curl, smoke test) và truy cập qua proxy /api cùng origin không bị ảnh hưởng. Đặt `CORS_ORIGINS=*` để quay về mở như cũ.
+- [x] M1 (sau triển khai f9243b3) Nhật ký VPS: API OOM 8 lần/27 restart (pm2 700MB) → mọi thao tác đang chạy bị cắt ("Failed to fetch",
+      "Lỗi không xác định"). Đã: cache ảnh TikZ chặn theo dung lượng 40MB (trước: tới 300 ảnh), nhập Word giới hạn 30MB + chặn zip bomb 80MB/mục,
+      DOM nhẹ hơn, nhật ký `[MEM]` theo request (heap > 350MB hoặc +60MB) để tìm thao tác ngốn RAM. Cần nâng heap/pm2 trên VPS (xem báo cáo).
+- [x] M2 Trang tạo đề từ ngân hàng (ma trận): chế độ tự chọn KHÔNG còn lẳng lặng nới mức (hỏi trước, có nhãn ⚠ khi lệch mức); hộp chọn câu
+      dùng đúng bộ lọc ngay lần mở đầu (trước đọc state cũ → sai mức); lỗi mạng từng dòng được báo thay vì nuốt.
 - [ ] Chưa thử nhập file Word THẬT có công thức Microsoft Equation/MathType từ máy thầy (chỉ thử file tự sinh + OLE giả lập).
 - [ ] Chưa build/chạy trên VPS.

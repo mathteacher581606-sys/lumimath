@@ -170,6 +170,26 @@ export function extractTikzBlocks(text: string): string[] {
 export class ExamsService {
   // Cache hình TikZ: hash → PNG (biên dịch 1 lần, dùng lại mãi)
   private tikzPngCache = new Map<string, Buffer>();
+  private tikzPngBytes = 0;
+
+  // Nhớ ảnh trong RAM nhưng chặn theo DUNG LƯỢNG (≈40MB) thay vì theo số ảnh:
+  // VPS chỉ 2GB, API từng hết bộ nhớ (OOM) nên không được để cache phình theo số ảnh lớn.
+  private rememberPng(hash: string, png: Buffer) {
+    const MAX_BYTES = 40 * 1024 * 1024;
+    if (png.length > MAX_BYTES / 4) return; // ảnh quá lớn: chỉ dùng cache đĩa
+    const old = this.tikzPngCache.get(hash);
+    if (old) {
+      this.tikzPngBytes -= old.length;
+      this.tikzPngCache.delete(hash);
+    }
+    while (this.tikzPngBytes + png.length > MAX_BYTES && this.tikzPngCache.size) {
+      const k = this.tikzPngCache.keys().next().value as string;
+      this.tikzPngBytes -= this.tikzPngCache.get(k)!.length;
+      this.tikzPngCache.delete(k);
+    }
+    this.tikzPngCache.set(hash, png);
+    this.tikzPngBytes += png.length;
+  }
 
   constructor(
     private readonly prisma: PrismaService,
@@ -1731,7 +1751,7 @@ export class ExamsService {
     const pngPath = path.join(TIKZ_DIR, hash + '.png');
     if (fs.existsSync(pngPath)) {
       const buf = fs.readFileSync(pngPath);
-      this.tikzPngCache.set(hash, buf);
+      this.rememberPng(hash, buf);
       return buf;
     }
 
@@ -1761,12 +1781,7 @@ export class ExamsService {
     }
 
 
-    // Giới hạn cache 200 hình (xóa hình cũ nhất khi đầy)
-    if (this.tikzPngCache.size >= 200) {
-      const firstKey = this.tikzPngCache.keys().next().value;
-      if (firstKey) this.tikzPngCache.delete(firstKey);
-    }
-    this.tikzPngCache.set(hash, png);
+    this.rememberPng(hash, png);
 
     return png;
   }
@@ -1802,7 +1817,7 @@ export class ExamsService {
     const pngPath = path.join(TIKZ_DIR, hash + '.png');
     if (fs.existsSync(pngPath)) {
       const buf = fs.readFileSync(pngPath);
-      this.tikzPngCache.set(hash, buf);
+      this.rememberPng(hash, buf);
       return buf;
     }
 
@@ -1818,11 +1833,7 @@ export class ExamsService {
       console.warn('Không ghi được cache math:', (e as Error).message);
     }
 
-    if (this.tikzPngCache.size >= 300) {
-      const firstKey = this.tikzPngCache.keys().next().value;
-      if (firstKey) this.tikzPngCache.delete(firstKey);
-    }
-    this.tikzPngCache.set(hash, png);
+    this.rememberPng(hash, png);
 
     return png;
   }
@@ -1843,7 +1854,7 @@ export class ExamsService {
     const pngPath = path.join(TIKZ_DIR, hash + '.png');
     if (fs.existsSync(pngPath)) {
       const buf = fs.readFileSync(pngPath);
-      this.tikzPngCache.set(hash, buf);
+      this.rememberPng(hash, buf);
       return buf;
     }
 
@@ -1859,11 +1870,7 @@ export class ExamsService {
       console.warn('Không ghi được cache latex:', (e as Error).message);
     }
 
-    if (this.tikzPngCache.size >= 300) {
-      const firstKey = this.tikzPngCache.keys().next().value;
-      if (firstKey) this.tikzPngCache.delete(firstKey);
-    }
-    this.tikzPngCache.set(hash, png);
+    this.rememberPng(hash, png);
 
     return png;
   }

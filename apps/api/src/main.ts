@@ -85,6 +85,25 @@ async function bootstrap() {
     }),
   );
 
+  // Nhật ký bộ nhớ: API từng hết RAM (OOM) nhiều lần nhưng không biết do thao tác nào.
+  // Ghi 1 dòng [MEM] khi heap > 350MB hoặc 1 request làm heap tăng > 60MB → `pm2 logs lumimath-api | grep MEM`.
+  const MB = 1024 * 1024;
+  app.use((req: any, res: any, next: any) => {
+    const before = process.memoryUsage().heapUsed;
+    const started = Date.now();
+    res.on('close', () => {
+      const m = process.memoryUsage();
+      if (m.heapUsed > 350 * MB || m.heapUsed - before > 60 * MB) {
+        console.log(
+          `[MEM] ${req.method} ${String(req.originalUrl || '').split('?')[0]} ` +
+            `heap=${Math.round(m.heapUsed / MB)}MB (${m.heapUsed >= before ? '+' : ''}${Math.round((m.heapUsed - before) / MB)}) ` +
+            `rss=${Math.round(m.rss / MB)}MB ${Date.now() - started}ms status=${res.statusCode}`,
+        );
+      }
+    });
+    next();
+  });
+
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
@@ -94,6 +113,9 @@ async function bootstrap() {
 
   const port = process.env.API_PORT || 4000;
   await app.listen(port);
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const heapLimit = Math.round(require('v8').getHeapStatistics().heap_size_limit / MB);
+  console.log(`[MEM] giới hạn heap Node = ${heapLimit}MB`);
   console.log(`🚀 API LumiMath đang chạy tại: http://localhost:${port}/api`);
 }
 

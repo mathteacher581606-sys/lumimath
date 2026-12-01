@@ -1,11 +1,13 @@
 // Bộ đọc XML tối giản (đủ cho document.xml, rels, OMML) — không cần @xmldom/xmldom.
 // Giữ nguyên tiền tố tên (w:p, m:f…) như nodeName; chỉ hỗ trợ phần Word thực sự dùng.
 
+const NO_ATTRS: Record<string, string> = Object.freeze({}) as Record<string, string>;
+
 export class XNode {
   nodeType: 1 | 3 = 1;
   nodeName: string;
   nodeValue = '';
-  attrs: Record<string, string> = {};
+  attrs: Record<string, string> = NO_ATTRS;
   childNodes: XNode[] = [];
   parent: XNode | null = null;
 
@@ -133,6 +135,7 @@ export function parseXml(xml: string): XNode & { documentElement: XNode } {
       let m: RegExpExecArray | null;
       const rest = nm ? inner.slice(nm[0].length) : '';
       while ((m = attrRe.exec(rest))) {
+        if (node.attrs === NO_ATTRS) node.attrs = {};
         node.attrs[m[1]] = decode(m[3] !== undefined ? m[3] : m[4]);
       }
       node.parent = cur;

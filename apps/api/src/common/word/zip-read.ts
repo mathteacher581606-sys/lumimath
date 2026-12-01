@@ -52,7 +52,8 @@ export class ZipReader {
     const raw = b.subarray(start, start + e.csize);
     try {
       if (e.method === 0) return Buffer.from(raw);
-      if (e.method === 8) return zlib.inflateRawSync(raw);
+      // Chặn "zip bomb": mỗi mục giải nén tối đa 80MB (file Word thật nhỏ hơn rất nhiều)
+      if (e.method === 8) return zlib.inflateRawSync(raw, { maxOutputLength: 80 * 1024 * 1024 });
     } catch {
       return null;
     }

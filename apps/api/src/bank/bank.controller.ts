@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -444,13 +445,27 @@ export class BankController {
   @Roles(Role.TEACHER)
   @Post('import-docx/preview')
   async previewDocxImport(@CurrentUser() user: any, @Req() req: any) {
+    // Giới hạn 30MB: VPS chỉ 2GB RAM, file quá lớn làm API hết bộ nhớ và khởi động lại (mọi người dùng bị lỗi).
+    const MAX_BYTES = 30 * 1024 * 1024;
+    const declared = Number(req.headers?.['content-length'] || 0);
+    if (declared > MAX_BYTES) {
+      throw new BadRequestException(
+        `File Word quá lớn (${Math.round(declared / 1048576)}MB, tối đa 30MB). Hãy tách thành nhiều file nhỏ hơn.`,
+      );
+    }
     const chunks: Buffer[] = [];
+    let size = 0;
     for await (const chunk of req) {
-      chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+      const b = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+      size += b.length;
+      if (size > MAX_BYTES) {
+        throw new BadRequestException('File Word quá lớn (tối đa 30MB). Hãy tách thành nhiều file nhỏ hơn.');
+      }
+      chunks.push(b);
     }
     const buffer = Buffer.concat(chunks);
     if (!buffer.length) {
-      throw new Error('Không có file Word');
+      throw new BadRequestException('Không nhận được file Word. Hãy chọn lại file .docx.');
     }
     return this.bankService.previewDocxImport(user.id, buffer);
   }

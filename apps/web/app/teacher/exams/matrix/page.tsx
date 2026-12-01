@@ -654,6 +654,7 @@ export default function ExamMatrixPage() {
     try {
       const used: string[] = [];
       const shortages: number[] = [];
+      const failed: number[] = [];
       const next = [...slots];
       const n = next.length;
       const easy = ['NHAN_BIET', 'THONG_HIEU'];
@@ -689,23 +690,22 @@ export default function ExamMatrixPage() {
 
         let pool: any = { items: [] };
         try {
-          let params = buildParams(targetDiff);
+          const params = buildParams(targetDiff);
           pool = await apiFetch(`/bank/questions-random?${params.toString()}`);
           let candidates = (pool.items || []).filter((q: any) => !used.includes(q.id));
-          // Nới lọc MỨC nếu không đủ (giữ nguyên lớp/chủ đề/dạng)
-          if (!candidates.length && targetDiff) {
+          // Chế độ NGẪU NHIÊN (sinh ma trận): được nới dần để đủ đề — mức/dạng/lớp/chủ đề điền ngược từ câu bốc được
+          if (!candidates.length && random && targetDiff) {
             const params2 = buildParams('');
             pool = await apiFetch(`/bank/questions-random?${params2.toString()}`);
             candidates = (pool.items || []).filter((q: any) => !used.includes(q.id));
           }
-          // Chế độ NGẪU NHIÊN: cho phép nới tới "chỉ đúng kiểu câu" (để sinh đủ ma trận)
           if (!candidates.length && random) {
             const params3 = new URLSearchParams({ type: s.type, limit: '1', exclude: used.join(',') });
             pool = await apiFetch(`/bank/questions-random?${params3.toString()}`);
             candidates = (pool.items || []).filter((q: any) => !used.includes(q.id));
           }
           if (!candidates.length) {
-            // TỰ CHỌN: KHÔNG lấy câu ngoài chủ đề/lớp đã chọn — ghi nhận thiếu câu
+            // TỰ CHỌN: KHÔNG lấy câu sai mức/chủ đề/lớp đã chọn — để trống và báo thiếu
             shortages.push(i + 1);
             continue;
           }
@@ -726,17 +726,64 @@ export default function ExamMatrixPage() {
             next[i] = { ...s, question: pick };
           }
         } catch {
-          /* bỏ qua ô này */
+          // Lỗi mạng/máy chủ: KHÔNG nuốt lặng lẽ nữa — đếm để báo cho giáo viên
+          failed.push(i + 1);
+        }
+      }
+
+      // TỰ CHỌN: dòng thiếu câu ĐÚNG MỨC → hỏi có muốn lấy câu khác mức (đánh dấu cảnh báo đỏ) không
+      const relaxed: number[] = [];
+      if (!random && shortages.length) {
+        const levelOnly = shortages.filter((n) => next[n - 1]?.difficulty);
+        if (
+          levelOnly.length &&
+          confirm(
+            `Dòng ${levelOnly.join(', ')} không có câu ĐÚNG MỨC đã chọn (trong chủ đề/lớp/dạng đó).\n\n` +
+              `Bấm OK: lấy câu cùng chủ đề nhưng KHÁC mức (hiện nhãn cảnh báo ở từng dòng).\n` +
+              `Bấm Huỷ: để trống các dòng đó.`,
+          )
+        ) {
+          for (const n of levelOnly) {
+            const idx = n - 1;
+            const s = next[idx];
+            try {
+              const p = new URLSearchParams({ type: s.type, limit: '1', exclude: used.join(',') });
+              if (s.form) p.set('form', s.form);
+              if (s.grade) p.set('grade', s.grade);
+              appendTopicParams(p, s);
+              const r = await apiFetch(`/bank/questions-random?${p.toString()}`);
+              const pick = (r.items || []).find((q: any) => !used.includes(q.id));
+              if (pick) {
+                used.push(pick.id);
+                next[idx] = { ...s, question: pick };
+                relaxed.push(n);
+              }
+            } catch {
+              failed.push(n);
+            }
+          }
+          for (let k = shortages.length - 1; k >= 0; k--) {
+            if (relaxed.includes(shortages[k])) shortages.splice(k, 1);
+          }
         }
       }
       setSlots(next);
-      if (shortages.length) {
-        alert(
-          `⚠️ Không đủ câu phù hợp cho ${shortages.length} dòng: ${shortages.join(', ')}.\n\n` +
-            `Các dòng này được để trống để không lấy sai chủ đề/lớp.\n` +
-            `Gợi ý: chọn lại Chủ đề (Chương/Bài bao gồm cả các Dạng con), hoặc bỏ bớt điều kiện Mức/Dạng.`,
+      const notes: string[] = [];
+      if (failed.length) {
+        notes.push(
+          `❌ Dòng ${failed.join(', ')}: không gọi được máy chủ (có thể máy chủ đang khởi động lại). Hãy bấm tạo lại sau ít phút.`,
         );
       }
+      if (shortages.length) {
+        notes.push(
+          `⚠️ Dòng ${shortages.join(', ')}: ngân hàng không đủ câu đúng điều kiện (kiểu + lớp + chủ đề + mức + dạng) nên để trống.\n` +
+            `Gợi ý: chọn lại Chủ đề (Chương/Bài đã gồm các Dạng con), bỏ bớt điều kiện Mức/Dạng, hoặc gán mức độ cho các câu trong ngân hàng.`,
+        );
+      }
+      if (relaxed.length) {
+        notes.push(`ℹ️ Dòng ${relaxed.join(', ')}: đã lấy câu KHÁC mức theo lựa chọn của thầy/cô (xem nhãn cảnh báo ở dòng đó).`);
+      }
+      if (notes.length) alert(notes.join('\n\n'));
     } catch (e: any) {
       alert(e.message);
     } finally {
@@ -748,16 +795,18 @@ export default function ExamMatrixPage() {
   async function openPicker(i: number) {
     setPickerFor(i);
     const s = slots[i];
-    setPickerFilters({ q: '', difficulty: s.difficulty, form: s.form });
+    const initial = { q: '', difficulty: s.difficulty, form: s.form };
+    setPickerFilters(initial);
     setPickerPool([]);
-    await loadPicker(i);
+    // Truyền bộ lọc vừa tạo: state chưa kịp cập nhật, nếu đọc pickerFilters sẽ ra bộ lọc CŨ (sai mức)
+    await loadPicker(i, initial);
   }
 
-  async function loadPicker(i: number) {
+  async function loadPicker(i: number, filters?: { q: string; difficulty: string; form: string }) {
     setPickerLoading(true);
     try {
       const s = slots[i];
-      const f = pickerFilters;
+      const f = filters || pickerFilters;
       const params = new URLSearchParams({ type: s.type, limit: '30' });
       if (f.difficulty) params.set('difficulty', f.difficulty);
       if (f.form) params.set('form', f.form);
@@ -793,7 +842,11 @@ export default function ExamMatrixPage() {
       const data = await apiFetch(`/bank/questions-random?${params.toString()}`);
       const candidates = (data.items || []).filter((q: any) => !used.includes(q.id));
       if (!candidates.length) {
-        alert('Ngân hàng không còn câu nào khác phù hợp với ô này.');
+        alert(
+          `Ngân hàng không còn câu nào khác đúng điều kiện của dòng ${i + 1}` +
+            (s.difficulty ? ` (mức ${DIFF_LABEL[s.difficulty] || s.difficulty})` : '') +
+            '.\nHãy bỏ bớt điều kiện (mức/dạng/chủ đề) hoặc chọn thủ công.',
+        );
         return;
       }
       const pick = candidates[Math.floor(Math.random() * candidates.length)];
@@ -1297,6 +1350,19 @@ export default function ExamMatrixPage() {
                           <div style={{ flex: 1, minWidth: 0, maxHeight: 40, overflow: 'hidden', textOverflow: 'ellipsis' }}>
                             <LatexRenderer content={s.question.content} />
                           </div>
+                          {s.difficulty && s.question.difficulty !== s.difficulty && (
+                            <span
+                              className="badge badge-warning"
+                              style={{ flexShrink: 0, fontSize: 10.5 }}
+                              title={`Dòng này yêu cầu mức ${DIFF_LABEL[s.difficulty] || s.difficulty}, nhưng câu hỏi này ${
+                                s.question.difficulty
+                                  ? 'thuộc mức ' + (DIFF_LABEL[s.question.difficulty] || s.question.difficulty)
+                                  : 'chưa được gán mức trong ngân hàng'
+                              }`}
+                            >
+                              ⚠ {s.question.difficulty ? DIFF_LABEL[s.question.difficulty] || 'khác mức' : 'chưa gán mức'}
+                            </span>
+                          )}
                           <button
                             type="button"
                             className="lm-filter-btn"
