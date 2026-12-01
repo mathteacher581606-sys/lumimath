@@ -14,6 +14,7 @@ import { CreateQuestionDto } from './dto/create-question.dto';
 import { UpdateQuestionDto } from './dto/update-question.dto';
 
 import { compareTopics, coreKey, fullKey, isChapterName, tokenScore } from './topic-order';
+import { ZipReader } from '../common/word/zip-read';
 @Injectable()
 export class BankService {
   constructor(
@@ -139,16 +140,13 @@ export class BankService {
         // Cache theo file OLE GỐC (ổn định, không phụ thuộc cách render ảnh)
         const oleHashes = new Map<string, string>();
         try {
-          const AdmZip = require('adm-zip');
-          const zip = new AdmZip(buffer);
+          const zip = new ZipReader(buffer);
           for (const ref of oleRefs) {
             if (!ref.binTarget) continue;
             const entryName = ref.binTarget.startsWith('word/')
               ? ref.binTarget
               : 'word/' + ref.binTarget.replace(/^\//, '');
-            const entry = zip.getEntry(entryName);
-            if (!entry) continue;
-            const data = entry.getData();
+            const data = zip.read(entryName);
             if (data) {
               oleHashes.set(
                 ref.token,
@@ -207,18 +205,17 @@ export class BankService {
                   if (!known) {
                     let oleHex = '';
                     try {
-                      const AdmZip2 = require('adm-zip');
-                      const zip2 = new AdmZip2(buffer);
+                      const zip2 = new ZipReader(buffer);
                       for (const ref2 of oleRefs) {
                         if (oleHashes.get(ref2.token) !== oleHash) continue;
                         const en2 = ref2.binTarget!.startsWith('word/')
                           ? ref2.binTarget!
                           : 'word/' + ref2.binTarget!.replace(/^\//, '');
-                        const e2 = zip2.getEntry(en2);
+                        const e2 = zip2.read(en2);
                         if (e2) {
                           // Lưu phần nhị phân MTEF (stream Equation Native) — dữ liệu
                           // cốt lõi để đào và mở rộng bộ giải mã miễn phí
-                          const mtef = mtefFromOle(e2.getData() as Buffer);
+                          const mtef = mtefFromOle(e2);
                           if (mtef) oleHex = mtef.toString('hex');
                         }
                         break;
