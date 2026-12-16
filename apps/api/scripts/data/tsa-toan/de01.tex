@@ -1,0 +1,565 @@
+%====================================================================
+%  de-thi/de01.tex  --  ĐỀ SỐ 01  (PDF nguồn: trang in 4--12)
+%====================================================================
+\deTSA{01}
+
+% Biểu đồ quạt của Câu 16: #1 = ranh giới đỏ/lục, #2 = lục/lam, #3 = điểm cuối lam (độ)
+\def\bieudoquat#1#2#3{\begin{tikzpicture}[baseline=(current bounding box.center),scale=0.62,font=\scriptsize]
+  \fill[red!65] (0,0)--({#3-360}:1) arc ({#3-360}:#1:1)--cycle;
+  \fill[green!60!black!80] (0,0)--(#1:1) arc (#1:#2:1)--cycle;
+  \fill[blue!65] (0,0)--(#2:1) arc (#2:#3:1)--cycle;
+  \draw (0,0) circle (1);
+  \node at ({(#1+#2)/2}:1.55) {Cỡ nhỏ};
+  \node at ({(#3-360+#1)/2}:1.5) {Cỡ to};
+  \node at ({(#2+#3)/2}:1.55) {Cỡ vừa};
+\end{tikzpicture}}
+
+Phần thi Tư duy Toán học trong Bài thi Đánh giá tư duy gồm 40 câu hỏi trắc nghiệm với bốn kiểu
+câu hỏi (nhiều lựa chọn; lựa chọn Đúng/Sai; trả lời ngắn và kéo thả), thời gian làm bài là 60 phút. Các
+câu hỏi được phân bổ vào các mức độ tư duy theo tỉ lệ tương đối là 40\% câu hỏi mức M1, 30\% câu hỏi
+mức M2, 30\% câu hỏi mức M3. Các câu hỏi được sắp xếp một cách ngẫu nhiên, không theo thứ tự từ
+dễ đến khó hay theo lĩnh vực kiến thức. Sau đây là đề minh họa cùng hướng dẫn giải và một số chú ý.
+
+%---------------- Câu 1 ----------------
+\begin{ex}
+\phuongankeotha{$9$}{$117$}{$8$}{$104$}
+Bạn Minh chơi xếp một kim tự tháp nhiều tầng từ những mảnh gỗ nhỏ hình hộp chữ nhật. Ở tầng
+dưới cùng, bạn Minh dùng hết $25$ mảnh gỗ. Mỗi tầng tiếp theo, Minh dùng ít hơn tầng trước $3$ mảnh
+gỗ. Đến tầng cuối cùng, bạn Minh chỉ dùng $1$ mảnh gỗ. Như vậy, chiếc kim tự tháp của bạn Minh hoàn
+thành có \oktha{} tầng và bạn Minh phải dùng tất cả \oktha{} mảnh gỗ.
+\end{ex}
+
+%---------------- Câu 2 ----------------
+\begin{ex}
+\immini{%
+Diện tích miền phẳng $D$ (tô màu đậm) được giới hạn bởi
+đồ thị các hàm số $y=\sin x$, $y=\cos x$ và trục $Oy$ bằng
+\choice{$\sqrt{2}-1$}{$1$}{$\sqrt{2}+1$}{$\sqrt{2}$}}
+{\begin{tikzpicture}[hinh,scale=0.82]
+  \fill[mien,domain=-2.356:0,samples=60]
+    plot (\x,{cos(\x r)}) -- plot[domain=0:-2.356] (\x,{sin(\x r)}) -- cycle;
+  \draw[truc] (-3.9,0)--(4.4,0) node[below] {$x$};
+  \draw[truc] (0,-1.75)--(0,1.85) node[left] {$y$};
+  \draw[mauchinh,line width=0.8pt,domain=-3.9:3.6,samples=100] plot (\x,{sin(\x r)});
+  \draw[mauvd,line width=0.8pt,domain=-3.6:2.6,samples=100] plot (\x,{cos(\x r)});
+  \draw[khuat] (-2.356,0.55)--(-2.356,-0.707);
+  \node[above,font=\scriptsize] at (-2.356,0.5) {$-\frac{3\pi}{4}$};
+  \node[below right=-1pt,font=\scriptsize] at (-1.571,0) {$-\frac{\pi}{2}$};
+  \node[above right=-1pt,font=\scriptsize] at (1.571,0) {$\frac{\pi}{2}$};
+  \draw (-0.08,1)--(0.08,1) (-0.08,-1)--(0.08,-1);
+  \node[above right=-1pt,font=\footnotesize] at (0.03,1.05) {$1$};
+  \node[right,font=\footnotesize] at (0,-1.05) {$-1$};
+  \node[below right,font=\footnotesize] at (0,0) {$O$};
+  \node[font=\footnotesize] at (-0.55,0.25) {$D$};
+  \node[mauvd,font=\footnotesize] at (-2.45,1.5) {$y=\cos x$};
+  \node[mauchinh,font=\footnotesize] at (3.5,1.25) {$y=\sin x$};
+\end{tikzpicture}}
+\end{ex}
+
+%---------------- Câu 3 ----------------
+\begin{ex}
+Vũ và nhóm bạn lập kế hoạch đi tham quan lần lượt sáu địa điểm, kí hiệu là A, B, C, D, E, F. Mỗi lộ
+trình là một dãy có thứ tự các địa điểm này (mỗi địa điểm chỉ xuất hiện một lần). Có bao nhiêu cách
+chọn lộ trình tham quan, biết cả nhóm sẽ bắt đầu tham quan tại địa điểm A?
+\choice{$720$}{$3125$}{$15$}{$120$}
+\end{ex}
+
+%---------------- Câu 4 ----------------
+\begin{ex}
+\immini{%
+Cho hình chóp $S.ABCD$ có đáy là hình vuông, $SA$ vuông góc với đáy (tham khảo hình vẽ).\\
+Góc giữa $SC$ và mặt phẳng $(SAD)$ là
+\choice{$\widehat{SCA}$}{$\widehat{SCD}$}{$\widehat{CSD}$}{$\widehat{CSA}$}}
+{\begin{tikzpicture}[hinh,scale=0.9]
+  \coordinate (A) at (0,0); \coordinate (D) at (2.8,0);
+  \coordinate (B) at (-0.9,-0.75); \coordinate (C) at (1.9,-0.75);
+  \coordinate (S) at (0,3.6);
+  \draw (S)--(B)--(C)--(D)--cycle (S)--(C);
+  \draw[khuat] (S)--(A) (B)--(A)--(D);
+  \gocvuong[6pt]{S}{A}{D}
+  \foreach \p in {A,B,C,D,S} \draw[fill=white] (\p) circle (1.4pt);
+  \tendiem{S}{above} \tendiem{A}{above left} \tendiem{B}{below left}
+  \tendiem{C}{below} \tendiem{D}{right}
+\end{tikzpicture}}
+\end{ex}
+
+%---------------- Câu 5 ----------------
+\begin{ex}
+Với các số thực dương $A$, $B$ bất kì, ta định nghĩa phép toán $A\uparrow B$ và $A\downarrow B$ như sau:
+\[A\uparrow B=A^B\quad\text{và}\quad A\downarrow B=A^{-B}.\]
+Mỗi phát biểu sau đây là đúng hay sai?
+\choiceDS
+{$2\uparrow 5=25$}
+{$4\downarrow 3=\dfrac{1}{64}$}
+{Với mọi số nguyên dương $A$, $B$, $C$ thì $(2\uparrow(A\downarrow B))\uparrow C=2^{C\cdot A^{-B}}$}
+\end{ex}
+
+%---------------- Câu 6 ----------------
+\begin{ex}
+Cho hàm số $y=f(x)$ xác định trên $\mathbb{R}\setminus\{1\}$ có bảng biến thiên như sau:
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.2,espcl=2.6,deltacl=0.6]{$x$/0.8,$y'$/0.8,$y$/1.8}{$-\infty$,$1$,$4$,$+\infty$}
+\tkzTabLine{,+,d,-,0,+,}
+\tkzTabVar{-/$-1$,+D+/$3$/$+\infty$,-/$-1$,+/$+\infty$}
+\end{tikzpicture}
+\end{center}
+Mỗi phát biểu sau đây là đúng hay sai?
+\choiceDS
+{Hàm số $f(x)$ đạt cực tiểu tại $x=4$}
+{Hàm số $f(x)$ đạt cực đại tại $x=1$}
+{Hàm số $f(x)$ đạt cực tiểu tại $x=-1$}
+\end{ex}
+
+%---------------- Câu 7 ----------------
+\begin{ex}
+\yeucau{Điền một số tự nhiên thích hợp vào chỗ trống.}
+Cho hàm số $y=3+m\sin\left(2x+\dfrac{\pi}{6}\right)$ với $m$ là tham số. Số giá trị nguyên của $m$ để giá trị lớn nhất của
+hàm số trên đoạn $\left[0;\dfrac{\pi}{2}\right]$ nhỏ hơn $10$ là \otraloi{}.
+\end{ex}
+
+%---------------- Câu 8 ----------------
+\begin{ex}
+Cho dãy số $(u_n)$ xác định bởi công thức $u_n=\dfrac{2n^2+1}{n+5}$ với $n\ge 1$. Mỗi phát biểu sau đây là đúng hay
+sai?
+\choiceDS
+{Dãy số $(u_n)$ là dãy tăng}
+{Dãy số $(u_n)$ bị chặn trên}
+\end{ex}
+
+%---------------- Câu 9 ----------------
+\begin{ex}
+\immini{%
+Cho hàm số bậc bốn $y=f(x)$ có đồ thị của hàm số $y=f'(x)$
+như hình vẽ. Xét tính đúng, sai của các phát biểu sau.}
+{\begin{tikzpicture}[hinh,scale=0.72]
+  \draw[truc] (-1.6,0)--(3.7,0) node[below] {$x$};
+  \draw[truc] (0,-3.1)--(0,3.4) node[left] {$y$};
+  \draw[khuat] (0,2)--(2,2)--(2,0);
+  \draw[line width=0.8pt,domain=-1.1:3.1,samples=100] plot (\x,{-(\x-1)^3+3*(\x-1)});
+  \node[below left,font=\footnotesize] at (0,0) {$O$};
+  \node[left,font=\footnotesize] at (0,2) {$2$};
+  \node[below left,font=\footnotesize] at (0,-2) {$-2$};
+  \node[below,font=\footnotesize] at (2,0) {$2$};
+  \node[below right,font=\footnotesize] at (1,0) {$1$};
+  \node[below left,font=\footnotesize] at (-0.73,0) {$a$};
+  \node[above right,font=\footnotesize] at (2.73,0) {$b$};
+\end{tikzpicture}}
+\choiceDS
+{Hàm số $f(x)$ đồng biến trên $(0;2)$}
+{Hàm số $f(x)$ đồng biến trên các khoảng $(-\infty;a)$ và $(1;b)$}
+{Hàm số $f(x)$ nghịch biến trên $(-\infty;0)$}
+{Hàm số $f(x)$ nghịch biến trên $(0;1)$}
+\end{ex}
+
+%---------------- Câu 10 ----------------
+\begin{ex}
+Trong mặt phẳng $Oxy$, phương trình tiếp tuyến của đường tròn $(C)\colon x^2+y^2-2x+4y-20=0$ tại
+$M(4;2)$ là
+\choice{$3x+4y-20=0$}{$y=2$}{$x=4$}{$4x+3y-22=0$}
+\end{ex}
+
+%---------------- Câu 11 ----------------
+\begin{ex}
+Một robot đi từ điểm $A$ trên một đoạn đường thẳng, hướng về phía trước. Biết rằng mỗi lần bước,
+robot đó bước được $40$ cm hoặc $80$ cm. Với mỗi số nguyên dương $n$, gọi $a_n$ là tổng số cách robot đó di
+chuyển được quãng đường dài $40n$ (cm).\\
+Mỗi phát biểu sau đây là đúng hay sai?
+\choiceDS
+{$a_1=1$, $a_2=2$}
+{$a_{10}>a_9+a_8$}
+{$a_{10}=89$}
+{Nếu $a_n=233$ thì $n=13$}
+\end{ex}
+
+%---------------- Câu 12 ----------------
+\begin{ex}
+\yeucau{Điền một số nguyên dương thích hợp vào chỗ trống.}
+Cho hai hàm số $f(x)=\dfrac{25x}{x^2+1}$ và $g(x)=\dfrac{25x^3}{x^2+1}$. Khi đó, nếu $f'(x_0)=12$ thì $g'(x_0)=$ \otraloi{}.
+\end{ex}
+
+%---------------- Câu 13 ----------------
+\begin{ex}
+Biết giới hạn $\lim\limits_{x\to\sqrt{3}}\dfrac{2x^2-6}{x-\sqrt{3}}=a\sqrt{b}$, trong đó $a$ là số nguyên và $b$ là số nguyên tố. Giá trị của biểu thức
+$P=a^2+b^2$ là
+\choice{$7$}{$19$}{$25$}{$13$}
+\end{ex}
+
+%---------------- Câu 14 ----------------
+\begin{ex}
+Có bao nhiêu giá trị nguyên của tham số $m$ thuộc đoạn $[-100;100]$ để hàm số $y=\dfrac{2^x+16}{2^x-m}$ nghịch biến
+trên $(1;5)$?
+\choice{$85$}{$87$}{$88$}{$116$}
+\end{ex}
+
+%---------------- Câu 15 ----------------
+\begin{ex}
+\yeucau{Điền một số tự nhiên thích hợp vào chỗ trống.}
+\begin{hinhve}[scale=0.85]
+  % khối lập phương cạnh 8 cm (4 đơn vị), mặt sau lệch (1.1;0.75)
+  \coordinate (A) at (0,0);   \coordinate (B) at (4,0);   \coordinate (C) at (4,4);   \coordinate (D) at (0,4);
+  \coordinate (A1) at (1.1,0.75); \coordinate (B1) at (5.1,0.75); \coordinate (C1) at (5.1,4.75); \coordinate (D1) at (1.1,4.75);
+  \draw (A)--(B)--(C)--(D)--cycle (B)--(B1)--(C1)--(C) (C1)--(D1)--(D);
+  \draw[khuat] (A)--(A1)--(B1) (A1)--(D1);
+  % phần khối cầu: tâm (2.55;5.37), bán kính 2
+  \coordinate (O) at (2.55,5.37);
+  \draw[khuat] (2.55,4.37) ellipse (1.73 and 0.32);
+  \draw (O) ++(-30:2) arc (-30:210:2);
+  \draw[khuat] (O) ++(2,0) arc (0:180:2 and 0.38);
+  \draw (O) ++(-2,0) arc (180:360:2 and 0.38);
+  \draw[khuat] ($(O)+(-2,0)$)--($(O)+(2,0)$);
+  \node[above=3pt,font=\footnotesize,fill=white,inner sep=1pt] at (O) {$8$ cm};
+  % kích thước
+  \draw[densely dotted] (2.55,7.37)--(6.1,7.37) (5.1,0)--(6.1,0);
+  \draw[<->] (6.0,0)--(6.0,7.37);
+  \node[right,font=\footnotesize] at (6.0,4.4) {$14$ cm};
+  \node[left,font=\footnotesize] at (0,2) {$8$ cm};
+  \node[below,font=\footnotesize] at (2,0) {$8$ cm};
+\end{hinhve}
+Một đồ lưu niệm bằng thủy tinh, có phần dưới là một khối lập phương và phần trên là một phần khối
+cầu. Biết đồ lưu niệm đó cao $14$ cm; độ dài cạnh của khối lập phương và đường kính của khối cầu đều
+bằng $8$ cm. Thể tích của đồ lưu niệm đó bằng \otraloi{}\ cm$^3$ (làm tròn kết quả đến hàng đơn
+vị).
+\end{ex}
+
+%---------------- Câu 16 ----------------
+\begin{ex}
+Thống kê số bánh rán bán ra theo cỡ tại một cửa hàng bánh pizza trong một tuần, người ta thu được
+bảng sau:
+\begin{center}
+\begin{tabular}{|l|c|c|c|}\hline
+Cỡ bánh & Nhỏ & Vừa & To\\\hline
+Số bánh (chiếc) & $234$ & $512$ & $220$\\\hline
+\end{tabular}
+\end{center}
+Trong những biểu đồ hình quạt sau, biểu đồ nào thích hợp nhất để biểu diễn dữ liệu trong bảng trên?
+\choice
+{\bieudoquat{60}{180}{300}}
+{\bieudoquat{40}{130}{360}}
+{\bieudoquat{45}{165}{345}}
+{\bieudoquat{85}{170}{360}}
+\end{ex}
+
+%---------------- Câu 17 ----------------
+\begin{ex}
+Hàm số nào dưới đây là một nguyên hàm của hàm số $f(x)=2x+\sin 3x$ trên $\mathbb{R}$?
+\choice{$F(x)=x^2-3\cos 3x$}{$G(x)=x^2-\cos 3x+2$}{$H(x)=x^2-\dfrac{\cos 3x}{3}$}{$R(x)=x^2+\dfrac{\cos 3x}{3}$}
+\end{ex}
+
+%---------------- Câu 18 ----------------
+\begin{ex}
+\phuongankeotha{$18$}{$24$}{$30$}{$36$}
+\immini{%
+Cho hàm số $f(x)$ có đồ thị của hàm số $y=f'(x)$ trên đoạn $[0;10]$
+như hình vẽ sau đây.\\
+Trên $[0;10]$ diện tích các hình phẳng giới hạn bởi đồ thị $y=f'(x)$ và
+trục $Ox$ lần lượt là $20$, $6$ và $4$ (thể hiện như hình vẽ).\\
+Tích phân $\displaystyle\int\limits_0^{10} f'(x)\,\mathrm{d}x$ bằng \oktha{}.\\
+Biết $f(0)=6$, giá trị của $f(10)$ bằng \oktha{}.}
+{\begin{tikzpicture}[hinh,xscale=0.42,yscale=0.85]
+  \draw[truc] (-0.6,0)--(11.2,0) node[below] {$x$};
+  \draw[truc] (0,-1.75)--(0,3.1) node[left] {$y$};
+  \draw[line width=0.8pt] plot[smooth,tension=0.65] coordinates
+    {(0,0) (0.6,1.8) (1.6,2.6) (2.6,1.9) (3.9,0) (4.9,-1.15) (5.8,-1.45) (6.8,-0.9) (7.6,0)
+     (8.3,0.65) (8.8,0.8) (9.4,0.5) (10,0) (10.4,-0.4)};
+  \node[below left,font=\footnotesize] at (0,0) {$O$};
+  \node[font=\footnotesize] at (1.7,1.2) {$20$};
+  \node[below,font=\footnotesize] at (5.7,0) {$6$};
+  \node[font=\scriptsize] at (8.65,0.3) {$4$};
+  \node[below left,font=\footnotesize] at (10,0) {$10$};
+\end{tikzpicture}}
+\end{ex}
+
+%---------------- Câu 19 ----------------
+\begin{ex}
+\yeucau{Điền một số tự nhiên thích hợp vào chỗ trống.}
+Có hai thùng nước hình hộp chữ nhật, một thùng chứa đầy nước, thùng còn lại rỗng. Khi đặt cạnh
+nhau trên bàn như hình vẽ thì chúng tạo thành một khối lập phương cạnh bằng $1$ (m). Đổ một phần
+nước trong bình chứa đầy nước sang thùng không có nước, biết rằng trong quá trình đổ, nước không
+bị tràn ra ngoài; người ta quan sát thấy lượng nước của thùng ban đầu còn lại $\dfrac{3}{4}$ thùng và thùng kia
+chứa $\dfrac{1}{3}$ thùng.
+\begin{hinhve}[scale=0.85]
+  % hình trái: thùng trái đầy nước, thùng phải rỗng; s = 2.2, mặt sau lệch (0.95;0.63), vách ngăn x = 1.25
+  \begin{scope}
+    \fill[blue!55,opacity=0.85] (0,0) rectangle (1.25,2.2);
+    \fill[blue!25,opacity=0.85] (0,2.2)--(1.25,2.2)--(2.2,2.83)--(0.95,2.83)--cycle;
+    \fill[blue!35,opacity=0.6] (1.25,0)--(2.2,0.63)--(2.2,2.83)--(1.25,2.2)--cycle;
+    \draw (0,0) rectangle (2.2,2.2) (1.25,0)--(1.25,2.2)
+          (0,2.2)--(0.95,2.83)--(3.15,2.83)--(2.2,2.2) (2.2,0)--(3.15,0.63)--(3.15,2.83)
+          (1.25,2.2)--(2.2,2.83);
+    \draw[phu] (1.25,0)--(2.2,0.63)--(2.2,2.83) (2.2,0.63)--(3.15,0.63);
+  \end{scope}
+  \draw[->] (3.55,1.2)--(4.55,1.2);
+  % hình phải: thùng trái còn 3/4, thùng phải chứa 1/3
+  \begin{scope}[xshift=4.95cm]
+    \fill[blue!55,opacity=0.85] (0,0) rectangle (1.25,1.65);
+    \fill[blue!25,opacity=0.85] (0,1.65)--(1.25,1.65)--(2.2,2.28)--(0.95,2.28)--cycle;
+    \fill[blue!55,opacity=0.85] (1.25,0) rectangle (2.2,0.73);
+    \fill[blue!25,opacity=0.85] (1.25,0.73)--(2.2,0.73)--(3.15,1.36)--(2.2,1.36)--cycle;
+    \fill[blue!35,opacity=0.6] (2.2,0)--(3.15,0.63)--(3.15,1.36)--(2.2,0.73)--cycle;
+    \fill[blue!20,opacity=0.6] (1.25,0.73)--(1.25,1.65)--(2.2,2.28)--(2.2,1.36)--cycle;
+    \draw (0,0) rectangle (2.2,2.2) (1.25,0)--(1.25,2.2)
+          (0,2.2)--(0.95,2.83)--(3.15,2.83)--(2.2,2.2) (2.2,0)--(3.15,0.63)--(3.15,2.83)
+          (1.25,2.2)--(2.2,2.83);
+    \draw[phu] (1.25,0)--(2.2,0.63)--(2.2,2.83) (2.2,0.63)--(3.15,0.63);
+  \end{scope}
+\end{hinhve}
+Thể tích thùng rỗng ban đầu là $\dfrac{a}{b}$ (m$^3$) với $a$, $b$ là các số nguyên dương và $\dfrac{a}{b}$ tối giản. Giá trị của $a+b$
+bằng \otraloi{}.
+\end{ex}
+
+%---------------- Câu 20 ----------------
+\begin{ex}
+\immini{%
+Bác Việt mở một trang trại nuôi vịt. Trong $5$ năm đầu, bác
+thống kê số lượng vịt phát triển được ghi lại như hình vẽ.
+Giả sử số lượng vịt (đơn vị: con) sau $t$ năm được tính theo
+hàm số $n(t)=100\cdot a^t$ ($a$ là một hằng số và $t$ là số năm).\\
+Mỗi phát biểu sau đây là đúng hay sai?}
+{\begin{tikzpicture}[hinh]
+  \begin{axis}[width=6.2cm,height=6.4cm,axis lines=left,axis line style={-{Stealth[length=4pt]}},
+      axis background/.style={fill=blue!8},xmin=0,xmax=5.6,ymin=0,ymax=790,
+      xtick={1,2,3,4,5},ytick={100,200,...,700},ymajorgrids,grid style={black!45,line width=0.3pt},
+      tick label style={font=\scriptsize},xlabel={$t$ (năm)},ylabel={$n$},
+      every axis x label/.style={at={(ticklabel* cs:1)},anchor=west,font=\scriptsize},
+      every axis y label/.style={at={(ticklabel* cs:1)},anchor=south,font=\scriptsize},
+      clip=false]
+    \addplot[red,line width=0.7pt,domain=0:5,samples=60] {100*1.4^x};
+    \fill[red] (axis cs:2,196) circle (1.5pt);
+    \node[red,font=\scriptsize,above left] at (axis cs:2,196) {$(2;196)$};
+    \node[font=\scriptsize,below left] at (axis cs:0,0) {$O$};
+  \end{axis}
+\end{tikzpicture}}
+\choiceDS
+{Số lượng vịt ban đầu là $196$ con}
+{Dự báo số vịt sau $9$ năm (đã làm tròn) là $2066$ con}
+\end{ex}
+
+%---------------- Câu 21 ----------------
+\begin{ex}
+Trong không gian $Oxyz$, cho hình bình hành $ABCD$ có $A(3;-5;1)$, $B(-2;-1;4)$ và $C(7;-5;-2)$. Khi
+đó, tọa độ của điểm $D$ là
+\choice{$(12;-9;-5)$}{$(-6;-1;7)$}{$(2;-1;1)$}{$(8;-11;3)$}
+\end{ex}
+
+%---------------- Câu 22 ----------------
+\begin{ex}
+Một hồ thủy điện có $9$ đập tràn, mỗi đập có thể xả nước với tốc độ tối đa là $500$ (m$^3$/s). Do mưa liên
+tục nên mực nước trong hồ lên cao hết mức báo động và phải xả lũ khẩn cấp. Khi có lệnh xả lũ, người
+ta mở trước $5$ đập tràn và sau đó $5$ phút mở tiếp $4$ đập tràn còn lại. Biết rằng tốc độ lưu lượng nước
+qua mỗi đập tại thời điểm $t$ (giây) là $v(t)=k\cdot t$ (m$^3$/s) cho đến khi đạt tốc độ tối đa, trong đó $t$ là
+thời gian tính từ lúc đập đó được mở và $k$ là một hằng số. Giả sử sau $30$ phút từ khi có lệnh bắt đầu
+mở đập xả lũ, lưu lượng nước qua mỗi đập đều ở tốc độ tối đa và hồ thủy điện đã xả được $7387500$ m$^3$
+nước. Khi đó, hằng số $k$ bằng
+\choice{$9$}{$10$}{$12$}{$15$}
+\end{ex}
+
+%---------------- Câu 23 ----------------
+\begin{ex}
+Tập xác định của hàm số $y=\log_2(x-3)^2+\log_3(x-1)$ là
+\choice{$D=(1;3)\cup(3;+\infty)$}{$D=(1;+\infty)$}{$D=(3;+\infty)$}{$D=[3;+\infty)$}
+\end{ex}
+
+%---------------- Câu 24 ----------------
+\begin{ex}
+\immini{%
+Cho hình chóp $S.ABC$ có $SA$ vuông góc với đáy và $SA=2a$, tam giác
+$ABC$ vuông tại $A$, $AC=4a$, $AB=3a$ (xem hình vẽ).\\
+Gọi $\alpha$ là góc giữa mặt phẳng $(SBC)$ và mặt phẳng $(ABC)$, giá trị của
+$\tan\alpha$ bằng
+\choice{$\dfrac{2}{3}$}{$\dfrac{6}{5}$}{$\dfrac{4}{5}$}{$\dfrac{5}{6}$}}
+{\begin{tikzpicture}[hinh,scale=0.95]
+  \coordinate (A) at (0,0); \coordinate (C) at (3.5,0);
+  \coordinate (B) at (0.9,-1.25); \coordinate (S) at (0,2.2);
+  \draw (S)--(A)--(B)--(C)--cycle (S)--(B);
+  \draw[khuat] (A)--(C);
+  \gocvuong[6pt]{S}{A}{C}
+  \foreach \p in {A,B,C,S} \draw[fill=white] (\p) circle (1.3pt);
+  \tendiem{S}{above} \tendiem{A}{left} \tendiem{B}{below} \tendiem{C}{right}
+  \node[left,font=\footnotesize] at (0,1.1) {$2a$};
+  \node[above,font=\footnotesize] at (1.9,0) {$4a$};
+  \node[left,font=\footnotesize] at (0.42,-0.7) {$3a$};
+\end{tikzpicture}}
+\end{ex}
+
+%---------------- Câu 25 ----------------
+\begin{ex}
+\phuongankeotha{$CE$}{$DE$}{đồng phẳng}{chéo nhau}{$\dfrac{1}{3}$}{$\dfrac{2}{3}$}
+\yeucau{Kéo và thả các thẻ thích hợp từ các thẻ đã cho để được lời giải đúng của bài toán sau:}
+\textbf{Bài toán:} Cho tứ diện $ABCD$. Gọi $I$, $J$ lần lượt là trọng tâm của tam giác $ABC$ và tam giác $ABD$.
+Chứng minh rằng $IJ\songsong CD$.\\
+\textbf{Lời giải:} Gọi $E$ là trung điểm của $AB$. Ta có $I\in$ \oktha{}, $J\in$ \oktha{} nên $IJ$ và $CD$ \oktha{}.
+Vì $I$, $J$ lần lượt là trọng tâm của tam giác $ABC$ và tam giác $ABD$ nên $\dfrac{EI}{EC}=\dfrac{EJ}{ED}=$ \oktha{}. Theo
+định lí Thalès đảo suy ra $IJ\songsong CD$ (đpcm).
+\end{ex}
+
+%---------------- Câu 26 ----------------
+\begin{ex}
+\yeucau{Điền một số tự nhiên thích hợp vào chỗ trống.}
+Giám đốc Long của một công ty xây dựng đang nghiên cứu xây nhà cho nhân viên của mình ở công
+trường. Ông Long tìm được một kiểu dáng ưng ý như hình ảnh. Ông vẽ lại khung nhà và đề xuất
+các thông số như sau: $ED=4$ (m), $DP=16$ (m), $CD=3$ (m), $AB=BC=NO=MN=3$ (m),
+$BN=12$ (m).
+\begin{hinhve}[x=2cm,y=-2cm]
+  \coordinate (M) at (4.87,1.90); \coordinate (N) at (5.03,1.98); \coordinate (O) at (5.73,2.43);
+  \coordinate (A) at (2.79,3.29); \coordinate (B) at (3.47,3.02); \coordinate (Q) at (4.87,3.01);
+  \coordinate (C) at (3.66,3.81); \coordinate (P) at (5.73,3.54); \coordinate (E) at (2.79,4.40);
+  \coordinate (D) at (3.66,4.92);
+  \draw (A)--(M)--(N)--(O)--(P)--(D)--(C)--(O) (B)--(N) (A)--(B)--(C)--(A) (E)--(D);
+  \draw[red] (A)--(E);
+  \draw[khuat] (E)--(Q)--(P) (M)--(Q);
+  \foreach \p in {M,N,O,A,B,Q,C,P,E,D} \draw[fill=white] (\p) circle (1.3pt);
+  \tendiem{M}{above left} \tendiem{N}{above right} \tendiem{O}{right} \tendiem{A}{left}
+  \tendiem{B}{above left} \tendiem{Q}{above left} \tendiem{C}{below right} \tendiem{P}{right}
+  \tendiem{E}{left} \tendiem{D}{below}
+\end{hinhve}
+Tuy nhiên, ông Long nhớ ra rằng công trình có đường dây điện bên trên nên ông Long lo lắng về chiều
+cao của ngôi nhà (khoảng cách từ đường thẳng $BN$ đến mặt đất). Bằng tính toán, bạn hãy giúp ông
+Long biết chiều cao của ngôi nhà là bao nhiêu.\\
+Kết quả là: Nếu chiều cao của ngôi nhà là $h$ (m) thì $h^2=$ \otraloi{}.
+\end{ex}
+
+%---------------- Câu 27 ----------------
+\begin{ex}
+\yeucau{Điền một số nguyên thích hợp vào chỗ trống.}
+Một bác thợ định gò một chiếc thùng hình trụ bằng tôn không có nắp đậy để đựng nước. Biết thể tích
+nước đựng được là $8\pi$ (dm$^3$), độ dày của miếng tôn và mối hàn không đáng kể. Để tốn ít vật liệu nhất
+thì bác thợ cần làm chiếc thùng có chiều cao $h=a+b\pi$ (dm) với $a$, $b$ là các số nguyên. Khi đó, tổng
+$a^6+b^6$ bằng \otraloi{}.
+\end{ex}
+
+%---------------- Câu 28 ----------------
+\begin{ex}
+Trong không gian $Oxyz$, mặt cầu $(S)$ đi qua ba điểm $A(1;2;3)$, $B(1;3;2)$, $C(0;1;1)$ và có tâm $I(a;b;c)$
+thuộc mặt phẳng $(P)\colon x+2y+3z-8=0$. Tổng $a+b+c$ bằng
+\choice{$-1$}{$1$}{$5$}{$8$}
+\end{ex}
+
+%---------------- Câu 29 ----------------
+\begin{ex}
+\phuongankeotha{$18$}{$24$}{$6$}{$15$}
+\immini{%
+\yeucau{Kéo và thả các số thích hợp vào các chỗ trống:}
+Một chiếc lều cắm trại có dạng hình chóp tứ giác đều với chiều cao $2$ m
+và cạnh đáy là $3$ m. Khi đó, thể tích của lều bằng \oktha{} m$^3$ và diện
+tích xung quanh của lều là \oktha{} m$^2$.}
+{\begin{tikzpicture}[hinh,x=0.95cm,y=-0.95cm]
+  \coordinate (S) at (3.38,0.93); \coordinate (F1) at (1.74,3.35); \coordinate (F2) at (4.08,3.35);
+  \coordinate (B2) at (5.00,2.56); \coordinate (B1) at (2.68,2.56); \coordinate (H) at (3.38,2.96);
+  \fill[green!50!black!55] (S)--(F1)--(F2)--cycle;
+  \fill[green!60!black!40] (S)--(F2)--(B2)--cycle;
+  \draw (S)--(F1)--(F2)--(B2)--cycle (S)--(F2);
+  \draw[khuat] (S)--(B1) (F1)--(B1)--(B2) (S)--(H);
+  \draw[densely dotted] (H)--(1.35,2.96) (S)--(1.35,0.93);
+  \draw[<->] (1.42,0.93)--(1.42,2.96);
+  \node[left,font=\footnotesize] at (1.42,1.95) {$2$ m};
+  \draw[<->] (1.74,3.63)--(4.08,3.63);
+  \node[below,font=\footnotesize] at (2.91,3.63) {$3$ m};
+\end{tikzpicture}}
+\end{ex}
+
+%---------------- Câu 30 ----------------
+\begin{ex}
+Trong không gian $Oxyz$, cho ba điểm $A(2;1;1)$, $B(1;2;1)$, $C(0;1;3)$. Xét tính đúng, sai của các khẳng
+định sau.
+\choiceDS
+{Tam giác $ABC$ là tam giác vuông tại $B$}
+{Tâm đường tròn ngoại tiếp của tam giác $ABC$ là điểm $(-2;0;2)$}
+{Tâm đường tròn nội tiếp của tam giác $ABC$ là điểm $(1;1;2)$}
+{Tập hợp điểm $M$ trong không gian thỏa mãn điều kiện $MA=MB=MC$ là
+đường thẳng có phương trình $\dfrac{x-1}{1}=\dfrac{y-1}{1}=\dfrac{z-2}{1}$}
+\end{ex}
+
+%---------------- Câu 31 ----------------
+\begin{ex}
+Cho $M$ là tập hợp các số tự nhiên $n$ thỏa mãn $\dfrac{2n-10}{n+1}$ là số nguyên. Xét tính đúng, sai của các khẳng
+định sau.
+\choiceDS
+{Phần tử nhỏ nhất của $M$ là $1$}
+{$M$ có $6$ phần tử}
+{Tích tất cả các phần tử của $M$ là $330$}
+{Tổng tất cả các phần tử của $M$ là $22$}
+\end{ex}
+
+%---------------- Câu 32 ----------------
+\begin{ex}
+Trong hệ tọa độ $\left(O;\vec{i},\vec{j},\vec{k}\right)$ với đơn vị $1$ cm, cho các điểm $A(0;-2;3)$, $B(2;-2;3)$, $C(9;0;2)$,
+$D(9;4;5)$. Chất điểm $M$ chuyển động trên đường thẳng $AB$ theo chiều từ $A$ đến $B$ và chất điểm $N$
+chuyển động trên đường thẳng $CD$ theo chiều từ $C$ đến $D$ với cùng vận tốc $1$ cm/s. Tại thời điểm $t=0$
+thì điểm $M$ tại vị trí $A$ và $N$ tại vị trí $C$. Gọi $M_t$, $N_t$ lần lượt là tọa độ của điểm $M$ và $N$ sau $t$ giây.\\
+Mỗi khẳng định sau là đúng hay sai?
+\choiceDS
+{Tọa độ của $M_t$ là $M_t(t;-2;3)$}
+{Tọa độ của $N_t$ là $N_t(9;4t;2+3t)$}
+{Độ dài đoạn $M_tN_t$ ngắn nhất khi $t=4$}
+\end{ex}
+
+%---------------- Câu 33 ----------------
+\begin{ex}
+Có ba bì thư được đánh số thứ tự từ $1$ đến $3$ và ba con tem cũng được đánh số thứ tự từ $1$ đến $3$. Dán
+ngẫu nhiên mỗi bì thư một con tem trong ba con tem đó. Xác suất để có được hai bì thư trong ba bì
+thư trên mà mỗi bì thư đều có số thứ tự giống với số thứ tự con tem đã dán vào nó bằng
+\choice{$\dfrac{1}{9}$}{$\dfrac{1}{2}$}{$\dfrac{1}{3}$}{$\dfrac{1}{6}$}
+\end{ex}
+
+%---------------- Câu 34 ----------------
+\begin{ex}
+Gieo một con xúc xắc cân đối đồng chất liên tiếp bốn lần. Mỗi phát biểu sau đây là đúng hay sai?
+\choiceDS
+{Xác suất để cả bốn lần gieo đều xuất hiện mặt sáu chấm bằng $\dfrac{1}{1296}$}
+{Xác suất để trong bốn lần gieo đó có ít nhất một lần xuất hiện mặt sáu chấm
+bằng $\dfrac{625}{1296}$}
+\end{ex}
+
+%---------------- Câu 35 ----------------
+\begin{ex}
+Thống kê cân nặng của học sinh lớp 12A được cho trong bảng sau:
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|c|}\hline
+Cân nặng (kg) & $[40{,}5;45{,}5)$ & $[45{,}5;50{,}5)$ & $[50{,}5;55{,}5)$ & $[55{,}5;60{,}5)$ & $[60{,}5;65{,}5)$\\\hline
+Số học sinh & $4$ & $15$ & $11$ & $2$ & $2$\\\hline
+\end{tabular}
+\end{center}
+Cân nặng trung bình của các học sinh lớp 12A là
+\choice{$48$}{$49{,}1$}{$50{,}5$}{$50{,}9$}
+\end{ex}
+
+%---------------- Câu 36 ----------------
+\begin{ex}
+\phuongankeotha{$0{,}2$}{$0{,}15$}{$0{,}375$}{$0{,}4$}{$0{,}575$}
+\yeucau{Kéo và thả các số thích hợp vào các chỗ trống.}
+Cho các biến cố $A$ và $B$ thỏa mãn $P\left(\overline{B}\right)=0{,}6$; $P\left(\overline{A}\cap B\right)=0{,}25$. Ta có $P(B)=$ \oktha{} và
+$P(A\cap B)=$ \oktha{}. Do đó, $P(A\mid B)=$ \oktha{}.
+\end{ex}
+
+%---------------- Câu 37 ----------------
+\begin{ex}
+Bà nội đến nhà hai bạn Lân và Linh chơi. Trong túi bà có $4$ chiếc kẹo vị dâu, $5$ chiếc kẹo vị nho và $6$
+chiếc kẹo vị cam. Khi bà đến, Lân đang đi học. Bà lấy ngẫu nhiên trong túi ra $8$ chiếc kẹo để cho Linh,
+số kẹo còn lại bà để dành cho Lân. Xác suất để số kẹo Lân nhận được từ bà không đủ ba vị dâu, nho
+và cam là
+\choice{$\dfrac{661}{715}$}{$\dfrac{54}{715}$}{$\dfrac{331}{429}$}{$\dfrac{98}{429}$}
+\end{ex}
+
+%---------------- Câu 38 ----------------
+\begin{ex}
+Biết rằng số $\overline{abcd}$ chia hết cho $11$ khi và chỉ khi $a-b+c-d$ chia hết cho $11$. Có thể lập được bao
+nhiêu số gồm $4$ chữ số khác nhau, chia hết cho $11$ và tổng các chữ số của nó cũng chia hết cho $11$?
+\choice{$48$}{$24$}{$12$}{$44$}
+\end{ex}
+
+%---------------- Câu 39 ----------------
+\begin{ex}
+Có hai chiếc hộp, hộp I chứa $6$ viên bi màu xanh và $4$ viên bi màu đỏ, hộp II chứa $7$ viên bi màu xanh
+và $3$ viên bi màu đỏ, các viên bi có cùng kích thước và khối lượng. Lấy ngẫu nhiên một viên bi từ hộp
+I sang hộp II. Sau đó lấy ngẫu nhiên hai viên bi từ hộp II. Nếu hai viên bi lấy ra từ hộp II đều có màu
+xanh thì xác suất để một trong hai viên bi đó thuộc hộp I là
+\choice{$\dfrac{1}{6}$}{$\dfrac{1}{2}$}{$\dfrac{4}{7}$}{$\dfrac{6}{7}$}
+\end{ex}
+
+%---------------- Câu 40 ----------------
+\begin{ex}
+\yeucau{Điền các số tự nhiên thích hợp vào các chỗ trống.}
+Số $2^{2024}$ có chữ số hàng chục và hàng đơn vị lần lượt là $a$ và $b$.\\
+Khi đó $a=$ \otraloi{} và $b=$ \otraloi{}.
+\end{ex}

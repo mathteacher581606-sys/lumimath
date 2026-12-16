@@ -442,6 +442,7 @@ enum QuestionType {
   SHORT_ANSWER
   ESSAY
   MULTI_ANSWER
+  DRAG_DROP     // kéo thả (đề TSA): options = thẻ, answer = mã thẻ cho từng ô
 }
 
 enum Difficulty {

@@ -15,6 +15,13 @@ import { UpdateQuestionDto } from './dto/update-question.dto';
 
 import { compareTopics, coreKey, fullKey, isChapterName, tokenScore } from './topic-order';
 import { ZipReader } from '../common/word/zip-read';
+import {
+  expandFileMacros,
+  gradeDragDrop,
+  gradeShortAnswer,
+  parseBlankShortAnswer,
+  parseTsaBlock,
+} from '../common/tsa-tex';
 @Injectable()
 export class BankService {
   constructor(
@@ -63,6 +70,7 @@ export class BankService {
   }
 
   private letterFor(type: QuestionType): string {
+    if ((type as string) === 'DRAG_DROP') return 'K'; // kéo thả (đề TSA)
     switch (type) {
       case QuestionType.MCQ:
         return 'A';
@@ -1813,10 +1821,12 @@ export class BankService {
       }
       return true;
     }
-    if (q.type === 'SHORT_ANSWER') {
-      const a = String(q.answer).trim().toLowerCase().replace(/\s+/g, '');
-      const b = String(stuAns ?? '').trim().toLowerCase().replace(/\s+/g, '');
-      return a.length > 0 && a === b;
+    if (q.type === 'SHORT_ANSWER') return gradeShortAnswer(q.answer, stuAns);
+    if (q.type === 'DRAG_DROP') return gradeDragDrop(q.options, q.answer, stuAns);
+    if (q.type === 'MULTI_ANSWER') {
+      const right = Array.isArray(q.answer) ? q.answer.map(String).sort().join() : '';
+      const got = Array.isArray(stuAns) ? stuAns.map(String).sort().join() : '';
+      return !!right && right === got;
     }
     return false;
   }
@@ -2402,7 +2412,10 @@ export class BankService {
 
   // Bước 3+4: lưu câu hỏi vào ngân hàng + tạo đề thi
   async importExamConfirm(teacherId: string, body: any) {
-    const { title, grade, topicId, difficulty, duration, published, texSource, parts, questions, folderId } = body || {};
+    const { title, grade, topicId, difficulty, duration, published, texSource, parts, questions, folderId, examKind, sections } =
+      body || {};
+    // Đề luyện TSA: mỗi câu 1 điểm, giữ nguyên thứ tự câu trong file, không chia theo phần I/II/III
+    const isTsa = examKind === 'PRACTICE_TSA';
 
     if (!title || !title.trim()) {
       throw new NotFoundException('Vui lòng nhập tên đề thi');
@@ -2495,7 +2508,7 @@ export class BankService {
       questionId: s.questionId,
       part: Number(s.input.part) || 1,
       order: idx + 1,
-      score: perQuestionScore(Number(s.input.part) || 1, countByPart[Number(s.input.part) || 1] || 1),
+      score: isTsa ? 1 : perQuestionScore(Number(s.input.part) || 1, countByPart[Number(s.input.part) || 1] || 1),
     }));
 
     // 4. Tạo đề thi
@@ -2507,6 +2520,8 @@ export class BankService {
       duration: duration ?? 45,
       published: !!published,
       folderId: folderId || null,
+      examKind: isTsa ? 'PRACTICE_TSA' : 'STANDARD',
+      sections: isTsa ? sections : undefined,
       items,
     });
 
@@ -2587,7 +2602,8 @@ export class BankService {
     failures?: { index: number; reason: string; preview: string }[],
   ): any[] {
     // Chuẩn hoá: \begin{vd} (ví dụ) và \begin{bt} (bài tập) → \begin{ex} (câu hỏi)
-    const normalized = this.stripTexComments(String(tex || ''))
+    // Macro khai báo ở đầu file (vd. \def\bieudoquat#1#2#3{...} của đề TSA) → mở rộng vào câu dùng tới
+    const normalized = expandFileMacros(this.stripTexComments(String(tex || '')))
       .replace(/\\begin\{vd\}/g, '\\begin{ex}')
       .replace(/\\end\{vd\}/g, '\\end{ex}')
       .replace(/\\begin\{bt\}/g, '\\begin{ex}')
@@ -2654,6 +2670,19 @@ export class BankService {
         raw =
           raw.substring(0, lgMatch.index) + raw.substring(balanced.endIndex + 1);
       }
+    }
+
+    // 1b. Các dạng của template đề TSA: kéo thả, Đúng/Sai nhiều ý, chọn nhiều đáp án
+    const tsa = parseTsaBlock(raw);
+    if (tsa) {
+      return {
+        type: tsa.type as QuestionType,
+        content: tsa.content,
+        options: tsa.options,
+        answer: tsa.answer,
+        answerMissing: tsa.answerMissing,
+        solution: solution || undefined,
+      };
     }
 
     // 2. \shortans (trả lời ngắn) — nhận cả dạng \shortans[oly]{6,36}
@@ -2783,6 +2812,19 @@ export class BankService {
         options,
         answer,
         answerMissing,
+        solution: solution || undefined,
+      };
+    }
+
+    // 4b. Trả lời ngắn kiểu TSA: một hoặc nhiều ô \otraloi{đáp số} / \oktha{đáp số} nằm trong câu
+    const blanks = parseBlankShortAnswer(raw);
+    if (blanks) {
+      return {
+        type: QuestionType.SHORT_ANSWER,
+        content: blanks.content,
+        options: null,
+        answer: blanks.answer,
+        answerMissing: blanks.answerMissing,
         solution: solution || undefined,
       };
     }

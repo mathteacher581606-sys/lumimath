@@ -314,6 +314,53 @@ function AnswerDetail({ r, st }: { r: any; st: Status }) {
     );
   }
 
+  // ----- Nhiều ô: trả lời ngắn nhiều ô / kéo thả (đề TSA) -----
+  if (r.type === 'DRAG_DROP' || (r.type === 'SHORT_ANSWER' && (Array.isArray(r.correctAnswer) || Array.isArray(r.studentAnswer)))) {
+    const isDrag = r.type === 'DRAG_DROP';
+    const opts: any[] = Array.isArray(r.options) ? r.options : [];
+    const show = (v: any) => {
+      if (v === null || v === undefined || v === '') return '';
+      if (!isDrag) return String(v);
+      return opts.find((o) => String(o.id) === String(v))?.text ?? String(v);
+    };
+    const mine: any[] = Array.isArray(r.studentAnswer) ? r.studentAnswer : isBlank(r.studentAnswer) ? [] : [r.studentAnswer];
+    const keys: any[] = known ? (Array.isArray(r.correctAnswer) ? r.correctAnswer : [r.correctAnswer]) : [];
+    const n = Math.max(mine.length, keys.length, 1);
+    return (
+      <div className="rv-answer rv-tf-wrap">
+        <table className="rv-tf">
+          <thead>
+            <tr>
+              <th scope="col">Ô</th>
+              <th scope="col">Em {isDrag ? 'kéo vào' : 'điền'}</th>
+              {known && <th scope="col">Đáp án</th>}
+            </tr>
+          </thead>
+          <tbody>
+            {Array.from({ length: n }, (_, i) => {
+              const m = show(mine[i]);
+              const k = show(keys[i]);
+              const ok = known && !!m && m === k;
+              return (
+                <tr key={i} className={!m ? 'is-blank' : ok ? 'is-good' : known ? 'is-bad' : ''}>
+                  <td>
+                    <strong>({i + 1})</strong>
+                  </td>
+                  <td className="rv-tf-cell">{m ? <LatexRenderer content={m} /> : 'Bỏ trống'}</td>
+                  {known && (
+                    <td className="rv-tf-cell">
+                      <LatexRenderer content={k || '—'} />
+                    </td>
+                  )}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    );
+  }
+
   // ----- Trả lời ngắn / dạng khác -----
   return (
     <div className="rv-answer rv-pair">

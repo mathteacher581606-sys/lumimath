@@ -17,6 +17,14 @@ import { MailService } from '../mail/mail.service';
 import { CreateExamDto } from './dto/create-exam.dto';
 import { buildTablePdf, buildXlsx, escapeTex, safeFilename } from '../common/export.helper';
 import { fixFromLog, normalizeTex, texToPlainText, undefinedMacrosFromLog } from '../common/tex-autofix';
+import {
+  answerToText,
+  fillBlanks,
+  gradeDragDrop,
+  gradeShortAnswer,
+  needsTsaDefs,
+  TSA_TEX_DEFS,
+} from '../common/tsa-tex';
 import { partInstruction } from '../common/exam-format';
 import { articleHead, isMissingLumimath, legacyFallback, LEGACY_PACKAGES, LUMIMATH_PKG, standaloneDoc } from '../common/tex-preamble';
 import * as XLSX from 'xlsx';
@@ -78,8 +86,42 @@ function canShuffleOptions(options: any[]): boolean {
   });
 }
 
+// Vị trí idx có đang nằm trong công thức không ($..$, $$..$$, \\(..\\), \\[..\\])
+function insideMath(str: string, idx: number): boolean {
+  let inline = false;
+  let display = false;
+  for (let i = 0; i < idx; i++) {
+    const c = str[i];
+    if (c === '\\') {
+      const n = str[i + 1];
+      if (n === '(') inline = true;
+      else if (n === '[') display = true;
+      else if (n === ')') inline = false;
+      else if (n === ']') display = false;
+      i++;
+      continue;
+    }
+    if (c === '%') {
+      const nl = str.indexOf('\n', i);
+      if (nl < 0 || nl >= idx) break;
+      i = nl;
+      continue;
+    }
+    if (c === '$') {
+      if (str[i + 1] === '$') {
+        display = !display;
+        i++;
+      } else inline = !inline;
+    }
+  }
+  return inline || display;
+}
+
 // Đáp án dạng chữ cho bảng đáp án: MCQ "B"; Đúng/Sai "ĐSĐĐ"; trả lời ngắn giữ nguyên
 function answerKeyText(q: any): string {
+  if (q.type === 'MULTI_ANSWER' || q.type === 'DRAG_DROP' || (q.type === 'SHORT_ANSWER' && Array.isArray(q.answer))) {
+    return answerToText(q);
+  }
   if (q.type === 'MCQ') return String(q.answer ?? '');
   if (q.type === 'TRUE_FALSE') {
     return (Array.isArray(q.options) ? q.options : [])
@@ -260,6 +302,8 @@ export class ExamsService {
       duration?: number;
       published?: boolean;
       folderId?: string | null;
+      examKind?: string;
+      sections?: any;
       items: { questionId: string; part: number; order: number; score: number }[];
     },
   ) {
@@ -287,6 +331,9 @@ export class ExamsService {
         folderId,
         totalScore,
         status: data.published ? 'PUBLISHED' : 'DRAFT',
+        published: !!data.published,
+        examKind: this.cleanExamKind(data.examKind),
+        sections: this.cleanSections(data.sections) ?? undefined,
         items: { create: data.items },
       },
       include: {
@@ -1104,8 +1151,17 @@ export class ExamsService {
       if (q.type === 'TRUE_FALSE' && (typeof a !== 'object' || !a || ids.some((id) => typeof a[id] !== 'boolean'))) {
         throw new BadRequestException('Câu Đúng/Sai cần chọn Đúng hoặc Sai cho từng ý');
       }
-      if (q.type === 'SHORT_ANSWER' && !String(a ?? '').trim()) {
-        throw new BadRequestException('Câu trả lời ngắn cần có đáp án');
+      if (
+        q.type === 'SHORT_ANSWER' &&
+        (Array.isArray(a) ? !a.length || a.some((x) => !String(x ?? '').trim()) : !String(a ?? '').trim())
+      ) {
+        throw new BadRequestException('Câu trả lời ngắn cần có đáp án (đủ mọi ô)');
+      }
+      if (q.type === 'MULTI_ANSWER' && (!Array.isArray(a) || !a.length || a.some((x) => !ids.includes(String(x))))) {
+        throw new BadRequestException('Câu chọn nhiều đáp án cần chọn ít nhất một phương án đúng');
+      }
+      if ((q.type as string) === 'DRAG_DROP' && (!Array.isArray(a) || !a.length || a.some((x) => !ids.includes(String(x))))) {
+        throw new BadRequestException('Câu kéo thả cần chọn thẻ cho từng ô');
       }
       data.answer = a;
     }
@@ -1218,7 +1274,11 @@ export class ExamsService {
             ? 'Đúng/Sai'
             : q.type === 'SHORT_ANSWER'
               ? 'Trả lời ngắn'
-              : 'Tự luận';
+              : q.type === 'MULTI_ANSWER'
+                ? 'Chọn nhiều đáp án'
+                : q.type === 'DRAG_DROP'
+                  ? 'Kéo thả'
+                  : 'Tự luận';
 
       lines.push(`\\noindent\\textbf{Câu ${qIndex}.} (${typeLabel})`);
 
@@ -1238,9 +1298,9 @@ export class ExamsService {
             .map((l) => this.escapeLatex(l))
             .join('; ')}`,
         );
-      } else if (q.type === 'SHORT_ANSWER') {
+      } else if (q.type === 'SHORT_ANSWER' || q.type === 'MULTI_ANSWER' || q.type === 'DRAG_DROP') {
         lines.push(
-          `\\noindent\\textbf{Đáp án:} ${this.escapeLatex(String(q.answer))}`,
+          `\\noindent\\textbf{Đáp án:} ${this.escapeLatex(answerToText(q))}`,
         );
       } else {
         lines.push(`\\noindent\\textbf{(Tự luận — giáo viên chấm)}`);
@@ -2778,6 +2838,24 @@ export class ExamsService {
   // ============ TEMPLATE ĐỀ THI ============
 
   // Cập nhật meta của đề (title, công khai, template)
+  private cleanExamKind(k?: string): string {
+    return ['PRACTICE_TSA', 'PRACTICE_HSA'].includes(String(k)) ? String(k) : 'STANDARD';
+  }
+
+  // Các phần thi của đề luyện: [{ title, duration (phút), count (số câu) }] — tối đa 6 phần
+  private cleanSections(v: any): { title: string; duration: number; count: number }[] | null {
+    if (!Array.isArray(v)) return null;
+    const out = v
+      .slice(0, 6)
+      .map((x: any) => ({
+        title: String(x?.title || '').trim().slice(0, 80) || 'Phần thi',
+        duration: Math.max(1, Math.min(600, Math.round(Number(x?.duration) || 0))),
+        count: Math.max(0, Math.min(500, Math.round(Number(x?.count) || 0))),
+      }))
+      .filter((x) => x.count > 0);
+    return out.length ? out : null;
+  }
+
   async updateExam(
     teacherId: string,
     id: string,
@@ -2790,6 +2868,8 @@ export class ExamsService {
       difficulty?: string | null;
       duration?: number | null;
       topicId?: string | null;
+      examKind?: string;
+      sections?: any;
     },
   ) {
     const exam = await this.prisma.exam.findFirst({
@@ -2813,6 +2893,8 @@ export class ExamsService {
       data.duration = dto.duration === null ? 45 : Number(dto.duration) || 45;
     }
     if (dto.topicId !== undefined) data.topicId = dto.topicId || null;
+    if (dto.examKind !== undefined) data.examKind = this.cleanExamKind(dto.examKind);
+    if (dto.sections !== undefined) data.sections = this.cleanSections(dto.sections) ?? null;
     if (dto.folderId !== undefined) {
       if (dto.folderId === null || dto.folderId === '') {
         data.folderId = null;
@@ -2918,7 +3000,7 @@ export class ExamsService {
         continue;
       }
       if (q.type === QuestionType.TRUE_FALSE) {
-        const tf = this.tfFraction(q, stuAns);
+        const tf = this.tfFraction(q, stuAns, this.isTsa(exam));
         correct = tf.fraction === 1;
         earned = Math.round(item.score * tf.fraction * 100) / 100;
         results.push({
@@ -3457,7 +3539,7 @@ export class ExamsService {
       }
 
       if (q.type === QuestionType.TRUE_FALSE) {
-        const tf = this.tfFraction(q, stuAnsRaw);
+        const tf = this.tfFraction(q, stuAnsRaw, this.isTsa(exam));
         const correct = tf.fraction === 1;
         const earned = Math.round(item.score * tf.fraction * 100) / 100;
         score += earned;
@@ -3608,7 +3690,7 @@ export class ExamsService {
       }
 
       if (q.type === QuestionType.TRUE_FALSE) {
-        const tf = this.tfFraction(q, stuAnsRaw);
+        const tf = this.tfFraction(q, stuAnsRaw, this.isTsa(exam));
         const earned = Math.round(item.score * tf.fraction * 100) / 100;
         mcqScore += earned;
         results.push({
@@ -3685,6 +3767,8 @@ export class ExamsService {
       '\\@ifpackageloaded{geometry}{\\geometry{a4paper,top=1.5cm,bottom=1.6cm,left=1.8cm,right=1.5cm}}{\\usepackage[a4paper,top=1.5cm,bottom=1.6cm,left=1.8cm,right=1.5cm]{geometry}}',
     );
     lines.push('\\makeatother');
+    // Đề có câu dạng TSA (kéo thả, Đ/S nhiều ý, chọn nhiều, ô trống) → thêm lệnh dự phòng
+    if (items.some((it: any) => it?.question && needsTsaDefs(it.question))) lines.push(...TSA_TEX_DEFS);
     lines.push('\\begin{document}');
 
     if (opts.header !== false) {
@@ -3737,12 +3821,40 @@ export class ExamsService {
       for (const item of g.items) {
         const q = item.question;
         lines.push('\\begin{ex}');
-        lines.push(this.sanitizeTexContent(q.content));
+        if (needsTsaDefs(q)) lines.push('\\setcounter{lmo}{0}');
+        const hasBlanks = /\\(otraloi|oktha)(?![a-zA-Z@])/.test(String(q.content || ''));
+        if ((q.type as string) === 'DRAG_DROP' && Array.isArray(q.options)) {
+          // Kéo thả (TSA): dải thẻ + nội dung có ô \oktha{đáp án}
+          lines.push('\\phuongankeotha' + q.options.map((o: any) => '{' + this.sanitizeTexContent(o.text) + '}').join(''));
+          const ansTexts = (Array.isArray(q.answer) ? q.answer : []).map(
+            (id: any) => q.options.find((o: any) => String(o.id) === String(id))?.text ?? '',
+          );
+          lines.push(this.sanitizeTexContent(fillBlanks(q.content, ansTexts)));
+        } else if (q.type === QuestionType.SHORT_ANSWER && hasBlanks) {
+          // Trả lời ngắn có ô trong câu (TSA): đáp án nằm ngay trong ô \otraloi{..}
+          const ans = Array.isArray(q.answer) ? q.answer.map(String) : [String(q.answer ?? '')];
+          lines.push(this.sanitizeTexContent(fillBlanks(q.content, ans)));
+        } else {
+          lines.push(this.sanitizeTexContent(q.content));
+        }
         if (q.type === QuestionType.MCQ && Array.isArray(q.options)) {
           lines.push('\\choice');
           for (const opt of q.options) {
             const correct = opt.id === q.answer;
             lines.push('{' + (correct ? '\\True ' : '') + this.sanitizeTexContent(opt.text) + '}');
+          }
+        } else if (q.type === QuestionType.TRUE_FALSE && Array.isArray(q.options) && q.options.length !== 4) {
+          // Đúng/Sai số ý khác 4 (đề TSA) → \choiceDS của template TSA
+          lines.push('\\choiceDS');
+          for (const opt of q.options) {
+            const isTrue = q.answer && typeof q.answer === 'object' && q.answer[opt.id] === true;
+            lines.push('{' + (isTrue ? '\\True ' : '') + this.sanitizeTexContent(opt.text) + '}');
+          }
+        } else if (q.type === QuestionType.MULTI_ANSWER && Array.isArray(q.options)) {
+          const right = Array.isArray(q.answer) ? q.answer.map(String) : [];
+          lines.push('\\choiceM');
+          for (const opt of q.options) {
+            lines.push('{' + (right.includes(String(opt.id)) ? '\\True ' : '') + this.sanitizeTexContent(opt.text) + '}');
           }
         } else if (q.type === QuestionType.TRUE_FALSE && Array.isArray(q.options)) {
           lines.push('\\choiceTF');
@@ -3750,7 +3862,7 @@ export class ExamsService {
             const isTrue = q.answer && typeof q.answer === 'object' && q.answer[opt.id] === true;
             lines.push('{' + (isTrue ? '\\True ' : '') + this.sanitizeTexContent(opt.text) + '}');
           }
-        } else if (q.type === QuestionType.SHORT_ANSWER) {
+        } else if (q.type === QuestionType.SHORT_ANSWER && !hasBlanks) {
           const ans = typeof q.answer === 'string' ? q.answer : JSON.stringify(q.answer ?? '');
           lines.push('\\shortans{' + this.sanitizeTexContent(ans) + '}');
         }
@@ -3810,8 +3922,10 @@ export class ExamsService {
         '(\\$\\$|\\$|\\\\\\[|\\\\\\()?\\s*\\\\begin\\{(' + MATH_ENVS + ')\\}([\\s\\S]*?)\\\\end\\{\\2\\}',
         'g',
       ),
-      (m: string, delim: string | undefined, env: string, inner: string) => {
+      (m: string, delim: string | undefined, env: string, inner: string, offset: number, whole: string) => {
         if (delim) return m; // đã có ký tự mở toán → giữ nguyên
+        // Đã nằm TRONG công thức (vd. "$f(x)=\\begin{cases}...$") → giữ nguyên, bọc thêm \\[ sẽ lỗi
+        if (insideMath(whole, offset)) return m;
         return `\\[\\begin{${env}}${inner}\\end{${env}}\\]`;
       },
     );
@@ -3916,7 +4030,8 @@ export class ExamsService {
       ? examKind
       : 'PRACTICE_TSA';
     const exams = await this.prisma.exam.findMany({
-      where: { published: true, examKind: kind, archivedAt: null },
+      // Đề "đã xuất bản" có thể chỉ ghi ở status (đề tạo từ nhập .tex / ma trận) → nhận cả hai
+      where: { OR: [{ published: true }, { status: 'PUBLISHED' }], examKind: kind, archivedAt: null },
       include: {
         teacher: { select: { id: true, fullName: true } },
         _count: { select: { items: true } },
@@ -3944,6 +4059,15 @@ export class ExamsService {
       bestScore: bestByExam[e.id] ?? null,
       attempts: attempts.filter((a) => a.examId === e.id).length,
     }));
+  }
+
+  // Họ tên + mã thí sinh hiển thị ở thanh trên phòng thi (mã = 8 ký tự cuối mã tài khoản)
+  private async candidateInfo(studentId: string) {
+    const u = await this.prisma.user.findUnique({
+      where: { id: studentId },
+      select: { fullName: true },
+    });
+    return { name: u?.fullName || 'Thí sinh', code: studentId.slice(-8).toUpperCase() };
   }
 
   async startAttempt(examId: string, studentId: string) {
@@ -4021,6 +4145,10 @@ export class ExamsService {
       savedAnswers: (attempt.answers as any) || {},
       savedTimeSpent: attempt.timeSpent || 0,
       questions,
+      // Phòng thi kiểu máy tính (đề luyện TSA/HSA): loại đề, các phần thi, thông tin thí sinh
+      examKind: exam.examKind || 'STANDARD',
+      sections: Array.isArray(exam.sections) ? exam.sections : null,
+      candidate: await this.candidateInfo(studentId),
     };
   }
 
@@ -4081,7 +4209,7 @@ export class ExamsService {
     let correct: boolean;
     let earned: number;
     if (q.type === QuestionType.TRUE_FALSE) {
-      const tf = this.tfFraction(q, answer);
+      const tf = this.tfFraction(q, answer, this.isTsa(exam));
       correct = tf.fraction === 1;
       earned = Math.round(item.score * tf.fraction * 100) / 100;
     } else {
@@ -4158,7 +4286,7 @@ export class ExamsService {
   async regradeAttempts(examId: string, teacherId: string, attemptIds?: string[]) {
     const exam = await this.prisma.exam.findUnique({
       where: { id: examId },
-      select: { teacherId: true, totalScore: true },
+      select: { teacherId: true, totalScore: true, examKind: true },
     });
     if (!exam || !(await this.hasExamAccess(examId, teacherId))) {
       throw new ForbiddenException('Bạn không có quyền truy cập đề thi này');
@@ -4185,7 +4313,7 @@ export class ExamsService {
         const stuAns = answers[item.id];
         if (q.type === QuestionType.ESSAY) continue;
         if (q.type === QuestionType.TRUE_FALSE) {
-          raw += Math.round(item.score * this.tfFraction(q, stuAns).fraction * 100) / 100;
+          raw += Math.round(item.score * this.tfFraction(q, stuAns, this.isTsa(exam)).fraction * 100) / 100;
         } else if (this.gradeQuestion(q, stuAns)) {
           raw += item.score;
         }
@@ -4234,7 +4362,7 @@ export class ExamsService {
   async regradeAttempt(examId: string, teacherId: string, attemptId: string) {
     const exam = await this.prisma.exam.findUnique({
       where: { id: examId },
-      select: { teacherId: true, totalScore: true },
+      select: { teacherId: true, totalScore: true, examKind: true },
     });
     if (!exam || !(await this.hasExamAccess(examId, teacherId))) {
       throw new ForbiddenException('Bạn không có quyền truy cập đề thi này');
@@ -4256,7 +4384,7 @@ export class ExamsService {
       const stuAns = answers[item.id];
       if (q.type === QuestionType.ESSAY) continue; // tự luận giữ nguyên
       if (q.type === QuestionType.TRUE_FALSE) {
-        raw += Math.round(item.score * this.tfFraction(q, stuAns).fraction * 100) / 100;
+        raw += Math.round(item.score * this.tfFraction(q, stuAns, this.isTsa(exam)).fraction * 100) / 100;
       } else if (this.gradeQuestion(q, stuAns)) {
         raw += item.score;
       }
@@ -4396,7 +4524,7 @@ export class ExamsService {
       let tf: { fraction: number; correctCount: number; total: number } | null =
         null;
       if (q.type === QuestionType.TRUE_FALSE) {
-        tf = this.tfFraction(q, stuAns);
+        tf = this.tfFraction(q, stuAns, this.isTsa(exam));
       }
       const correct =
         q.type === QuestionType.TRUE_FALSE
@@ -4796,9 +4924,15 @@ export class ExamsService {
 
   // Chấm câu Đúng/Sai theo bậc thang chương trình Việt Nam:
   // Đúng 4/4 = 100%, 3/4 = 50%, 2/4 = 25%, 1/4 = 10%, 0 = 0%
+  // Đề luyện TSA chấm "đúng hết mới được điểm" cho câu nhiều ý
+  private isTsa(exam: any): boolean {
+    return exam?.examKind === 'PRACTICE_TSA';
+  }
+
   private tfFraction(
     q: any,
     stuAns: any,
+    strict = false, // đề TSA: phải đúng HẾT các ý mới được điểm (không chia bậc thang)
   ): { fraction: number; correctCount: number; total: number } {
     const ans = q?.answer as any;
     const opts = (q?.options as any[]) || [];
@@ -4824,6 +4958,7 @@ export class ExamsService {
 
     const ratio = total > 0 ? correctCount / total : 0;
     let fraction = 0;
+    if (strict) return { fraction: ratio === 1 ? 1 : 0, correctCount, total };
     if (ratio === 1) fraction = 1;
     else if (ratio >= 0.75) fraction = 0.5;
     else if (ratio >= 0.5) fraction = 0.25;
@@ -4866,9 +5001,11 @@ export class ExamsService {
       return true;
     }
     if (q.type === QuestionType.SHORT_ANSWER) {
-      const a = String(q.answer).trim().toLowerCase().replace(/\s+/g, '');
-      const b = String(stuAns ?? '').trim().toLowerCase().replace(/\s+/g, '');
-      return a.length > 0 && a === b;
+      // 1 ô (chuỗi) hoặc nhiều ô (mảng, đề TSA) — nhiều ô phải đúng hết
+      return gradeShortAnswer(q.answer, stuAns);
+    }
+    if ((q.type as string) === 'DRAG_DROP') {
+      return gradeDragDrop(q.options, q.answer, stuAns);
     }
     return false;
   }

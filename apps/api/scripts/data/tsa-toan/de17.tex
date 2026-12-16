@@ -1,0 +1,1039 @@
+%====================================================================
+%  de-thi/de17.tex  --  ĐỀ SỐ 17  (PDF nguồn: trang in 133--141)
+%  GIAI ĐOẠN 2: đã chèn hình TikZ (các khối % [HV ...] ... % [/HV])
+%====================================================================
+\deTSA{17}
+
+%---------------- Câu 1 ----------------
+\begin{ex}
+Trong một cuộc thi hùng biện đồng đội, huấn luyện viên của một đội cần chọn $4$ thí sinh từ $13$ thí sinh
+có mặt để tham gia thi đấu theo thứ tự quy định. Ông quyết định rằng đội trưởng sẽ trình bày đầu
+tiên và thí sinh có khả năng thuyết trình tốt nhất (không phải đội trưởng) sẽ trình bày ở lượt thứ ba.
+Hỏi huấn luyện viên có bao nhiêu cách sắp xếp danh sách thi đấu cho đội?
+\end{ex}
+
+%---------------- Câu 2 ----------------
+\begin{ex}
+\immini{%
+Cho hai đường thẳng song song chứa các điểm $A$, $B$, $C$, $D$, $E$, $F$, $G$ như hình vẽ. Hỏi có
+bao nhiêu tam giác được tạo thành từ các điểm đã cho?
+\choice{$35$}{$25$}{$20$}{$40$}}
+{% [HV 17-2] hình vẽ lại theo toạ độ của PDF gốc
+\begin{tikzpicture}[hinh,line cap=butt]
+\draw[line width=0.4pt] (0.02,0) -- (0.02,2.5);
+\path[fill=black] (0.02,0.25) circle (0.6pt);
+\path[fill=black] (0.02,0.75) circle (0.6pt);
+\path[fill=black] (0.02,1.25) circle (0.6pt);
+\path[fill=black] (0.02,1.75) circle (0.6pt);
+\path[fill=black] (0.02,2.25) circle (0.6pt);
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (0.08,0.13) {$C$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (-1.32,0.63) {$B$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (0.07,0.63) {$D$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (0.08,1.13) {$E$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (-1.31,1.63) {$A$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (0.08,1.63) {$F$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (0.08,2.13) {$G$};
+\end{tikzpicture}
+% [/HV]
+}
+\end{ex}
+
+%---------------- Câu 3 ----------------
+\begin{ex}
+Trong một chiếc hộp có $30$ viên bi có cùng kích thước và khối lượng, trong đó có $6$ viên bi màu đỏ, $7$
+viên bi màu xanh, $8$ viên bi màu vàng và $9$ viên bi màu trắng. Lấy ngẫu nhiên đồng thời $3$ viên bi. Xác
+suất để $3$ viên bi lấy ra có đúng hai màu bằng $\dfrac{a}{b}$ với $\dfrac{a}{b}$ là phân số tối giản. Tổng $a+b$ bằng bao nhiêu?
+\end{ex}
+
+%---------------- Câu 4 ----------------
+\begin{ex}
+Xác suất câu được cá của người thứ nhất là $0{,}5$; xác suất câu được cá của người thứ hai là $0{,}4$; xác suất
+câu được cá của người thứ ba là $0{,}2$. Xác suất để có hai người câu được cá là bao nhiêu?
+\choice{$0{,}12$}{$0{,}26$}{$0{,}34$}{$0{,}45$}
+\end{ex}
+
+%---------------- Câu 5 ----------------
+\begin{ex}
+Nhà máy đường kiểm tra khối lượng các gói đường do một máy đóng gói tự động thực hiện để xem máy
+có hoạt động tốt hay không. Biết rằng tiêu chuẩn vận hành tốt mà nhà máy đưa ra là khoảng tứ phân
+vị của mẫu số liệu thu được không vượt quá $4$ gam. Kết quả kiểm tra được biểu diễn trong bảng sau
+\begin{center}
+\setlength{\tabcolsep}{3pt}
+\small
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}\hline
+Khối lượng (gam) & $[494;496)$ & $[496;498)$ & $[498;500)$ & $[500;502)$ & $[502;504)$ & $[504;506)$ & $[506;508)$ & $[508;510)$\\\hline
+Số gói & $2$ & $6$ & $8$ & $32$ & $28$ & $15$ & $7$ & $2$\\\hline
+\end{tabular}
+\end{center}
+\choiceDS
+{Cỡ của mẫu số liệu trên là $100$}
+{Tứ phân vị thứ nhất $Q_1$ của mẫu số liệu trên là $501{,}56$ \textit{(kết quả làm tròn đến hàng phần trăm)}}
+{Tứ phân vị thứ ba $Q_3$ của mẫu số liệu trên là $503{,}93$ \textit{(kết quả làm tròn đến hàng phần trăm)}}
+{Máy đóng gói tự động của nhà máy vận hành tốt}
+\end{ex}
+
+%---------------- Câu 6 ----------------
+\begin{ex}
+Trong một lớp học có $45$ học sinh trong đó có $30$ học sinh giỏi Toán, $25$ học sinh giỏi Ngữ văn và $12$
+học sinh không giỏi cả hai môn trên. Chọn ngẫu nhiên một học sinh. Tính xác suất chọn được học
+sinh giỏi Toán biết rằng học sinh đó giỏi Ngữ văn.
+\end{ex}
+
+%---------------- Câu 7 ----------------
+\begin{ex}
+Có $26$ viên kẹo giống hệt nhau chia hết cho $6$ bạn, mỗi bạn nhận ít nhất $1$ viên, riêng bạn An nhận
+nhiều nhất $4$ viên. Có bao nhiêu cách chia?
+\end{ex}
+
+%---------------- Câu 8 ----------------
+\begin{ex}
+Điều tra về số tiền mua đồ dùng học tập trong một tuần của $40$ học sinh, ta có mẫu số liệu như sau
+(đơn vị: nghìn đồng).
+\begin{center}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}\hline
+Giá trị ($x$) & $[10;15)$ & $[15;20)$ & $[20;25)$ & $[25;30)$ & $[30;35)$ & $[35;40)$ & Cộng\\\hline
+Tần số ($n$) & $2$ & $5$ & $15$ & $8$ & $9$ & $1$ & N$=40$\\\hline
+\end{tabular}
+\end{center}
+Số trung bình của mẫu số liệu là
+\choice{$25$}{$25{,}5$}{$27$}{$22{,}5$}
+\end{ex}
+
+%---------------- Câu 9 ----------------
+\begin{ex}
+Để nghiên cứu mức tiêu thụ điện năng (kWh) trong một tháng của $60$ hộ gia đình, người ta có bảng
+thống kê ghép nhóm sau:
+\begin{center}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|c|c|c|c|c|}\hline
+Điện năng (kWh) & $[50;70)$ & $[70;90)$ & $[90;110)$ & $[110;130)$\\\hline
+Số hộ & $10$ & $20$ & $20$ & $10$\\\hline
+\end{tabular}
+\end{center}
+Biết số trung bình cộng của mẫu số liệu là $90$ (kWh).
+\choiceDS
+{Khoảng biến thiên của mẫu số liệu là $80$ (kWh)}
+{Phương sai của mẫu số liệu là $s^2=\dfrac{10\cdot30^2+20\cdot10^2+20\cdot10^2+10\cdot30^2}{60}$}
+{Khoảng tứ phân vị của mẫu số liệu là $35$ (kWh)}
+{Nếu độ lệch chuẩn về mức tiêu thụ điện năng của các hộ gia đình này trong tháng trước là $25$ (kWh) thì mức tiêu thụ điện năng của các hộ trong tháng này ít biến động hơn so với tháng trước}
+\end{ex}
+
+%---------------- Câu 10 ----------------
+\begin{ex}
+Cho hàm số $y=f(x)=2^{x^3-3x}$.
+\choiceDS
+{Đạo hàm $y'=(3x^2-3)\cdot2^{x^3-3x}\ln2$}
+{Trục hoành $Ox$ là tiệm cận ngang của đồ thị hàm số $y=f(x)$}
+{$x=1$ là điểm cực đại của hàm số $f(x)$}
+{Tích các giá trị cực trị của hàm số bằng $1$}
+\end{ex}
+
+%---------------- Câu 11 ----------------
+\begin{ex}
+\immini{%
+Hình vẽ bên là đồ thị của hàm số nào trong các hàm số dưới đây?
+\choice{$y=x^3+2x+1$}{$y=x^3-2x+1$}{$y=-x^3+2x+1$}{$y=x^3-2x^2+1$}}
+{% [HV 17-11] hình vẽ lại theo toạ độ của PDF gốc
+\begin{tikzpicture}[hinh,line cap=butt]
+\draw[line width=0.4pt] (0,1.54) -- (5.81,1.54);
+\fill[fill=black] (5.88,1.54) -- (5.77,1.6) -- (5.81,1.54) -- (5.77,1.48);
+\draw[line width=0.4pt] (2.94,0) -- (2.94,5.11);
+\fill[fill=black] (2.94,5.18) -- (2.88,5.07) -- (2.94,5.11) -- (3,5.07);
+\draw[line width=0.4pt] (2.99,2.94) -- (2.89,2.94);
+\begin{scope}\clip (0.14,0.14) rectangle (5.74,5.04);
+\draw[line width=0.4pt] (0.14,-2.66) -- (0.28,-1.34) -- (0.42,-0.17) -- (0.56,0.84) -- (0.7,1.7) -- (0.84,2.43) -- (1.01,3.14) -- (1.15,3.6) -- (1.32,4.01) -- (1.41,4.17) -- (1.49,4.29) -- (1.57,4.37) -- (1.66,4.43) -- (1.74,4.46) -- (1.86,4.46) -- (1.94,4.43) -- (2.05,4.36) -- (2.14,4.28) -- (2.25,4.15) -- (2.48,3.82) -- (2.7,3.41) -- (3.29,2.26) -- (3.49,1.93) -- (3.66,1.69) -- (3.77,1.57) -- (3.85,1.5) -- (3.94,1.45) -- (4.02,1.42) -- (4.11,1.42) -- (4.19,1.44) -- (4.28,1.48) -- (4.33,1.53) -- (4.44,1.67) -- (4.53,1.81) -- (4.7,2.2) -- (4.81,2.54) -- (4.89,2.84) -- (5.06,3.58) -- (5.23,4.5) -- (5.4,5.62) -- (5.57,6.96) -- (5.74,8.53);
+\end{scope}
+\node[anchor=base west,inner sep=0pt,font=\fontsize{10.76}{12.91}\selectfont] at (2.52,1.15) {$O$};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{10.76}{12.91}\selectfont] at (5.77,1.25) {$x$};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{10.76}{12.91}\selectfont] at (2.57,2.82) {$1$};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{10.76}{12.91}\selectfont] at (2.61,5.14) {$y$};
+\end{tikzpicture}
+% [/HV]
+}
+\end{ex}
+
+%---------------- Câu 12 ----------------
+\begin{ex}
+Có ba ngôi nhà $A$, $B$, $C$ mà khoảng cách giữa từng cặp ngôi nhà đều bằng $4$ km. Một ngôi nhà thứ tư
+$D$ ở bên ngoài vùng tam giác $ABC$, mà góc nhìn của $D$ đối với hai ngôi nhà $A,B$ là $120^\circ$ và khoảng
+cách từ $D$ đến $A$ và $B$ bằng nhau (như hình vẽ).
+\begin{center}
+% [HV 17-12] hình vẽ lại theo toạ độ của PDF gốc
+\begin{tikzpicture}[hinh,line cap=butt]
+\draw[line width=0.4pt] (1.39,0.03) -- (0.03,0.03) -- (0.03,2.43) -- (1.39,0.03) -- (5.63,0.03) -- (2.83,4.88) -- (0.03,0.03);
+\draw[line width=0.4pt] (2.83,4.88) -- (0.03,2.43);
+\path[line width=0.4pt,draw,fill=black] (2.83,4.88) circle (0.6pt);
+\path[line width=0.4pt,draw,fill=black] (0.03,2.43) circle (0.6pt);
+\path[line width=0.4pt,draw,fill=black] (5.63,0.03) circle (0.6pt);
+\path[line width=0.4pt,draw,fill=black] (1.39,0.03) circle (0.6pt);
+\path[line width=0.4pt,draw,fill=black] (0.03,0.03) circle (0.6pt);
+\draw[line width=0.4pt] (0.03,2.13) .. controls (0.19,2.13) and (0.33,2.26) .. (0.33,2.43) .. controls (0.33,2.5) and (0.3,2.57) .. (0.25,2.63);
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (1.2,-0.44) {$M$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (-0.36,-0.34) {$B$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (5.74,-0.34) {$C$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (-0.47,2.31) {$D$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (2.7,5.11) {$A$};
+\end{tikzpicture}
+% [/HV]
+\end{center}
+Người ta muốn chọn điểm $M$ nằm giữa $B$ và $C$, để làm con đường đi từ $C$ đến $M$ rồi từ $M$ đến $D$.
+Biết giá tiền làm đường trên đoạn $BC$ là $200$ triệu đồng/km và trên đoạn $MD$ là $400$ triệu đồng/km.
+Hỏi tổng chi phí nhỏ nhất để làm đường là bao nhiêu triệu đồng?
+\end{ex}
+
+%---------------- Câu 13 ----------------
+\begin{ex}
+\immini{%
+Một doanh nghiệp kinh doanh sản xuất đồng hồ có đồ thị hàm
+tổng chi phí theo số sản phẩm là một phần đồ thị của hàm số
+$f(x)=\dfrac{ax^2+bx+c}{x+1}$, $x>0$ như hình vẽ (mỗi đơn vị trên trục hoành
+tương ứng $100$ sản phẩm và mỗi đơn vị trên trục tung tương ứng $1000$
+USD). Biết rằng đường tiệm cận xiên của đồ thị hàm số $y=f(x)$
+đi qua hai điểm $A\left(1;\dfrac{4}{3}\right)$ và $B(3;2)$. Theo khảo sát, tổng doanh thu
+của doanh nghiệp này được mô tả bởi hàm số $R(x)=x^2+2x$ và lợi
+nhuận thu về khi bán $200$ sản phẩm bằng $5250$ USD. Tìm tổng chi
+phí (nghìn đô) khi doanh nghiệp sản xuất $300$ sản phẩm? (Kết quả
+làm tròn đến hàng phần trăm)
+\choice{$23{,}53$}{$21{,}81$}{$22{,}53$}{$2{,}81$}}
+{% [HV 17-13] hình vẽ lại theo toạ độ của PDF gốc
+\begin{tikzpicture}[hinh,line cap=butt]
+\draw[line width=0.4pt] (0,0.57) -- (5.63,0.57);
+\fill[fill=black] (5.7,0.57) -- (5.59,0.63) -- (5.63,0.57) -- (5.59,0.51);
+\fill[fill=white] (5.55,0.25) rectangle (5.85,0.5);
+\draw[line width=0.4pt] (0.57,0) -- (0.57,4.49);
+\fill[fill=black] (0.57,4.56) -- (0.51,4.45) -- (0.57,4.49) -- (0.63,4.45);
+\fill[fill=white] (0.21,4.39) rectangle (0.5,4.73);
+\draw[line width=0.8pt,dash pattern=on 2.99pt off 2.99pt] (0.34,1.63) -- (5.36,3.31);
+\path[line width=0.4pt,draw,fill=black] (1.71,2.09) circle (0.94pt);
+\fill[fill=white] (1.76,1.4) rectangle (2.73,2.04);
+\draw[line width=0.48pt] (2.42,1.7) -- (2.56,1.7);
+\path[line width=0.4pt,draw,fill=black] (3.99,2.85) circle (0.94pt);
+\fill[fill=white] (4.04,2.46) rectangle (4.97,2.8);
+\draw[line width=0.8pt,draw={rgb,1:red,0;green,0;blue,1}] (0.68,2.78) -- (0.82,2.73) -- (0.95,2.69) -- (1.27,2.65) -- (1.67,2.66) -- (2.12,2.71) -- (2.66,2.81) -- (3.38,2.98) -- (4.14,3.18) -- (5.13,3.46);
+\draw[line width=0.4pt,dash pattern=on 0.4pt off 1.99pt] (1.71,0.57) -- (1.71,2.09);
+\draw[line width=0.4pt,dash pattern=on 0.4pt off 1.99pt] (3.99,0.57) -- (3.99,2.85);
+\fill[fill=white] (0.1,0.14) rectangle (0.5,0.5);
+\fill[fill=white] (1.6,0.23) rectangle (1.82,0.51);
+\fill[fill=white] (3.88,0.23) rectangle (4.1,0.51);
+\node[anchor=base west,inner sep=0pt,font=\normalsize] at (0.14,0.18) {$O$};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{9.56}{11.48}\selectfont] at (1.63,0.26) {$1$};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{9.56}{11.48}\selectfont] at (3.91,0.26) {$3$};
+\node[anchor=base west,inner sep=0pt,font=\normalsize] at (5.58,0.28) {$x$};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{8.37}{10.04}\selectfont] at (2.42,1.43) {$3$};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{8.37}{10.04}\selectfont] at (1.78,1.63) {$A(1;$};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{8.37}{10.04}\selectfont] at (2.59,1.63) {$)$};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{8.37}{10.04}\selectfont] at (2.42,1.83) {$4$};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{8.37}{10.04}\selectfont] at (4.06,2.55) {$B(3;\,2)$};
+\node[anchor=base west,inner sep=0pt,font=\normalsize] at (0.25,4.51) {$y$};
+\end{tikzpicture}
+% [/HV]
+}
+\end{ex}
+
+%---------------- Câu 14 ----------------
+\begin{ex}
+Một chất điểm chuyển động theo phương trình $s(t)=3\sin2t+2\cos2t$, trong đó $t$ là thời gian tính
+bằng giây và $s$ là quãng đường chuyển động được của chất điểm trong $t$ giây tính bằng mét. Tính gia
+tốc của chất điểm đó khi $t=\dfrac{\pi}{4}$.
+\end{ex}
+
+%---------------- Câu 15 ----------------
+\begin{ex}
+Công thức $h=-19{,}4\log\dfrac{P}{P_0}$ là mô hình đơn giản cho phép tính độ cao $h$ so với mặt nước biển của một
+vị trí trong không trung (tính bằng kilômét) theo áp suất không khí $P$ tại điểm đó và áp suất $P_0$ của
+không khí tại mặt nước biển (cùng tính bằng Pa -- đơn vị áp suất, đọc là Pascal). Nếu áp suất không
+khí tại đỉnh của ngọn núi A gấp đôi áp suất không khí tại đỉnh của ngọn núi B thì đỉnh ngọn núi B cao
+hơn đỉnh ngọn núi A bao nhiêu kilômét (làm tròn kết quả đến hàng phần mười)?
+\end{ex}
+
+%---------------- Câu 16 ----------------
+\begin{ex}
+Cho các hàm số $y=0{,}25^x$, $y=13^x$, $y=\log_{0{,}11}x$, $y=\log_2 x$. Có bao nhiêu hàm số đồng biến trên tập
+xác định?
+\choice{$2$}{$3$}{$0$}{$1$}
+\end{ex}
+
+%---------------- Câu 17 ----------------
+\begin{ex}
+Cho phương trình $\log(x-1)^2=\log(x+1)$. Khi đó
+\choiceDS
+{Điều kiện $x>1$}
+{Phương trình đã cho có chung tập nghiệm với phương trình $x^2-3x+\dfrac{9}{4}=0$}
+{Tổng các nghiệm của phương trình bằng $3$}
+{Biết phương trình có hai nghiệm $x_1,x_2,(x_1<x_2)$. Khi đó $3$ số $x_1;x_2;6$ tạo thành một cấp số cộng}
+\end{ex}
+
+%---------------- Câu 18 ----------------
+\begin{ex}
+Ông An gửi vào ngân hàng $60$ triệu đồng theo hình thức lãi kép. Lãi suất ngân hàng là $8\%$ trên năm.
+Sau $5$ năm ông An tiếp tục gửi thêm $60$ triệu đồng nữa. Hỏi sau $10$ năm kể từ lần gửi đầu tiên ông An
+đến rút toàn bộ tiền gốc và tiền lãi được là bao nhiêu triệu đồng? (Kết quả làm tròn đến hàng đơn vị,
+biết lãi suất không thay đổi qua các năm ông gửi tiền).
+\end{ex}
+
+%---------------- Câu 19 ----------------
+\begin{ex}
+Tìm giá trị lớn nhất của hàm số $y=2-3\sin3x+4\cos3x$ trên $\mathbb{R}$.
+\choice{$\max\limits_{\mathbb{R}}y=7$}{$\max\limits_{\mathbb{R}}y=3$}{$\max\limits_{\mathbb{R}}y=5$}{$\max\limits_{\mathbb{R}}y=9$}
+\end{ex}
+
+%---------------- Câu 20 ----------------
+\begin{ex}
+Cho phương trình $\sin2x+\cos3x=0$. Phát biểu sau đúng hay sai?
+\choiceDS
+{$x=\dfrac{3\pi}{10}$ là một nghiệm của phương trình}
+{Phương trình tương đương với $\sin2x=\cos(-3x)$}
+{Phương trình tương đương với $\sin2x=\sin\left(3x-\dfrac{\pi}{2}\right)$}
+{Tổng các nghiệm của phương trình trong $[-3;3]$ bằng $0$}
+\end{ex}
+
+%---------------- Câu 21 ----------------
+\begin{ex}
+Cho tập $A=\{1;2;3;4;5;6;7;8\}$. Gọi $S$ là tập các số tự nhiên có $5$ chữ số được lập từ $A$. Chọn ngẫu
+nhiên một số từ $S$. Xác suất sao cho số được chọn có tích các chữ số bằng $2\,520$ có dạng $\dfrac{a}{b}$ (phân số $\dfrac{a}{b}$
+tối giản). Giá trị $a+b$ bằng bao nhiêu?
+\end{ex}
+
+%---------------- Câu 22 ----------------
+% [ĐÃ SỬA theo yêu cầu thầy] Phương án b: bản in ghi 17/9 và 207/729, sửa thành 17/81 và 217/729.
+\begin{ex}
+Một hình vuông có diện tích bằng $1$ dm$^2$. Chia hình vuông đó thành $9$ hình vuông bằng nhau và tô
+màu hình vuông ở chính giữa. Với mỗi hình vuông nhỏ chưa được tô màu, lại chia thành $9$ hình vuông
+bằng nhau và tô màu hình vuông ở chính giữa. Cứ như thế, quá trình trên được lặp lại.
+\begin{center}
+% [HV 17-22] hình vẽ lại theo toạ độ của PDF gốc
+\begin{tikzpicture}[hinh,line cap=butt]
+\draw[line width=0.6pt] (0,0) -- (4.05,0);
+\draw[line width=0.6pt] (0,1.35) -- (4.05,1.35);
+\draw[line width=0.6pt] (0,2.7) -- (4.05,2.7);
+\draw[line width=0.6pt] (0,4.05) -- (4.05,4.05);
+\draw[line width=0.6pt] (0,0) -- (0,4.05);
+\draw[line width=0.6pt] (1.35,0) -- (1.35,4.05);
+\draw[line width=0.6pt] (2.7,0) -- (2.7,4.05);
+\draw[line width=0.6pt] (4.05,0) -- (4.05,4.05);
+\fill[fill=black] (1.35,1.35) rectangle (2.7,2.7);
+\draw[line width=0.6pt] (0,0) rectangle (4.05,4.05);
+\draw[line width=0.6pt] (4.5,0) -- (8.55,0);
+\draw[line width=0.6pt] (4.5,0.45) -- (8.55,0.45);
+\draw[line width=0.6pt] (4.5,0.9) -- (8.55,0.9);
+\draw[line width=0.6pt] (4.5,1.35) -- (8.55,1.35);
+\draw[line width=0.6pt] (4.5,1.8) -- (8.55,1.8);
+\draw[line width=0.6pt] (4.5,2.25) -- (8.55,2.25);
+\draw[line width=0.6pt] (4.5,2.7) -- (8.55,2.7);
+\draw[line width=0.6pt] (4.5,3.15) -- (8.55,3.15);
+\draw[line width=0.6pt] (4.5,3.6) -- (8.55,3.6);
+\draw[line width=0.6pt] (4.5,4.05) -- (8.55,4.05);
+\draw[line width=0.6pt] (4.5,0) -- (4.5,4.05);
+\draw[line width=0.6pt] (4.95,0) -- (4.95,4.05);
+\draw[line width=0.6pt] (5.4,0) -- (5.4,4.05);
+\draw[line width=0.6pt] (5.85,0) -- (5.85,4.05);
+\draw[line width=0.6pt] (6.3,0) -- (6.3,4.05);
+\draw[line width=0.6pt] (6.75,0) -- (6.75,4.05);
+\draw[line width=0.6pt] (7.2,0) -- (7.2,4.05);
+\draw[line width=0.6pt] (7.65,0) -- (7.65,4.05);
+\draw[line width=0.6pt] (8.1,0) -- (8.1,4.05);
+\draw[line width=0.6pt] (8.55,0) -- (8.55,4.05);
+\fill[fill=black] (4.95,0.45) rectangle (5.4,0.9);
+\fill[fill=black] (4.95,1.8) rectangle (5.4,2.25);
+\fill[fill=black] (4.95,3.15) rectangle (5.4,3.6);
+\fill[fill=black] (6.3,0.45) rectangle (6.75,0.9);
+\fill[fill=black] (6.3,1.8) rectangle (6.75,2.25);
+\fill[fill=black] (6.3,3.15) rectangle (6.75,3.6);
+\fill[fill=black] (7.65,0.45) rectangle (8.1,0.9);
+\fill[fill=black] (7.65,1.8) rectangle (8.1,2.25);
+\fill[fill=black] (7.65,3.15) rectangle (8.1,3.6);
+\fill[fill=black] (5.85,1.35) rectangle (7.2,2.7);
+\draw[line width=0.6pt] (4.5,0) rectangle (8.55,4.05);
+\draw[line width=0.6pt] (9,0) -- (13.05,0);
+\draw[line width=0.6pt] (9,0.15) -- (13.05,0.15);
+\draw[line width=0.6pt] (9,0.3) -- (13.05,0.3);
+\draw[line width=0.6pt] (9,0.45) -- (13.05,0.45);
+\draw[line width=0.6pt] (9,0.6) -- (13.05,0.6);
+\draw[line width=0.6pt] (9,0.75) -- (13.05,0.75);
+\draw[line width=0.6pt] (9,0.9) -- (13.05,0.9);
+\draw[line width=0.6pt] (9,1.05) -- (13.05,1.05);
+\draw[line width=0.6pt] (9,1.2) -- (13.05,1.2);
+\draw[line width=0.6pt] (9,1.35) -- (13.05,1.35);
+\draw[line width=0.6pt] (9,1.5) -- (13.05,1.5);
+\draw[line width=0.6pt] (9,1.65) -- (13.05,1.65);
+\draw[line width=0.6pt] (9,1.8) -- (13.05,1.8);
+\draw[line width=0.6pt] (9,1.95) -- (13.05,1.95);
+\draw[line width=0.6pt] (9,2.1) -- (13.05,2.1);
+\draw[line width=0.6pt] (9,2.25) -- (13.05,2.25);
+\draw[line width=0.6pt] (9,2.4) -- (13.05,2.4);
+\draw[line width=0.6pt] (9,2.55) -- (13.05,2.55);
+\draw[line width=0.6pt] (9,2.7) -- (13.05,2.7);
+\draw[line width=0.6pt] (9,2.85) -- (13.05,2.85);
+\draw[line width=0.6pt] (9,3) -- (13.05,3);
+\draw[line width=0.6pt] (9,3.15) -- (13.05,3.15);
+\draw[line width=0.6pt] (9,3.3) -- (13.05,3.3);
+\draw[line width=0.6pt] (9,3.45) -- (13.05,3.45);
+\draw[line width=0.6pt] (9,3.6) -- (13.05,3.6);
+\draw[line width=0.6pt] (9,3.75) -- (13.05,3.75);
+\draw[line width=0.6pt] (9,3.9) -- (13.05,3.9);
+\draw[line width=0.6pt] (9,4.05) -- (13.05,4.05);
+\draw[line width=0.6pt] (9,0) -- (9,4.05);
+\draw[line width=0.6pt] (9.15,0) -- (9.15,4.05);
+\draw[line width=0.6pt] (9.3,0) -- (9.3,4.05);
+\draw[line width=0.6pt] (9.45,0) -- (9.45,4.05);
+\draw[line width=0.6pt] (9.6,0) -- (9.6,4.05);
+\draw[line width=0.6pt] (9.75,0) -- (9.75,4.05);
+\draw[line width=0.6pt] (9.9,0) -- (9.9,4.05);
+\draw[line width=0.6pt] (10.05,0) -- (10.05,4.05);
+\draw[line width=0.6pt] (10.2,0) -- (10.2,4.05);
+\draw[line width=0.6pt] (10.35,0) -- (10.35,4.05);
+\draw[line width=0.6pt] (10.5,0) -- (10.5,4.05);
+\draw[line width=0.6pt] (10.65,0) -- (10.65,4.05);
+\draw[line width=0.6pt] (10.8,0) -- (10.8,4.05);
+\draw[line width=0.6pt] (10.95,0) -- (10.95,4.05);
+\draw[line width=0.6pt] (11.1,0) -- (11.1,4.05);
+\draw[line width=0.6pt] (11.25,0) -- (11.25,4.05);
+\draw[line width=0.6pt] (11.4,0) -- (11.4,4.05);
+\draw[line width=0.6pt] (11.55,0) -- (11.55,4.05);
+\draw[line width=0.6pt] (11.7,0) -- (11.7,4.05);
+\draw[line width=0.6pt] (11.85,0) -- (11.85,4.05);
+\draw[line width=0.6pt] (12,0) -- (12,4.05);
+\draw[line width=0.6pt] (12.15,0) -- (12.15,4.05);
+\draw[line width=0.6pt] (12.3,0) -- (12.3,4.05);
+\draw[line width=0.6pt] (12.45,0) -- (12.45,4.05);
+\draw[line width=0.6pt] (12.6,0) -- (12.6,4.05);
+\draw[line width=0.6pt] (12.75,0) -- (12.75,4.05);
+\draw[line width=0.6pt] (12.9,0) -- (12.9,4.05);
+\draw[line width=0.6pt] (13.05,0) -- (13.05,4.05);
+\fill[fill=black] (9.15,0.15) rectangle (9.3,0.3);
+\fill[fill=black] (9.15,0.6) rectangle (9.3,0.75);
+\fill[fill=black] (9.15,1.05) rectangle (9.3,1.2);
+\fill[fill=black] (9.15,1.5) rectangle (9.3,1.65);
+\fill[fill=black] (9.15,1.95) rectangle (9.3,2.1);
+\fill[fill=black] (9.15,2.4) rectangle (9.3,2.55);
+\fill[fill=black] (9.15,2.85) rectangle (9.3,3);
+\fill[fill=black] (9.15,3.3) rectangle (9.3,3.45);
+\fill[fill=black] (9.15,3.75) rectangle (9.3,3.9);
+\fill[fill=black] (9.6,0.15) rectangle (9.75,0.3);
+\fill[fill=black] (9.6,0.6) rectangle (9.75,0.75);
+\fill[fill=black] (9.6,1.05) rectangle (9.75,1.2);
+\fill[fill=black] (9.6,1.5) rectangle (9.75,1.65);
+\fill[fill=black] (9.6,1.95) rectangle (9.75,2.1);
+\fill[fill=black] (9.6,2.4) rectangle (9.75,2.55);
+\fill[fill=black] (9.6,2.85) rectangle (9.75,3);
+\fill[fill=black] (9.6,3.3) rectangle (9.75,3.45);
+\fill[fill=black] (9.6,3.75) rectangle (9.75,3.9);
+\fill[fill=black] (10.05,0.15) rectangle (10.2,0.3);
+\fill[fill=black] (10.05,0.6) rectangle (10.2,0.75);
+\fill[fill=black] (10.05,1.05) rectangle (10.2,1.2);
+\fill[fill=black] (10.05,1.5) rectangle (10.2,1.65);
+\fill[fill=black] (10.05,1.95) rectangle (10.2,2.1);
+\fill[fill=black] (10.05,2.4) rectangle (10.2,2.55);
+\fill[fill=black] (10.05,2.85) rectangle (10.2,3);
+\fill[fill=black] (10.05,3.3) rectangle (10.2,3.45);
+\fill[fill=black] (10.05,3.75) rectangle (10.2,3.9);
+\fill[fill=black] (10.5,0.15) rectangle (10.65,0.3);
+\fill[fill=black] (10.5,0.6) rectangle (10.65,0.75);
+\fill[fill=black] (10.5,1.05) rectangle (10.65,1.2);
+\fill[fill=black] (10.5,1.5) rectangle (10.65,1.65);
+\fill[fill=black] (10.5,1.95) rectangle (10.65,2.1);
+\fill[fill=black] (10.5,2.4) rectangle (10.65,2.55);
+\fill[fill=black] (10.5,2.85) rectangle (10.65,3);
+\fill[fill=black] (10.5,3.3) rectangle (10.65,3.45);
+\fill[fill=black] (10.5,3.75) rectangle (10.65,3.9);
+\fill[fill=black] (10.95,0.15) rectangle (11.1,0.3);
+\fill[fill=black] (10.95,0.6) rectangle (11.1,0.75);
+\fill[fill=black] (10.95,1.05) rectangle (11.1,1.2);
+\fill[fill=black] (10.95,1.5) rectangle (11.1,1.65);
+\fill[fill=black] (10.95,1.95) rectangle (11.1,2.1);
+\fill[fill=black] (10.95,2.4) rectangle (11.1,2.55);
+\fill[fill=black] (10.95,2.85) rectangle (11.1,3);
+\fill[fill=black] (10.95,3.3) rectangle (11.1,3.45);
+\fill[fill=black] (10.95,3.75) rectangle (11.1,3.9);
+\fill[fill=black] (11.4,0.15) rectangle (11.55,0.3);
+\fill[fill=black] (11.4,0.6) rectangle (11.55,0.75);
+\fill[fill=black] (11.4,1.05) rectangle (11.55,1.2);
+\fill[fill=black] (11.4,1.5) rectangle (11.55,1.65);
+\fill[fill=black] (11.4,1.95) rectangle (11.55,2.1);
+\fill[fill=black] (11.4,2.4) rectangle (11.55,2.55);
+\fill[fill=black] (11.4,2.85) rectangle (11.55,3);
+\fill[fill=black] (11.4,3.3) rectangle (11.55,3.45);
+\fill[fill=black] (11.4,3.75) rectangle (11.55,3.9);
+\fill[fill=black] (11.85,0.15) rectangle (12,0.3);
+\fill[fill=black] (11.85,0.6) rectangle (12,0.75);
+\fill[fill=black] (11.85,1.05) rectangle (12,1.2);
+\fill[fill=black] (11.85,1.5) rectangle (12,1.65);
+\fill[fill=black] (11.85,1.95) rectangle (12,2.1);
+\fill[fill=black] (11.85,2.4) rectangle (12,2.55);
+\fill[fill=black] (11.85,2.85) rectangle (12,3);
+\fill[fill=black] (11.85,3.3) rectangle (12,3.45);
+\fill[fill=black] (11.85,3.75) rectangle (12,3.9);
+\fill[fill=black] (12.3,0.15) rectangle (12.45,0.3);
+\fill[fill=black] (12.3,0.6) rectangle (12.45,0.75);
+\fill[fill=black] (12.3,1.05) rectangle (12.45,1.2);
+\fill[fill=black] (12.3,1.5) rectangle (12.45,1.65);
+\fill[fill=black] (12.3,1.95) rectangle (12.45,2.1);
+\fill[fill=black] (12.3,2.4) rectangle (12.45,2.55);
+\fill[fill=black] (12.3,2.85) rectangle (12.45,3);
+\fill[fill=black] (12.3,3.3) rectangle (12.45,3.45);
+\fill[fill=black] (12.3,3.75) rectangle (12.45,3.9);
+\fill[fill=black] (12.75,0.15) rectangle (12.9,0.3);
+\fill[fill=black] (12.75,0.6) rectangle (12.9,0.75);
+\fill[fill=black] (12.75,1.05) rectangle (12.9,1.2);
+\fill[fill=black] (12.75,1.5) rectangle (12.9,1.65);
+\fill[fill=black] (12.75,1.95) rectangle (12.9,2.1);
+\fill[fill=black] (12.75,2.4) rectangle (12.9,2.55);
+\fill[fill=black] (12.75,2.85) rectangle (12.9,3);
+\fill[fill=black] (12.75,3.3) rectangle (12.9,3.45);
+\fill[fill=black] (12.75,3.75) rectangle (12.9,3.9);
+\fill[fill=black] (9.45,0.45) rectangle (9.9,0.9);
+\fill[fill=black] (9.45,1.8) rectangle (9.9,2.25);
+\fill[fill=black] (9.45,3.15) rectangle (9.9,3.6);
+\fill[fill=black] (10.8,0.45) rectangle (11.25,0.9);
+\fill[fill=black] (10.8,1.8) rectangle (11.25,2.25);
+\fill[fill=black] (10.8,3.15) rectangle (11.25,3.6);
+\fill[fill=black] (12.15,0.45) rectangle (12.6,0.9);
+\fill[fill=black] (12.15,1.8) rectangle (12.6,2.25);
+\fill[fill=black] (12.15,3.15) rectangle (12.6,3.6);
+\fill[fill=black] (10.35,1.35) rectangle (11.7,2.7);
+\draw[line width=0.6pt] (9,0) rectangle (13.05,4.05);
+\end{tikzpicture}
+% [/HV]
+\end{center}
+\choiceDS
+{Diện tích phần được tô màu ở hình thứ nhất bằng $\dfrac{1}{9}$ dm$^2$}
+{Diện tích phần được tô màu ở hình thứ hai, thứ ba lần lượt bằng $\dfrac{17}{81}$ dm$^2$ và $\dfrac{217}{729}$ dm$^2$}
+{Công thức tính tổng diện tích phần được tô màu ở hình thứ $n$ là $\left(\dfrac{1}{9}\right)^n$}
+{Nếu diện tích phần được tô màu bằng $\dfrac{26281}{59049}$ thì hình tương ứng là hình thứ $6$}
+\end{ex}
+
+%---------------- Câu 23 ----------------
+\begin{ex}
+\immini{%
+Cho hình vuông $(C_1)$ có cạnh bằng $a$. Người ta chia mỗi cạnh của hình vuông
+thành bốn phần bằng nhau và nối các điểm chia một cách thích hợp để có hình
+vuông $(C_2)$ (như hình vẽ). Từ hình vuông $(C_2)$ lại tiếp tục làm như trên ta nhận
+được dãy các hình vuông $C_1,C_2,C_3,\ldots,C_n$. Gọi $S_i$ là diện tích của hình vuông
+$C_i$ ($i\in\{1,2,3,\ldots\}$). Đặt $T=S_1+S_2+S_3+\cdots+S_n+\ldots$. Biết $T=8$, tìm $a$
+(làm tròn đến hàng phần chục).}
+{% [HV 17-23] hình vẽ lại theo toạ độ của PDF gốc
+\begin{tikzpicture}[hinh,line cap=butt]
+\draw[line width=0.4pt] (0,0) rectangle (3.2,3.2);
+\draw[line width=0.4pt] (0.8,0) -- (3.2,0.8) -- (2.4,3.2) -- (0,2.4) -- cycle;
+\draw[line width=0.4pt] (1.4,0.2) -- (3,1.4) -- (1.8,3) -- (0.2,1.8) -- cycle;
+\draw[line width=0.4pt] (1.8,0.5) -- (2.7,1.8) -- (1.4,2.7) -- (0.5,1.4) -- cycle;
+\draw[line width=0.4pt] (2.03,0.83) -- (2.38,2.03) -- (1.18,2.38) -- (0.83,1.18) -- cycle;
+\end{tikzpicture}
+% [/HV]
+}
+\end{ex}
+
+%---------------- Câu 24 ----------------
+\begin{ex}
+\immini{%
+Một vật chuyển động trong $5$ (s) với vận tốc $v=v(t)$ (m/s) phụ
+thuộc vào thời gian $t$ (s) có đồ thị vận tốc như hình vẽ. Trong
+khoảng thời gian $4$ (s) kể từ khi bắt đầu chuyển động, đồ thị đó là
+một phần của đường parabol đi qua $O(0;0)$, có đỉnh $I(3;12)$ với
+trục đối xứng song song với trục tung; khoảng thời gian còn lại,
+đồ thị là một đoạn thẳng song song với trục hoành.
+\choiceDS
+{Trong khoảng thời gian $4$ (s) kể từ khi bắt đầu chuyển động, $v(t)=a(t-3)^2+12$}
+{$v(4)=9$}
+{Quãng đường vật di chuyển được từ thời điểm $t=4$ (s) đến thời điểm $t=5$ (s) là $9$ m}
+{Quãng đường mà vật di chuyển được trong $5$ (s) đầu tiên là $34$ m}}
+{% [HV 17-24] hình vẽ lại theo toạ độ của PDF gốc
+\begin{tikzpicture}[hinh,line cap=butt]
+\draw[line width=0.4pt] (0,0.19) -- (4.8,0.19);
+\fill[fill=black] (4.88,0.19) -- (4.76,0.24) -- (4.8,0.19) -- (4.76,0.13);
+\draw[line width=0.4pt] (0.38,0) -- (0.38,4.99);
+\fill[fill=black] (0.38,5.06) -- (0.32,4.95) -- (0.38,4.99) -- (0.43,4.95);
+\draw[line width=0.8pt] (0.38,0.19) -- (0.74,1.52) -- (0.92,2.1) -- (1.13,2.71) -- (1.31,3.16) -- (1.53,3.61) -- (1.71,3.94) -- (1.89,4.21) -- (2.07,4.42) -- (2.25,4.56) -- (2.43,4.66) -- (2.62,4.69) -- (2.8,4.66) -- (2.92,4.61) -- (3.01,4.56) -- (3.19,4.4) -- (3.37,4.19);
+\draw[line width=0.8pt] (3.38,4.19) -- (4.13,4.19);
+\draw[line width=0.4pt,dash pattern=on 2.99pt off 2.99pt] (2.63,0.19) -- (2.63,4.69) -- (0.38,4.69);
+\draw[line width=0.4pt,dash pattern=on 2.99pt off 2.99pt] (3.38,0.19) -- (3.38,4.19);
+\draw[line width=0.4pt,dash pattern=on 2.99pt off 2.99pt] (4.13,0.19) -- (4.13,4.19);
+\path[line width=0.4pt,draw,fill=black] (1.13,0.19) circle (0.3pt);
+\path[line width=0.4pt,draw,fill=black] (1.88,0.19) circle (0.3pt);
+\path[line width=0.4pt,draw,fill=black] (2.63,0.19) circle (0.3pt);
+\path[line width=0.4pt,draw,fill=black] (3.38,0.19) circle (0.3pt);
+\path[line width=0.4pt,draw,fill=black] (4.13,0.19) circle (0.3pt);
+\path[line width=0.4pt,draw,fill=black] (0.38,1.69) circle (0.3pt);
+\path[line width=0.4pt,draw,fill=black] (0.38,3.19) circle (0.3pt);
+\path[line width=0.4pt,draw,fill=black] (0.38,4.69) circle (0.3pt);
+\path[line width=0.4pt,draw,fill=black] (2.63,4.69) circle (0.3pt);
+\path[line width=0.4pt,draw,fill=black] (3.38,4.19) circle (0.3pt);
+\path[line width=0.4pt,draw,fill=black] (4.13,4.19) circle (0.3pt);
+\path[line width=0.4pt,draw,fill=black] (0.38,0.19) circle (0.3pt);
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (-0.05,-0.2) {$O$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (1.04,-0.18) {$1$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (1.79,-0.18) {$2$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (2.54,-0.18) {$3$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (3.29,-0.18) {$4$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (4.04,-0.18) {$5$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (5.02,0.1) {$t$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (5.26,0.1) {(s)};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (0.05,1.58) {$4$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (1.11,1.6) {$v$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (1.39,1.6) {$=$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (1.76,1.6) {$v(t)$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (0.05,3.08) {$8$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (-0.12,4.58) {$12$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (2.53,4.83) {$I$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (-0.22,5.3) {$v$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (0.08,5.3) {(m/s)};
+\end{tikzpicture}
+% [/HV]
+}
+\end{ex}
+
+%---------------- Câu 25 ----------------
+\begin{ex}
+\immini{%
+Hai chất điểm $P$ và $Q$ có đồ thị chuyển động như hình vẽ. Ta gọi $v_P$ và $v_Q$ lần
+lượt là vận tốc tại thời điểm hai chất điểm $P$ và $Q$ gặp nhau lần đầu tiên. Hãy
+so sánh $v_P$ và $v_Q$.
+\choice{$v_P=v_Q$}{$v_P<v_Q$}{$v_P>v_Q$}{Chưa đủ giả thiết để kết luận}}
+{% [HV 17-25] hình vẽ lại theo toạ độ của PDF gốc
+\begin{tikzpicture}[hinh,line cap=butt]
+\draw[line width=0.4pt,draw=black!50,dash pattern=on 2.99pt off 2.99pt] (0.86,0.06) -- (0.86,3.42);
+\draw[line width=0.4pt,draw=black!50,dash pattern=on 2.99pt off 2.99pt] (1.66,0.06) -- (1.66,3.42);
+\draw[line width=0.4pt,draw=black!50,dash pattern=on 2.99pt off 2.99pt] (2.46,0.06) -- (2.46,3.42);
+\draw[line width=0.4pt,draw=black!50,dash pattern=on 2.99pt off 2.99pt] (0.06,0.86) -- (3.02,0.86);
+\draw[line width=0.4pt,draw=black!50,dash pattern=on 2.99pt off 2.99pt] (0.06,1.66) -- (3.02,1.66);
+\draw[line width=0.4pt,draw=black!50,dash pattern=on 2.99pt off 2.99pt] (0.06,2.46) -- (3.02,2.46);
+\draw[line width=0.4pt,draw=black!50,dash pattern=on 2.99pt off 2.99pt] (0.06,3.26) -- (3.02,3.26);
+\draw[line width=0.4pt] (0.06,0.06) -- (3.03,0.06);
+\fill[fill=black] (3.1,0.06) -- (2.98,0.11) -- (3.03,0.06) -- (2.98,0);
+\draw[line width=0.4pt] (0.06,0.06) -- (0.06,3.51);
+\fill[fill=black] (0.06,3.58) -- (0,3.46) -- (0.06,3.51) -- (0.11,3.46);
+\draw[line width=0.8pt,draw={cmyk,1:cyan,0;magenta,0.8;yellow,0;black,0.2}] (0.06,0.86) -- (2.62,3.42);
+\draw[line width=0.8pt,draw={cmyk,1:cyan,0;magenta,0.8;yellow,0;black,0.2}] (0.06,0.06) -- (0.13,0.27) -- (0.24,0.49) -- (0.34,0.64) -- (0.44,0.75) -- (0.55,0.81) -- (0.65,0.84) -- (1.01,0.86) -- (1.17,0.9) -- (1.24,0.95) -- (1.32,1.01) -- (1.4,1.11) -- (1.48,1.23) -- (1.58,1.45) -- (1.66,1.66) -- (1.81,2.22) -- (1.97,3) -- (2.1,3.83);
+\node[anchor=base west,inner sep=0pt,font=\small] at (3.03,-0.33) {$t$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (-0.39,-0.08) {$O$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (1.72,1.24) {$Q$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (0.41,1.8) {$P$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (-0.27,3.49) {$s$};
+\end{tikzpicture}
+% [/HV]
+}
+\end{ex}
+
+%---------------- Câu 26 ----------------
+\begin{ex}
+Cho hình lập phương $ABCD.HGFE$.
+\begin{center}
+% [HV 17-26] hình vẽ lại theo toạ độ của PDF gốc
+\begin{tikzpicture}[hinh,line cap=butt]
+\draw[line width=0.4pt] (8.61,7.41) -- (6.07,4.86) -- (0.06,4.86) -- (2.61,7.41) -- cycle;
+\draw[line width=0.4pt] (0.06,0.06) -- (6.07,4.86);
+\draw[line width=0.4pt] (6.06,0.06) -- (0.06,4.86);
+\draw[line width=0.4pt] (0.06,0.06) -- (6.06,0.06) -- (8.61,2.61);
+\draw[line width=0.4pt] (8.61,7.41) -- (0.06,4.86);
+\draw[line width=0.4pt] (0.06,4.86) -- (0.06,0.06);
+\draw[line width=0.4pt] (8.61,7.41) -- (8.61,2.61);
+\draw[line width=0.4pt] (6.07,4.86) -- (6.06,0.06);
+\draw[line width=0.4pt] (2.61,7.41) -- (6.07,4.86);
+\draw[line width=0.4pt,dash pattern=on 2.99pt off 2.99pt] (2.61,2.61) -- (8.61,2.61);
+\draw[line width=0.4pt,dash pattern=on 2.99pt off 2.99pt] (0.06,0.06) -- (2.61,2.61) -- (6.06,0.06);
+\draw[line width=0.4pt,dash pattern=on 2.99pt off 2.99pt] (2.61,2.61) -- (8.61,7.41);
+\draw[line width=0.4pt,dash pattern=on 2.99pt off 2.99pt] (8.61,5.01) -- (0.06,0.06);
+\draw[line width=0.4pt,dash pattern=on 2.99pt off 2.99pt] (4.34,1.34) -- (8.61,7.41);
+\draw[line width=0.4pt,dash pattern=on 2.99pt off 2.99pt] (2.61,2.61) -- (2.61,7.41);
+\draw[line width=0.4pt,dash pattern=on 2.99pt off 2.99pt] (8.61,2.61) -- (0.06,4.86);
+\draw[line width=0.4pt,dash pattern=on 2.99pt off 2.99pt] (4.34,6.14) -- (0.06,0.06) -- (8.61,2.61);
+\path[line width=0.4pt,draw,fill=white] (2.61,2.61) circle (1.59pt);
+\path[line width=0.4pt,draw,fill=white] (0.06,0.06) circle (1.59pt);
+\path[line width=0.4pt,draw,fill=white] (6.06,0.06) circle (1.59pt);
+\path[line width=0.4pt,draw,fill=white] (8.61,2.61) circle (1.59pt);
+\path[line width=0.4pt,draw,fill=white] (8.61,7.41) circle (1.59pt);
+\path[line width=0.4pt,draw,fill=white] (6.07,4.86) circle (1.59pt);
+\path[line width=0.4pt,draw,fill=white] (0.06,4.86) circle (1.59pt);
+\path[line width=0.4pt,draw,fill=white] (2.61,7.41) circle (1.59pt);
+\path[line width=0.4pt,draw,fill=white] (4.34,1.34) circle (1.59pt);
+\path[line width=0.4pt,draw,fill=white] (4.34,3.74) circle (1.59pt);
+\path[line width=0.4pt,draw,fill=white] (5.76,3.36) circle (1.59pt);
+\path[line width=0.4pt,draw,fill=white] (2.91,4.11) circle (1.59pt);
+\path[line width=0.4pt,draw,fill=white] (8.61,5.01) circle (1.59pt);
+\path[line width=0.4pt,draw,fill=white] (4.34,6.14) circle (1.59pt);
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (-0.08,-0.42) {$B$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (5.93,-0.42) {$C$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (4.25,0.86) {$I$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (8.46,2.13) {$D$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (2.12,2.43) {$A$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (5.48,3.58) {$K$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (2.86,3.64) {$L$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (4.43,3.89) {$O$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (6.29,4.74) {$F$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (8.78,4.89) {$M$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (-0.07,5.1) {$G$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (4.22,6.38) {$J$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (2.45,7.65) {$H$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (8.47,7.65) {$E$};
+\end{tikzpicture}
+% [/HV]
+\end{center}
+\choiceDS
+{Các đường chéo $DG$, $BE$, $AF$, $CH$ cắt nhau tại trung điểm $O$ của mỗi đường}
+{Hai mặt phẳng $(ECA)$, $(BHF)$ cắt nhau}
+{Gọi $K$, $L$ lần lượt là giao điểm của $DG$ với các mặt phẳng $(ECA)$ và $(BHF)$ thì $K$, $L$ lần lượt là trọng tâm của các tam giác $\triangle ACE$ và $\triangle BHF$}
+{$DL=BK=2KL$}
+\end{ex}
+
+%---------------- Câu 27 ----------------
+\begin{ex}
+\immini{%
+Một mô hình tứ diện $ABCD$ làm bằng khung nhôm có hai mặt $(ACD)$ và
+$(BCD)$ vuông góc với nhau biết $AC=AD=BC=BD=3$ (dm), cạnh
+$CD=a$ (dm). Để cho đẹp người ta muốn hai mặt $(ABC)$ và $(ABD)$ cũng
+vuông góc với nhau. Hãy tính $a$. \textit{(kết quả làm tròn đến phần trăm)}}
+{% [HV 17-27] hình vẽ lại theo toạ độ của PDF gốc
+\begin{tikzpicture}[hinh,line cap=butt]
+\draw[line width=0.4pt] (0.82,2.23) -- (0.84,2.11) -- (0.93,2.2);
+\draw[line width=0.4pt] (1.02,2.27) -- (1.1,2.37) -- (0.99,2.42);
+\draw[line width=0.4pt] (2.12,0.82) -- (2,0.85) -- (2.02,0.73);
+\draw[line width=0.4pt] (0.93,2.2) -- (1.04,2.15) -- (1.02,2.27);
+\draw[line width=0.4pt] (2.02,0.73) -- (1.92,0.65) -- (2.04,0.61);
+\draw[line width=0.4pt] (2.24,0.77) -- (2.22,0.9) -- (2.12,0.82);
+\draw[line width=0.4pt,dash pattern=on 2.99pt off 2.99pt] (2.14,0.69) -- (0.03,1.36) -- (2.92,1.36) -- (0.9,2.33);
+\draw[line width=0.4pt] (1.78,3.3) -- (1.36,0.03) -- (0.9,2.33);
+\draw[line width=0.4pt] (2.14,0.69) -- (1.78,3.3) -- (0.03,1.36) -- (1.36,0.03) -- (2.92,1.36) -- (1.78,3.3);
+\path[fill=black] (1.78,3.3) circle (0.72pt);
+\path[fill=black] (0.03,1.36) circle (0.72pt);
+\path[fill=black] (2.92,1.36) circle (0.72pt);
+\path[fill=black] (1.36,0.03) circle (0.72pt);
+\path[fill=black] (0.9,2.33) circle (0.72pt);
+\path[fill=black] (2.14,0.69) circle (0.72pt);
+\node[anchor=base west,inner sep=0pt,font=\fontsize{7.21}{8.65}\selectfont] at (1.26,-0.24) {$C$};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{7.21}{8.65}\selectfont] at (2.2,0.57) {$N$};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{7.21}{8.65}\selectfont] at (-0.17,1.11) {$B$};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{7.21}{8.65}\selectfont] at (2.9,1.11) {$D$};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{7.21}{8.65}\selectfont] at (0.73,2.41) {$M$};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{7.21}{8.65}\selectfont] at (1.68,3.39) {$A$};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{7.21}{8.65}\selectfont,rotate=-45] at (0.29,0.69) {$3$};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{7.21}{8.65}\selectfont,rotate=-45] at (0.44,0.54) {dm};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{7.21}{8.65}\selectfont,rotate=83] at (1.38,1.07) {$3$};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{7.21}{8.65}\selectfont,rotate=83] at (1.41,1.28) {dm};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{7.21}{8.65}\selectfont,rotate=-59] at (2.3,2.62) {$3$};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{7.21}{8.65}\selectfont,rotate=-59] at (2.4,2.44) {dm};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{7.21}{8.65}\selectfont,rotate=40] at (1.79,0.03) {$3$};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{7.21}{8.65}\selectfont,rotate=40] at (1.95,0.16) {dm};
+\end{tikzpicture}
+% [/HV]
+}
+\end{ex}
+
+%---------------- Câu 28 ----------------
+\begin{ex}
+Cho tứ diện đều $ABCD$ có cạnh $2$. Tìm khoảng cách giữa hai đường thẳng chéo nhau $AB$, $CD$. (Kết
+quả làm tròn đến hàng phần trăm)
+\end{ex}
+
+%---------------- Câu 29 ----------------
+\begin{ex}
+Cho khối chóp $S.ABC$ có đáy $ABC$ là tam giác vuông tại $B$, $BC=3$, $SA\perp(ABC)$ và $SB=6$. Gọi
+$E$ là trung điểm của cạnh $SB$. Biết góc giữa hai đường thẳng $SA$ và $CE$ bằng $60^\circ$. Tính thể tích của
+khối chóp đã cho.
+\end{ex}
+
+%---------------- Câu 30 ----------------
+\begin{ex}
+Cho tứ diện $ABCD$ có tất cả các cạnh đều bằng $4$. Gọi $G$ là trọng tâm tam giác $BCD$, $N$ là giao điểm
+của đường thẳng $CD$ với mặt phẳng $(ABG)$. Tính độ dài đoạn thẳng $AN$ (làm tròn đến hàng phần
+trăm).
+\end{ex}
+
+%---------------- Câu 31 ----------------
+\begin{ex}
+Trong không gian $Oxyz$, cho các điểm $A(7;1;4)$, $B(-2;9;1)$, $C(3;-3;11)$.
+\choiceDS
+{$\overrightarrow{OB}=-2\overrightarrow{i}+9\overrightarrow{j}+\overrightarrow{k}$}
+{$\overrightarrow{AC}=-4\overrightarrow{i}-4\overrightarrow{j}+7\overrightarrow{k}$}
+{Nếu tứ giác $ABDC$ là hình bình hành thì $x_D+y_D+z_D=7$}
+{Điểm $M$ thuộc trục tung và cách đều hai điểm $A$ và $B$ thì tung độ của $M$ bằng $5$}
+\end{ex}
+
+%---------------- Câu 32 ----------------
+\begin{ex}
+Trong không gian $Oxyz$, mặt phẳng có phương trình nào dưới đây vuông góc với mặt phẳng $(\alpha)\colon 3x-y+2z-5=0$?
+\choice{$x+y-z+4=0$}{$x-y+z+4=0$}{$2x+y-3z=0$}{$6x-2y+4z=0$}
+\end{ex}
+
+%---------------- Câu 33 ----------------
+\begin{ex}
+Trong không gian $Oxyz$, gọi $A$, $B$, $C$ lần lượt là hình chiếu của $M(3;3;3)$ lên các trục tọa độ $Ox$, $Oy$,
+$Oz$. Giả sử $H(a;b;c)$ là trực tâm tam giác $ABC$. Tính $a^2+2b^2-c^2$.
+\end{ex}
+
+%---------------- Câu 34 ----------------
+\begin{ex}
+Trong không gian $Oxyz$, vị trí tương đối của hai mặt phẳng $(P)\colon x+2y+z-4=0$ và mặt phẳng
+$(Q)\colon 2x+3y-8z=0$ là
+\choice{trùng nhau}{vuông góc nhau}{cắt nhau nhưng không vuông góc nhau}{song song nhau}
+\end{ex}
+
+%---------------- Câu 35 ----------------
+\begin{ex}
+Trong một dự án khảo sát địa chất thăm dò tài nguyên, các nhà khoa học phát hiện một túi khí tự nhiên
+trong lòng đất được xác định có dạng khối cầu $(S)$, một lớp đá móng ngăn cách các địa tầng là mặt phẳng
+$(P)$. Với hệ trục tọa độ $Oxyz$ phù hợp (mặt đất nằm trên mặt phẳng $Oxy$, chiều dương trục $Oz$ hướng
+lên trên), đơn vị trên mỗi trục là $10$ m, mặt cầu $(S)$ có phương trình $(x-1)^2+(y-2)^2+(z+11)^2=25$,
+lớp đá móng $(P)$ được coi là một mặt phẳng có phương trình $2x-y+2z+22=0$. Để thực hiện việc
+thăm dò, các nhà khoa học đặt mũi khoan được định hướng bắt đầu từ vị trí $A(-3;8;0)$ và tiến tới
+liên tục theo phương của vectơ $\overrightarrow{u}=(4;-3;-7)$.
+\choiceDS
+{Quỹ đạo của mũi khoan được mô tả bởi một phần đường thẳng $d$ có phương trình chính tắc là $\dfrac{x-3}{4}=\dfrac{y+8}{-3}=\dfrac{z}{-7}$}
+{Túi khí $(S)$ bị lớp đá móng $(P)$ chia thành hai phần có thể tích bằng nhau}
+{Theo quỹ đạo chuyển động, mũi khoan sẽ đi xuyên qua túi khí $(S)$ tạo thành một đoạn đường ống có độ dài là $100$ m ngay trong lòng túi khí}
+{Để tránh nguy cơ làm nứt gãy lớp đá móng $(P)$ dẫn đến rò rỉ khí áp suất cao, tiêu chuẩn kỹ thuật yêu cầu: Trong suốt thời gian mũi khoan di chuyển bên trong túi khí $(S)$, khoảng cách từ mũi khoan đến lớp đá móng $(P)$ không được nhỏ hơn $5$ m. Quá trình khoan theo phương án này đã đáp ứng được tiêu chuẩn kỹ thuật đó}
+\end{ex}
+
+%---------------- Câu 36 ----------------
+\begin{ex}
+Một người lên cầu thang có $13$ bậc, mỗi bước chỉ được lên đúng một trong các số bậc $1,2,3$. Hỏi có
+bao nhiêu cách đi lên hết cầu thang (hai cách khác nhau nếu thứ tự các bước khác nhau)?
+\end{ex}
+
+%---------------- Câu 37 ----------------
+\begin{ex}
+\phuongankeotha{$2+\sqrt{\dfrac{8}{3}}$}{$1+\sqrt{3}$}{$2+\dfrac{1}{\sqrt{3}}$}{$1+\dfrac{2}{\sqrt{3}}$}{$1+2\sqrt{\dfrac{8}{3}}$}
+\immini{%
+Sáu mặt cầu có bán kính bằng $1$ được đặt bên trong một hình trụ thành hai
+tầng, như hình vẽ bên phải. Mỗi tầng gồm ba mặt cầu tiếp xúc đôi một với
+nhau, và mỗi mặt cầu ở tầng trên tiếp xúc với hai mặt cầu ở tầng dưới. Thành
+hình trụ tiếp xúc với cả sáu mặt cầu và mỗi đáy của hình trụ tiếp xúc với ba
+mặt cầu của một tầng. Khi đó:\\[2mm]
+\hspace*{1em}a) Chiều cao của hình trụ là \oktha{};\\[2mm]
+\hspace*{1em}b) Bán kính của hình trụ là \oktha{}.}
+{% [HV 17-37] hình vẽ lại theo toạ độ của PDF gốc
+\begin{tikzpicture}[hinh,line cap=butt]
+\draw[line width=0.4pt] (0,1.45) -- (0,3.35);
+\draw[line width=0.4pt] (3.1,1.45) -- (3.1,3.35);
+\draw[line width=0.4pt] (0,0.73) -- (0,3.35);
+\draw[line width=0.4pt] (3.1,0.73) -- (3.1,3.35);
+\draw[line width=0.4pt,dash pattern=on 2.99pt off 2.99pt] (0,0.73) .. controls (0,1.08) and (0.69,1.35) .. (1.55,1.35) .. controls (2.41,1.35) and (3.1,1.08) .. (3.1,0.73);
+\draw[line width=0.4pt] (0,0.73) .. controls (0,0.39) and (0.69,0.11) .. (1.55,0.11) .. controls (2.41,0.11) and (3.1,0.39) .. (3.1,0.73);
+\shade[ball color=red!45,opacity=0.75] (1.55,1.91) circle (20.41pt);
+\shade[ball color=red!45,opacity=0.75] (2.27,2.85) circle (20.41pt);
+\shade[ball color=red!45,opacity=0.75] (0.83,2.85) circle (20.41pt);
+\shade[ball color=red!45,opacity=0.75] (0.83,1.22) circle (20.41pt);
+\shade[ball color=red!45,opacity=0.75] (2.27,1.22) circle (20.41pt);
+\shade[ball color=red!45,opacity=0.75] (1.55,2.17) circle (20.41pt);
+\draw[line width=0.4pt] (3.1,3.35) .. controls (3.1,3.69) and (2.41,3.97) .. (1.55,3.97) .. controls (0.69,3.97) and (0,3.69) .. (0,3.35) .. controls (0,3) and (0.69,2.73) .. (1.55,2.73) .. controls (2.41,2.73) and (3.1,3) .. (3.1,3.35) -- cycle;
+\draw[line width=0.4pt] (3.46,0.75) -- (3.46,3.33);
+\draw[line width=0.4pt] (3.55,0.81) .. controls (3.5,0.8) and (3.47,0.77) .. (3.46,0.74) .. controls (3.45,0.77) and (3.43,0.8) .. (3.38,0.81);
+\draw[line width=0.4pt] (3.38,3.27) .. controls (3.43,3.28) and (3.45,3.31) .. (3.46,3.34) .. controls (3.47,3.31) and (3.5,3.28) .. (3.55,3.27);
+\draw[line width=0.4pt] (0.01,0.08) -- (3.09,0.08);
+\draw[line width=0.4pt] (0.08,0) .. controls (0.07,0.05) and (0.04,0.07) .. (0.01,0.08) .. controls (0.04,0.09) and (0.07,0.12) .. (0.08,0.17);
+\draw[line width=0.4pt] (3.02,0.17) .. controls (3.04,0.12) and (3.07,0.09) .. (3.1,0.08) .. controls (3.07,0.07) and (3.04,0.05) .. (3.02,0);
+\node[anchor=base west,inner sep=0pt,font=\small] at (1.31,-0.32) {$2R$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (3.61,1.91) {$h$};
+\end{tikzpicture}
+% [/HV]
+}
+\end{ex}
+
+%---------------- Câu 38 ----------------
+\begin{ex}
+\phuongankeotha{$450$}{$370$}{$405$}
+Điền các số tự nhiên bắt đầu từ $1$ vào một bảng như hình vẽ bên dưới. Tiếp theo loại bỏ các số là
+bội của $3$ và bội của $4$ rồi sắp xếp các số còn lại theo thứ tự tăng dần để tạo thành dãy số $\{a_n\}$:
+$1,2,5,7,10,11,13,14,\ldots$. Trong hình vẽ nếu $a_{2007}$ nằm ở hàng $i$, cột $j$ thì giá trị của $i+j$ bằng
+\oktha{}.
+\begin{center}
+% [HV 17-38] hình vẽ lại theo toạ độ của PDF gốc
+\begin{tikzpicture}[hinh,line cap=butt]
+\draw[line width=0.4pt] (0,3.5) rectangle (0.7,4.2);
+\draw[line width=0.4pt] (0.7,3.5) rectangle (1.4,4.2);
+\fill[fill={cmyk,1:cyan,0;magenta,0.7;yellow,0;black,0.3}] (1.4,3.5) rectangle (2.1,4.2);
+\draw[line width=0.4pt] (1.4,3.5) rectangle (2.1,4.2);
+\fill[fill={cmyk,1:cyan,0;magenta,0.7;yellow,0;black,0.3}] (2.1,3.5) rectangle (2.8,4.2);
+\draw[line width=0.4pt] (2.1,3.5) rectangle (2.8,4.2);
+\draw[line width=0.4pt] (2.8,3.5) rectangle (3.5,4.2);
+\fill[fill={cmyk,1:cyan,0;magenta,0.7;yellow,0;black,0.3}] (3.5,3.5) rectangle (4.2,4.2);
+\draw[line width=0.4pt] (3.5,3.5) rectangle (4.2,4.2);
+\draw[line width=0.4pt] (4.2,3.5) rectangle (4.9,4.2);
+\fill[fill={cmyk,1:cyan,0;magenta,0.7;yellow,0;black,0.3}] (4.9,3.5) rectangle (5.6,4.2);
+\draw[line width=0.4pt] (4.9,3.5) rectangle (5.6,4.2);
+\fill[fill={cmyk,1:cyan,0;magenta,0.7;yellow,0;black,0.3}] (5.6,3.5) rectangle (6.3,4.2);
+\draw[line width=0.4pt] (5.6,3.5) rectangle (6.3,4.2);
+\draw[line width=0.4pt] (6.3,3.5) rectangle (7,4.2);
+\draw[line width=0.4pt] (0,2.8) rectangle (0.7,3.5);
+\fill[fill={cmyk,1:cyan,0;magenta,0.7;yellow,0;black,0.3}] (0.7,2.8) rectangle (1.4,3.5);
+\draw[line width=0.4pt] (0.7,2.8) rectangle (1.4,3.5);
+\draw[line width=0.4pt] (1.4,2.8) rectangle (2.1,3.5);
+\draw[line width=0.4pt] (2.1,2.8) rectangle (2.8,3.5);
+\fill[fill={cmyk,1:cyan,0;magenta,0.7;yellow,0;black,0.3}] (2.8,2.8) rectangle (3.5,3.5);
+\draw[line width=0.4pt] (2.8,2.8) rectangle (3.5,3.5);
+\fill[fill={cmyk,1:cyan,0;magenta,0.7;yellow,0;black,0.3}] (3.5,2.8) rectangle (4.2,3.5);
+\draw[line width=0.4pt] (3.5,2.8) rectangle (4.2,3.5);
+\draw[line width=0.4pt] (4.2,2.8) rectangle (4.9,3.5);
+\fill[fill={cmyk,1:cyan,0;magenta,0.7;yellow,0;black,0.3}] (4.9,2.8) rectangle (5.6,3.5);
+\draw[line width=0.4pt] (4.9,2.8) rectangle (5.6,3.5);
+\draw[line width=0.4pt] (5.6,2.8) rectangle (6.3,3.5);
+\fill[fill={cmyk,1:cyan,0;magenta,0.7;yellow,0;black,0.3}] (6.3,2.8) rectangle (7,3.5);
+\draw[line width=0.4pt] (6.3,2.8) rectangle (7,3.5);
+\fill[fill={cmyk,1:cyan,0;magenta,0.7;yellow,0;black,0.3}] (0,2.1) rectangle (0.7,2.8);
+\draw[line width=0.4pt] (0,2.1) rectangle (0.7,2.8);
+\draw[line width=0.4pt] (0.7,2.1) rectangle (1.4,2.8);
+\draw[line width=0.4pt] (1.4,2.1) rectangle (2.1,2.8);
+\fill[fill={cmyk,1:cyan,0;magenta,0.7;yellow,0;black,0.3}] (2.1,2.1) rectangle (2.8,2.8);
+\draw[line width=0.4pt] (2.1,2.1) rectangle (2.8,2.8);
+\draw[line width=0.4pt] (2.8,2.1) rectangle (3.5,2.8);
+\draw[line width=0.4pt] (3.5,2.1) rectangle (4.2,2.8);
+\fill[fill={cmyk,1:cyan,0;magenta,0.7;yellow,0;black,0.3}] (4.2,2.1) rectangle (4.9,2.8);
+\draw[line width=0.4pt] (4.2,2.1) rectangle (4.9,2.8);
+\fill[fill={cmyk,1:cyan,0;magenta,0.7;yellow,0;black,0.3}] (4.9,2.1) rectangle (5.6,2.8);
+\draw[line width=0.4pt] (4.9,2.1) rectangle (5.6,2.8);
+\draw[line width=0.4pt] (5.6,2.1) rectangle (6.3,2.8);
+\fill[fill={cmyk,1:cyan,0;magenta,0.7;yellow,0;black,0.3}] (6.3,2.1) rectangle (7,2.8);
+\draw[line width=0.4pt] (6.3,2.1) rectangle (7,2.8);
+\draw[line width=0.4pt] (0,1.4) rectangle (0.7,2.1);
+\fill[fill={cmyk,1:cyan,0;magenta,0.7;yellow,0;black,0.3}] (0.7,1.4) rectangle (1.4,2.1);
+\draw[line width=0.4pt] (0.7,1.4) rectangle (1.4,2.1);
+\fill[fill={cmyk,1:cyan,0;magenta,0.7;yellow,0;black,0.3}] (1.4,1.4) rectangle (2.1,2.1);
+\draw[line width=0.4pt] (1.4,1.4) rectangle (2.1,2.1);
+\draw[line width=0.4pt] (2.1,1.4) rectangle (2.8,2.1);
+\draw[line width=0.4pt] (2.8,1.4) rectangle (3.5,2.1);
+\fill[fill={cmyk,1:cyan,0;magenta,0.7;yellow,0;black,0.3}] (3.5,1.4) rectangle (4.2,2.1);
+\draw[line width=0.4pt] (3.5,1.4) rectangle (4.2,2.1);
+\draw[line width=0.4pt] (4.2,1.4) rectangle (4.9,2.1);
+\draw[line width=0.4pt] (4.9,1.4) rectangle (5.6,2.1);
+\fill[fill={cmyk,1:cyan,0;magenta,0.7;yellow,0;black,0.3}] (5.6,1.4) rectangle (6.3,2.1);
+\draw[line width=0.4pt] (5.6,1.4) rectangle (6.3,2.1);
+\fill[fill={cmyk,1:cyan,0;magenta,0.7;yellow,0;black,0.3}] (6.3,1.4) rectangle (7,2.1);
+\draw[line width=0.4pt] (6.3,1.4) rectangle (7,2.1);
+\draw[line width=0.4pt] (0,0.7) rectangle (0.7,1.4);
+\fill[fill={cmyk,1:cyan,0;magenta,0.7;yellow,0;black,0.3}] (0.7,0.7) rectangle (1.4,1.4);
+\draw[line width=0.4pt] (0.7,0.7) rectangle (1.4,1.4);
+\draw[line width=0.4pt] (1.4,0.7) rectangle (2.1,1.4);
+\fill[fill={cmyk,1:cyan,0;magenta,0.7;yellow,0;black,0.3}] (2.1,0.7) rectangle (2.8,1.4);
+\draw[line width=0.4pt] (2.1,0.7) rectangle (2.8,1.4);
+\fill[fill={cmyk,1:cyan,0;magenta,0.7;yellow,0;black,0.3}] (2.8,0.7) rectangle (3.5,1.4);
+\draw[line width=0.4pt] (2.8,0.7) rectangle (3.5,1.4);
+\draw[line width=0.4pt] (3.5,0.7) rectangle (4.2,1.4);
+\draw[line width=0.4pt] (4.2,0.7) rectangle (4.9,1.4);
+\fill[fill={cmyk,1:cyan,0;magenta,0.7;yellow,0;black,0.3}] (4.9,0.7) rectangle (5.6,1.4);
+\draw[line width=0.4pt] (4.9,0.7) rectangle (5.6,1.4);
+\draw[line width=0.4pt] (5.6,0.7) rectangle (6.3,1.4);
+\draw[line width=0.4pt] (6.3,0.7) rectangle (7,1.4);
+\fill[fill={cmyk,1:cyan,0;magenta,0.7;yellow,0;black,0.3}] (0,0) rectangle (0.7,0.7);
+\draw[line width=0.4pt] (0,0) rectangle (0.7,0.7);
+\fill[fill={cmyk,1:cyan,0;magenta,0.7;yellow,0;black,0.3}] (0.7,0) rectangle (1.4,0.7);
+\draw[line width=0.4pt] (0.7,0) rectangle (1.4,0.7);
+\draw[line width=0.4pt] (1.4,0) rectangle (2.1,0.7);
+\fill[fill={cmyk,1:cyan,0;magenta,0.7;yellow,0;black,0.3}] (2.1,0) rectangle (2.8,0.7);
+\draw[line width=0.4pt] (2.1,0) rectangle (2.8,0.7);
+\draw[line width=0.4pt] (2.8,0) rectangle (3.5,0.7);
+\fill[fill={cmyk,1:cyan,0;magenta,0.7;yellow,0;black,0.3}] (3.5,0) rectangle (4.2,0.7);
+\draw[line width=0.4pt] (3.5,0) rectangle (4.2,0.7);
+\fill[fill={cmyk,1:cyan,0;magenta,0.7;yellow,0;black,0.3}] (4.2,0) rectangle (4.9,0.7);
+\draw[line width=0.4pt] (4.2,0) rectangle (4.9,0.7);
+\draw[line width=0.4pt] (4.9,0) rectangle (5.6,0.7);
+\draw[line width=0.4pt] (5.6,0) rectangle (6.3,0.7);
+\fill[fill={cmyk,1:cyan,0;magenta,0.7;yellow,0;black,0.3}] (6.3,0) rectangle (7,0.7);
+\draw[line width=0.4pt] (6.3,0) rectangle (7,0.7);
+\node[anchor=base west,inner sep=0pt,font=\normalsize] at (3.44,-0.62) {$.$};
+\node[anchor=base west,inner sep=0pt,font=\normalsize] at (3.44,-0.48) {$.$};
+\node[anchor=base west,inner sep=0pt,font=\normalsize] at (3.44,-0.34) {$.$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (0.16,0.23) {$51$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (0.86,0.23) {$52$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (1.56,0.23) {$53$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (2.26,0.23) {$54$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (2.96,0.23) {$55$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (3.66,0.23) {$56$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (4.36,0.23) {$57$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (5.06,0.23) {$58$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (5.76,0.23) {$59$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (6.46,0.23) {$60$};
+\node[anchor=base west,inner sep=0pt,font=\scriptsize] at (-1.02,0.28) {hàng};
+\node[anchor=base west,inner sep=0pt,font=\scriptsize] at (-0.29,0.28) {$6$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (0.16,0.93) {$41$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (0.86,0.93) {$42$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (1.56,0.93) {$43$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (2.26,0.93) {$44$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (2.96,0.93) {$45$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (3.66,0.93) {$46$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (4.36,0.93) {$47$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (5.06,0.93) {$48$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (5.76,0.93) {$49$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (6.46,0.93) {$50$};
+\node[anchor=base west,inner sep=0pt,font=\scriptsize] at (-1.02,0.98) {hàng};
+\node[anchor=base west,inner sep=0pt,font=\scriptsize] at (-0.29,0.98) {$5$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (0.16,1.63) {$31$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (0.86,1.63) {$32$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (1.56,1.63) {$33$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (2.26,1.63) {$34$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (2.96,1.63) {$35$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (3.66,1.63) {$36$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (4.36,1.63) {$37$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (5.06,1.63) {$38$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (5.76,1.63) {$39$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (6.46,1.63) {$40$};
+\node[anchor=base west,inner sep=0pt,font=\scriptsize] at (-1.02,1.68) {hàng};
+\node[anchor=base west,inner sep=0pt,font=\scriptsize] at (-0.29,1.68) {$4$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (0.16,2.33) {$21$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (0.86,2.33) {$22$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (1.56,2.33) {$23$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (2.26,2.33) {$24$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (2.96,2.33) {$25$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (3.66,2.33) {$26$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (4.36,2.33) {$27$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (5.06,2.33) {$28$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (5.76,2.33) {$29$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (6.46,2.33) {$30$};
+\node[anchor=base west,inner sep=0pt,font=\scriptsize] at (-1.02,2.38) {hàng};
+\node[anchor=base west,inner sep=0pt,font=\scriptsize] at (-0.29,2.38) {$3$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (0.16,3.03) {$11$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (0.86,3.03) {$12$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (1.56,3.03) {$13$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (2.26,3.03) {$14$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (2.96,3.03) {$15$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (3.66,3.03) {$16$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (4.36,3.03) {$17$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (5.06,3.03) {$18$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (5.76,3.03) {$19$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (6.46,3.03) {$20$};
+\node[anchor=base west,inner sep=0pt,font=\scriptsize] at (-1.02,3.08) {hàng};
+\node[anchor=base west,inner sep=0pt,font=\scriptsize] at (-0.29,3.08) {$2$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (0.25,3.73) {$1$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (0.95,3.73) {$2$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (1.65,3.73) {$3$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (2.35,3.73) {$4$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (3.05,3.73) {$5$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (3.75,3.73) {$6$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (4.45,3.73) {$7$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (5.15,3.73) {$8$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (5.85,3.73) {$9$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (6.46,3.73) {$10$};
+\node[anchor=base west,inner sep=0pt,font=\scriptsize] at (-1.02,3.78) {hàng};
+\node[anchor=base west,inner sep=0pt,font=\scriptsize] at (-0.29,3.78) {$1$};
+\node[anchor=base west,inner sep=0pt,font=\scriptsize] at (0.03,4.4) {cột};
+\node[anchor=base west,inner sep=0pt,font=\scriptsize] at (0.52,4.4) {1\,cột};
+\node[anchor=base west,inner sep=0pt,font=\scriptsize] at (1.22,4.4) {2\,cột};
+\node[anchor=base west,inner sep=0pt,font=\scriptsize] at (1.92,4.4) {3\,cột};
+\node[anchor=base west,inner sep=0pt,font=\scriptsize] at (2.62,4.4) {4\,cột};
+\node[anchor=base west,inner sep=0pt,font=\scriptsize] at (3.32,4.4) {5\,cột};
+\node[anchor=base west,inner sep=0pt,font=\scriptsize] at (4.02,4.4) {6\,cột};
+\node[anchor=base west,inner sep=0pt,font=\scriptsize] at (4.72,4.4) {7\,cột};
+\node[anchor=base west,inner sep=0pt,font=\scriptsize] at (5.42,4.4) {8\,cột};
+\node[anchor=base west,inner sep=0pt,font=\scriptsize] at (6.12,4.4) {$9$};
+\node[anchor=base west,inner sep=0pt,font=\scriptsize] at (6.25,4.4) {cột};
+\node[anchor=base west,inner sep=0pt,font=\scriptsize] at (6.75,4.4) {$10$};
+\end{tikzpicture}
+% [/HV]
+\end{center}
+\end{ex}
+
+%---------------- Câu 39 ----------------
+\begin{ex}
+Gieo một con xúc xắc cân đối và đồng chất $3$ lần, gọi các kết quả lần lượt là $a,b,c$. Tính xác suất để
+$abc(a+b+c)$ là bội của $3$. Biết xác suất đó viết được dưới dạng phân số tối giản $\dfrac{m}{n}$. Giá trị $m+n$
+bằng
+\choice{$15$}{$14$}{$16$}{$36$}
+\end{ex}
+
+%---------------- Câu 40 ----------------
+\begin{ex}
+Với số nguyên dương $n$, cho dãy số $\{a_n\}$ thỏa mãn $\begin{cases}a_1=4\\ a_n^4=\dfrac{1}{4}a_1\cdot a_2\cdots a_{n+1}\end{cases}$. Xét tính đúng, sai của
+các mệnh đề sau:
+\choiceDS
+{Số dư khi lấy $a_{2026}$ chia cho $3$ là $1$}
+{Số dư khi lấy $a_{999}$ chia cho $(2^{101}-1)$ là $r$. Khi đó $r$ có $46$ ước dương}
+\end{ex}

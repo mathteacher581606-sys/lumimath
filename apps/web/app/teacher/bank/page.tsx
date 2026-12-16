@@ -1179,6 +1179,8 @@ export default function BankPage() {
       TRUE_FALSE: 'DS',
       SHORT_ANSWER: 'TLN',
       ESSAY: 'TL',
+      MULTI_ANSWER: 'NDA',
+      DRAG_DROP: 'KT',
     };
     const diffMap: Record<string, string> = {
       NHAN_BIET: '1',
@@ -1704,6 +1706,8 @@ export default function BankPage() {
     TRUE_FALSE: 'Đúng/Sai',
     SHORT_ANSWER: 'Trả lời ngắn',
     ESSAY: 'Tự luận',
+    MULTI_ANSWER: 'Chọn nhiều đáp án',
+    DRAG_DROP: 'Kéo thả',
   };
 
   // Render đệ quy cây mục lục: CHƯƠNG → Bài → Dạng

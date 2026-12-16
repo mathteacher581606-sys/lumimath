@@ -8,6 +8,8 @@ import LatexRenderer from '@/components/LatexRenderer';
 import ImageUploader, { UpImage } from '@/components/ImageUploader';
 import { uploadImage } from '@/lib/image-upload';
 import AttemptReview from '@/components/AttemptReview';
+import TsaExamRoom from '@/components/tsa/TsaExamRoom';
+import TsaQuestion, { blankCount } from '@/components/tsa/TsaQuestion';
 
 const PART_LABEL: Record<number, string> = {
   1: 'Trắc nghiệm',
@@ -16,7 +18,45 @@ const PART_LABEL: Record<number, string> = {
   4: 'Tự luận',
 };
 
-export default function TakeExam() {
+// Phòng thi: gọi /start MỘT lần rồi chọn giao diện — đề luyện TSA dùng phòng thi kiểu máy tính (CBT)
+export default function TakeExamPage() {
+  const params = useParams();
+  const router = useRouter();
+  const examId = params.id as string;
+  const [data, setData] = useState<any>(null);
+  const [err, setErr] = useState('');
+  useEffect(() => {
+    apiFetch(`/exams/${examId}/start`, { method: 'POST' })
+      .then(setData)
+      .catch((e: any) => setErr(e?.message || 'Không mở được đề thi'));
+  }, [examId]);
+  if (err) {
+    return (
+      <div className="page-container ex-msg-page">
+        <div className="sh-box">
+          <h1 style={{ fontSize: 22 }}>Không mở được đề thi</h1>
+          <p className="sh-muted">{err}</p>
+          <button type="button" className="btn" style={{ width: 'auto' }} onClick={() => router.push('/student/exams')}>
+            Về danh sách đề thi
+          </button>
+        </div>
+      </div>
+    );
+  }
+  if (!data) {
+    return (
+      <div className="page-container ex-msg-page" aria-busy="true">
+        <div className="skeleton" style={{ height: 72, borderRadius: 'var(--radius-card)' }} />
+        <div className="skeleton" style={{ height: 260, borderRadius: 'var(--radius-card)' }} />
+        <span className="sr-only">Đang tải đề thi…</span>
+      </div>
+    );
+  }
+  if (data.examKind === 'PRACTICE_TSA') return <TsaExamRoom data={data} examId={examId} />;
+  return <TakeExam preloaded={data} />;
+}
+
+function TakeExam({ preloaded }: { preloaded?: any }) {
   const params = useParams();
   const router = useRouter();
   const examId = params.id as string;
@@ -64,7 +104,7 @@ export default function TakeExam() {
 
   async function startExam() {
     try {
-      const data = await apiFetch(`/exams/${examId}/start`, { method: 'POST' });
+      const data = preloaded || (await apiFetch(`/exams/${examId}/start`, { method: 'POST' }));
       setExam(data);
       // Làm tiếp bài dở: chỉ còn phần thời gian chưa dùng
       const totalSec = (data.duration || 45) * 60;
@@ -933,7 +973,13 @@ export default function TakeExam() {
                   </div>
                 )}
 
-                {q.type === 'SHORT_ANSWER' && (
+                {/* Kéo thả / trả lời ngắn nhiều ô (câu kiểu TSA trong đề thường): dùng điều khiển của phòng TSA */}
+                {(q.type === 'DRAG_DROP' || (q.type === 'SHORT_ANSWER' && blankCount(q) > 1)) && (
+                  <div className="tsa-room tsa-inline">
+                    <TsaQuestion q={q} hideContent value={answers[q.itemId]} onChange={(v) => setAnswer(q.itemId, v)} />
+                  </div>
+                )}
+                {q.type === 'SHORT_ANSWER' && blankCount(q) <= 1 && (
                   <div className="st-field">
                     <label htmlFor={`sa-${q.itemId}`} className="sr-only">
                       Đáp án câu {idx + 1}

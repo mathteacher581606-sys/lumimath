@@ -1,3 +1,4 @@
+import { answerToText, blanksToText } from '../tsa-tex';
 /**
  * Đề thi → Word (.docx) theo mẫu đề 2025, công thức là phương trình Word (sửa được).
  * Dùng cho: đề thi, đáp án, câu hỏi ngân hàng, phiếu học tập, xuất từ ma trận, trộn đề.
@@ -132,7 +133,13 @@ export async function buildExamDocxV2(o: ExamDocxOptions): Promise<{ buffer: Buf
       run++;
       const num = numbering === 'part' ? k + 1 : run;
       const label = `Câu ${num}.`;
-      const content = await contentToBlocks(it.content, ctx());
+      // Câu kéo thả (TSA): in dải thẻ trước nội dung; ô trống \otraloi{} / \oktha{} → "(1) ……"
+      const tokens = it.type === 'DRAG_DROP' && Array.isArray(it.options) ? it.options : [];
+      const content = await contentToBlocks(
+        (tokens.length ? 'Phương án kéo thả: ' + tokens.map((x: any) => `[ ${x.text} ]`).join('   ') + '\n\n' : '') +
+          blanksToText(String(it.content || '').replace(/\\yeucau\{([^{}]*)\}/g, '\\textit{$1}\n\n')),
+        ctx(),
+      );
       const qBlocks = withLabel([t(label + ' ', { b: true })], content);
       qBlocks.forEach((b, i) => {
         if (b.k === 'p') {
@@ -143,7 +150,7 @@ export async function buildExamDocxV2(o: ExamDocxOptions): Promise<{ buffer: Buf
       blocks.push(...qBlocks);
 
       // ----- phương án -----
-      if (it.type === 'MCQ' && Array.isArray(it.options) && it.options.length) {
+      if ((it.type === 'MCQ' || it.type === 'MULTI_ANSWER') && Array.isArray(it.options) && it.options.length) {
         const opts = it.options;
         const maxLen = Math.max(...opts.map((x) => visualLength(x.text)));
         const perRow = maxLen <= 16 ? Math.min(4, opts.length) : maxLen <= 38 ? 2 : 1;
@@ -153,7 +160,8 @@ export async function buildExamDocxV2(o: ExamDocxOptions): Promise<{ buffer: Buf
           const row: { blocks: Block[] }[] = [];
           for (let j = i; j < Math.min(opts.length, i + perRow); j++) {
             const op = opts[j];
-            const correct = o.withAnswers && op.id === it.answer;
+            const correct =
+              o.withAnswers && (Array.isArray(it.answer) ? it.answer.map(String).includes(String(op.id)) : op.id === it.answer);
             const lab = t(`${op.id}. `, { b: true, ...(correct ? { color: RED, u: true } : {}) });
             const ob = await contentToBlocks(op.text, ctx(cw - 120));
             row.push({ blocks: withLabel([lab], ob) });
@@ -162,7 +170,7 @@ export async function buildExamDocxV2(o: ExamDocxOptions): Promise<{ buffer: Buf
         }
         // bảng không viền thụt vào 1 chút để thẳng hàng dưới nội dung câu
         blocks.push({ k: 'table', borders: false, widths: [280, ...Array(perRow).fill(cw)], rows: rows.map((r) => [{ blocks: [] }, ...r]) });
-        if (o.withAnswers) keyRows.push({ group: gi, label: String(num), type: it.type, key: String(it.answer ?? '') });
+        if (o.withAnswers) keyRows.push({ group: gi, label: String(num), type: it.type, key: answerToText(it) });
       } else if (it.type === 'TRUE_FALSE' && Array.isArray(it.options)) {
         let key = '';
         for (const op of it.options) {
@@ -182,8 +190,8 @@ export async function buildExamDocxV2(o: ExamDocxOptions): Promise<{ buffer: Buf
           blocks.push(...lb);
         }
         if (o.withAnswers) keyRows.push({ group: gi, label: String(num), type: it.type, key });
-      } else if (it.type === 'SHORT_ANSWER') {
-        const ans = typeof it.answer === 'string' ? it.answer : JSON.stringify(it.answer ?? '');
+      } else if (it.type === 'SHORT_ANSWER' || it.type === 'DRAG_DROP') {
+        const ans = answerToText(it);
         if (o.withAnswers) {
           const ab = await contentToBlocks(ans, ctx());
           blocks.push(...withLabel([t('Đáp số: ', { b: true, color: RED })], ab).map((b) => (b.k === 'p' ? { ...b, indent: 425 } : b)));

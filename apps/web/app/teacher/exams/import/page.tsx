@@ -6,6 +6,7 @@ import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { apiFetch } from '@/lib/api';
 import { formatAnswer } from '@/lib/answer';
+import TsaQuestion, { answerState, normalizeForSubmit } from '@/components/tsa/TsaQuestion';
 import LatexRenderer from '@/components/LatexRenderer';
 import BackButton from '@/components/BackButton';
 
@@ -29,6 +30,8 @@ const TYPE_LABEL: Record<string, string> = {
   TRUE_FALSE: 'Đúng/Sai',
   SHORT_ANSWER: 'Trả lời ngắn',
   ESSAY: 'Tự luận',
+  MULTI_ANSWER: 'Chọn nhiều đáp án',
+  DRAG_DROP: 'Kéo thả',
 };
 
 export default function ImportExamPage() {
@@ -49,6 +52,9 @@ export default function ImportExamPage() {
     published: true,
     folderId: '',
   });
+  // Đề luyện TSA: giữ nguyên thứ tự câu, mỗi câu 1 điểm, câu nhiều ý đúng hết mới được điểm
+  const [tsaMode, setTsaMode] = useState(false);
+  const [tsaSection, setTsaSection] = useState('Tư duy Toán học');
   const [topics, setTopics] = useState<any[]>([]);
   const [folders, setFolders] = useState<any[]>([]);
   const [result, setResult] = useState<any>(null);
@@ -84,9 +90,14 @@ export default function ImportExamPage() {
         setError('Không tìm thấy câu hỏi nào (kiểm tra cấu trúc begin{ex}...end{ex})');
         return;
       }
+      const looksTsa = /\\(deTSA|choiceDS|choiceM|phuongankeotha|oktha|otraloi)(?![a-zA-Z])/.test(tex);
+      setTsaMode(looksTsa);
+      if (looksTsa) setMeta((m) => ({ ...m, duration: '60' }));
       setQuestions(
         data.questions.map((q: any, idx: number) => ({
           ...q,
+          // Đề TSA không có tự luận: câu chưa có phương án/ô → trả lời ngắn (cần nhập đáp án)
+          ...(looksTsa && q.type === 'ESSAY' ? { type: 'SHORT_ANSWER', answer: '', answerMissing: true } : {}),
           idx,
           // Chỉ TRÙNG CHÍNH XÁC mới tự bỏ qua; "nghi trùng" (gần giống) chỉ cảnh báo, giữ câu mới
           skipBank: !!(q.duplicateOf && q.duplicateOf.exact),
@@ -224,6 +235,12 @@ export default function ImportExamPage() {
           texSource: tex,
           parts,
           questions,
+          ...(tsaMode
+            ? {
+                examKind: 'PRACTICE_TSA',
+                sections: [{ title: tsaSection.trim() || 'Tư duy Toán học', duration: Number(meta.duration) || 60, count: questions.length }],
+              }
+            : {}),
         }),
       });
       setResult(data);
@@ -316,15 +333,43 @@ export default function ImportExamPage() {
           <p style={{ fontSize: 14, color: 'var(--color-muted)', marginBottom: 14 }}>
             AI đã phân loại thô — kiểm tra và chỉnh lại phần, chủ đề, lớp, độ khó cho từng câu:
           </p>
-          {[1, 2, 3, 4].map((part) => {
+          <div className="card" style={{ padding: 12, marginBottom: 14, display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, fontSize: 14 }}>
+              <input
+                type="checkbox"
+                checked={tsaMode}
+                onChange={(e) => {
+                  const on = e.target.checked;
+                  setTsaMode(on);
+                  if (on) {
+                    setMeta((m) => ({ ...m, duration: '60' }));
+                    setQuestions((prev) =>
+                      prev.map((q) => (q.type === 'ESSAY' ? { ...q, type: 'SHORT_ANSWER', answer: '', answerMissing: true } : q)),
+                    );
+                  }
+                }}
+                style={{ width: 'auto' }}
+              />
+              Đề luyện TSA (phòng thi kiểu máy tính)
+            </label>
+            <span style={{ fontSize: 12.5, color: 'var(--color-muted)' }}>
+              Giữ nguyên thứ tự câu trong file · mỗi câu 1 điểm · câu nhiều ý phải đúng hết mới được điểm
+            </span>
+            {questions.some((q) => q.answerMissing) && (
+              <span className="badge badge-danger" style={{ marginLeft: 'auto' }}>
+                {questions.filter((q) => q.answerMissing).length} câu chưa có đáp án — chọn đáp án ở từng câu
+              </span>
+            )}
+          </div>
+          {(tsaMode ? [0] : [1, 2, 3, 4]).map((part) => {
             const partQuestions = questions
               .map((q, i) => ({ ...q, idx: i }))
-              .filter((q) => q.part === part);
+              .filter((q) => part === 0 || q.part === part);
             if (!partQuestions.length) return null;
             return (
               <div key={part} style={{ marginBottom: 18 }}>
                 <h3 style={{ fontSize: 16, marginBottom: 8 }}>
-                  {PART_LABELS[part]} <span className="mono" style={{ fontSize: 12, color: 'var(--color-muted)' }}>({partQuestions.length} câu)</span>
+                  {part === 0 ? 'Đề luyện TSA — thứ tự câu như trong file' : PART_LABELS[part]} <span className="mono" style={{ fontSize: 12, color: 'var(--color-muted)' }}>({partQuestions.length} câu)</span>
                 </h3>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                   {partQuestions.map((q) => (
@@ -377,6 +422,36 @@ export default function ImportExamPage() {
                           ))}
                         </div>
                       )}
+                      {/* Đáp án đúng: chọn trực tiếp (đề gốc chưa đánh dấu \True / ô trống chưa ghi đáp số) */}
+                      {['MCQ', 'MULTI_ANSWER', 'TRUE_FALSE', 'SHORT_ANSWER', 'DRAG_DROP'].includes(q.type) && (
+                        <div
+                          style={{
+                            marginBottom: 8,
+                            padding: '6px 10px',
+                            borderRadius: 6,
+                            border: `1px dashed ${q.answerMissing ? 'var(--color-danger)' : 'var(--color-rule)'}`,
+                          }}
+                        >
+                          <div style={{ fontSize: 12, fontWeight: 700, color: q.answerMissing ? 'var(--color-danger)' : 'var(--color-muted)' }}>
+                            Đáp án đúng {q.answerMissing ? '(chưa có — chọn/điền ở đây)' : ''}
+                          </div>
+                          <div className="tsa-room tsa-inline">
+                            <TsaQuestion
+                              q={{ ...q, itemId: 'imp' + q.idx }}
+                              hideContent
+                              value={q.answer}
+                              onChange={(v) => {
+                                const st = answerState({ ...q, itemId: 'x' }, v);
+                                const val = normalizeForSubmit({ ...q, itemId: 'x' }, v);
+                                setQuestions((prev) =>
+                                  prev.map((x, i) => (i === q.idx ? { ...x, answer: val ?? null, answerMissing: st !== 'full' } : x)),
+                                );
+                              }}
+                            />
+                          </div>
+                        </div>
+                      )}
+
                       {/* 💡 Lời giải (biên dịch) */}
                       {q.solution && (
                         <div
@@ -510,7 +585,7 @@ export default function ImportExamPage() {
               ← Quay lại
             </button>
             <button className="btn" onClick={() => setStep(3)}>
-              Cấu hình điểm →
+              {tsaMode ? 'Thông tin đề →' : 'Cấu hình điểm →'}
             </button>
           </div>
         </div>
@@ -519,7 +594,25 @@ export default function ImportExamPage() {
       {/* ===== BƯỚC 3: cấu hình điểm + thông tin ===== */}
       {step === 3 && (
         <div>
-          <div className="card" style={{ marginBottom: 16 }}>
+          {tsaMode && (
+            <div className="card" style={{ marginBottom: 16 }}>
+              <h3 style={{ fontSize: 16, marginBottom: 8 }}>Đề luyện TSA</h3>
+              <p style={{ fontSize: 13.5, marginBottom: 10 }}>
+                {questions.length} câu · mỗi câu 1 điểm · tổng {questions.length} điểm. Học sinh làm trong phòng thi kiểu máy tính
+                (Phòng luyện đề → TSA).
+              </p>
+              <div className="form-group" style={{ maxWidth: 360 }}>
+                <label>Tên phần thi</label>
+                <input value={tsaSection} onChange={(e) => setTsaSection(e.target.value)} />
+              </div>
+              {questions.some((q) => q.answerMissing) && (
+                <p className="badge badge-danger">
+                  Còn {questions.filter((q) => q.answerMissing).length} câu chưa có đáp án — học sinh làm câu đó sẽ không được điểm.
+                </p>
+              )}
+            </div>
+          )}
+          <div className="card" style={{ marginBottom: 16, display: tsaMode ? 'none' : undefined }}>
             <h3 style={{ fontSize: 16, marginBottom: 12 }}>Điểm từng phần</h3>
             {[1, 2, 3, 4].map((part) => {
               if (!countByPart[part]) return null;

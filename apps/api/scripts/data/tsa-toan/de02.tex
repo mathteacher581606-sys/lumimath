@@ -1,0 +1,478 @@
+%====================================================================
+%  de-thi/de02.tex  --  ĐỀ SỐ 02  (PDF nguồn: trang in 13--20)
+%====================================================================
+\deTSA{02}
+
+%---------------- Câu 1 ----------------
+\begin{ex}
+\immini{%
+\yeucau{Điền số tự nhiên thích hợp vào chỗ trống để được khẳng định đúng.}
+Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có đáy $ABCD$ là hình vuông cạnh
+bằng $a$, chiều cao bằng $a\sqrt{2}$. Góc giữa đường thẳng $AC'$ và mặt phẳng
+$(A'B'C'D')$ có số đo bằng \otraloi{} (độ).}
+{\begin{tikzpicture}[hinh,x=0.95cm,y=-0.95cm]
+  \coordinate (A) at (0.70,3.11); \coordinate (B) at (2.18,3.11); \coordinate (C) at (2.98,2.38);
+  \coordinate (D) at (1.50,2.38); \coordinate (A1) at (0.70,1.04); \coordinate (B1) at (2.18,1.04);
+  \coordinate (C1) at (2.98,0.30); \coordinate (D1) at (1.50,0.30);
+  \draw (A)--(B)--(C)--(C1)--(D1)--(A1)--cycle (A1)--(B1)--(C1) (B)--(B1);
+  \draw[khuat] (A)--(D)--(C) (D)--(D1) (A)--(C1);
+  \foreach \p in {A,B,C,D,A1,B1,C1,D1} \draw[fill=white] (\p) circle (1.3pt);
+  \node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[right] at (C) {$C$};
+  \node[above right] at (D) {$D$}; \node[left] at (A1) {$A'$}; \node[above left=-1pt] at (B1) {$B'$};
+  \node[right] at (C1) {$C'$}; \node[above] at (D1) {$D'$};
+\end{tikzpicture}}
+\end{ex}
+
+%---------------- Câu 2 ----------------
+\begin{ex}
+\phuongankeotha{$1$}{$3$}{$2$}
+\yeucau{Kéo và thả các số thích hợp vào các chỗ trống.}
+Cho ba hàm số sau: $f(x)=\sin x+\cos x$, $g(x)=2\sin x+1$, $h(x)=\sin^2x+2$.\\
+Số các hàm chẵn trong ba hàm kể trên là \oktha{}.\\
+Số các hàm tuần hoàn trong ba hàm kể trên là \oktha{}.
+\end{ex}
+
+%---------------- Câu 3 ----------------
+\begin{ex}
+\yeucau{Điền một số nguyên dương thích hợp vào chỗ trống.}
+Số điểm biểu diễn các nghiệm của phương trình $\sin 2x=\dfrac{1}{2}$ trên đường tròn lượng giác là \otraloi{}.
+\end{ex}
+
+%---------------- Câu 4 ----------------
+\begin{ex}
+Trong không gian $Oxyz$, cho hai đường thẳng $d_1\colon\dfrac{x+1}{1}=\dfrac{y-4}{-1}=\dfrac{z-1}{1}$ và $d_2\colon\dfrac{x-2}{1}=\dfrac{y-4}{2}=\dfrac{z-6}{3}$.\\
+Phát biểu nào sau đây đúng?
+\choice{$d_1$, $d_2$ cắt nhau}{$d_1\songsong d_2$}{$d_1$, $d_2$ trùng nhau}{$d_1$, $d_2$ chéo nhau}
+\end{ex}
+
+%---------------- Câu 5 ----------------
+\begin{ex}
+Một hộ nông dân dự định trồng đậu và cà trên diện tích $10$ ha. Nếu trồng đậu thì cần $20$ công và thu
+được $3{,}5$ triệu đồng trên diện tích mỗi ha, nếu trồng cà thì mất $30$ công và thu được $5$ triệu đồng trên
+diện tích mỗi ha. Với tổng số công không quá $240$, số tiền (đơn vị: triệu đồng) mà hộ nông dân đó thu
+được nhiều nhất là
+\choice{$42$}{$41$}{$40$}{$35$}
+\end{ex}
+
+%---------------- Câu 6 ----------------
+\begin{ex}
+Trong các số có ba chữ số khác nhau được lập từ các chữ số $\{1;2;3;4;5;6\}$, số các số chia hết cho $3$
+bằng:
+\choice{$48$}{$42$}{$36$}{$30$}
+\end{ex}
+
+%---------------- Câu 7 ----------------
+\begin{ex}
+Cho hàm số $f(x)$ liên tục trên đoạn $[a;b]$, $a<b$, mệnh đề nào sai trong các mệnh đề sau?
+\choice
+{$f(x)$ có nguyên hàm trên đoạn $[a;b]$}
+{Nếu $F(x)$ là một nguyên hàm của hàm số $f(x)$ trên đoạn $[a;b]$ thì mọi nguyên hàm của hàm số
+$f(x)$ trên đoạn đó có dạng $F(x)+C$ với $C$ là một hằng số}
+{Nếu $F(x)$ là một nguyên hàm của $f(x)$ trên đoạn $[a;b]$ thì với mỗi hằng số $C$, hàm số $G(x)=
+F(x)+C$ cũng là một nguyên hàm của $f(x)$ trên đoạn $[a;b]$}
+{$f(x)$ có nguyên hàm trên đoạn $[a;b]$ thì $f(x)$ có đạo hàm trên đoạn $[a;b]$}
+\end{ex}
+
+%---------------- Câu 8 ----------------
+\begin{ex}
+Trong không gian $Oxyz$, có bao nhiêu điểm $I$ cùng cách ba mặt phẳng tọa độ $(Oxy)$, $(Oyz)$, $(Ozx)$
+một khoảng bằng $2024$?
+\choice{$1$ điểm}{$4$ điểm}{$8$ điểm}{vô số điểm}
+\end{ex}
+
+%---------------- Câu 9 ----------------
+\begin{ex}
+Một viên bi bằng kim loại được nung nóng rồi thả vào một thùng chứa chất lỏng. Nhiệt độ của nó (đơn
+vị $^\circ$C) sau khi thả vào thùng chất lỏng $t$ giây được tính bằng công thức $T(t)=400\cdot e^{-0{,}000667t}+24$.\\
+Mỗi phát biểu sau là đúng hay sai?
+\choiceDS
+{Nhiệt độ của viên bi khi nó bắt đầu được thả vào thùng chất lỏng là $424\,^\circ$C}
+{Khoảng thời gian (làm tròn đến giây) viên bi có nhiệt độ giảm từ $400\,^\circ$C đến
+$300\,^\circ$C là $460$ giây}
+\end{ex}
+
+%---------------- Câu 10 ----------------
+\begin{ex}
+\yeucau{Điền một số nguyên dương thích hợp vào chỗ trống.}
+Cho hàm số $y=f(x)$ xác định trên $\mathbb{R}$ và $\lim\limits_{x\to 3}\dfrac{f(x)-f(3)}{x-3}=10$.\\
+Giới hạn $\lim\limits_{x\to 1}\dfrac{f\left(2x^2+1\right)-f(3)}{x-1}=$ \otraloi{}.
+\end{ex}
+
+%---------------- Câu 11 ----------------
+\begin{ex}
+\yeucau{Điền một số nguyên dương thích hợp vào chỗ trống.}
+Cho hàm số $f\colon\mathbb{R}\to\mathbb{R}$ thỏa mãn $f(1)=-2$ và có tính chất $f(kx)=kf(x)$ với mọi $k,x\in\mathbb{R}$. Giá trị
+của biểu thức $f(-1)-f(2)$ bằng \otraloi{}.
+\end{ex}
+
+%---------------- Câu 12 ----------------
+\begin{ex}
+Cho dãy số $(u_n)$ được xác định bởi $u_n=3\cdot 4^{2n}$ với mọi số nguyên dương $n$. Mỗi phát biểu sau là đúng
+hay sai?
+\choiceDS
+{$u_{n+1}=3\cdot 4^{2n+1}$}
+{Dãy số $(u_n)$ là một cấp số nhân với công bội $q=16$}
+\end{ex}
+
+%---------------- Câu 13 ----------------
+\begin{ex}
+Cho hàm số $y=4x^3-3\left(m^2-1\right)x-m+6$, trong đó $m$ là tham số. Mỗi phát biểu sau là đúng hay sai?
+\choiceDS
+{Điều kiện cần để hàm số đạt cực trị tại $x=0$ là $y'(0)=0$}
+{Khi $m=1$, do $y'(0)=y''(0)$ nên hàm số đạt cực trị tại $x=0$}
+{Có đúng hai tham số $m$ để hàm số đạt cực trị tại $x=0$}
+\end{ex}
+
+%---------------- Câu 14 ----------------
+\begin{ex}
+Số $n=50!=1\cdot2\cdot3\cdot\ldots\cdot50$ có bao nhiêu chữ số $0$ liên tiếp ở tận cùng bên phải?
+\choice{$13$}{$12$}{$11$}{$10$}
+\end{ex}
+
+%---------------- Câu 15 ----------------
+\begin{ex}
+\immini{%
+\yeucau{Điền một số nguyên dương thích hợp vào chỗ trống.}
+Đồ thị của hàm số $y=f(x)$ được cho như hình vẽ. Điểm $A(3;4)$ thuộc
+đồ thị hàm số đã cho.\\
+Biết $\displaystyle\int_0^3 f(x)\,\mathrm{d}x=5$, diện tích của vùng được tô đậm bằng
+\otraloi{}.}
+{\begin{tikzpicture}[hinh,scale=0.68]
+  \fill[cyan!30,domain=0:3,samples=40] (0,0) -- plot (\x,{0.5*\x+0.2778*\x*\x}) -- (0,4) -- cycle;
+  \draw[truc] (-1,0)--(4.1,0) node[below] {$x$};
+  \draw[truc] (0,-1)--(0,5.6) node[left] {$y$};
+  \draw[khuat] (0,4)--(3,4)--(3,0);
+  \draw[line width=0.8pt,domain=-1:3.3,samples=60] plot (\x,{0.5*\x+0.2778*\x*\x});
+  \node[below right,font=\footnotesize] at (0,0) {$O$};
+  \node[below,font=\footnotesize] at (3,0) {$3$};
+  \node[left,font=\footnotesize] at (0,4) {$4$};
+  \node[font=\footnotesize] at (0.8,2.6) {$S$};
+  \node[font=\footnotesize] at (3.2,5.0) {$y=f(x)$};
+\end{tikzpicture}}
+\end{ex}
+
+%---------------- Câu 16 ----------------
+\begin{ex}
+Biết rằng, với mỗi số nguyên dương $n$, tồn tại duy nhất cặp số nguyên $(a_n;b_n)$ thỏa mãn đẳng thức
+$\left(2-\sqrt{3}\right)^n=a_n-b_n\sqrt{3}$. Mỗi phát biểu sau là đúng hay sai?
+\choiceDS
+{$a_{n+1}=2a_n+3b_n$}
+{Có đúng $1012$ số nguyên dương $n$ không vượt quá $2024$ thỏa mãn:\\
+$a_{n+1}^2-a_n^2=3\left(b_{n+1}^2-b_n^2\right)$}
+{Tồn tại số nguyên dương $n$ không vượt quá $2024$ sao cho $a_n^2-3b_n^2$ là một hợp số}
+\end{ex}
+
+%---------------- Câu 17 ----------------
+\begin{ex}
+\phuongankeotha{$1$}{$2$}{$3$}{$4$}
+\yeucau{Kéo và thả các số thích hợp vào các chỗ trống.}
+Cho hàm số $f(x)=\sin x$.\\
+Giá trị của biểu thức $f\left(\dfrac{\pi}{2}\right)+f'(0)+f''\left(-\dfrac{\pi}{2}\right)=$ \oktha{}.\\
+Số các hàm chẵn trong các hàm $f(x)$, $f'(x)$, $f''(x)$ là \oktha{}.
+\end{ex}
+
+%---------------- Câu 18 ----------------
+\begin{ex}
+Cho hàm số $f(x)=\dfrac{x}{x-1}+\dfrac{x+1}{x}-e^x$. Mỗi phát biểu sau là đúng hay sai?
+\choiceDS
+{Đồ thị hàm số $y=f(x)$ không có điểm cực trị}
+{Đồ thị hàm số $y=f(x)$ nhận trục hoành làm tiệm cận ngang}
+{Đồ thị hàm số $y=f(x)$ cắt trục hoành tại đúng hai điểm}
+\end{ex}
+
+%---------------- Câu 19 ----------------
+\begin{ex}
+\immini{%
+Cho đồ thị các hàm số $y=\log_a x$, $y=\log_b x$ và $y=\log_c x$ $(a,b,c>0)$
+như hình vẽ. Phát biểu nào sau đây đúng?
+\choice{$a>b>c$}{$a>c>b$}{$b>a>c$}{$b>c>a$}}
+{\begin{tikzpicture}[hinh,scale=0.8]
+  \draw[truc] (-0.3,0)--(5.2,0) node[below] {$x$};
+  \draw[truc] (0,-2.0)--(0,2.4) node[left] {$y$};
+  \begin{scope}
+    \clip (0.01,-2.0) rectangle (5.0,2.3);
+    \draw[line width=0.7pt,domain=0.08:4.9,samples=80] plot (\x,{0.9*ln(\x/0.85)});
+    \draw[line width=0.7pt,domain=0.05:4.9,samples=80] plot (\x,{0.5*ln(\x/0.85)});
+    \draw[line width=0.7pt,domain=0.05:4.9,samples=80] plot (\x,{-0.55*ln(\x/0.85)});
+  \end{scope}
+  \node[below left,font=\footnotesize] at (0,0) {$O$};
+  \node[font=\footnotesize,right] at (4.9,{0.9*ln(4.9/0.85)}) {$y=\log_a x$};
+  \node[font=\footnotesize,right] at (4.9,{0.5*ln(4.9/0.85)}) {$y=\log_b x$};
+  \node[font=\footnotesize,right] at (4.9,{-0.55*ln(4.9/0.85)}) {$y=\log_c x$};
+\end{tikzpicture}}
+\end{ex}
+
+%---------------- Câu 20 ----------------
+\begin{ex}
+Cho hàm số $f(x)$ có đạo hàm liên tục trên $\mathbb{R}$ thỏa mãn $\left(x^2-1\right)f'(x)=x\left(4-2f(x)\right)$ với mọi $x\in\mathbb{R}$.
+Giá trị của $f(2)$ bằng
+\choice{$2$}{$-2$}{$\dfrac{5}{3}$}{$-1$}
+\end{ex}
+
+%---------------- Câu 21 ----------------
+\begin{ex}
+\immini{%
+Trong một cửa hàng, nhà quản lí dự định treo một đồ trang trí
+trên cao. Vật trang trí được đặt trên giá đỡ nằm dưới thanh
+treo $1$ m. Biết khoảng cách giữa hai thanh treo là $3$ m, tổng độ
+dài nhỏ nhất của các đoạn dây xích bằng
+\choice{$1+\dfrac{3\sqrt{3}}{2}$}{$2+3\sqrt{3}$}{$\sqrt{13}$}{$2\sqrt{13}$}}
+{\begin{tikzpicture}[hinh,x=0.78cm,y=-0.78cm]
+  \foreach \dx in {0,2.73}{
+    \fill[black!20] ($(1.05,1.70)+(\dx,0.05)$)--($(2.40,1.45)+(\dx,0.05)$)--($(2.40,1.55)+(\dx,0.05)$)--($(1.05,1.80)+(\dx,0.05)$)--cycle;
+    \fill[black!20] ($(1.05,1.90)+(\dx,0.05)$)--($(2.40,1.65)+(\dx,0.05)$)--($(2.40,1.75)+(\dx,0.05)$)--($(1.05,2.00)+(\dx,0.05)$)--cycle;
+    \foreach \t in {0.15,0.3,...,0.9} \draw[line width=0.3pt,black!60]
+      ($(1.05,2.05)!\t!(2.40,1.80)+(\dx,0)$)--++(0.08,-0.15);}
+  \coordinate (P) at (2.90,2.78); \coordinate (Q) at (3.27,2.68);
+  \draw[densely dotted,line width=0.8pt] (1.27,1.97)--(P) (2.18,1.80)--(Q) (4.00,1.98)--(P) (4.90,1.80)--(Q)
+     (P)--(2.90,3.65) (Q)--(3.27,3.60);
+  \fill[blue!40] (2.37,3.76)--(3.83,3.46)--(4.00,3.58)--(2.54,3.88)--cycle;
+  \draw[<->] (1.75,1.20)--(4.45,1.20) node[midway,above,font=\footnotesize] {$3$ m};
+  \draw[<->] (5.32,1.80)--(5.32,3.57) node[midway,right,font=\footnotesize] {$1$ m};
+\end{tikzpicture}}
+\end{ex}
+
+%---------------- Câu 22 ----------------
+\begin{ex}
+\yeucau{Điền một số nguyên dương thích hợp vào chỗ trống.}
+Tích các nghiệm của phương trình $6^x-2^{x+1}-3^{x+5}+486=0$ bằng \otraloi{}.
+\end{ex}
+
+%---------------- Câu 23 ----------------
+\begin{ex}
+\phuongankeotha{song song}{hai đường thẳng cắt nhau}{hai đường thẳng vuông góc}{hai đường thẳng bất kì}{cắt nhau}
+\yeucau{Kéo và thả các phương án thích hợp vào các chỗ trống.}
+Trong không gian, để chứng minh hai mặt phẳng \oktha{}, ta chỉ ra có \oktha{} thuộc mặt phẳng
+này mà chúng song song với mặt phẳng kia.
+\end{ex}
+
+%---------------- Câu 24 ----------------
+\begin{ex}
+Trong không gian $Oxyz$, cho mặt phẳng $(P)\colon x+2y-3=0$. Mỗi phát biểu sau đúng hay sai?
+\choiceDS
+{Mặt phẳng $(P)$ nhận vectơ $\vec{n}=(1;2;3)$ là một vectơ pháp tuyến}
+{Khoảng cách từ gốc tọa độ $O$ đến mặt phẳng $(P)$ bằng $\dfrac{3\sqrt{5}}{5}$}
+\end{ex}
+
+%---------------- Câu 25 ----------------
+\begin{ex}
+\phuongankeotha{$a\sqrt{2}$}{$a\sqrt{3}$}{$a$}{$\dfrac{a\sqrt{2}}{2}$}
+\yeucau{Kéo và thả các phương án thích hợp vào các chỗ trống.}
+Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $a$.\\
+Khoảng cách giữa cặp cạnh đối diện $AB$ và $C'D'$ bằng \oktha{}.\\
+Khoảng cách giữa cạnh bên $BB'$ và mặt phẳng $(ACC'A')$ bằng \oktha{}.
+\begin{hinhve}[x=2cm,y=-2cm]
+  \coordinate (A) at (3.62,9.91); \coordinate (B) at (4.53,9.91); \coordinate (C) at (4.88,9.57);
+  \coordinate (D) at (3.97,9.57); \coordinate (A1) at (3.62,9.02); \coordinate (B1) at (4.53,9.02);
+  \coordinate (C1) at (4.88,8.67); \coordinate (D1) at (3.97,8.67);
+  \draw (A)--(B)--(C)--(C1)--(D1)--(A1)--cycle (A1)--(B1)--(C1) (B)--(B1);
+  \draw[khuat] (A)--(D)--(C) (D)--(D1);
+  \foreach \p in {A,B,C,D,A1,B1,C1,D1} \fill (\p) circle (1pt);
+  \node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[right] at (C) {$C$};
+  \node[above left] at (D) {$D$}; \node[left] at (A1) {$A'$}; \node[below right] at (B1) {$B'$};
+  \node[above right] at (C1) {$C'$}; \node[above] at (D1) {$D'$};
+\end{hinhve}
+\end{ex}
+
+%---------------- Câu 26 ----------------
+\begin{ex}
+\immini{%
+Cho khối hộp $ABCD.A'B'C'D'$ có thể tích là $V$. Mỗi phát biểu sau
+đúng hay sai?
+\choiceDS
+{Thể tích khối chóp $A'.ABD$ bằng $\dfrac{V}{6}$}
+{Thể tích khối tứ diện $A'BC'D$ bằng $\dfrac{V}{2}$}}
+{\begin{tikzpicture}[hinh,x=1.25cm,y=-1.25cm]
+  \coordinate (A) at (1.21,3.93); \coordinate (B) at (2.12,3.34); \coordinate (C) at (4.45,3.54);
+  \coordinate (D) at (3.54,4.12); \coordinate (A1) at (1.68,1.79); \coordinate (B1) at (2.58,1.21);
+  \coordinate (C1) at (4.90,1.41); \coordinate (D1) at (4.00,1.99);
+  \draw (A)--(D)--(C)--(C1)--(B1)--(A1)--cycle (A1)--(D1)--(C1) (D)--(D1);
+  \draw[khuat] (A)--(B)--(C) (B)--(B1);
+  \draw[blue,line width=0.8pt] (A1)--(C1)--(D)--cycle;
+  \draw[blue,khuat,line width=0.8pt] (A1)--(B)--(D) (B)--(C1);
+  \foreach \p in {A,B,C,D,A1,B1,C1,D1} \draw[fill=white] (\p) circle (1.3pt);
+  \node[left] at (A) {$A$}; \node[below=2pt] at (B) {$B$}; \node[right] at (C) {$C$};
+  \node[below] at (D) {$D$}; \node[left] at (A1) {$A'$}; \node[above] at (B1) {$B'$};
+  \node[right] at (C1) {$C'$}; \node[above left=-1pt] at (D1) {$D'$};
+\end{tikzpicture}}
+\end{ex}
+
+%---------------- Câu 27 ----------------
+\begin{ex}
+\yeucau{Điền một số nguyên dương thích hợp vào chỗ trống.}
+Trong không gian $Oxyz$, cho hai điểm $M(2;0;1)$, $N(0;1;-2)$ và đường thẳng $d\colon\heva{&x=3+2t\\&y=1+t\\&z=2-2t}$. Gọi
+$H$, $K$ lần lượt là hình chiếu vuông góc của $M$, $N$ lên đường thẳng $d$. Độ dài đoạn thẳng $HK$ bằng
+\otraloi{}.
+\end{ex}
+
+%---------------- Câu 28 ----------------
+\begin{ex}
+\yeucau{Điền một số nguyên dương thích hợp vào chỗ trống.}
+Khi đặt tất cả các số $\log 4$, $\log 32$, $\log 16$, $\log 2$ và $\log 8$ vào năm ô trong hình, mỗi ô một số, kết quả
+của các phép tính là $\log 128$.
+\begin{center}
+\def\ovuong#1{\tikz[baseline=-0.6ex]\draw[fill=#1] (0,-0.3) rectangle (0.6,0.3);}
+$\ovuong{blue!25}+\ovuong{blue!25}+\ovuong{blue!25}-\ovuong{yellow!30}+\ovuong{blue!25}=\log 128$
+\end{center}
+Số viết trong ô màu vàng là $\log a$. Giá trị của $a$ là \otraloi{}.
+\end{ex}
+
+%---------------- Câu 29 ----------------
+\begin{ex}
+Trong không gian $Oxyz$, cho tam giác $ABC$ có hai đường trung tuyến $BM\colon\dfrac{x-1}{-2}=\dfrac{y-1}{1}=\dfrac{z-1}{3}$,
+$CN\colon\dfrac{x-1}{1}=\dfrac{y}{1}=\dfrac{z-2}{-3}$ và trung điểm của cạnh $BC$ là điểm $E(2;0;0)$. Gọi $G$ là trọng tâm tam giác
+$ABC$. Xét tính đúng, sai của các khẳng định sau.
+\choiceDS
+{Hoành độ của điểm $G$ bằng $\dfrac{7}{3}$}
+{Tung độ của điểm $G$ bằng $\dfrac{2}{3}$}
+{Cao độ của điểm $G$ bằng $0$}
+{Biết $A(a;b;c)$, khi đó $a+b+c=3$}
+\end{ex}
+
+%---------------- Câu 30 ----------------
+\begin{ex}
+\immini{%
+\yeucau{Điền số tự nhiên thích hợp vào các chỗ trống.}
+Cho hình chóp $S.ABCD$ có $ABCD$ là hình thang và $AB\songsong CD$. Gọi
+$E$, $F$ lần lượt là trung điểm của $SA$ và $SD$. Biết $AB=3CD$ và tỉ số
+$\dfrac{V_{SBEF}+V_{SBCF}}{V_{S.ABCD}}=\dfrac{a}{b}$, với $a$, $b$ là các số nguyên dương và $\dfrac{a}{b}$ là phân số tối
+giản. Khi đó, $a$ bằng \otraloi{} và $b$ bằng \otraloi{}.}
+{\begin{tikzpicture}[hinh,x=0.68cm,y=-0.68cm]
+  \coordinate (S) at (3.43,1.51); \coordinate (E) at (2.33,2.65); \coordinate (F) at (2.64,3.13);
+  \coordinate (A) at (1.21,3.79); \coordinate (B) at (4.34,3.79); \coordinate (D) at (1.84,4.76);
+  \coordinate (C) at (2.88,4.76);
+  \draw (S)--(A)--(D)--(C)--(B)--cycle (S)--(D) (S)--(C) (E)--(F)--(C);
+  \draw[khuat] (A)--(B) (E)--(B) (F)--(B);
+  \foreach \p in {S,E,F,A,B,C,D} \draw[fill=white] (\p) circle (1.3pt);
+  \node[above] at (S) {$S$}; \node[above left=-1pt] at (E) {$E$}; \node[left=1pt] at (F) {$F$};
+  \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[below] at (D) {$D$}; \node[below] at (C) {$C$};
+\end{tikzpicture}}
+\end{ex}
+
+%---------------- Câu 31 ----------------
+\begin{ex}
+Trong không gian $Oxyz$, cho bốn điểm $A(3;0;0)$, $B(0;3;0)$, $C(0;0;3)$, $D(1;1;1)$. Gọi $d$ là đường thẳng
+đi qua $D$. Mỗi phát biểu sau là đúng hay sai?
+\choiceDS
+{$A$, $B$, $C$, $D$ cùng thuộc một mặt phẳng}
+{Khi $d$ cắt đoạn thẳng $AB$ thì tổng khoảng cách từ $A$, $B$, $C$ đến $d$ đạt giá trị
+lớn nhất bằng $3\sqrt{2}$}
+{Khi $d$ là đường thẳng bất kì trong không gian thì tổng khoảng cách từ $A$, $B$, $C$
+đến $d$ đạt giá trị lớn nhất bằng $2\sqrt{6}$}
+\end{ex}
+
+%---------------- Câu 32 ----------------
+\begin{ex}
+Khảo sát tại một trường THPT cho thấy tỉ lệ học sinh thích bóng đá là $65\%$, thích bóng rổ là $30\%$ và
+thích cả hai môn này là $20\%$. Chọn ngẫu nhiên một học sinh trong trường. Xét tính đúng, sai của các
+khẳng định sau.
+\choiceDS
+{Xác suất để học sinh đã chọn thích cả bóng đá và bóng rổ là $0{,}2$}
+{Xác suất để học sinh đã chọn chỉ thích một trong hai môn bóng đá hoặc bóng
+rổ là $0{,}95$}
+{Xác suất để học sinh đã chọn thích ít nhất một trong hai môn bóng đá và
+bóng rổ là $0{,}75$}
+{Xác suất để học sinh đã chọn thích bóng đá là $0{,}65$}
+\end{ex}
+
+%---------------- Câu 33 ----------------
+\begin{ex}
+\phuongankeotha{$-1316818944\cdot 10^3$}{$1$}{$0$}{$20$}{$19$}{$-2432902008\cdot 10^9$}
+\yeucau{Kéo và thả các số thích hợp vào các chỗ trống.}
+Cho biểu thức $f(x)=(x-1)(x-2)(x-3)\ldots(x-20)$ với $x\in\mathbb{Z}$ và $S$ là tập hợp tất cả các số nguyên
+$x$ để $f(x)$ đạt giá trị nhỏ nhất.\\
+Giá trị nhỏ nhất của $f(x)$ là \oktha{}.\\
+Số phần tử của $S$ là \oktha{}.
+\end{ex}
+
+%---------------- Câu 34 ----------------
+\begin{ex}
+\yeucau{Điền một số nguyên dương thích hợp vào chỗ trống.}
+Chọn ngẫu nhiên hai số nguyên dương phân biệt không vượt quá $20$. Xác suất để tích hai số đó chia
+hết cho $5$ là $\dfrac{a}{b}$, trong đó $\dfrac{a}{b}$ là phân số tối giản với $a$, $b$ là các số nguyên dương. Khi đó, $a+b=$
+\otraloi{}.
+\end{ex}
+
+%---------------- Câu 35 ----------------
+\begin{ex}
+\yeucau{Điền một số nguyên dương thích hợp vào chỗ trống.}
+Giải bóng đá giao hữu khu vực Đồng bằng sông Hồng dành cho học sinh THPT có $16$ đội bóng tham
+dự, trong đó có bốn đội thuộc Thành phố Hà Nội. Ban tổ chức cho bốc thăm ngẫu nhiên để chia $16$
+đội thành bốn bảng A, B, C, D, mỗi bảng bốn đội. Biết xác suất để bốn đội bóng của Thành phố Hà
+Nội ở bảng khác nhau là $\dfrac{a}{b}$, trong đó $\dfrac{a}{b}$ là phân số tối giản với $a$, $b$ là các số nguyên dương. Khi đó,
+$a+b=$ \otraloi{}.
+\end{ex}
+
+%---------------- Câu 36 ----------------
+\begin{ex}
+Số lượng máy bay hạ cánh tại một sân bay trong $30$ ngày liên tiếp được ghi lại trong bảng sau:
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|c|c|}\hline
+Số máy bay & $8$ & $9$ & $10$ & $11$ & $12$ & $13$\\\hline
+Số ngày & $2$ & $4$ & $8$ & $7$ & $6$ & $3$\\\hline
+\end{tabular}
+\end{center}
+Độ lệch chuẩn của mẫu số liệu trên xấp xỉ bằng
+\choice{$1{,}954$}{$1{,}374$}{$1{,}889$}{$1{,}398$}
+\end{ex}
+
+%---------------- Câu 37 ----------------
+\begin{ex}
+Bảng sau thể hiện tốc độ tối đa (km/h) của một số xe cổ.
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|c|c|}\hline
+Tốc độ (km/h) & $[35;40)$ & $[40;45)$ & $[45;50)$ & $[50;55)$ & $[55;60)$ & $[60;65]$\\\hline
+Số xe & $20$ & $64$ & $90$ & $27$ & $13$ & $8$\\\hline
+\end{tabular}
+\end{center}
+Mỗi phát biểu sau là đúng hay sai?
+\choiceDS
+{Nhóm chứa tứ phân vị thứ nhất là $[40;45)$}
+{Nhóm chứa tứ phân vị thứ ba là $[50;55)$}
+{Khoảng tứ phân vị của mẫu số liệu trên xấp xỉ bằng $6{,}81$}
+\end{ex}
+
+%---------------- Câu 38 ----------------
+\begin{ex}
+Một sinh viên đi đến trường đại học bằng một trong hai tuyến đường, A hoặc B. Xác suất sinh viên đó
+sử dụng tuyến đường A là $0{,}3$ và khi sử dụng tuyến đường này, xác suất sinh viên đó bị muộn giờ học
+là $0{,}035$. Khả năng sinh viên đó bị muộn giờ học là gấp đôi khi sử dụng tuyến đường B so với khi sử
+dụng tuyến đường A.\\
+Xét tính đúng, sai của các khẳng định sau.
+\choiceDS
+{Xác suất sinh viên đó sử dụng tuyến B là $0{,}6$}
+{Xác suất sinh viên đó bị muộn giờ học khi sử dụng tuyến đường B là $0{,}07$}
+{Xác suất sinh viên đó bị muộn giờ học là $0{,}686$}
+{Xác suất sinh viên đó lựa chọn tuyến đường B khi bị muộn học là $\dfrac{14}{17}$}
+\end{ex}
+
+%---------------- Câu 39 ----------------
+\begin{ex}
+\phuongankeotha{$\dfrac{1}{9}$}{$\dfrac{1}{5}$}{$\dfrac{2}{9}$}{$\dfrac{1}{4}$}{$\dfrac{25}{81}$}
+\yeucau{Kéo và thả các số thích hợp vào các chỗ trống.}
+Chọn ngẫu nhiên một số nguyên dương có bốn chữ số trong đó không có chữ số $0$.\\
+Xác suất để số nhận được chia hết cho $5$ bằng \oktha{}.\\
+Xác suất để số nhận được chia hết cho $4$ bằng \oktha{}.
+\end{ex}
+
+%---------------- Câu 40 ----------------
+\begin{ex}
+\immini{%
+Cho lăng trụ đứng $ABC.A'B'C'$ có đáy $ABC$ là tam giác đều
+cạnh $12$ cm, $AA'=\dfrac{AB}{4}$. Một hình trụ có hai đáy là hai đường
+tròn lần lượt nội tiếp các tam giác $ABC$ và $A'B'C'$. Thể tích của
+khối trụ tạo thành bởi hình trụ đó bằng
+\choice{$12\pi\sqrt{3}$ (cm$^3$)}{$36\pi$ (cm$^3$)}{$4\pi\sqrt{3}$ (cm$^3$)}{$144\pi$ (cm$^3$)}}
+{\begin{tikzpicture}[hinh,x=0.72cm,y=-0.72cm]
+  \coordinate (A) at (1.11,4.16); \coordinate (B) at (5.49,4.16); \coordinate (C) at (2.75,2.51);
+  \coordinate (A1) at (1.11,3.07); \coordinate (B1) at (5.49,3.07); \coordinate (C1) at (2.75,1.43);
+  \draw (A)--(B)--(B1)--(A1)--cycle (A1)--(C1)--(B1);
+  \draw[khuat] (C)--(C1) (A)--(C)--(B);
+  \draw[blue] (3.12,2.53) ellipse (1.25 and 0.47);
+  \draw[blue,khuat] (3.12,3.62) ellipse (1.25 and 0.47);
+  \draw[blue] (1.87,2.53)--(1.87,3.62) (4.37,2.53)--(4.37,3.62);
+  \foreach \p in {A,B,C,A1,B1,C1} \draw[fill=white] (\p) circle (1.3pt);
+  \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above left=0pt,inner sep=1pt] at (C) {$C$};
+  \node[left] at (A1) {$A'$}; \node[right] at (B1) {$B'$}; \node[above] at (C1) {$C'$};
+\end{tikzpicture}}
+\end{ex}

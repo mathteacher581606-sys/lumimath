@@ -1406,10 +1406,81 @@ function preprocessExTest(content: string): string {
   return s;
 }
 
+
+// ============ Đề TSA: \yeucau{...} và ô trống \otraloi{..} / \oktha{..} ============
+// Ô trống đánh số (1), (2)... theo thứ tự trong câu; vẽ bằng \boxed của KaTeX (cũng hợp lệ với TeX Live).
+// `fills`: nội dung đã điền/kéo vào từng ô (phòng thi TSA) — chỉ hiện trong ô nằm ngoài hình/bảng
+// (ô trong tikz/tabular là ảnh biên dịch, đổi liên tục sẽ phải biên dịch lại nhiều lần).
+function blankFillTex(v: string): string {
+  const t = String(v || '').trim();
+  if (!t) return '';
+  const m = /^\$([^$]*)\$$/.exec(t);
+  if (m) return m[1];
+  if (!/[\\$]/.test(t)) return `\\text{${t.replace(/[{}]/g, '')}}`;
+  return `\\text{${t.replace(/\$/g, '').replace(/[{}\\]/g, '')}}`;
+}
+
+function preprocessTsa(content: string, fills?: (string | null | undefined)[]): string {
+  let s = String(content || '');
+  if (!/\\(yeucau|otraloi|oktha)(?![a-zA-Z@])/.test(s)) return s;
+  s = replaceCmd(s, 'yeucau', 1, (a) => `\n\n*${a[0].trim()}*\n\n`);
+  // vùng biên dịch bằng TeX (không điền giá trị vào ô trong các vùng này)
+  const compiled: [number, number][] = [];
+  const envRe = /\\begin\{(tikzpicture|tabular)\}[\s\S]*?\\end\{\1\}/g;
+  let em: RegExpExecArray | null;
+  while ((em = envRe.exec(s))) compiled.push([em.index, em.index + em[0].length]);
+  let out = '';
+  let inline = false;
+  let display = false;
+  let n = 0;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (c === '\\') {
+      const rest = s.slice(i);
+      const m = /^\\(otraloi|oktha)(?![a-zA-Z@])\s*(\[[^\]]*\])?\s*/.exec(rest);
+      if (m) {
+        let j = i + m[0].length;
+        if (s[j] === '{') {
+          const end = matchBrace(s, j);
+          j = end >= 0 ? end + 1 : j;
+        }
+        n++;
+        const inCompiled = compiled.some(([a, b]) => i >= a && i < b);
+        const val = !inCompiled && fills ? blankFillTex(fills[n - 1] || '') : '';
+        const box = `\\boxed{\\scriptstyle(${n})\\enspace ${val || '\\phantom{0000}'}}`;
+        out += inline || display ? box : ` $${box}$ `;
+        i = j - 1;
+        continue;
+      }
+      const nx = s[i + 1];
+      if (nx === '(') inline = true;
+      else if (nx === ')') inline = false;
+      else if (nx === '[') display = true;
+      else if (nx === ']') display = false;
+      out += c + (nx ?? '');
+      i++;
+      continue;
+    }
+    if (c === '$') {
+      if (s[i + 1] === '$') {
+        display = !display;
+        out += '$$';
+        i++;
+      } else {
+        inline = !inline;
+        out += '$';
+      }
+      continue;
+    }
+    out += c;
+  }
+  return out;
+}
+
 // Hiển thị nội dung LaTeX: markdown + công thức toán (KaTeX) + hình/bảng (PNG) + \immini + ảnh upload
 // Bọc memo: nội dung là string, không đổi thì không parse/render lại (tối ưu P1)
-function LatexRenderer({ content }: { content: string }) {
-  const parts = splitParts(stripLatexComments(fixQuoteCodes(preprocessExTest(content))));
+function LatexRenderer({ content, fills }: { content: string; fills?: (string | null | undefined)[] }) {
+  const parts = splitParts(stripLatexComments(fixQuoteCodes(preprocessExTest(preprocessTsa(content, fills)))));
 
   return (
     <div
@@ -1459,4 +1530,7 @@ function LatexRenderer({ content }: { content: string }) {
 
 // memo: chỉ render lại khi `content` đổi (so sánh chuỗi) — tránh parse lại toàn bộ LaTeX
 // mỗi khi component cha re-render (gõ phím, mở modal, đổi filter…)
-export default memo(LatexRenderer);
+export default memo(
+  LatexRenderer,
+  (a, b) => a.content === b.content && (a.fills || []).join('\u0001') === (b.fills || []).join('\u0001'),
+);

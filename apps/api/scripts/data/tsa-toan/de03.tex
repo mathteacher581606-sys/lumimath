@@ -1,0 +1,525 @@
+%====================================================================
+%  de-thi/de03.tex  --  ĐỀ SỐ 03  (PDF nguồn: trang in 21--29)
+%====================================================================
+\deTSA{03}
+
+%---------------- Câu 1 ----------------
+\begin{ex}
+\yeucau{Điền một số tự nhiên thích hợp vào chỗ trống.}
+Anh Long vừa mua một chiếc xe ô tô của hãng $X$ với giá $1$ tỉ $470$ triệu đồng. Biết giá của xe giảm $120$
+triệu đồng mỗi năm sau khi sử dụng. Sau khi sử dụng $5$ năm, giá xe sẽ là \otraloi{} triệu đồng.
+\end{ex}
+
+%---------------- Câu 2 ----------------
+\begin{ex}
+\yeucau{Điền một số tự nhiên vào chỗ trống.}
+Tủ quần áo của bạn An có $4$ chiếc áo khác nhau và $5$ chiếc quần khác nhau. Số cách bạn An chọn một
+bộ quần áo từ tủ quần áo để mặc là \otraloi{}.
+\end{ex}
+
+%---------------- Câu 3 ----------------
+\begin{ex}
+\yeucau{Điền một số nguyên dương thích hợp vào chỗ trống.}
+Cho hàm số $f(x)=\begin{cases}\dfrac{x^2-1}{\sqrt{x^2+1}-\sqrt{2}} & \text{khi } x\ne\pm1\\[2mm] m\sqrt{2} & \text{khi } x=1\end{cases}$, với $m$ là tham số. Biết hàm số liên tục tại điểm
+$x=1$, khi đó, $m=$ \otraloi{}.
+\end{ex}
+
+%---------------- Câu 4 ----------------
+\begin{ex}
+\phuongankeotha{$1$}{$-2$}{$2$}{$3$}
+\yeucau{Kéo và thả các số thích hợp vào các chỗ trống.}
+Cho hàm số $f(x)=x^2-2x+3$. Biết rằng tồn tại hằng số $k$ sao cho $f(k-x)=f(x)$ đúng với mọi số
+thực $x$. Giá trị của $k$ bằng \oktha{}.
+\end{ex}
+
+%---------------- Câu 5 ----------------
+\begin{ex}
+Cho hàm số $f(x)=\sqrt{x^2+1}-x$. Mỗi phát biểu sau là đúng hay sai?
+\choiceDS
+{Hàm số không có cực trị}
+{Đồ thị hàm số $y=f(x)$ có một tiệm cận ngang}
+{Đồ thị hàm số $y=f(x)$ không có tiệm cận xiên}
+\end{ex}
+
+%---------------- Câu 6 ----------------
+\begin{ex}
+Giả sử một cơn sóng biển đi qua một cái cọc ở ngoài khơi, chiều cao của nước được mô hình hóa bởi
+hàm số $h(t)=3\sin\left(\dfrac{\pi}{2}t\right)$, trong đó $h(t)$ là độ cao tính bằng mét trên mực nước biển trung bình tại
+thời điểm $t$ giây. Khoảng cách theo phương thẳng đứng giữa đáy và đỉnh của sóng được gọi là chiều
+cao của sóng. Chu kì (giây) và chiều cao (mét) của sóng lần lượt là:
+\choice{$4$; $6$}{$2$; $6$}{$6$; $4$}{$6$; $2$}
+\end{ex}
+
+%---------------- Câu 7 ----------------
+\begin{ex}
+Biết rằng $\displaystyle\int f(x)\,\mathrm{d}x=x^4+C$. Mỗi phát biểu sau là đúng hay sai?
+\choiceDS
+{$f(x)=4x^3$}
+{$\displaystyle\int f(3x)\,\mathrm{d}x=27x^4+C_1$}
+\end{ex}
+
+%---------------- Câu 8 ----------------
+\begin{ex}
+Cho phương trình lượng giác: $\sin x-\cos x=m$, với $m$ là một tham số. Mỗi phát biểu sau là đúng hay
+sai?
+\choiceDS
+{Khi $m=1$ thì phương trình có nghiệm $x=\pi$}
+{Có tất cả hai giá trị nguyên của $m$ để phương trình có nghiệm}
+\end{ex}
+
+%---------------- Câu 9 ----------------
+\begin{ex}
+Khi ta quay tròn elip $(E)\colon\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ $(0<b<a)$ quanh trục $Ox$, ta được một khối tròn xoay dạng
+ellipsoid.
+\begin{center}
+\begin{tikzpicture}[hinh,x=2cm,y=-2cm]
+  \draw (1.95,0.73)--(2.33,0.77);
+  \draw (3.07,0.12)--(3.07,0.33) (3.07,1.31)--(3.07,1.52);
+  \shade[ball color=blue!35] (3.07,0.82) ellipse (0.78 and 0.50);
+  \draw (3.07,0.82) ellipse (0.78 and 0.50);
+  \draw[blue] (2.29,0.82) arc (180:360:0.78 and 0.07);
+  \draw[blue] (3.07,0.32) arc (-90:90:0.07 and 0.50);
+  \node[font=\footnotesize] at (3.07,1.62) {Ellipsoid};
+\end{tikzpicture}\hspace{1cm}
+\begin{tikzpicture}[hinh,scale=0.95]
+  \fill[blue!30] (-1.55,0) arc (180:0:1.55 and 0.95) -- cycle;
+  \draw (-1.55,0) arc (180:0:1.55 and 0.95);
+  \draw[truc] (-1.9,0)--(2.0,0) node[right,font=\footnotesize] {$x$};
+  \draw[truc] (0,-0.15)--(0,1.75) node[left,font=\footnotesize] {$y$};
+  \node[below,font=\footnotesize] at (-1.55,0) {$(-a;0)$};
+  \node[below,font=\footnotesize] at (1.55,0) {$(a;0)$};
+  \node[below left,font=\footnotesize] at (0,0) {$0$};
+  \node[above left=1pt,font=\footnotesize] at (0,0.95) {$(0;b)$};
+  \node[right,font=\footnotesize] at (0.85,1.3) {$y=\frac{b}{a}\sqrt{a^2-x^2}$};
+\end{tikzpicture}
+\end{center}
+Thể tích $V$ của khối ellipsoid này bằng
+\choice{$\dfrac{4\pi a^2b}{3}$}{$\dfrac{\pi a^2b}{3}$}{$\dfrac{4\pi ab^2}{3}$}{$\dfrac{\pi ab^2}{3}$}
+\end{ex}
+
+%---------------- Câu 10 ----------------
+\begin{ex}
+\yeucau{Điền một số nguyên dương thích hợp vào chỗ trống.}
+Cho $a$, $b$ là các số thực dương thỏa mãn $\log_4 a+\log_2 b=\dfrac{11}{4}$ và $\log_2 a+\log_8(2b)=\dfrac{5}{2}$. Giá trị $\log_2\left(a^2b\right)=$
+\otraloi{}.
+\end{ex}
+
+%---------------- Câu 11 ----------------
+\begin{ex}
+Xác suất tuyệt chủng của một quần thể được tính theo công thức
+\[p=\left[\frac{d\left(e^{(b-d)t}-1\right)}{be^{(b-d)t}-d}\right]^N,\]
+trong đó, $N$ là dân số tại thời điểm $t=0$, $b$ là tỉ lệ sinh và $d$ là tỉ lệ chết $(b\ne d)$. Biết $\lim\limits_{h\to0}\dfrac{e^h-1}{h}=1$.\\
+Mỗi phát biểu sau là đúng hay sai?
+\choiceDS
+{Nếu $b<d$ thì $\lim\limits_{t\to+\infty}p=1$}
+{Nếu $b>d$ thì $\lim\limits_{t\to+\infty}p=1$}
+{Với $t>0$ bất kì thì $\lim\limits_{b\to d}p=\left(\dfrac{d\cdot t}{d\cdot t+1}\right)^N$}
+\end{ex}
+
+%---------------- Câu 12 ----------------
+\begin{ex}
+Một số tự nhiên được gọi là số chính phương nếu nó là bình phương của một số tự nhiên. Xét tính
+đúng, sai của các khẳng định sau.
+\choiceDS
+{Có $10$ số chính phương nhỏ hơn $100$}
+{Nếu số chính phương chia hết cho $3$ thì nó cũng chia hết cho $9$}
+{Nếu số chính phương chia hết cho $8$ thì nó cũng chia hết cho $64$}
+{Số chính phương lớn nhất có $3$ chữ số là $900$}
+\end{ex}
+
+%---------------- Câu 13 ----------------
+\begin{ex}
+\yeucau{Điền một số nguyên dương thích hợp vào chỗ trống.}
+Cường độ ánh sáng khi đi qua môi trường hấp thụ ánh sáng giảm dần tính theo công thức $I=I_0\times e^{-ad}$,
+trong đó $I_0$ là cường độ ánh sáng ban đầu (tính theo đơn vị lumen), $a$ là hệ số hấp thụ của môi trường
+(tính theo đơn vị m$^{-1}$), $d$ là độ dày của môi trường (tính theo đơn vị m). Vào những ngày thời tiết có
+sương mù, kết hợp với bụi mịn trong không khí, hệ số hấp thụ ánh sáng của môi trường là $0{,}1$ (m$^{-1}$).
+\begin{enumerate}[a)]
+\item Khi đó, đèn ô tô cần có cường độ ánh sáng tối thiểu bằng \otraloi{} lumen (làm tròn đến
+chữ số hàng đơn vị) để đạt được độ sáng $3000$ lumen ở khoảng cách $15$ m.
+\item Với đèn pha ô tô có cường độ sáng ban đầu bằng $24000$ lumen thì có thể chiếu xa tối đa bằng
+\otraloi{} mét (\textit{làm tròn đến hàng phần chục}) sao cho vị trí chiếu sáng, cường độ ánh sáng
+đạt ít nhất $2500$ lumen.
+\end{enumerate}
+\end{ex}
+
+%---------------- Câu 14 ----------------
+\begin{ex}
+\immini{%
+Cho hình phẳng $R$ được giới hạn bởi đồ thị các hàm số $f(x)=x^2$,
+$g(x)=2-x$ và trục hoành. Diện tích của $R$ là
+\choice{$\dfrac{1}{3}$}{$\dfrac{1}{2}$}{$\dfrac{1}{6}$}{$\dfrac{5}{6}$}}
+{\begin{tikzpicture}[hinh,scale=0.8]
+  \fill[blue!30,domain=0:1,samples=30] (0,0) -- plot (\x,{\x*\x}) -- (2,0) -- cycle;
+  \draw[truc] (-1.4,0)--(4.4,0) node[above,font=\scriptsize] {$x$};
+  \draw[truc] (0,-1.3)--(0,4.4) node[left,font=\scriptsize] {$y$};
+  \foreach \t in {-1,1,2,3} \draw (\t,0.07)--(\t,-0.07);
+  \foreach \t in {-1,1,2,3,4} \draw (0.07,\t)--(-0.07,\t) node[left,font=\scriptsize] {$\t$};
+  \foreach \t in {-1,1} \node[below,font=\scriptsize] at (\t,0) {$\t$};
+  \node[below left=-1pt,font=\scriptsize] at (2,0) {$2$};
+  \node[below left,font=\scriptsize] at (0,0) {$0$};
+  \draw[orange,line width=0.8pt,domain=-1.3:2.05,samples=60] plot (\x,{\x*\x});
+  \draw[blue!70!black,line width=0.8pt] (0,2)--(2.9,-0.9);
+  \node[orange,font=\scriptsize] at (3.6,3.2) {$f(x)=x^2$};
+  \node[font=\scriptsize] at (1.1,0.35) {$R$};
+  \node[blue!70!black,font=\scriptsize,right] at (2.9,-0.9) {$g(x)=2-x$};
+\end{tikzpicture}}
+\end{ex}
+
+%---------------- Câu 15 ----------------
+\begin{ex}
+Cho hàm số $f(x)=3^{6x^2+(m-13)x+2}-12mx-9$ với $m$ là tham số, $m\in\mathbb{R}$. Mỗi phát biểu sau là đúng
+hay sai?
+\choiceDS
+{Hàm số $f(x)$ có đạo hàm cấp hai là\\
+$f''(x)=3^{6x^2+(m-13)x+2}\cdot(12x+m-13)^2\cdot\ln^2 3$}
+{Với mỗi số $m\in\mathbb{R}$, hàm số $f(x)$ có một điểm cực trị}
+{Có duy nhất một giá trị của $m$ thỏa mãn $f\left(\dfrac{1}{6}\right)=0$}
+\end{ex}
+
+%---------------- Câu 16 ----------------
+\begin{ex}
+\immini{%
+\yeucau{Điền một số tự nhiên thích hợp vào chỗ trống.}
+Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật, $AB=a$, $AD=
+a\sqrt{3}$. Cạnh bên $SA$ vuông góc với đáy và cạnh bên $SD=a\sqrt{15}$. Góc giữa
+cạnh bên $SC$ và mặt đáy $(ABCD)$ có số đo bằng \otraloi{} độ.}
+{\begin{tikzpicture}[hinh,x=2.1cm,y=-2.1cm]
+  \coordinate (S) at (6.84,8.22); \coordinate (A) at (6.84,9.30); \coordinate (D) at (8.05,9.35);
+  \coordinate (B) at (6.50,9.75); \coordinate (C) at (7.68,9.75);
+  \draw (S)--(B)--(C)--(D)--cycle (S)--(C);
+  \draw[khuat] (S)--(A) (B)--(A)--(D);
+  \gocvuong[5pt]{S}{A}{D}
+  \foreach \p in {S,A,B,C,D} \draw[fill=white] (\p) circle (1.3pt);
+  \node[above] at (S) {$S$}; \node[below right=-1pt] at (A) {$A$}; \node[below left] at (B) {$B$};
+  \node[below] at (C) {$C$}; \node[right] at (D) {$D$};
+\end{tikzpicture}}
+\end{ex}
+
+%---------------- Câu 17 ----------------
+\begin{ex}
+\phuongankeotha{$1$}{$2$}{$3$}{$4$}{$5$}
+\yeucau{Kéo và thả các số thích hợp vào các chỗ trống.}
+\immini{%
+Một camera truyền hình đặt ở mặt đất đang quay cảnh phóng một tên
+lửa tại một điểm cách bệ phóng $800$ m. Gọi $\theta$ là góc nâng của camera so
+với phương ngang và $h$ là độ cao tên lửa (xem hình vẽ). Khi tên lửa ở độ
+cao $200$ m và đạt tốc độ $1{,}7$ km/s thì góc nâng camera $\theta$ đang có vận tốc
+góc \oktha{} rad/s. Khi $\theta=\dfrac{\pi}{4}$ và có vận tốc góc $\theta'=2{,}5$ rad/s thì vận
+tốc của tên lửa là \oktha{} km/s.}
+{\begin{tikzpicture}[hinh,x=0.95cm,y=-0.95cm]
+  \fill[black!15] (0,2.80) rectangle (3.58,2.98);
+  \draw (0,2.80)--(3.58,2.80);
+  \fill[black!75] (0.12,2.61) rectangle (0.38,2.76);
+  \fill[black!40] (3.05,2.40) rectangle (3.34,2.80);
+  \fill[black!50] (3.10,0.15) rectangle (3.29,0.80);
+  \fill[red!70] (3.10,0.80)--(3.29,0.80)--(3.19,1.00)--cycle;
+  \draw[magenta,dashed] (0.38,2.62)--(3.19,0.82) (3.19,1.00)--(3.19,2.40);
+  \draw (0.75,2.80) arc (0:-33:0.37);
+  \node[font=\footnotesize] at (0.95,2.57) {$\theta$};
+  \draw[<->] (3.46,0.77)--(3.46,2.72) node[midway,right,font=\footnotesize] {$h$};
+  \draw[<->] (0.36,2.90)--(3.20,2.90);
+  \node[below,font=\footnotesize] at (1.78,2.98) {$800$ m};
+\end{tikzpicture}}
+\end{ex}
+
+%---------------- Câu 18 ----------------
+\begin{ex}
+\yeucau{Điền một số nguyên dương thích hợp vào chỗ trống.}
+Cho phương trình $\log_2\left(x^2-(m+3)x\right)=2$, trong đó $m$ là tham số. Gọi $S$ là tập các giá trị của tham
+số $m$ để phương trình đã cho có hai nghiệm $x_1$, $x_2$ thỏa mãn $x_1^2+(m+3)x_2=29$. Tổng bình phương
+các phần tử của tập $S$ bằng \otraloi{}.
+\end{ex}
+
+%---------------- Câu 19 ----------------
+\begin{ex}
+Trong không gian cho hai mặt phẳng phân biệt $(P)$, $(Q)$ và hai đường thẳng phân biệt $a$, $b$. Mệnh đề
+nào đúng trong các mệnh đề sau?
+\choice
+{Nếu $a,b\subset(P)$ và $a\songsong(Q)$, $b\songsong(Q)$ thì $(P)\songsong(Q)$}
+{Nếu $(P)\songsong(Q)$ và $a\subset(P)$, $b\subset(Q)$ thì $a\songsong b$}
+{Nếu $(P)\songsong(Q)$ và $a\subset(P)$ thì $a\songsong(Q)$}
+{Nếu $a\songsong b$ và $a\subset(P)$, $b\subset(Q)$ thì $(P)\cap(Q)=\Delta$ và $\Delta\songsong a\songsong b$}
+\end{ex}
+
+%---------------- Câu 20 ----------------
+\begin{ex}
+Trong không gian, cho hai vectơ $\vec{a}$ và $\vec{b}$ thỏa mãn $\left|\vec{a}\right|=2$, $\left|\vec{b}\right|=1$, $\vec{a}\cdot\vec{b}=1$. Mỗi phát biểu sau
+là đúng hay sai?
+\choiceDS
+{$\left(\vec{a},\vec{b}\right)=60^\circ$}
+{$\left|2\vec{a}+\vec{b}\right|=21$}
+\end{ex}
+
+%---------------- Câu 21 ----------------
+\begin{ex}
+\phuongankeotha{$1$}{$2\sqrt{2}$}{$\sqrt{10}$}{$3$}
+\yeucau{Kéo và thả các số thích hợp vào các chỗ trống.}
+Trong không gian $Oxyz$, cho mặt phẳng $(P)\colon x+2y-2z=0$ và mặt cầu $(S)\colon x^2+y^2+z^2-2x-4z-4=0$.
+Biết rằng mặt phẳng $(P)$ cắt mặt cầu $(S)$ theo một đường tròn $(C)$. Khoảng cách từ tâm mặt cầu đến
+mặt phẳng $(P)$ là \oktha{}. Bán kính của đường tròn $(C)$ là \oktha{}.
+\end{ex}
+
+%---------------- Câu 22 ----------------
+\begin{ex}
+Trong không gian $Oxyz$, cho hai điểm $A(0;3;0)$, $B(-2;1;0)$ và đường thẳng $d\colon\dfrac{x+1}{-1}=\dfrac{y-2}{1}=\dfrac{z-3}{1}$.
+Lấy điểm $M$ di động trên đường thẳng $d$. Mỗi phát biểu sau là đúng hay sai?
+\choiceDS
+{Hai điểm $A$ và $B$ đối xứng với nhau qua đường thẳng $d$}
+{Điểm $M$ cách đều hai điểm $A$ và $B$}
+{Giá trị nhỏ nhất của $2MA^4+3MB^4$ bằng $320$}
+\end{ex}
+
+%---------------- Câu 23 ----------------
+\begin{ex}
+\immini{%
+\yeucau{Điền một số tự nhiên thích hợp vào chỗ trống.}
+Một chiếc cốc hình trụ có chiều cao gấp hai lần bán kính đáy. Bạn An nhận
+thấy nếu đặt nằm nghiêng vào cốc một miếng kim loại hình chữ nhật kích thước
+$4$ cm $\times$ $8$ cm thì thấy hai cạnh $4$ cm của hình chữ nhật khít với hai dây cung
+của đáy cốc và miệng cốc (tham khảo hình vẽ). Diện tích của đáy cốc bằng
+\otraloi{} $\pi$ cm$^2$.}
+{\begin{tikzpicture}[hinh,x=1.25cm,y=-1.25cm]
+  \fill[blue!25] (2.68,3.70) ellipse (1.50 and 0.33);
+  \draw (2.68,3.70) ellipse (1.50 and 0.33);
+  \draw (2.68,0.72) ellipse (1.50 and 0.33);
+  \draw (1.18,0.72)--(1.18,3.70) (4.18,0.72)--(4.18,3.70);
+  \draw[line width=0.9pt] (2.97,1.05)--(3.75,0.55);
+  \draw[khuat] (2.97,1.05)--(1.63,3.88) (3.75,0.55)--(2.40,3.38) (1.63,3.88)--(2.40,3.38);
+  \fill (2.68,0.72) circle (1pt) (2.68,3.72) circle (1pt);
+  \node[left=1pt,font=\footnotesize] at (2.68,0.72) {$O'$};
+  \node[right=1pt,font=\footnotesize] at (2.68,3.72) {$O$};
+  \node[font=\scriptsize,rotate=33] at (3.27,0.64) {$4$ cm};
+  \node[font=\scriptsize,rotate=65] at (2.69,2.215) {$8$ cm};
+  \node[font=\scriptsize,rotate=33] at (2.11,3.79) {$4$ cm};
+\end{tikzpicture}}
+\end{ex}
+
+%---------------- Câu 24 ----------------
+\begin{ex}
+Cho dãy số $(u_n)_{n\ge1}$ có các số hạng đều là những số âm. Với mỗi số nguyên dương $n$, đặt $S_n=
+u_1+u_2+\cdots+u_n$. Mỗi phát biểu sau là đúng hay sai?
+\choiceDS
+{Dãy số $(S_n)_{n\ge1}$ là một dãy số giảm}
+{Nếu $(u_n)_{n\ge1}$ là một cấp số nhân với công bội $q=2$ thì $S_n=u_1\left(1-2^n\right)$}
+{Nếu $S_n=4-2^{n+2}$ với mọi số nguyên dương $n$ thì $u_{n+1}^2-u_{n+2}\cdot u_n=0$}
+\end{ex}
+
+%---------------- Câu 25 ----------------
+\begin{ex}
+Trong không gian $Oxyz$, bạn Minh đặt bốn thiết bị lần lượt tại các vị trí $A(3;1;1)$, $B(1;3;1)$, $C(1;1;3)$,
+$D(1;1;1)$ và bốn thiết bị này nhận được một tín hiệu âm thanh cùng lúc phát ra từ thiết bị đặt tại vị
+trí $M$. Khẳng định nào dưới đây là \textbf{sai}?
+\choice
+{Điểm $M$ cách đều bốn điểm $A$, $B$, $C$, $D$}
+{Điểm $M$ thuộc mặt phẳng $(P)\colon x-y=0$}
+{Có duy nhất một điểm $M$ thỏa mãn bài toán}
+{Khoảng cách giữa hai điểm $M$ và $A$ bằng $3$}
+\end{ex}
+
+%---------------- Câu 26 ----------------
+\begin{ex}
+\immini{%
+Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật. Cạnh bên $SB$
+vuông góc với mặt phẳng đáy. Xét tính đúng, sai của các khẳng định sau.
+\choiceDS
+{Tam giác $SCD$ vuông}
+{Tam giác $SAC$ vuông}
+{Tam giác $SAD$ vuông}
+{Tam giác $SBD$ vuông}}
+{\begin{tikzpicture}[hinh,x=2.1cm,y=-2.1cm]
+  \coordinate (S) at (6.84,0.68); \coordinate (B) at (6.84,1.78); \coordinate (C) at (8.05,1.82);
+  \coordinate (A) at (6.50,2.20); \coordinate (D) at (7.68,2.20);
+  \draw (S)--(A)--(D)--(C)--cycle (S)--(D);
+  \draw[khuat] (S)--(B) (A)--(B)--(C) (B)--(D);
+  \gocvuong[5pt]{S}{B}{C}
+  \foreach \p in {S,A,B,C,D} \draw[fill=white] (\p) circle (1.3pt);
+  \node[above] at (S) {$S$}; \node[below=1pt,xshift=2pt] at (B) {$B$}; \node[below left] at (A) {$A$};
+  \node[below] at (D) {$D$}; \node[right] at (C) {$C$};
+\end{tikzpicture}}
+\end{ex}
+
+%---------------- Câu 27 ----------------
+\begin{ex}
+\immini{%
+Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật, $AB=2$, $AD=3$.
+Hai mặt bên $(SAB)$ và $(SAD)$ cùng vuông góc với mặt phẳng đáy, $SA=
+\sqrt{7}$. Mỗi phát biểu sau là đúng hay sai?
+\choiceDS
+{Cạnh bên $SA$ vuông góc với mặt đáy của hình
+chóp}
+{Độ dài đoạn thẳng $SC$ bằng $2\sqrt{3}$}}
+{\begin{tikzpicture}[hinh,x=2.1cm,y=-2.1cm]
+  \coordinate (S) at (6.84,3.22); \coordinate (A) at (6.84,4.28); \coordinate (D) at (8.05,4.30);
+  \coordinate (B) at (6.50,4.68); \coordinate (C) at (7.68,4.68);
+  \draw (S)--(B)--(C)--(D)--cycle (S)--(C);
+  \draw[khuat] (S)--(A) (B)--(A)--(D);
+  \foreach \p in {S,A,B,C,D} \draw[fill=white] (\p) circle (1.3pt);
+  \node[above] at (S) {$S$}; \node[below right=-1pt] at (A) {$A$}; \node[below left] at (B) {$B$};
+  \node[below] at (C) {$C$}; \node[right] at (D) {$D$};
+\end{tikzpicture}}
+\end{ex}
+
+%---------------- Câu 28 ----------------
+\begin{ex}
+\immini{%
+Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang vuông tại $A$ và $B$, $AB=
+BC=a\sqrt{3}$, $AD=2a\sqrt{3}$. Cạnh bên $SA$ vuông góc với đáy và $SA=a\sqrt{3}$.
+Khoảng cách giữa hai đường thẳng $CD$ và $SB$ là:
+\choice{$a$}{$a\sqrt{3}$}{$\dfrac{a\sqrt{3}}{3}$}{$\dfrac{a\sqrt{6}}{2}$}}
+{\begin{tikzpicture}[hinh,x=2.1cm,y=-2.1cm]
+  \coordinate (S) at (7.05,5.57); \coordinate (A) at (7.05,6.40); \coordinate (D) at (8.05,6.43);
+  \coordinate (B) at (6.78,6.82); \coordinate (C) at (7.40,6.82);
+  \draw (S)--(B)--(C)--(D)--cycle (S)--(C);
+  \draw[khuat] (S)--(A) (B)--(A)--(D);
+  \gocvuong[5pt]{S}{A}{D}
+  \foreach \p in {S,A,B,C,D} \draw[fill=white] (\p) circle (1.3pt);
+  \node[above] at (S) {$S$}; \node[below right=-1pt] at (A) {$A$}; \node[below left] at (B) {$B$};
+  \node[below] at (C) {$C$}; \node[right] at (D) {$D$};
+\end{tikzpicture}}
+\end{ex}
+
+%---------------- Câu 29 ----------------
+\begin{ex}
+\phuongankeotha{$3$}{$\sqrt{3}$}{$\dfrac{4}{5}$}{$2$}{$4$}{$\dfrac{6}{5}$}
+\yeucau{Kéo và thả các phương án thích hợp vào các chỗ trống.}
+Trong mặt phẳng $Oxy$, cho elip $(E)\colon\dfrac{x^2}{5}+\dfrac{y^2}{1}=1$ và parabol $(P)\colon y=2x^2-1$. Số điểm chung của $(E)$
+và $(P)$ là \oktha{}. Biết các điểm chung của $(E)$ và $(P)$ thuộc đường tròn có bán kính bằng \oktha{}.
+\end{ex}
+
+%---------------- Câu 30 ----------------
+\begin{ex}
+Một trường THPT khảo sát số cuốn sách học sinh khối 10 đã mượn tại thư viện trong học kì 1 và thu
+được bảng số liệu sau đây:
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|c|}\hline
+Số cuốn sách đã mượn & $0$ & $1$ & $2$ & $3$ & $4$\\\hline
+Số học sinh & $10$ & $15$ & $12$ & $8$ & $7$\\\hline
+\end{tabular}
+\end{center}
+Phương sai của mẫu số liệu trên xấp xỉ bằng
+\choice{$1{,}72$}{$1{,}30$}{$1{,}69$}{$1{,}31$}
+\end{ex}
+
+%---------------- Câu 31 ----------------
+\begin{ex}
+\yeucau{Điền một số tự nhiên thích hợp vào chỗ trống.}
+Cho mặt phẳng $(P)$ chứa đường thẳng $CD$. Đường thẳng $AB$ vuông góc với $(P)$ tại $B$, biết $BC\perp CD$,
+$\widehat{ACB}=60^\circ$ và $AD=16$, $CD=8$. Độ dài đoạn thẳng $AB$ bằng \otraloi{}.
+\begin{hinhve}[x=2cm,y=-2cm]
+  \draw[blue] (2.63,4.04)--(5.23,4.04)--(5.88,3.09)--(3.28,3.09)--cycle;
+  \coordinate (A) at (3.63,2.32); \coordinate (B) at (3.63,3.52); \coordinate (C) at (4.72,3.52);
+  \coordinate (D) at (4.40,3.89);
+  \draw[red] (A)--(B)--(C)--cycle (A)--(D) (D)--(5.05,3.11);
+  \draw[red] ($(B)+(0,-0.12)$)--++(0.12,0)--++(0,0.12);
+  \draw[red] ($(C)!0.2!(B)$) arc (180:241:0.22);
+  \node[font=\tiny] at (4.36,3.37) {$60^\circ$};
+  \foreach \p in {A,B,C,D} \fill (\p) circle (1pt);
+  \node[above,font=\footnotesize] at (A) {$A$}; \node[left,font=\footnotesize] at (B) {$B$};
+  \node[right,font=\footnotesize] at (C) {$C$}; \node[left=1pt,yshift=-3pt,font=\footnotesize] at (D) {$D$};
+  \node[font=\footnotesize] at (2.97,3.89) {$P$};
+\end{hinhve}
+\end{ex}
+
+%---------------- Câu 32 ----------------
+\begin{ex}
+Cho $m$, $n$ là các số nguyên dương không vượt quá $100$ thỏa mãn $5m-7n=1$. Mỗi phát biểu sau là
+đúng hay sai?
+\choiceDS
+{$m$ chia $7$ dư $4$}
+{$n$ chia $5$ dư $2$}
+{Có $14$ cặp $(m,n)$ thỏa mãn bài toán}
+\end{ex}
+
+%---------------- Câu 33 ----------------
+\begin{ex}
+Gieo ngẫu nhiên một con xúc xắc cân đối đồng chất liên tiếp hai lần. Mỗi phát biểu sau là đúng hay
+sai?
+\choiceDS
+{Xác suất để hai lần gieo đều xuất hiện mặt sáu chấm là $\dfrac{1}{36}$}
+{Xác suất để số chấm trong hai lần gieo là khác nhau bằng $\dfrac{1}{2}$}
+\end{ex}
+
+%---------------- Câu 34 ----------------
+\begin{ex}
+Khối lượng riêng (g/cm$^3$) của $125$ hợp chất hóa học được đưa ra trong bảng sau:
+\begin{center}
+\begin{tabular}{|p{2.4cm}|c|c|c|c|c|}\hline
+Khối lượng riêng (g/cm$^3$) & $[1{,}20;1{,}30)$ & $[1{,}30;1{,}38)$ & $[1{,}38;1{,}42)$ & $[1{,}42;1{,}58)$ & $[1{,}58;1{,}70)$\\\hline
+Số hợp chất & $32$ & $45$ & $15$ & $15$ & $18$\\\hline
+\end{tabular}
+\end{center}
+Trung vị của mẫu số liệu trên (làm tròn đến chữ số hàng phần trăm) bằng
+\choice{$1{,}37$}{$1{,}35$}{$1{,}39$}{$1{,}34$}
+\end{ex}
+
+%---------------- Câu 35 ----------------
+\begin{ex}
+\phuongankeotha{$\dfrac{3}{4}$}{$\dfrac{9}{10}$}{$\dfrac{3}{5}$}{$\dfrac{1}{4}$}{$\dfrac{3}{10}$}
+\yeucau{Kéo và thả các số thích hợp vào các chỗ trống.}
+Cho hai biến cố $A$, $B$ có $P(A)=0{,}5$; $P(B)=0{,}4$ và $P\left(\overline{A}\cap B\right)=0{,}1$.\\
+Khi đó, $P\left(\overline{B}\right)=$ \oktha{} và $P(A\mid B)=$ \oktha{}.
+\end{ex}
+
+%---------------- Câu 36 ----------------
+\begin{ex}
+Phương vào cửa hàng bánh pizza để mua bánh. Bánh của cửa hàng có các kích thước: nhỏ, vừa, lớn
+và mỗi loại kích thước có đủ các loại nhân: hải sản, thịt bò, xúc xích, thịt gà. Số cách để Phương chọn
+mua hai chiếc bánh là:
+\choice{$66$}{$78$}{$132$}{$144$}
+\end{ex}
+
+%---------------- Câu 37 ----------------
+\begin{ex}
+\immini{%
+Trong buổi hướng nghiệp cho lớp 12A1 gồm $40$ học sinh, nhà trường đã khảo
+sát sự quan tâm của học sinh với các nghề Điều dưỡng (Đ), Nha khoa (N) và
+Khoa học xã hội nhân văn (X). Kết quả điều tra được cho trong biểu đồ sau.
+Chọn ngẫu nhiên một học sinh lớp 12A1. Xét tính đúng, sai của các khẳng định
+sau.}
+{\begin{tikzpicture}[hinh,x=2.7cm,y=-2.7cm,font=\footnotesize]
+  \draw (6.77,4.50) rectangle (8.18,5.98);
+  \draw (7.21,4.95) circle (0.37) (7.71,4.95) circle (0.37) (7.46,5.40) circle (0.37);
+  \node at (6.89,4.38) {$40$};
+  \node at (6.86,4.63) {N}; \node at (8.05,4.63) {Đ}; \node at (7.87,5.80) {X};
+  \node at (7.03,4.93) {$8$}; \node at (7.45,4.89) {$3$}; \node at (7.87,4.93) {$11$};
+  \node at (7.46,5.10) {$1$}; \node at (7.32,5.20) {$4$}; \node at (7.60,5.20) {$2$};
+  \node at (7.46,5.63) {$5$}; \node at (6.90,5.87) {$6$};
+\end{tikzpicture}}
+\choiceDS
+{Xác suất để học sinh đã chọn không quan tâm đến cả ba nghề đã khảo sát là
+$\dfrac{3}{20}$}
+{Xác suất để học sinh đã chọn có quan tâm đến cả ba nghề là $\dfrac{1}{40}$}
+{Xác suất để học sinh đã chọn có quan tâm đến nghề Điều dưỡng là $\dfrac{17}{40}$}
+{Xác suất để học sinh đã chọn chỉ quan tâm đến nghề Nha khoa là $\dfrac{2}{5}$}
+\end{ex}
+
+%---------------- Câu 38 ----------------
+\begin{ex}
+\yeucau{Điền một số nguyên dương thích hợp vào chỗ trống.}
+Cho các biến cố $A$, $B$, $C$ có $P(B\mid A)=0{,}8$; $P\left(B\mid\overline{A}\right)=0{,}3$; $P(C\mid B)=0{,}4$; $P\left(C\mid\overline{B}\right)=0{,}1$ và
+$P(B\cup C)=0{,}47$. Biết rằng $P(A)=\dfrac{a}{b}$, trong đó $\dfrac{a}{b}$ là phân số tối giản với $a$, $b$ là các số nguyên dương.
+Khi đó $a+b=$ \otraloi{}.
+\end{ex}
+
+%---------------- Câu 39 ----------------
+\begin{ex}
+\yeucau{Điền một số tự nhiên thích hợp vào chỗ trống.}
+Cho $2026$ số nguyên $x$, $x_1$, $x_2$, \ldots, $x_{2025}$ thỏa mãn điều kiện
+\[x=(1+x_1)(1+x_2)\ldots(1+x_{2025})=(1-x_1)(1-x_2)\ldots(1-x_{2025}).\]
+Tích của $2026$ số nguyên $x$, $x_1$, $x_2$, \ldots, $x_{2025}$ bằng \otraloi{}.
+\end{ex}
+
+%---------------- Câu 40 ----------------
+\begin{ex}
+\phuongankeotha{$\dfrac{18}{625}$}{$\dfrac{17}{250}$}{$\dfrac{49}{144}$}{$\dfrac{95}{144}$}{$\dfrac{137}{2000}$}
+\yeucau{Kéo và thả các số thích hợp vào các chỗ trống.}
+Giả sử rằng $2\%$ người dân thực sự mắc bệnh A. Xét nghiệm máu trong phòng thí nghiệm có hiệu quả
+$95\%$ trong việc phát hiện bệnh A khi thực tế người xét nghiệm nhiễm bệnh (tức là nếu một người
+nhiễm bệnh A được xét nghiệm thì kết quả xét nghiệm là dương tính với xác suất $0{,}95$). Tuy nhiên, xét
+nghiệm này cũng cho kết quả ``\textit{dương tính giả}'' đối với $1\%$ người không nhiễm bệnh A được xét nghiệm
+(tức là, nếu một người không nhiễm bệnh A được xét nghiệm, thì với xác suất $0{,}01$, kết quả xét nghiệm
+sẽ là dương tính). Chọn ngẫu nhiên một người dân để xét nghiệm.\\
+Xác suất để kết quả xét nghiệm là dương tính bằng \oktha{}.\\
+Nếu kết quả xét nghiệm là dương tính thì xác suất người đó thực sự nhiễm bệnh A bằng \oktha{}.
+\end{ex}

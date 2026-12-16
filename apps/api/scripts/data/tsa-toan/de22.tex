@@ -1,0 +1,630 @@
+%====================================================================
+%  de-thi/de22.tex  --  ĐỀ SỐ 22  (PDF nguồn: trang in 175--182)
+%  GIAI ĐOẠN 2: đã chèn hình TikZ (các khối % [HV ...] ... % [/HV])
+%====================================================================
+\deTSA{22}
+
+%---------------- Câu 1 ----------------
+\begin{ex}
+Doanh nghiệp $A$ chọn ngẫu nhiên $2$ tháng trong năm $2025$ để tri ân khách hàng. Doanh nghiệp $B$ cũng
+chọn ngẫu nhiên $1$ tháng trong năm đó để tri ân khách hàng. Tính xác suất của biến cố ``Hai doanh
+nghiệp tri ân khách hàng cùng một tháng trong năm'' \textit{(Kết quả làm tròn đến hàng phần trăm)}.
+\end{ex}
+
+%---------------- Câu 2 ----------------
+\begin{ex}
+Hệ số của $x^2y^2$ trong khai triển nhị thức Newton của $(x+2y)^4$ là
+\choice{$16$}{$32$}{$24$}{$8$}
+\end{ex}
+
+%---------------- Câu 3 ----------------
+\begin{ex}
+\immini{%
+Cho một hình bát giác đều có tám đỉnh $A,B,C,D,E,F,G,H$. Người
+ta gắn ngẫu nhiên vào $8$ đỉnh này $8$ số tự nhiên $1;2;3;4;5;6;7;8$ (mỗi
+đỉnh gắn một số). Chọn ngẫu nhiên một tam giác có $3$ đỉnh lấy từ $8$
+đỉnh của bát giác đã cho. Gọi $P$ là xác suất để thu được một tam giác
+vuông với $3$ số trên $3$ đỉnh của tam giác đó lập thành một cấp số cộng.
+Biết $P=\dfrac{m}{n}$ (phân số tối giản). Tính $m+3n$.}
+{% [HV 22-3] hình vẽ lại theo toạ độ của PDF gốc
+\begin{tikzpicture}[hinh,line cap=butt]
+\draw[line width=0.8pt] (0.04,2.65) -- (0.04,1.12) -- (1.12,0.04) -- (2.65,0.04) -- (3.73,1.12) -- (3.73,2.65) -- (2.65,3.73) -- (1.12,3.73) -- cycle;
+\path[line width=0.4pt,draw,fill=black] (0.04,2.65) circle (0.8pt);
+\path[line width=0.4pt,draw,fill=black] (0.04,1.12) circle (0.8pt);
+\path[line width=0.4pt,draw,fill=black] (1.12,0.04) circle (0.8pt);
+\path[line width=0.4pt,draw,fill=black] (2.65,0.04) circle (0.8pt);
+\path[line width=0.4pt,draw,fill=black] (3.73,1.12) circle (0.8pt);
+\path[line width=0.4pt,draw,fill=black] (3.73,2.65) circle (0.8pt);
+\path[line width=0.4pt,draw,fill=black] (2.65,3.73) circle (0.8pt);
+\path[line width=0.4pt,draw,fill=black] (1.12,3.73) circle (0.8pt);
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (0.98,-0.37) {$C$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (2.5,-0.37) {$D$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (-0.39,1) {$B$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (3.87,1) {$E$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (-0.38,2.53) {$A$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (3.87,2.53) {$F$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (0.96,3.89) {$H$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (2.51,3.89) {$G$};
+\end{tikzpicture}
+% [/HV]
+}
+\end{ex}
+
+%---------------- Câu 4 ----------------
+\begin{ex}
+Hai xạ thủ cùng bắn vào bia một cách độc lập với nhau. Xác suất bắn trúng bia của xạ thủ thứ nhất
+bằng $\dfrac{1}{2}$. Xác suất bắn trúng bia của xạ thủ thứ hai bằng $\dfrac{1}{3}$. Tính xác suất của biến cố ``Xạ thủ thứ
+nhất bắn trúng bia, xạ thủ thứ hai bắn trật bia''.
+\choice{$\dfrac{1}{3}$}{$\dfrac{2}{3}$}{$\dfrac{1}{4}$}{$\dfrac{1}{6}$}
+\end{ex}
+
+%---------------- Câu 5 ----------------
+\begin{ex}
+Lớp $12A$ có $40$ học sinh, trong đó có $8$ em tham gia Câu lạc bộ Toán học. Điểm thi học kì I môn Toán
+của cả lớp được thống kê trong bảng sau
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}\hline
+Nhóm & $[5;6)$ & $[6;7)$ & $[7;8)$ & $[8;9)$ & $[9;10)$\\\hline
+Tần số & $2$ & $3$ & $8$ & $15$ & $12$\\\hline
+\end{tabular}
+\end{center}
+\choiceDS
+{Khoảng biến thiên của mẫu số liệu là $5$}
+{Có ít nhất $13$ học sinh có điểm thi thấp hơn điểm trung bình của cả lớp}
+{Biết rằng cả $8$ học sinh trong Câu lạc bộ Toán học đều có điểm thi không dưới $8$. Chọn ngẫu nhiên $6$ học sinh trong lớp có điểm thi lớn hơn hoặc bằng $8$. Xác suất có đúng $2$ em của Câu lạc bộ Toán học được chọn nhỏ hơn $\dfrac{1}{3}$}
+{Biết $8$ học sinh trong Câu lạc bộ Toán học gồm có $5$ học sinh nam và $3$ học sinh nữ. Trong buổi lễ tuyên dương khen thưởng, $8$ học sinh Câu lạc bộ Toán học được sắp xếp ngồi ngẫu nhiên thành một hàng ngang để trao quà. Xác suất không có hai học sinh nữ nào ngồi cạnh nhau lớn hơn $\dfrac{1}{3}$}
+\end{ex}
+
+%---------------- Câu 6 ----------------
+\begin{ex}
+Giả sử trong một nhóm người có $9$ người bị nhiễm bệnh, $71$ người còn lại là không nhiễm bệnh. Để phát
+hiện ra người nhiễm bệnh, người ta tiến hành xét nghiệm tất cả mọi người trong nhóm đó. Biết rằng
+đối với người nhiễm bệnh, xác suất xét nghiệm có kết quả dương tính là $90\%$, nhưng với người không
+nhiễm bệnh, xác suất xét nghiệm có kết quả dương tính là $6\%$. Giả sử $X$ là một người trong nhóm bị
+xét nghiệm có kết quả dương tính. Xác suất để $X$ là người bị nhiễm bệnh là $\dfrac{c}{d}$, với $\dfrac{c}{d}$ là phân số tối
+giản và $d>0$. Giá trị của biểu thức $c+2d$ bằng bao nhiêu (kết quả được ghi dưới dạng số nguyên)?
+\end{ex}
+
+%---------------- Câu 7 ----------------
+\begin{ex}
+Một hộp đựng chín quả cầu giống nhau được đánh số từ $1$ đến $9$. Hỏi phải lấy ra ít nhất bao nhiêu quả
+cầu để xác suất có ít nhất một quả ghi số chia hết cho $4$ phải lớn hơn $\dfrac{5}{6}$ ?
+\end{ex}
+
+%---------------- Câu 8 ----------------
+\begin{ex}
+Thống kê theo độ tuổi số lượng thành viên của một câu lạc bộ người cao tuổi được mẫu số liệu ghép
+nhóm như sau:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}\hline
+Độ tuổi & $[60;65)$ & $[65;70)$ & $[70;75)$ & $[75;80)$ & $[80;85)$ & $[85;90)$\\\hline
+Số thành viên & $2$ & $7$ & $9$ & $4$ & $2$ & $1$\\\hline
+\end{tabular}
+\end{center}
+Khoảng tứ phân vị của mẫu số liệu ghép nhóm trên gần nhất với giá trị nào dưới đây?
+\choice{$7{,}25$}{$7{,}9$}{$9{,}5$}{$7{,}5$}
+\end{ex}
+
+%---------------- Câu 9 ----------------
+\begin{ex}
+Người ta đo đường kính của một số cây gỗ được trồng sau $12$ năm (đơn vị: centimét), họ thu được
+bảng tần số ghép nhóm sau:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}\hline
+Đường kính (cm) & $[20;25)$ & $[25;30)$ & $[30;35)$ & $[35;40)$ & $[40;45)$\\\hline
+Số cây & $4$ & $12$ & $26$ & $13$ & $6$\\\hline
+\end{tabular}
+\end{center}
+\choiceDS
+{Cỡ mẫu của mẫu số liệu là $n=61$}
+{Tứ phân vị thứ ba của mẫu số liệu ghép nhóm là $Q_3\approx36{,}44$}
+{Tứ phân vị thứ hai của mẫu số liệu ghép nhóm là $Q_2\approx32{,}79$}
+{Tứ phân vị thứ nhất của mẫu số liệu ghép nhóm là $Q_1\approx28{,}69$}
+\end{ex}
+
+%---------------- Câu 10 ----------------
+\begin{ex}
+Cho hàm số $f(x)=\dfrac{4-5x}{x+1}$ và hàm số $g(x)=x\cdot f(x)+(4x-5)$.
+\choiceDS
+{Đạo hàm của hàm số $y=f(x)$ là $f'(x)=\dfrac{-9}{(x+1)^2}$, $\forall x\in(-\infty;-1)\cup(-1;+\infty)$}
+{Phương trình $g'(x)=0$ có hai nghiệm phân biệt là $x=4$ hoặc $x=-2$}
+{Hàm số $y=g(x)$ đồng biến trên khoảng $(-1;0)$}
+{Giá trị cực đại của hàm số $y=g(x)$ bằng $-1$}
+\end{ex}
+
+%---------------- Câu 11 ----------------
+\begin{ex}
+Đồ thị hàm số $y=\dfrac{2x-3}{x-1}$ có đường tiệm cận ngang là
+\choice{$x=-1$}{$y=-2$}{$x=1$}{$y=2$}
+\end{ex}
+
+%---------------- Câu 12 ----------------
+\begin{ex}
+Một trung tâm thương mại bán $2\,500$ ti vi mỗi năm. Chi phí gửi trong kho là $100\,000$ đồng một cái ti
+vi mỗi năm. Để đặt hàng, chi phí cố định cho mỗi lần đặt là $200\,000$ đồng cộng thêm $90\,000$ đồng mỗi
+cái ti vi. Trung tâm nên đặt hàng $n$ lần trong mỗi năm và mỗi lần đặt $m$ cái để chi phí hàng tồn kho là ít
+nhất. Biết rằng mỗi lần đặt hàng về chỉ có một nửa trong số đó được trưng bày ở cửa hàng. Tính giá
+trị biểu thức $T=20\cdot m+25\cdot n$.
+\end{ex}
+
+%---------------- Câu 13 ----------------
+\begin{ex}
+Cho hàm số $y=f(x)=-x^3+ax^2+bx+c$. Biết rằng đồ thị hàm số đi qua điểm $A(0;-1)$ và có điểm
+cực đại là $M(2;3)$. Hệ số $x^2$ của đa thức $g(x)=f^{2025}(x)$ là
+\choice{$12\,150$}{$2\,026$}{$6\,075$}{$2\,025$}
+\end{ex}
+
+%---------------- Câu 14 ----------------
+\begin{ex}
+\immini{%
+Hình vẽ cho thấy mặt bằng một khu nuôi gia súc $ABCDEA$, gồm một
+hình chữ nhật $BCDE$ ghép với một tam giác đều $BFA$ và một hình
+quạt tròn $FEA$ có bán kính $x>0$ (mét), tâm $F$. Ba điểm $B,F,E$
+thẳng hàng.\\
+Để đảm bảo đủ không gian cho gia súc, diện tích khu nuôi cần là
+$1000$ m$^2$. Đồng thời, để tiết kiệm chi phí làm hàng rào, chu vi khu
+nuôi (tính theo mét) là $P$ cần nhỏ nhất có thể. Tìm giá trị nhỏ nhất
+của $P$ (làm tròn kết quả đến hàng đơn vị).}
+{% [HV 22-14] hình vẽ lại theo toạ độ của PDF gốc
+\begin{tikzpicture}[hinh,line cap=butt]
+\fill[fill={rgb,1:red,0.92;green,0.96;blue,0.8}] (0.05,2.05) -- (0.05,0.05) -- (4.05,0.05) -- (4.05,2.05) .. controls (4.05,3.16) and (3.16,4.05) .. (2.05,4.05) .. controls (1.7,4.05) and (1.36,3.96) .. (1.05,3.78) -- cycle;
+\draw[line width=0.8pt] (0.05,2.05) -- (0.05,0.05) -- (4.05,0.05) -- (4.05,2.05) .. controls (4.05,3.16) and (3.16,4.05) .. (2.05,4.05) .. controls (1.7,4.05) and (1.36,3.96) .. (1.05,3.78) -- cycle;
+\draw[line width=0.4pt,draw={rgb,1:red,0;green,0;blue,1},dash pattern=on 2.99pt off 2.99pt] (0.05,2.05) -- (4.05,2.05);
+\draw[line width=0.4pt,draw={rgb,1:red,0;green,0;blue,1},dash pattern=on 2.99pt off 2.99pt] (2.05,2.05) -- (1.05,3.78);
+\path[fill=black] (1.05,3.78) circle (1.49pt);
+\path[fill=black] (0.05,2.05) circle (1.49pt);
+\path[fill=black] (0.05,0.05) circle (1.49pt);
+\path[fill=black] (4.05,0.05) circle (1.49pt);
+\path[fill=black] (4.05,2.05) circle (1.49pt);
+\path[fill=black] (2.05,2.05) circle (1.49pt);
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (-0.37,-0.33) {$C$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (4.2,-0.33) {$D$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (1.92,1.67) {$F$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (-0.38,1.93) {$B$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (4.2,1.93) {$E$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (0.64,3.93) {$A$};
+\end{tikzpicture}
+% [/HV]
+}
+\end{ex}
+
+%---------------- Câu 15 ----------------
+\begin{ex}
+Cho hàm số $f(x)=a\sin x+bx^5+2023$ và $f(\log(\log_3 10))=2024$. Khi đó $f(\log(\log 3))$ bằng
+\end{ex}
+
+%---------------- Câu 16 ----------------
+\begin{ex}
+Đồ thị hàm số $y=f(x)$ đối xứng với đồ thị hàm số $y=a^x$ ($a>0,a\ne1$) qua điểm $I(1;1)$. Giá trị của
+biểu thức $f\left(2+\log_a\dfrac{1}{2023}\right)$ bằng
+\choice{$2022$}{$2024$}{$-2023$}{$-2021$}
+\end{ex}
+
+%---------------- Câu 17 ----------------
+\begin{ex}
+Cho phương trình $9^x-2(2m+1)3^x+3(4m-1)=0$ $(*)$ với $m$ là tham số. Các mệnh đề sau đúng hay
+sai?
+\choiceDS
+{$x=2$ là nghiệm của phương trình $(*)$ thì giá trị tham số $m$ bằng $\dfrac{5}{2}$}
+{Khi $m=\dfrac{1}{3}$ thì tổng các nghiệm của phương trình $(*)$ là số dương}
+{Số giá trị nguyên của tham số $m$ thuộc $[-5;5]$ để phương trình $(*)$ có nghiệm duy nhất là $7$}
+{Phương trình $(*)$ có hai nghiệm thực $x_1$, $x_2$ thỏa mãn $(x_1+2)(x_2+2)=15$ thì $m$ là số nguyên dương}
+\end{ex}
+
+%---------------- Câu 18 ----------------
+\begin{ex}
+Vào ngày $3/6/2026$, ngân hàng $X$ công bố lãi suất theo thể thức lãi kép là $6{,}3\%$/năm. Một người gửi
+vào ngân hàng $A$ triệu đồng. Hỏi sau tối thiểu bao nhiêu năm thì người đó nhận được số tiền ít nhất
+gấp hai lần số tiền ban đầu?
+\end{ex}
+
+%---------------- Câu 19 ----------------
+\begin{ex}
+Số giờ có ánh sáng mặt trời của một thành phố $X$ ở vĩ độ $40^\circ$ bắc trong ngày thứ $t$ của một năm không
+nhuận được cho bởi hàm $d(t)=3\sin\left(\dfrac{\pi}{182}(t-80)\right)+12$, $t\in\mathbb{Z}$, $0<t\le365$. Vào ngày nào trong
+năm thì thành phố $X$ có nhiều giờ có ánh sáng mặt trời nhất?
+\choice{$171$}{$364$}{$193$}{$11$}
+\end{ex}
+
+%---------------- Câu 20 ----------------
+\begin{ex}
+Cho phương trình $\cos7x\cos3x-\cos5x\cos x+\cos^23x=1$ $(1)$.
+\choiceDS
+{$\cos2a=2\cos^2a-1$}
+{$\cos a\cos b=\dfrac{1}{2}[\cos(a+b)-\cos(a-b)]$}
+{Phương trình $(1)$ có nghiệm $x=k\dfrac{\pi}{5}$ với $k\in\mathbb{Z}$}
+{Tổng các nghiệm thuộc $[-3\pi;4\pi]$ của phương trình $(1)$ là $17\pi$}
+\end{ex}
+
+%---------------- Câu 21 ----------------
+\begin{ex}
+Tính tổng của số hạng đầu $u_1$ và công sai $d$ của cấp số cộng $(u_n)$ biết rằng
+$\begin{cases}u_4=10\\ u_4+u_6=26.\end{cases}$
+\end{ex}
+
+%---------------- Câu 22 ----------------
+\begin{ex}
+Cho dãy số $(u_n)$ với $u_n=3n+1$.
+\choiceDS
+{Dãy số đã cho là một cấp số cộng với công sai $d=3$}
+{Dãy số đã cho là một cấp số nhân với công bội $q=1$}
+{Số hạng đầu $u_1=4$}
+{Tổng của $2\,024$ số hạng đầu bằng $6\,149\,924$}
+\end{ex}
+
+%---------------- Câu 23 ----------------
+\begin{ex}
+Ta có $\displaystyle\lim_{x\to-\infty}\left(\sqrt{2x^2+5x}+\sqrt{2}x\right)=\dfrac{a\sqrt{b}}{c}$ với $\dfrac{a}{c}$ là phân số tối giản và $b,c\in\{2;3;4;5\}$. Hãy tính
+$a^3+b+c$.
+\end{ex}
+
+%---------------- Câu 24 ----------------
+\begin{ex}
+Cho hàm số $f(x)=x^3-3x^2+2x-1$ và $F(x)=\displaystyle\int f(x)\,\mathrm{d}x$. Các mệnh đề sau đúng hay sai?
+\choiceDS
+{$F'(x)=x^3-3x^2+2x-1$}
+{Hàm số $y=\dfrac{1}{4}x^4-x^3+x^2-x$ là một nguyên hàm của hàm số $f(x)$}
+{$F(x)=\dfrac{1}{4}x^4-x^3+x^2-x$}
+{Biết $F(x)$ là một nguyên hàm của $f(x)$ thỏa $F(0)=1$. Khi đó $F(1)=\dfrac{5}{4}$}
+\end{ex}
+
+%---------------- Câu 25 ----------------
+\begin{ex}
+Tính diện tích hình phẳng được giới hạn bởi đồ thị của hai hàm số $y=x^3+3x^2-6$ và $y=-x^2-x$.
+\choice{$\dfrac{32}{3}$}{$\dfrac{71}{6}$}{$\dfrac{52}{5}$}{$\dfrac{45}{4}$}
+\end{ex}
+
+%---------------- Câu 26 ----------------
+\begin{ex}
+Cho hình chóp $S.ABC$ có hai mặt phẳng $(SAB)$ và $(SAC)$ cùng vuông góc với đáy. Tam giác $ABC$
+vuông cân tại $B$, $BC=a$. Góc giữa đường thẳng $SB$ và mặt phẳng $(ABC)$ bằng $60^\circ$.
+\choiceDS
+{$SA\perp(ABC)$}
+{$BC\perp(SAB)$}
+{$SA=a$}
+{$\mathrm{d}(A,(SBC))=\dfrac{a\sqrt{3}}{3}$}
+\end{ex}
+
+%---------------- Câu 27 ----------------
+\begin{ex}
+\phuongankeotha{$2592$}{$2596$}{$2584$}{$2578$}
+\immini{%
+Có một khối đa diện có đáy là hình lục giác đều và các mặt bên đều là
+những hình chữ nhật bằng nhau (lăng trụ lục giác đều). Diện tích đáy là
+$324$ và chiều cao là $12$. Nối sáu điểm $A,B,C,D,E,F$ của khối đa diện
+này để tạo thành một khối đa diện $P$ (hình bên). Thể tích của khối $P$ là
+\oktha{}.}
+{% [HV 22-27] hình vẽ lại theo toạ độ của PDF gốc
+\begin{tikzpicture}[hinh,line cap=butt]
+\draw[line width=0.4pt,draw=black!30] (1.2,1.76) -- (2.95,1.91);
+\draw[line width=0.4pt,draw=black!30] (1.2,0) -- (2.95,0.15);
+\draw[line width=0.4pt,draw=black!30] (1.2,1.76) -- (1.2,0);
+\draw[line width=0.4pt,draw=black!30] (2.95,1.91) -- (3.56,2.69);
+\draw[line width=0.4pt,draw=black!30] (2.95,0.15) -- (3.56,0.93);
+\draw[line width=0.4pt,draw=black!30] (2.95,1.91) -- (2.95,0.15);
+\draw[line width=0.4pt,draw=black!30] (3.56,2.69) -- (2.42,3.34);
+\draw[line width=0.4pt,draw=black!30] (3.56,2.69) -- (3.56,0.93);
+\draw[line width=0.4pt,draw=black!30] (2.42,3.34) -- (0.66,3.19);
+\draw[line width=0.4pt,draw=black!30] (0.66,3.19) -- (0.05,2.4);
+\draw[line width=0.4pt,draw=black!30] (0.05,2.4) -- (1.2,1.76);
+\draw[line width=0.4pt,draw=black!30] (0.05,0.64) -- (1.2,0);
+\draw[line width=0.4pt,draw=black!30] (0.05,2.4) -- (0.05,0.64);
+\draw[line width=0.4pt,draw=black!30,dash pattern=on 2.99pt off 2.99pt] (3.56,0.93) -- (2.42,1.58);
+\draw[line width=0.4pt,draw=black!30,dash pattern=on 2.99pt off 2.99pt] (2.42,1.58) -- (0.66,1.43);
+\draw[line width=0.4pt,draw=black!30,dash pattern=on 2.99pt off 2.99pt] (2.42,3.34) -- (2.42,1.58);
+\draw[line width=0.4pt,draw=black!30,dash pattern=on 2.99pt off 2.99pt] (0.66,1.43) -- (0.05,0.64);
+\draw[line width=0.4pt,draw=black!30,dash pattern=on 2.99pt off 2.99pt] (0.66,3.19) -- (0.66,1.43);
+\fill[fill={rgb,1:red,1;green,0.85;blue,0.85},fill opacity=0.6] (1.2,1.76) -- (3.56,2.69) -- (0.66,3.19) -- cycle;
+\fill[fill={rgb,1:red,1;green,0.85;blue,0.85},fill opacity=0.6] (1.2,1.76) -- (2.95,0.15) -- (0.05,0.64) -- cycle;
+\fill[fill={rgb,1:red,1;green,0.85;blue,0.85},fill opacity=0.6] (2.95,0.15) -- (1.2,1.76) -- (3.56,2.69) -- cycle;
+\fill[fill={rgb,1:red,1;green,0.85;blue,0.85},fill opacity=0.6] (0.05,0.64) -- (0.66,3.19) -- (1.2,1.76) -- cycle;
+\draw[line width=0.8pt] (1.2,1.76) -- (3.56,2.69);
+\draw[line width=0.8pt] (3.56,2.69) -- (0.66,3.19);
+\draw[line width=0.8pt] (0.66,3.19) -- (1.2,1.76);
+\draw[line width=0.8pt] (0.05,0.64) -- (2.95,0.15);
+\draw[line width=0.8pt] (1.2,1.76) -- (2.95,0.15);
+\draw[line width=0.8pt] (0.05,0.64) -- (1.2,1.76);
+\draw[line width=0.8pt] (3.56,2.69) -- (2.95,0.15);
+\draw[line width=0.8pt] (0.66,3.19) -- (0.05,0.64);
+\draw[line width=0.8pt,dash pattern=on 2.99pt off 2.99pt] (2.95,0.15) -- (2.42,1.58);
+\draw[line width=0.8pt,dash pattern=on 2.99pt off 2.99pt] (2.42,1.58) -- (0.05,0.64);
+\draw[line width=0.8pt,dash pattern=on 2.99pt off 2.99pt] (3.56,2.69) -- (2.42,1.58);
+\draw[line width=0.8pt,dash pattern=on 2.99pt off 2.99pt] (0.66,3.19) -- (2.42,1.58);
+\path[fill=black] (1.2,1.76) circle (1.36pt);
+\path[fill=black] (3.56,2.69) circle (1.36pt);
+\path[fill=black] (0.66,3.19) circle (1.36pt);
+\path[fill=black] (2.95,0.15) circle (1.36pt);
+\path[fill=black] (2.42,1.58) circle (1.36pt);
+\path[fill=black] (0.05,0.64) circle (1.36pt);
+\node[anchor=base west,inner sep=0pt,font=\small] at (2.95,-0.2) {$D$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (-0.33,0.38) {$F$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (2.52,1.4) {$E$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (0.79,1.67) {$A$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (3.63,2.7) {$B$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (0.35,3.27) {$C$};
+\end{tikzpicture}
+% [/HV]
+}
+\end{ex}
+
+%---------------- Câu 28 ----------------
+\begin{ex}
+\phuongankeotha{$\dfrac{\sqrt{30}}{10}$}{$\dfrac{\sqrt{30}}{20}$}{$\dfrac{\sqrt{370}}{20}$}{$\dfrac{\sqrt{70}}{10}$}
+\immini{%
+Cho hình lăng trụ đứng $ABC.A'B'C'$ có $AA'=AB=AC=1$ và $\widehat{BAC}=120^\circ$. Gọi $I$ là trung điểm cạnh $CC'$. Côsin góc giữa hai mặt phẳng $(ABC)$ và $(AB'I)$ bằng \oktha{}.}
+{% [HV 22-28] hình vẽ lại theo toạ độ của PDF gốc
+\begin{tikzpicture}[hinh,line cap=butt]
+\draw[line width=0.4pt] (1.53,0.03) -- (0.03,0.71) -- (0.03,2.43) -- (1.53,1.76) -- (3.03,2.43) -- (3.03,0.71) -- (1.53,0.03);
+\draw[line width=0.4pt] (0.03,2.43) -- (3.03,2.43);
+\draw[line width=0.4pt] (1.53,0.03) -- (1.53,1.76);
+\draw[line width=0.4pt,dash pattern=on 2.99pt off 2.99pt] (0.03,0.71) -- (3.03,0.71);
+\path[fill=black] (1.53,0.03) circle (0.97pt);
+\path[fill=black] (0.03,0.71) circle (0.97pt);
+\path[fill=black] (3.03,0.71) circle (0.97pt);
+\path[fill=black] (1.53,1.76) circle (0.97pt);
+\path[fill=black] (0.03,2.43) circle (0.97pt);
+\path[fill=black] (3.03,2.43) circle (0.97pt);
+\path[fill=black] (3.03,1.57) circle (0.97pt);
+\node[anchor=base west,inner sep=0pt,font=\small] at (1.39,-0.37) {$A$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (-0.4,0.3) {$B$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (3.16,0.3) {$C$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (1.29,1.35) {$A1$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (3.18,1.44) {$I$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (-0.49,2.58) {$B1$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (3.06,2.58) {$C1$};
+\end{tikzpicture}
+% [/HV]
+}
+\end{ex}
+
+%---------------- Câu 29 ----------------
+\begin{ex}
+\immini{%
+Cho hệ bất phương trình bậc nhất hai ẩn có miền nghiệm là
+miền ngũ giác $OABCD$ kể cả các cạnh (miền không bị gạch)
+trong hình vẽ bên. Biết $(x,y)$ là nghiệm của hệ bất phương
+trình đã cho. Tìm giá trị lớn nhất của $F(x,y)=5x+2y$.
+\choice{$28$}{$23$}{$26$}{$30$}}
+{% [HV 22-29] hình vẽ lại theo toạ độ của PDF gốc
+\begin{tikzpicture}[hinh,line cap=butt]
+\fill[pattern=north east lines,pattern color=black!55] (0,0) rectangle (6.02,6.88);
+\fill[fill=white] (0.86,1.72) -- (1.72,1.72) -- (4.3,4.3) -- (2.58,5.16) -- (0.86,5.16) -- cycle;
+\draw[line width=0.8pt,draw={cmyk,1:cyan,0;magenta,0.8;yellow,0;black,0.2}] (0,0) -- (6.02,6.02);
+\draw[line width=0.8pt,draw={cmyk,1:cyan,0;magenta,0.8;yellow,0;black,0.2}] (0.86,6.36) -- (6.02,3.78);
+\draw[line width=0.8pt,draw={cmyk,1:cyan,0;magenta,0.8;yellow,0;black,0.2}] (0,5.16) -- (6.02,5.16);
+\draw[line width=0.4pt,dash pattern=on 2.99pt off 2.99pt] (4.3,4.3) -- (4.3,1.72);
+\draw[line width=0.4pt,dash pattern=on 2.99pt off 2.99pt] (4.3,4.3) -- (0.86,4.3);
+\draw[line width=0.4pt,dash pattern=on 2.99pt off 2.99pt] (2.58,5.16) -- (2.58,1.72);
+\draw[line width=0.4pt] (0,1.72) -- (6.29,1.72);
+\fill[fill=black] (6.36,1.72) -- (6.25,1.78) -- (6.29,1.72) -- (6.25,1.66);
+\fill[fill=white] (6.43,1.41) rectangle (6.72,1.65);
+\draw[line width=0.4pt] (0.86,0) -- (0.86,7.15);
+\fill[fill=black] (0.86,7.22) -- (0.8,7.11) -- (0.86,7.15) -- (0.92,7.11);
+\fill[fill=white] (0.52,7.07) rectangle (0.79,7.38);
+\draw[line width=0.4pt] (1.72,1.79) -- (1.72,1.65);
+\fill[fill=white] (1.62,1.37) rectangle (1.82,1.58);
+\draw[line width=0.4pt] (2.58,1.79) -- (2.58,1.65);
+\fill[fill=white] (2.48,1.37) rectangle (2.68,1.58);
+\draw[line width=0.4pt] (3.44,1.79) -- (3.44,1.65);
+\fill[fill=white] (3.34,1.37) rectangle (3.54,1.58);
+\draw[line width=0.4pt] (4.3,1.79) -- (4.3,1.65);
+\fill[fill=white] (4.2,1.37) rectangle (4.4,1.58);
+\draw[line width=0.4pt] (5.16,1.79) -- (5.16,1.65);
+\fill[fill=white] (5.06,1.37) rectangle (5.26,1.58);
+\draw[line width=0.4pt] (6.02,1.79) -- (6.02,1.65);
+\fill[fill=white] (5.92,1.37) rectangle (6.12,1.58);
+\draw[line width=0.4pt] (0.93,2.58) -- (0.79,2.58);
+\fill[fill=white] (0.52,2.48) rectangle (0.72,2.68);
+\draw[line width=0.4pt] (0.93,3.44) -- (0.79,3.44);
+\fill[fill=white] (0.52,3.34) rectangle (0.72,3.54);
+\draw[line width=0.4pt] (0.93,4.3) -- (0.79,4.3);
+\fill[fill=white] (0.52,4.2) rectangle (0.72,4.4);
+\draw[line width=0.4pt] (0.93,6.02) -- (0.79,6.02);
+\fill[fill=white] (0.52,5.92) rectangle (0.72,6.12);
+\draw[line width=0.4pt] (0.93,6.88) -- (0.79,6.88);
+\fill[fill=white] (0.52,6.78) rectangle (0.72,6.98);
+\fill[fill=white] (0.93,1.32) rectangle (1.3,1.65);
+\fill[fill=white] (1.54,1.79) rectangle (1.9,2.12);
+\fill[fill=white] (4.37,4.37) rectangle (4.75,4.7);
+\fill[fill=white] (2.65,4.99) rectangle (3.02,5.33);
+\fill[fill=white] (0.39,5.23) rectangle (0.79,5.56);
+\fill[fill=white] (0.59,5.06) rectangle (0.79,5.26);
+\node[anchor=base west,inner sep=0pt,font=\small] at (0.97,1.35) {$O$};
+\node[anchor=base west,inner sep=0pt,font=\tiny] at (1.66,1.41) {$1$};
+\node[anchor=base west,inner sep=0pt,font=\tiny] at (2.52,1.41) {$2$};
+\node[anchor=base west,inner sep=0pt,font=\tiny] at (3.38,1.41) {$3$};
+\node[anchor=base west,inner sep=0pt,font=\tiny] at (4.24,1.41) {$4$};
+\node[anchor=base west,inner sep=0pt,font=\tiny] at (5.1,1.41) {$5$};
+\node[anchor=base west,inner sep=0pt,font=\tiny] at (5.96,1.41) {$6$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (6.47,1.45) {$x$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (1.58,1.83) {$A$};
+\node[anchor=base west,inner sep=0pt,font=\tiny] at (0.56,2.51) {$1$};
+\node[anchor=base west,inner sep=0pt,font=\tiny] at (0.56,3.37) {$2$};
+\node[anchor=base west,inner sep=0pt,font=\tiny] at (0.56,4.23) {$3$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (4.41,4.41) {$B$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (2.69,5.03) {$C$};
+\node[anchor=base west,inner sep=0pt,font=\tiny] at (0.63,5.09) {$4$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (0.43,5.27) {$D$};
+\node[anchor=base west,inner sep=0pt,font=\tiny] at (0.56,5.95) {$5$};
+\node[anchor=base west,inner sep=0pt,font=\tiny] at (0.56,6.81) {$6$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (0.55,7.18) {$y$};
+\end{tikzpicture}
+% [/HV]
+}
+\end{ex}
+
+%---------------- Câu 30 ----------------
+\begin{ex}
+\immini{%
+Cho một hình chữ nhật được chia thành các đoạn thẳng bằng
+nhau bởi các điểm được đánh dấu như mô tả ở hình vẽ bên
+dưới. Khi nối các đoạn thẳng màu đỏ lại với nhau thì hình chữ
+nhật $ABCD$ được chia thành bao nhiêu phần?
+\choice{$64$}{$65$}{$66$}{$62$}}
+{% [HV 22-30] hình vẽ lại theo toạ độ của PDF gốc
+\begin{tikzpicture}[hinh,line cap=butt]
+\draw[line width=0.4pt] (0.04,0.04) rectangle (5.64,2.44);
+\draw[line width=0.4pt,draw={cmyk,1:cyan,0;magenta,0.8;yellow,0;black,0.2}] (0.04,0.84) -- (0.84,0.04);
+\draw[line width=0.4pt,draw={cmyk,1:cyan,0;magenta,0.8;yellow,0;black,0.2}] (0.04,0.84) -- (1.64,0.04);
+\draw[line width=0.4pt,draw={cmyk,1:cyan,0;magenta,0.8;yellow,0;black,0.2}] (0.04,0.84) -- (2.44,0.04);
+\draw[line width=0.4pt,draw={cmyk,1:cyan,0;magenta,0.8;yellow,0;black,0.2}] (0.04,0.84) -- (3.24,0.04);
+\draw[line width=0.4pt,draw={cmyk,1:cyan,0;magenta,0.8;yellow,0;black,0.2}] (0.04,0.84) -- (4.04,0.04);
+\draw[line width=0.4pt,draw={cmyk,1:cyan,0;magenta,0.8;yellow,0;black,0.2}] (0.04,0.84) -- (4.84,0.04);
+\draw[line width=0.4pt,draw={cmyk,1:cyan,0;magenta,0.8;yellow,0;black,0.2}] (0.04,1.64) -- (0.84,0.04);
+\draw[line width=0.4pt,draw={cmyk,1:cyan,0;magenta,0.8;yellow,0;black,0.2}] (0.04,1.64) -- (1.64,0.04);
+\draw[line width=0.4pt,draw={cmyk,1:cyan,0;magenta,0.8;yellow,0;black,0.2}] (0.04,1.64) -- (2.44,0.04);
+\draw[line width=0.4pt,draw={cmyk,1:cyan,0;magenta,0.8;yellow,0;black,0.2}] (0.04,1.64) -- (3.24,0.04);
+\draw[line width=0.4pt,draw={cmyk,1:cyan,0;magenta,0.8;yellow,0;black,0.2}] (0.04,1.64) -- (4.04,0.04);
+\draw[line width=0.4pt,draw={cmyk,1:cyan,0;magenta,0.8;yellow,0;black,0.2}] (0.04,1.64) -- (4.84,0.04);
+\draw[line width=0.4pt,draw={cmyk,1:cyan,0;magenta,0.8;yellow,0;black,0.2}] (0.04,2.44) -- (0.84,0.04);
+\draw[line width=0.4pt,draw={cmyk,1:cyan,0;magenta,0.8;yellow,0;black,0.2}] (0.04,2.44) -- (1.64,0.04);
+\draw[line width=0.4pt,draw={cmyk,1:cyan,0;magenta,0.8;yellow,0;black,0.2}] (0.04,2.44) -- (2.44,0.04);
+\draw[line width=0.4pt,draw={cmyk,1:cyan,0;magenta,0.8;yellow,0;black,0.2}] (0.04,2.44) -- (3.24,0.04);
+\draw[line width=0.4pt,draw={cmyk,1:cyan,0;magenta,0.8;yellow,0;black,0.2}] (0.04,2.44) -- (4.04,0.04);
+\draw[line width=0.4pt,draw={cmyk,1:cyan,0;magenta,0.8;yellow,0;black,0.2}] (0.04,2.44) -- (4.84,0.04);
+\draw[line width=0.4pt,draw={cmyk,1:cyan,0;magenta,0.8;yellow,0;black,0.2}] (0.84,0.04) -- (4.84,0.04);
+\path[line width=0.4pt,draw,fill=white] (0.04,0.04) circle (1pt);
+\path[line width=0.4pt,draw,fill=white] (5.64,0.04) circle (1pt);
+\path[line width=0.4pt,draw,fill=white] (5.64,2.44) circle (1pt);
+\path[line width=0.4pt,draw,fill=white] (0.04,2.44) circle (1pt);
+\path[line width=0.4pt,draw,fill=white] (0.04,1.64) circle (1pt);
+\path[line width=0.4pt,draw,fill=white] (0.04,0.84) circle (1pt);
+\path[line width=0.4pt,draw,fill=white] (0.84,0.04) circle (1pt);
+\path[line width=0.4pt,draw,fill=white] (1.64,0.04) circle (1pt);
+\path[line width=0.4pt,draw,fill=white] (2.44,0.04) circle (1pt);
+\path[line width=0.4pt,draw,fill=white] (3.24,0.04) circle (1pt);
+\path[line width=0.4pt,draw,fill=white] (4.04,0.04) circle (1pt);
+\path[line width=0.4pt,draw,fill=white] (4.84,0.04) circle (1pt);
+\node[anchor=base west,inner sep=0pt,font=\small] at (-0.38,-0.37) {$A$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (5.76,-0.37) {$B$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (-0.4,0.71) {$F$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (-0.41,1.51) {$E$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (-0.4,2.59) {$D$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (5.77,2.59) {$C$};
+\end{tikzpicture}
+% [/HV]
+}
+\end{ex}
+
+%---------------- Câu 31 ----------------
+\begin{ex}
+Trong không gian $Oxyz$ với ba vectơ đơn vị $\overrightarrow{i}$, $\overrightarrow{j}$, $\overrightarrow{k}$, cho $A(1;1;2)$, $B(2;-1;0)$, $\overrightarrow{u}=(1;-2;-1)$.
+Xét tính đúng sai của các mệnh đề sau?
+\choiceDS
+{$\left[\overrightarrow{i},\overrightarrow{j}\right]=\overrightarrow{k}$}
+{$\left[\overrightarrow{u},\overrightarrow{i}\right]=(0;1;2)$}
+{$\left[\overrightarrow{AB},\overrightarrow{u}\right]=(6;1;0)$}
+{$\left[\overrightarrow{OA},\overrightarrow{OB}\right]=(2;4;-3)$}
+\end{ex}
+
+%---------------- Câu 32 ----------------
+\begin{ex}
+Trong không gian $Oxyz$, phương trình của mặt phẳng $(P)$ đi qua điểm $A(2;1;-3)$, đồng thời vuông
+góc với hai mặt phẳng $(Q)\colon x+y+3z=0$, $(R)\colon 2x-y+z=0$ là
+\choice{$4x-5y-3z-12=0$}{$4x+5y-3z-4=0$}{$4x-5y-3z-8=0$}{$4x+5y-3z-22=0$}
+\end{ex}
+
+%---------------- Câu 33 ----------------
+\begin{ex}
+Bản vẽ thiết kế của một công trình được vẽ trong một hệ trục tọa độ $Oxyz$. Sàn nhà của công trình
+thuộc mặt phẳng $(Oxy)$, đường ống thoát nước thẳng đi qua hai điểm $A(1;2;-1)$ và $B(5;6;-2)$. Gọi
+$\alpha^\circ$ là góc tạo bởi đường ống thoát nước và mặt sàn (làm tròn đến độ). Khi đó giá trị của $\alpha$ bằng bao
+nhiêu?
+\end{ex}
+
+%---------------- Câu 34 ----------------
+\begin{ex}
+Trong không gian $Oxyz$, khoảng cách giữa đường thẳng $d\colon\dfrac{x-2}{-1}=\dfrac{y-1}{2}=\dfrac{z-1}{1}$ và mặt phẳng
+$(P)\colon x+y-z-3=0$ bằng
+\choice{$\sqrt{3}$}{$1$}{$2$}{$\dfrac{\sqrt{3}}{3}$}
+\end{ex}
+
+%---------------- Câu 35 ----------------
+\begin{ex}
+Chọn hệ trục tọa độ $Oxyz$. Một trạm phát sóng được đặt tại vị trí $A(0;1;3)$ và có vùng phủ sóng là hình
+cầu bán kính bằng $5$ km. Một con đường thẳng được mô hình hóa bởi đường thẳng $d\colon\dfrac{x-1}{1}=\dfrac{y}{-1}=\dfrac{z}{2}$.
+\choiceDS
+{Vectơ $\overrightarrow{u}=(1;1;2)$ là một vectơ chỉ phương của đường thẳng $d$}
+{Mặt cầu tâm $A(0;1;3)$, bán kính $R=5$ có phương trình là $x^2+(y-1)^2+(z-3)^2=25$}
+{Gọi $H$ là hình chiếu vuông góc của $A$ trên $d$. Điểm $H$ có hoành độ bằng $-\dfrac{2}{3}$}
+{Đoạn đường nằm trong vùng phủ sóng dài $8{,}16$ km}
+\end{ex}
+
+%---------------- Câu 36 ----------------
+\begin{ex}
+\immini{%
+Trong mỗi ô vuông của một lưới $3\times3$, ta chọn một trong hai đường chéo để
+đánh dấu. Có bao nhiêu cách làm như vậy sao cho một con kiến có thể đi từ
+điểm $A$ đến điểm $B$, chỉ sử dụng các đường chéo đã được đánh dấu. Hình bên
+phải là một cách vẽ các đường chéo sao cho con kiến không thể đi từ $A$ đến $B$
+được.
+\choice{$72$}{$69$}{$78$}{$79$}}
+{% [HV 22-36] hình vẽ lại theo toạ độ của PDF gốc
+\begin{tikzpicture}[hinh,line cap=butt]
+\draw[line width=0.4pt] (0.04,0.04) -- (2.44,0.04);
+\draw[line width=0.4pt] (0.04,0.84) -- (2.44,0.84);
+\draw[line width=0.4pt] (0.04,1.64) -- (2.44,1.64);
+\draw[line width=0.4pt] (0.04,2.44) -- (2.44,2.44);
+\draw[line width=0.4pt] (0.04,0.04) -- (0.04,2.44);
+\draw[line width=0.4pt] (0.84,0.04) -- (0.84,2.44);
+\draw[line width=0.4pt] (1.64,0.04) -- (1.64,2.44);
+\draw[line width=0.4pt] (2.44,0.04) -- (2.44,2.44);
+\draw[line width=0.8pt,draw={cmyk,1:cyan,0;magenta,0.8;yellow,0;black,0.2}] (0.04,1.64) -- (0.84,2.44);
+\draw[line width=0.8pt,draw={cmyk,1:cyan,0;magenta,0.8;yellow,0;black,0.2}] (0.84,1.64) -- (1.64,2.44);
+\draw[line width=0.8pt,draw={cmyk,1:cyan,0;magenta,0.8;yellow,0;black,0.2}] (1.64,1.64) -- (2.44,2.44);
+\draw[line width=0.8pt,draw={cmyk,1:cyan,0;magenta,0.8;yellow,0;black,0.2}] (0.04,0.84) -- (0.84,0.04);
+\draw[line width=0.8pt,draw={cmyk,1:cyan,0;magenta,0.8;yellow,0;black,0.2}] (0.84,0.84) -- (1.64,0.04);
+\draw[line width=0.8pt,draw={cmyk,1:cyan,0;magenta,0.8;yellow,0;black,0.2}] (1.64,0.84) -- (2.44,0.04);
+\draw[line width=0.8pt,draw={cmyk,1:cyan,0;magenta,0.8;yellow,0;black,0.2}] (0.04,1.64) -- (0.84,0.84);
+\draw[line width=0.8pt,draw={cmyk,1:cyan,0;magenta,0.8;yellow,0;black,0.2}] (0.84,1.64) -- (1.64,0.84);
+\draw[line width=0.8pt,draw={cmyk,1:cyan,0;magenta,0.8;yellow,0;black,0.2}] (1.64,1.64) -- (2.44,0.84);
+\path[line width=0.4pt,draw,fill=white] (0.04,0.04) circle (1pt);
+\path[line width=0.4pt,draw,fill=white] (0.04,0.84) circle (1pt);
+\path[line width=0.4pt,draw,fill=white] (0.04,1.64) circle (1pt);
+\path[line width=0.4pt,draw,fill=white] (0.04,2.44) circle (1pt);
+\path[line width=0.4pt,draw,fill=white] (0.84,0.04) circle (1pt);
+\path[line width=0.4pt,draw,fill=white] (0.84,0.84) circle (1pt);
+\path[line width=0.4pt,draw,fill=white] (0.84,1.64) circle (1pt);
+\path[line width=0.4pt,draw,fill=white] (0.84,2.44) circle (1pt);
+\path[line width=0.4pt,draw,fill=white] (1.64,0.04) circle (1pt);
+\path[line width=0.4pt,draw,fill=white] (1.64,0.84) circle (1pt);
+\path[line width=0.4pt,draw,fill=white] (1.64,1.64) circle (1pt);
+\path[line width=0.4pt,draw,fill=white] (1.64,2.44) circle (1pt);
+\path[line width=0.4pt,draw,fill=white] (2.44,0.04) circle (1pt);
+\path[line width=0.4pt,draw,fill=white] (2.44,0.84) circle (1pt);
+\path[line width=0.4pt,draw,fill=white] (2.44,1.64) circle (1pt);
+\path[line width=0.4pt,draw,fill=white] (2.44,2.44) circle (1pt);
+\node[anchor=base west,inner sep=0pt,font=\small] at (-0.39,-0.37) {$A$};
+\node[anchor=base west,inner sep=0pt,font=\small] at (2.59,2.59) {$B$};
+\end{tikzpicture}
+% [/HV]
+}
+\end{ex}
+
+%---------------- Câu 37 ----------------
+\begin{ex}
+Một hộp chứa $20$ chiếc thẻ được đánh số từ $1$ đến $20$. Rút ngẫu nhiên đồng thời $3$ thẻ. Tính xác suất
+để rút được ít nhất $1$ thẻ mang số chia hết cho $5$.
+\choice{$\dfrac{8}{19}$}{$\dfrac{11}{19}$}{$\dfrac{28}{57}$}{$\dfrac{29}{57}$}
+\end{ex}
+
+%---------------- Câu 38 ----------------
+\begin{ex}
+Một người chơi có $6$ nghìn đồng, chơi nhiều ván liên tiếp; mỗi ván người đó thắng thêm $1$ nghìn đồng
+hoặc thua mất $1$ nghìn đồng với xác suất mỗi khả năng đều bằng $\dfrac{1}{2}$ (các ván độc lập). Người đó dừng
+khi có đúng $25$ nghìn đồng (thắng cuộc) hoặc hết tiền (phá sản). Tính xác suất (tính theo phần trăm)
+người đó thắng cuộc.
+\end{ex}
+
+%---------------- Câu 39 ----------------
+\begin{ex}
+Trên một đường tròn lấy $8$ điểm phân biệt, nối từng cặp điểm bằng một đoạn thẳng. Giả sử không có
+ba đoạn thẳng nào đồng quy tại một điểm nằm trong hình tròn. Hỏi các đoạn thẳng đó chia hình tròn
+thành bao nhiêu miền?
+\end{ex}
+
+%---------------- Câu 40 ----------------
+\begin{ex}
+Tìm giá trị lớn nhất của tích $a_1a_2\cdots a_m$, trong đó $a_1,a_2,\ldots,a_m$ ($m\ge1$) là các số nguyên dương đôi
+một khác nhau có tổng bằng $32$.
+\end{ex}

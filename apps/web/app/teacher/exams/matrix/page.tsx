@@ -11,6 +11,8 @@ const TYPE_LABEL: Record<string, string> = {
   TRUE_FALSE: 'Đúng/Sai',
   SHORT_ANSWER: 'Trả lời ngắn',
   ESSAY: 'Tự luận',
+  MULTI_ANSWER: 'Chọn nhiều đáp án',
+  DRAG_DROP: 'Kéo thả',
 };
 
 const DIFF_LABEL: Record<string, string> = {

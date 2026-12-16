@@ -1,0 +1,457 @@
+%====================================================================
+%  de-thi/de07.tex  --  ĐỀ SỐ 07  (PDF nguồn: trang in 57--65)
+%====================================================================
+\deTSA{07}
+
+%---------------- Câu 1 ----------------
+\begin{ex}
+\immini{%
+Hình vẽ bên là đồ thị của hàm số $y=\dfrac{ax+b}{cx+d}$. Đường tiệm cận đứng
+của đồ thị hàm số có phương trình là
+\choice{$x=1$}{$x=2$}{$y=1$}{$y=2$}}
+{\begin{tikzpicture}[hinh,x=0.78cm,y=0.62cm]
+  \draw[truc] (-3.3,0)--(4.4,0) node[below] {$x$};
+  \draw[truc] (0,-4.2)--(0,5.2) node[left] {$y$};
+  \draw[khuat] (1,-4.2)--(1,5.2) (-3.3,1)--(4.3,1);
+  \draw[red,line width=0.8pt,domain=-3.3:0.7,samples=60] plot (\x,{(2*\x+1)/(2*\x-2)});
+  \draw[red,line width=0.8pt,domain=1.375:4.3,samples=60] plot (\x,{(2*\x+1)/(2*\x-2)});
+  \node[above left,font=\footnotesize] at (0,0) {$O$};
+  \node[below right,font=\footnotesize] at (1,0) {$1$};
+  \node[above right,font=\footnotesize] at (0,1) {$1$};
+  \node[below left,font=\footnotesize] at (-0.5,0) {$-\frac{1}{2}$};
+\end{tikzpicture}}
+\end{ex}
+
+%---------------- Câu 2 ----------------
+\begin{ex}
+Cho hàm số $y=\dfrac{x^2+2x-1}{2x-1}$ có đồ thị như sau:
+\begin{hinhve}[scale=0.95]
+  \draw[truc] (-3.2,0)--(4.3,0) node[below] {$x$};
+  \draw[truc] (0,-2.3)--(0,4.0) node[left] {$y$};
+  \draw[khuat] (0.5,-2.3)--(0.5,4.0);
+  \draw[blue,line width=0.8pt] (-3.1,-0.3)--(4.0,3.25);
+  \draw[red,line width=0.8pt,domain=-3.1:0.35,samples=60] plot (\x,{(\x*\x+2*\x-1)/(2*\x-1)});
+  \draw[red,line width=0.8pt,domain=0.57:4.0,samples=60] plot (\x,{(\x*\x+2*\x-1)/(2*\x-1)});
+  \node[below left,font=\footnotesize] at (0,0) {$O$};
+  \node[below right,font=\footnotesize] at (0.5,0) {$\frac{1}{2}$};
+  \node[above left,font=\footnotesize] at (0,1) {$1$};
+  \node[font=\footnotesize] at (2.9,1.2) {$y=\dfrac{1}{2}x+\dfrac{5}{4}$};
+\end{hinhve}
+Tiệm cận xiên của đồ thị hàm số là:
+\choice{$x=\dfrac{1}{2}$}{$y=2x-1$}{$y=\dfrac{1}{2}x+\dfrac{5}{4}$}{$x=1$}
+\end{ex}
+
+%---------------- Câu 3 ----------------
+\begin{ex}
+Tiệm cận xiên của đồ thị hàm số $y=f(x)=x+2+\dfrac{3}{2x+1}$ là:
+\choice{$y=\dfrac{1}{2}$}{$y=2x+1$}{$y=x-2$}{$y=x+2$}
+\end{ex}
+
+%---------------- Câu 4 ----------------
+\begin{ex}
+Cho hàm số $y=\dfrac{\sqrt{4x^2-9}}{x-1}$.
+\choiceDS
+{Đường thẳng $y=2$ là tiệm cận ngang của đồ thị hàm số}
+{Đồ thị hàm số có tiệm cận đứng là $x=1$}
+{Đường thẳng $y=-2$ là tiệm cận ngang của đồ thị hàm số}
+{Đồ thị hàm số có đúng hai đường tiệm cận}
+\end{ex}
+
+%---------------- Câu 5 ----------------
+\begin{ex}
+Cho hàm số $y=f(x)$ liên tục trên $\mathbb{R}\setminus\{-1\}$ và có bảng biến thiên như sau:
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.2,espcl=1.9,deltacl=0.6]{$x$/0.7,$y'$/0.7,$y$/1.8}{$-\infty$,$-2$,$-1$,$3$,$+\infty$}
+\tkzTabLine{,-,0,+,d,+,0,-,}
+\tkzTabVar{+/$5$,-/$3$,+D-/$+\infty$/$-\infty$,+/$1$,-/$-5$}
+\end{tikzpicture}
+\end{center}
+Tổng số đường tiệm cận đứng và tiệm cận ngang của đồ thị hàm số $y=f(x)$ là \otraloi{}.
+\end{ex}
+
+%---------------- Câu 6 ----------------
+\begin{ex}
+Cho hàm số $y=f(x)$ có bảng biến thiên như sau
+\begin{center}
+\begin{tikzpicture}
+\tkzTabSetup[doubledistance=0pt]
+\tkzTabInit[lgt=1.2,espcl=2.4,deltacl=0.6]{$x$/0.7,$y'$/0.7,$y$/1.8}{$-\infty$,$-2$,$0$,$+\infty$}
+\tkzTabLine{,-,d,+,d,-,}
+\tkzTabVar{+/$+\infty$,-D-/$1$/$-\infty$,+D+/$+\infty$/$1$,-/$0$}
+\end{tikzpicture}
+\end{center}
+Tổng số đường tiệm cận đứng và tiệm cận ngang của đồ thị hàm số đã cho bằng \otraloi{}.
+\end{ex}
+
+%---------------- Câu 7 ----------------
+\begin{ex}
+Đường thẳng $2y+1=0$ là tiệm cận ngang của hàm số nào sau đây?
+\choice{$y=\dfrac{x+1}{2x+1}$}{$y=\dfrac{x^2+x+1}{1-2x}$}{$y=\dfrac{2x+1}{1-x}$}{$y=\dfrac{3-x^2}{2x^2-3x+1}$}
+\end{ex}
+
+%---------------- Câu 8 ----------------
+\begin{ex}
+Các đường tiệm cận của đồ thị hàm số $y=\dfrac{2x+3}{x-1}$ tạo với hai trục tọa độ một hình chữ nhật có diện
+tích bằng \otraloi{}.
+\end{ex}
+
+%---------------- Câu 9 ----------------
+\begin{ex}
+\immini{%
+Hình bên là đồ thị $(C)$ của một hàm số và đường tiệm cận xiên của $(C)$.
+Mệnh đề nào sau đây đúng?
+\choice
+{Hàm số $(C)$ có hai điểm cực trị}
+{Hàm số $(C)$ đồng biến trên khoảng $(0;+\infty)$}
+{Đường tiệm cận xiên của đồ thị hàm số $(C)$ có hệ số góc là một
+số âm}
+{Hàm số $(C)$ không có cực trị}}
+{\begin{tikzpicture}[hinh,scale=0.62]
+  \draw[truc] (-3.2,0)--(3.6,0) node[below] {$x$};
+  \draw[truc] (0,-3.6)--(0,4.2) node[left] {$y$};
+  \draw[line width=0.7pt] (-3.2,-3.2)--(3.4,3.4);
+  \draw[khuat] (0,1)--(1,1)--(1,0);
+  \fill (1,1) circle (1.5pt);
+  \draw[red,line width=0.8pt,domain=0.3:3.3,samples=60] plot (\x,{\x+1/\x});
+  \draw[red,line width=0.8pt,domain=-3.3:-0.3,samples=60] plot (\x,{\x+1/\x});
+  \node[above left,font=\footnotesize] at (0,0) {$O$};
+  \node[below,font=\footnotesize] at (1,0) {$1$};
+  \node[left,font=\footnotesize] at (0,1) {$1$};
+\end{tikzpicture}}
+\end{ex}
+
+%---------------- Câu 10 ----------------
+\begin{ex}
+Có bao nhiêu giá trị của $m$ để đồ thị hàm số $y=\dfrac{4mx+3m}{x-2}$ có đường tiệm cận đứng và tiệm cận ngang
+tạo với hai trục tọa độ một hình chữ nhật có diện tích bằng $2024$?\\
+\hspace*{1.5em}Điền đáp án: \otraloi{}.
+\end{ex}
+
+%---------------- Câu 11 ----------------
+\begin{ex}
+Cho hàm số $y=\dfrac{5x+1-\sqrt{x+1}}{x^2-2x}$.
+\choiceDS
+{Đường thẳng $x=0$ là đường tiệm cận đứng của đồ thị hàm số}
+{Đường thẳng $y=0$ là đường tiệm cận ngang của đồ thị hàm số}
+{Đường thẳng $x=2$ là đường tiệm cận đứng của đồ thị hàm số}
+{Đồ thị hàm số có hai đường tiệm cận ngang}
+\end{ex}
+
+%---------------- Câu 12 ----------------
+\begin{ex}
+Bảng biến thiên sau đây là của hàm số nào?
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.2,espcl=2.6,deltacl=0.6]{$x$/0.7,$y'$/0.7,$y$/1.8}{$-\infty$,$-1$,$+\infty$}
+\tkzTabLine{,+,d,+,}
+\tkzTabVar{-/$2$,+D-/$+\infty$/$-\infty$,+/$2$}
+\end{tikzpicture}
+\end{center}
+\choice{$y=\dfrac{2x+3}{x+1}$}{$y=\dfrac{2x+3}{x-1}$}{$y=\dfrac{2x+1}{x+1}$}{$y=\dfrac{x+2}{x-1}$}
+\end{ex}
+
+%---------------- Câu 13 ----------------
+\begin{ex}
+Cho hàm số $y=f(x)$ xác định trên $\mathbb{R}\setminus\{1\}$ có đồ thị như hình vẽ bên dưới. Mỗi nhận định sau là đúng
+hay sai?
+\begin{hinhve}[x=0.95cm,y=0.7cm]
+  \draw[truc] (-3,0)--(4.5,0) node[below] {$x$};
+  \draw[truc] (0,-3.5)--(0,6.2) node[left] {$y$};
+  \draw[khuat] (1,-3.5)--(1,6.0) (-3,1)--(4.4,1) (-3,3)--(4.4,3);
+  \draw[red,line width=0.8pt,domain=-3:0.78,samples=60] plot (\x,{1-1/(1-\x)});
+  \draw[red,line width=0.8pt,domain=1.27:4.4,samples=60] plot (\x,{3+0.8/(\x-1)});
+  \node[below left,font=\footnotesize] at (0,0) {$O$};
+  \node[below right,font=\footnotesize] at (1,0) {$1$};
+  \node[above left,font=\footnotesize] at (0,1) {$1$};
+  \node[above left,font=\footnotesize] at (0,3) {$3$};
+\end{hinhve}
+\choiceDS
+{Hàm số đồng biến trên khoảng $(0;1)$}
+{Đồ thị hàm số có đúng $2$ đường tiệm cận}
+\end{ex}
+
+%---------------- Câu 14 ----------------
+\begin{ex}
+Kéo thả ô vuông thích hợp vào vị trí tương ứng trong các câu sau:
+\phuongankeotha{$0$}{$1$}{$2$}{$-1$}{$4$}{$6$}
+Cho hàm số $y=\dfrac{ax^2+bx+c}{x+d}$ có đồ thị như hình vẽ. Khi đó:
+\begin{hinhve}[scale=0.95]
+  \draw[truc] (-4,0)--(3.0,0) node[below] {$x$};
+  \draw[truc] (0,-3.9)--(0,4.5) node[left] {$y$};
+  \draw[khuat] (-1,-3.9)--(-1,4.5);
+  \draw[blue,line width=0.8pt] (-3.8,-2.8)--(2.85,3.85);
+  \draw[red,line width=0.8pt,domain=-0.67:2.85,samples=60] plot (\x,{\x+1+1/(\x+1)});
+  \draw[red,line width=0.8pt,domain=-3.8:-1.31,samples=60] plot (\x,{\x+1+1/(\x+1)});
+  \fill (0,2) circle (1.3pt);
+  \node[below right,font=\footnotesize] at (0,2) {$2$};
+  \node[above left,font=\footnotesize] at (0,1) {$1$};
+  \node[above left,font=\footnotesize] at (-1,0) {$-1$};
+  \node[below right,font=\footnotesize] at (0,0) {$O$};
+  \node[font=\footnotesize] at (2.3,1.0) {$y=f(x)$};
+\end{hinhve}
+\begin{itemize}
+\item Tiệm cận xiên của hàm số có hệ số góc là \oktha{} và $a+b+c+d=$ \oktha{}.
+\end{itemize}
+\end{ex}
+
+%---------------- Câu 15 ----------------
+\begin{ex}
+Cho hàm số $y=f(x)$ xác định trên $(-2;0)\cup(0;+\infty)$ và có bảng biến thiên như hình vẽ dưới đây:
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.5,espcl=2.4,deltacl=0.6]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.8}{$-2$,$0$,$+\infty$}
+\tkzTabLine{d,+,d,-,}
+\tkzTabVar{D-/ /$-\infty$,+D+/$+\infty$/$1$,-/$0$}
+\end{tikzpicture}
+\end{center}
+Đồ thị của hàm số đã cho có \otraloi{} đường tiệm cận.
+\end{ex}
+
+%---------------- Câu 16 ----------------
+\begin{ex}
+Nồng độ oxygen trong hồ theo thời gian $t$ cho bởi công thức $y(t)=5-\dfrac{15t}{9t^2+1}$, với $y$ được tính theo
+mg/l và $t$ được tính theo giờ, $t\ge0$.
+\choiceDS
+{Đồ thị hàm số $y(t)$ có một đường tiệm cận ngang và một đường tiệm cận xiên}
+{Đồ thị hàm số có đường tiệm cận ngang là $y=5$}
+{Đồ thị hàm số có đường tiệm cận đứng là $t=\dfrac{1}{3}$}
+{Sau một thời gian đủ dài, nồng độ oxygen trong hồ sẽ bão hòa và đạt ngưỡng $5$
+mg/l}
+\end{ex}
+
+%---------------- Câu 17 ----------------
+\begin{ex}
+Cho hàm số $y=\dfrac{x^2-2x+2}{x+2}$.
+\choiceDS
+{Hàm số có hai tiệm cận}
+{Giao điểm của hai tiệm cận là $I(-2;-6)$}
+{Khoảng cách từ $O$ đến tiệm cận xiên bằng $4\sqrt{2}$}
+{Tiệm cận xiên của hàm số đi qua điểm $M(0;-4)$}
+\end{ex}
+
+%---------------- Câu 18 ----------------
+\begin{ex}
+Hỏi đồ thị hàm số $y=\dfrac{|x+1|}{\sqrt{x^2+3}-2}$ có tất cả bao nhiêu đường tiệm cận đứng và tiệm cận ngang?\\
+\hspace*{1.5em}Điền đáp án: \otraloi{}.
+\end{ex}
+
+%---------------- Câu 19 ----------------
+\begin{ex}
+Đồ thị của hàm số nào trong các hàm số sau có tiệm cận đứng?
+\choice{$y=\dfrac{1}{x^2+x+1}$}{$y=\dfrac{1}{x^2+1}$}{$y=\dfrac{1}{x^4+1}$}{$y=\dfrac{1}{\sqrt{x}}$}
+\end{ex}
+
+%---------------- Câu 20 ----------------
+\begin{ex}
+Cho hàm số $y=f(x)=\dfrac{x^2-5x+7}{x-3}$ có đồ thị $(C)$. Đường tiệm cận xiên của đồ thị $(C)$ là đường thẳng
+$\Delta\colon y=ax+b$. Tính $a+b$.\\
+\hspace*{1.5em}Điền đáp án: \otraloi{}.
+\end{ex}
+
+%---------------- Câu 21 ----------------
+\begin{ex}
+Cho hàm số $y=f(x)$ liên tục trên $\mathbb{R}$; $f(x)>0$, $\forall x\in\mathbb{R}$ và $\lim\nolimits_{x\to-\infty}f(x)=3$ và $\lim\nolimits_{x\to+\infty}f(x)=+\infty$.
+Số tiệm cận của hàm số $h(x)=\dfrac{\sqrt{5}}{f(x)}+\dfrac{2022\sqrt{x+1}}{x^2+15}$ là
+\choice{$1$}{$4$}{$3$}{$2$}
+\end{ex}
+
+%---------------- Câu 22 ----------------
+\begin{ex}
+Có bao nhiêu giá trị nguyên của $m$ để tổng số tiệm cận ngang và tiệm cận đứng của đồ thị hàm số
+$y=\dfrac{\sqrt{mx^2+3mx+4}}{x+2}$ bằng $3$?
+\choice{$4$}{$2$}{Vô số}{$3$}
+\end{ex}
+
+%---------------- Câu 23 ----------------
+\begin{ex}
+Cho hàm số $y=\dfrac{x^2+mx-1}{x-1}$ $(C_m)$ ($m$ là tham số). Các mệnh đề sau đúng hay sai?
+\choiceDS
+{Để đồ thị $(C_m)$ của hàm số có tiệm cận xiên thì $m\ne0$}
+{Để tiệm cận xiên của $(C_m)$ đi qua $M(2;-5)$ thì $m=-8$}
+{Để tiệm cận xiên của $(C_m)$ tạo với hai trục tọa độ một tam giác có diện tích
+bằng $8$ (dvdt) thì tổng tất cả các giá trị $m$ tìm được bằng $2$}
+{Với $m=3$ thì giao điểm của hai đường tiệm cận của $(C_m)$ nằm trên parabol
+$y=x^2+3$}
+\end{ex}
+
+%---------------- Câu 24 ----------------
+\begin{ex}
+Cho hàm số $y=f(x)$ có đạo hàm trên $\mathbb{R}$ và có đồ thị $(C_1)$. Biết tiếp tuyến với $(C_1)$ tại điểm có hoành
+độ bằng $3$ là $y=2x+1$. Viết phương trình tiếp tuyến với đồ thị $(C_2)$ của hàm số $y=f\left(x^4+2\right)$ tại
+điểm có hoành độ bằng $1$.
+\choice{$y=2x-7$}{$y=2x+5$}{$y=8x-1$}{$y=8x+15$}
+\end{ex}
+
+%---------------- Câu 25 ----------------
+\begin{ex}
+Tìm tất cả các giá trị thực của tham số $m$ sao cho đồ thị hàm số $y=\dfrac{2x^2-3x+m}{x-m}$ không có tiệm cận
+đứng.
+\choice{$m=1$}{$m>1$}{$m\in\{0;1\}$}{$m\ne0$}
+\end{ex}
+
+%---------------- Câu 26 ----------------
+\begin{ex}
+Cho hàm số $y=\dfrac{x-2}{x^2-2mx+1}$. Hỏi có bao nhiêu giá trị nguyên của $m\in(-10;10)$ để đồ thị hàm số
+có hai tiệm cận đứng $x=a$, $x=b$ sao cho $a<3<b$.\\
+\hspace*{1.5em}Điền đáp án: \otraloi{}.
+\end{ex}
+
+%---------------- Câu 27 ----------------
+\begin{ex}
+Tổng số đường tiệm cận đứng và tiệm cận ngang của đồ thị hàm số $y=\dfrac{\sqrt{4x^2-1}+3x^2+2}{x^2-x}$ là
+\otraloi{}.
+\end{ex}
+
+%---------------- Câu 28 ----------------
+\begin{ex}
+Tập hợp tất cả các giá trị thực của tham số $m$ để đồ thị hàm số $y=\dfrac{1+\sqrt{x+1}}{x^2-2x-m}$ có đúng hai tiệm cận
+đứng là
+\choice{$[-1;3]$}{$(-1;3]$}{$(-1;3)$}{$(-1;+\infty)$}
+\end{ex}
+
+%---------------- Câu 29 ----------------
+\begin{ex}
+Cho hàm số $f(x)$ xác định và liên tục trên $\mathbb{R}\setminus\{-1\}$ có bảng biến thiên như sau:
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.2,espcl=2.6,deltacl=0.6]{$x$/0.7,$y'$/0.7,$y$/1.8}{$-\infty$,$-1$,$+\infty$}
+\tkzTabLine{,-,d,-,}
+\tkzTabVar{+/$2$,-D+/$-\infty$/$+\infty$,-/$-2$}
+\end{tikzpicture}
+\end{center}
+Hỏi đồ thị hàm số $y=\dfrac{2022}{f(x)}$ có tất cả bao nhiêu đường tiệm cận đứng?
+\choice{$4$}{$3$}{$2$}{$1$}
+\end{ex}
+
+%---------------- Câu 30 ----------------
+\begin{ex}
+Cho $f(x)$ là hàm bậc bốn và có bảng biến thiên như hình vẽ
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.5,espcl=1.9,deltacl=0.6]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.8}{$-\infty$,$-2$,$0$,$2$,$+\infty$}
+\tkzTabLine{,+,0,-,0,+,0,-,}
+\tkzTabVar{-/$-\infty$,+/$1$,-/$-3$,+/$1$,-/$-\infty$}
+\end{tikzpicture}
+\end{center}
+Đồ thị hàm số $g(x)=\dfrac{\left(x^2-4\right)(x-2)}{f(x)-1}$ có \otraloi{} đường tiệm cận.
+\end{ex}
+
+%---------------- Câu 31 ----------------
+\begin{ex}
+Cho hàm số $y=\dfrac{x^2+x+4}{x+1}$ có đồ thị là đường cong $(C)$. Xét tính đúng/sai của các khẳng định sau:
+\choiceDS
+{Tâm đối xứng của $(C)$ là giao hai đường tiệm cận đứng và tiệm cận xiên của nó}
+{Giá trị lớn nhất của hàm số trên $(-\infty;-1)$ bằng $-4$}
+\end{ex}
+
+%---------------- Câu 32 ----------------
+\begin{ex}
+Cho hàm số trùng phương $y=ax^4+bx^2+c$ có đồ thị như hình vẽ. Hỏi đồ thị hàm số $y=
+\dfrac{x^3-4x}{(f(x))^2+2f(x)-3}$ có tổng cộng bao nhiêu tiệm cận đứng?
+\begin{hinhve}[x=0.78cm,y=0.6cm]
+  \draw[truc] (-3.6,0)--(3.6,0) node[below] {$x$};
+  \draw[truc] (0,-3.9)--(0,3.6) node[left] {$y$};
+  \draw[khuat] (-2.83,1)--(2.83,1) (-2,0)--(-2,-3)--(2,-3)--(2,0);
+  \draw[red,line width=0.8pt,domain=-3.0:3.0,samples=100] plot (\x,{(\x)^4/4-2*(\x)^2+1});
+  \foreach \p in {(0,1),(-2,-3),(2,-3)} \fill \p circle (1.5pt);
+  \node[above,font=\footnotesize] at (-2,0) {$-2$}; \node[above,font=\footnotesize] at (2,0) {$2$};
+  \node[below left,font=\footnotesize] at (0,0) {$O$};
+  \node[above right,font=\footnotesize] at (0,1) {$1$};
+  \node[below right,font=\footnotesize] at (0,-3) {$-3$};
+\end{hinhve}
+\choice{$3$}{$5$}{$2$}{$4$}
+\end{ex}
+
+%---------------- Câu 33 ----------------
+\begin{ex}
+Cho hàm số $f(x)=ax^3+bx^2+cx+d$, biết hàm số đạt cực đại tại $x=3$ và đạt cực tiểu tại $x=-2$.
+Tổng số tiệm cận đứng và tiệm cận ngang của đồ thị hàm số $y=\dfrac{(x-1)\left(\sqrt{x}+2\right)}{\sqrt{f(x)-f(1)}}$ là
+\choice{$5$}{$2$}{$3$}{$1$}
+\end{ex}
+
+%---------------- Câu 34 ----------------
+\begin{ex}
+Tổng các giá trị của tham số $m$ để đồ thị của hàm số $y=\dfrac{x-1}{x^2+2(m-1)x+m^2-2}$ có đúng một tiệm
+cận đứng.\\
+\hspace*{1.5em}Điền đáp án: \otraloi{}.
+\end{ex}
+
+%---------------- Câu 35 ----------------
+\begin{ex}
+Kéo ô vuông thích hợp thả vào vị trí tương ứng trong các câu sau:
+\phuongankeotha{$\dfrac{4\sqrt{5}}{5}$}{$-2$}{$1$}{$-1$}{$\dfrac{8\sqrt{5}}{5}$}
+Cho hàm số $(C)\colon y=f(x)=\sqrt{4x^2+8x-12}$ và điểm $M\in(C)$ với $x_M<0$.
+\begin{itemize}
+\item Hoành độ giao điểm của hai đường tiệm cận xiên bằng \oktha{}.
+\item Xét $\Delta_2\colon y=ax+b\,(b<0)$ là tiệm cận xiên của $(C)$ khi đó $d_{\max}(M,\Delta_2)=$ \oktha{}.
+\end{itemize}
+\end{ex}
+
+%---------------- Câu 36 ----------------
+\begin{ex}
+Cho hàm số $y=\dfrac{2x^2-2x+2}{-x+1}$. Đồ thị hàm số cắt đường thẳng $d\colon y=3x+2$ tại điểm $M$, $x_M>0$.
+Mỗi phát biểu sau đây là đúng hay sai?
+\choiceDS
+{Hàm số có tiệm cận đứng $x=-1$}
+{Hàm số nghịch biến trên khoảng $(-\infty;0)\cup(2;3)$}
+{Giá trị nhỏ nhất của hàm số trên $\left[\dfrac{3}{2};5\right]$ là $-\dfrac{21}{2}$}
+{Phương trình tiếp tuyến của đồ thị hàm số tại điểm $M$ là: $y=\dfrac{21}{2}x-\dfrac{5}{2}$}
+\end{ex}
+
+%---------------- Câu 37 ----------------
+\begin{ex}
+Cho hàm số $f(x)=\dfrac{1}{x-1}$ có đồ thị $(C)$. Xét tính đúng sai của các mệnh đề sau:
+\choiceDS
+{Hàm số trên nghịch biến trên tập xác định của nó}
+{Hàm số $f(x)$ đạt giá trị nhỏ nhất trên đoạn $[2;3]$ là $\dfrac{1}{2}$}
+{Đồ thị hàm số $y=\left(x^2+3x\right)f(x)$ có đường tiệm cận xiên $y=ax+b$ với
+$a+b=5$}
+{Gọi $\Delta$ là tiếp tuyến của $(C)$ tại điểm $M(2;1)$. Diện tích tam giác được tạo bởi
+$\Delta$ và các trục tọa độ bằng $\dfrac{9}{2}$}
+\end{ex}
+
+%---------------- Câu 38 ----------------
+\begin{ex}
+Kéo ô vuông thích hợp thả vào vị trí tương ứng trong các câu sau:
+\phuongankeotha{$9$}{$2$}{$3$}{$8$}{$-1$}{$7$}
+Cho hàm số $y=\dfrac{x^2+x-2}{x^2-2x+m}$ $(C)$.
+\begin{itemize}
+\item Tổng các nghiệm của phương trình $y=0$ bằng \oktha{}.
+\item Có \oktha{} giá trị của $m$ để đồ thị hàm số có đúng một tiệm cận đứng.
+\item Gọi $S$ là tập hợp các giá trị nguyên của $m\in[-8;8]$ để đồ thị hàm số có ba đường tiệm cận. Số
+phần tử của $S$ là \oktha{}.
+\end{itemize}
+\end{ex}
+
+%---------------- Câu 39 ----------------
+\begin{ex}
+Cho hàm số $y=\dfrac{-x^2+2(m+1)x-5}{x-1}$ có đồ thị $(C)$ với $m$ là tham số. Mỗi phát biểu sau đây là đúng
+hay sai?
+\choiceDS
+{Khi $m=0$ thì đồ thị hàm số có tiệm cận xiên là $y=-x+1$}
+{Để hàm số có cực đại và cực tiểu thì $m>4$}
+{Khi $m=0$, gọi $I$ là tâm đối xứng của $(C)$ và $M$ là điểm thuộc $(C)$ với $x_M>1$
+sao cho $IM$ ngắn nhất. Khi đó $y_M<-4$}
+\end{ex}
+
+%---------------- Câu 40 ----------------
+\begin{ex}
+Cho hàm số $y=f(x)$ có bảng biến thiên như sau:
+\begin{center}
+\begin{tikzpicture}
+\tkzTabSetup[doubledistance=0pt]
+\tkzTabInit[lgt=1.5,espcl=1.9,deltacl=0.6]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.8}{$-\infty$,$0$,$1$,$2$,$+\infty$}
+\tkzTabLine{,-,0,+,d,-,0,+,}
+\tkzTabVar{+/$5$,-/$3$,+D+/$+\infty$/$+\infty$,-/$1$,+/$2$}
+\end{tikzpicture}
+\end{center}
+Mỗi phát biểu sau đây là đúng hay sai?
+\choiceDS
+{Đồ thị hàm số $y=\dfrac{1}{f(x)-m}$ có ba tiệm cận đứng khi $m=-5$}
+{Đồ thị hàm số $y=\dfrac{1}{f(x)-m}$ có tổng hai đường tiệm cận ngang và đường tiệm
+cận đứng là $4$ khi $m=4$}
+{Số tiệm cận ngang của đồ thị hàm số $y=\dfrac{1}{f(x)-m}$ bằng $3$}
+{Số giá trị $m\in\mathbb{Z}$, $m\in[-10;10]$ để đồ thị hàm số $y=g(x)=\dfrac{f(x)}{f(x)-m+1}$ có
+$4$ đường tiệm cận là $5$}
+\end{ex}

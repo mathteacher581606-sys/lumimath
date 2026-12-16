@@ -1,0 +1,570 @@
+%====================================================================
+%  de-thi/de11.tex  --  ĐỀ SỐ 11  (PDF nguồn: trang in 87--94)
+%  GIAI ĐOẠN 2: đã chèn hình TikZ (các khối % [HV ...] ... % [/HV])
+%====================================================================
+\deTSA{11}
+
+%---------------- Câu 1 ----------------
+% Ghi chú: trong PDF nguồn câu này không có phương án hay ô trả lời.
+\begin{ex}
+Bác Huy định tô màu hình vẽ là hình tròn được chia thành $5$ phần $O,A,B,C,D$ bằng $6$ màu khác nhau
+(mỗi phần tô một màu) sao cho hai phần hình cạnh nhau thì không được tô cùng màu ($2$ phần có chung
+biên được gọi là cạnh nhau: $C$ và $D$ được gọi là cạnh nhau; $C$ và $A$ gọi là không cạnh nhau; $\ldots$).
+Bác Huy có bao nhiêu cách tô màu thỏa mãn yêu cầu trên?
+\begin{center}
+% [HV 11-1] hình vẽ lại theo toạ độ của PDF gốc
+\begin{tikzpicture}[hinh,line cap=butt]
+\draw[line width=0.4pt] (3.63,2.43) .. controls (3.63,3.09) and (3.09,3.63) .. (2.43,3.63) .. controls (1.77,3.63) and (1.23,3.09) .. (1.23,2.43) .. controls (1.23,1.77) and (1.77,1.23) .. (2.43,1.23) .. controls (3.09,1.23) and (3.63,1.77) .. (3.63,2.43) -- cycle;
+\draw[line width=0.4pt] (4.83,2.43) .. controls (4.83,3.76) and (3.76,4.83) .. (2.43,4.83) .. controls (1.11,4.83) and (0.03,3.76) .. (0.03,2.43) .. controls (0.03,1.11) and (1.11,0.03) .. (2.43,0.03) .. controls (3.76,0.03) and (4.83,1.11) .. (4.83,2.43) -- cycle;
+\draw[line width=0.4pt] (3.63,2.43) -- (4.83,2.43);
+\draw[line width=0.4pt] (2.43,3.63) -- (2.43,4.83);
+\draw[line width=0.4pt] (1.23,2.43) -- (0.03,2.43);
+\draw[line width=0.4pt] (2.43,1.23) -- (2.43,0.03);
+\path[fill=black] (3.63,2.43) circle (0.9pt);
+\path[fill=black] (4.83,2.43) circle (0.9pt);
+\path[fill=black] (2.43,3.63) circle (0.9pt);
+\path[fill=black] (2.43,4.83) circle (0.9pt);
+\path[fill=black] (1.23,2.43) circle (0.9pt);
+\path[fill=black] (0.03,2.43) circle (0.9pt);
+\path[fill=black] (2.43,1.23) circle (0.9pt);
+\path[fill=black] (2.43,0.03) circle (0.9pt);
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (1.02,1.04) {$C$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (3.56,1.04) {$B$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (2.29,2.31) {$O$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (1.01,3.58) {$D$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (3.57,3.58) {$A$};
+\end{tikzpicture}
+% [/HV]
+\end{center}
+\end{ex}
+
+%---------------- Câu 2 ----------------
+\begin{ex}
+Xếp $10$ người thành một hàng ngang từ trái sang phải. Hỏi có bao nhiêu cách xếp để hai anh $A$ và $B$
+đứng không cạnh nhau?
+\choice{$10!-9!$}{$10!-9!\cdot 2!$}{$9!\cdot 2!$}{$10!+9!\cdot 2!$}
+\end{ex}
+
+%---------------- Câu 3 ----------------
+% Ghi chú: trong PDF nguồn câu này không có phương án hay ô trả lời.
+\begin{ex}
+Cho tập hợp $A=\{1;2;\ldots;25\}$. Lấy ngẫu nhiên ra hai số khác nhau từ tập $A$, xác suất để lấy được
+hai số mà bình phương số này cộng ba lần số kia đều là các số chính phương được viết dưới dạng phân
+số tối giản $\dfrac{a}{b}$. Tính tổng $a+b$.
+\end{ex}
+
+%---------------- Câu 4 ----------------
+\begin{ex}
+Trong một hộp có $10$ viên bi đánh số từ $1$ đến $10$, lấy ngẫu nhiên ra hai bi. Tính xác suất để hai bi lấy
+ra có tích hai số trên chúng là một số lẻ.
+\choice{$\dfrac{2}{9}$}{$\dfrac{1}{2}$}{$\dfrac{4}{9}$}{$\dfrac{1}{9}$}
+\end{ex}
+
+%---------------- Câu 5 ----------------
+\begin{ex}
+Thống kê thời gian sử dụng điện thoại trong tuần đầu tháng $4/2025$ của các học sinh lớp $11$A thu được
+kết quả như sau
+\begin{center}
+\large
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|c|c|c|c|c|c|c|}\hline
+Thời gian (giờ) & $[0;5)$ & $[5;10)$ & $[10;15)$ & $[15;20)$ & $[20;25)$ & $[25;30)$\\\hline
+Số học sinh & $2$ & $5$ & $6$ & $9$ & $12$ & $11$\\\hline
+\end{tabular}
+\end{center}
+\choiceDS
+{Thời gian sử dụng điện thoại trung bình trong tuần đầu tháng $4/2025$ của các học sinh lớp $11$A là $19$ giờ}
+{Mốt của mẫu số liệu ghép nhóm trên là $\dfrac{95}{4}$}
+{Chọn ngẫu nhiên một học sinh của lớp $11$A. Xác suất để học sinh đó sử dụng điện thoại trong tuần từ
+$20$ giờ trở lên bằng $\dfrac{11}{45}$}
+{Chọn ngẫu nhiên hai học sinh của lớp $11$A. Xác suất để thời gian sử dụng điện thoại trong tuần của hai
+học sinh đó cùng thuộc nhóm có tần số lớn nhất hoặc cùng thuộc nhóm có tần số nhỏ nhất bằng $\dfrac{1}{15}$}
+\end{ex}
+
+%---------------- Câu 6 ----------------
+% Ghi chú: trong PDF nguồn câu này không có phương án hay ô trả lời.
+\begin{ex}
+Có hai hộp bi: hộp I có $2$ bi đỏ, $2$ bi xanh; hộp II có $2$ bi đỏ, $7$ bi xanh. Người ta chọn hộp I với xác
+suất $\dfrac{3}{5}$ (còn lại chọn hộp II), rồi lấy ngẫu nhiên một viên bi từ hộp được chọn. Biết viên bi lấy ra màu
+đỏ, tính xác suất để nó thuộc hộp I (làm tròn đến hàng phần trăm).
+\end{ex}
+
+%---------------- Câu 7 ----------------
+% Ghi chú: trong PDF nguồn câu này không có phương án hay ô trả lời.
+\begin{ex}
+Trên một đoạn đường, có $11$ địa điểm bao gồm một trung tâm ở chính giữa và $10$ nơi để tham quan,
+mua sắm; hai địa điểm cạnh nhau thì cách nhau $100$ m. Những người khách xuất phát từ trung tâm
+và muốn đi tham quan tổng cộng $3$ lượt, mỗi lượt đi đến một nơi (họ đến địa điểm đó tham quan sau
+đó quay về trung tâm và chuẩn bị cho lần đi tiếp theo). Hỏi có bao nhiêu cách chọn ra ba địa điểm, có
+thứ tự và không nhất thiết phân biệt, sao cho tổng quãng đường cả đi lẫn về không vượt quá $1$ km?
+\end{ex}
+
+%---------------- Câu 8 ----------------
+\begin{ex}
+Cho mẫu số liệu ghép nhóm:
+\begin{center}
+\large
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|c|c|c|c|c|c|c|}\hline
+Giá trị & $[135;140)$ & $[140;145)$ & $[145;150)$ & $[150;155)$ & $[155;160)$ & $[160;165)$\\\hline
+Tần số & $6$ & $10$ & $12$ & $20$ & $8$ & $14$\\\hline
+\end{tabular}
+\end{center}
+Mốt của mẫu số liệu đã cho bằng
+\choice{$151{,}75$}{$20$}{$152$}{$151{,}5$}
+\end{ex}
+
+%---------------- Câu 9 ----------------
+\begin{ex}
+Một người ghi lại cự li $30$ lần ném lao của mình ở bảng tần số ghép nhóm sau (đơn vị là mét)
+\begin{center}
+\large
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|c|c|c|c|c|c|}\hline
+Cự li (m) & $[69{,}2;70)$ & $[70;70{,}8)$ & $[70{,}8;71{,}6)$ & $[71{,}6;72{,}4)$ & $[72{,}4;73{,}2)$\\\hline
+Số lần & $4$ & $2$ & $9$ & $10$ & $5$\\\hline
+\end{tabular}
+\end{center}
+\choiceDS
+{Số lần ném có cự li $[70{,}8;71{,}6)$ là $9$}
+{Giá trị đại diện của nhóm $[70;70{,}8)$ là $70{,}4$ m}
+{Trung vị của mẫu số liệu ghép nhóm bằng $71{,}6$}
+{Tứ phân vị thứ nhất của mẫu số liệu ghép nhóm xấp xỉ bằng $71{,}2$}
+\end{ex}
+
+%---------------- Câu 10 ----------------
+\begin{ex}
+Trong một nghiên cứu, một nhóm học sinh được cho xem cùng một danh sách các loài động vật. Sau
+đó cứ mỗi tháng, các em sẽ được kiểm tra lại để xem còn nhớ bao nhiêu phần trăm số loài động vật
+có trong danh sách. Giả sử sau $t$ tháng, khả năng nhớ trung bình $M$ của nhóm học sinh đó được tính
+theo công thức $M(t)=75-20\ln(t+1)$, $0\le t\le 12$ (đơn vị: $\%$).
+\choiceDS
+{Khả năng nhớ trung bình của nhóm học sinh đó sau $6$ tháng là $36\%$ (kết quả đã làm tròn đến hàng đơn vị)}
+{Hàm số $y=M(t)$ nghịch biến trên đoạn $[0;12]$}
+{Công thức tìm $t$ khi biết $M$ là $t=\mathrm{e}^{75-M}-1$}
+{Sau ít nhất $10$ tháng thì khả năng nhớ trung bình của nhóm học sinh đó còn dưới $25\%$}
+\end{ex}
+
+%---------------- Câu 11 ----------------
+\begin{ex}
+Hàm số $y=\dfrac{x+m}{x+1}$ đồng biến trên từng khoảng xác định khi và chỉ khi tham số $m$ thỏa mãn điều kiện
+nào sau đây?
+\choice{$m<1$}{$m\ge 1$}{$m>1$}{$m\le 1$}
+\end{ex}
+
+%---------------- Câu 12 ----------------
+% Ghi chú: trong PDF nguồn câu này không có phương án hay ô trả lời.
+\begin{ex}
+\immini{%
+Một biệt thự nông thôn kiểu mới, gồm hai phần: phần
+mái phía trên và phần thân nhà phía dưới. Phần
+mái được ghép bởi $4$ mặt mái: hai mặt trước-sau
+$ABFE$ và $CDEF$ là hai hình thang cân bằng nhau;
+hai mặt trái-phải $EAD$ và $FBC$ là hai tam giác bằng
+nhau. Gọi hình chiếu vuông góc của $F$ lên mặt phẳng
+$ABCD$ là $H$, hình chiếu vuông góc của $F$ lên $BC$ là
+$M$ và $0^\circ<\widehat{FMH}<45^\circ$.}
+{% [HV 11-12] hình vẽ lại theo toạ độ của PDF gốc
+\begin{tikzpicture}[hinh,line cap=butt]
+\fill[fill={cmyk,1:cyan,0;magenta,0;yellow,0.4;black,0}] (0.04,0.04) -- (5.04,0.04) -- (7.04,1.54) -- (2.04,1.54) -- cycle;
+\draw[line width=0.8pt,draw={rgb,1:red,0;green,0;blue,1},dash pattern=on 2.99pt off 2.99pt] (0.04,0.04) -- (2.04,1.54) -- (7.04,1.54);
+\draw[line width=0.8pt,draw={rgb,1:red,0;green,0;blue,1},dash pattern=on 2.99pt off 2.99pt] (2.04,1.54) -- (2.54,3.54);
+\draw[line width=0.8pt,draw={rgb,1:red,0;green,0;blue,1},dash pattern=on 2.99pt off 2.99pt] (4.54,3.54) -- (4.54,0.79) -- (6.04,0.79);
+\draw[line width=0.8pt,draw={rgb,1:red,0;green,0;blue,1}] (0.04,0.04) -- (5.04,0.04) -- (7.04,1.54);
+\draw[line width=0.8pt,draw={rgb,1:red,0;green,0;blue,1}] (0.04,0.04) -- (2.54,3.54) -- (4.54,3.54) -- (5.04,0.04);
+\draw[line width=0.8pt,draw={rgb,1:red,0;green,0;blue,1}] (2.54,3.54) -- (4.54,3.54);
+\draw[line width=0.8pt,draw={rgb,1:red,0;green,0;blue,1}] (4.54,3.54) -- (7.04,1.54);
+\draw[line width=0.8pt,draw={rgb,1:red,0;green,0;blue,1}] (4.54,3.54) -- (6.04,0.79);
+\draw[line width=0.8pt,draw={rgb,1:red,0;green,0;blue,1}] (4.54,0.99) -- (4.74,0.99) -- (4.74,0.79);
+\draw[line width=0.8pt,draw={rgb,1:red,0;green,0;blue,1}] (5.64,0.79) .. controls (5.64,0.94) and (5.72,1.07) .. (5.85,1.14);
+\path[fill=black] (0.04,0.04) circle (1.2pt);
+\path[fill=black] (5.04,0.04) circle (1.2pt);
+\path[fill=black] (7.04,1.54) circle (1.2pt);
+\path[fill=black] (2.04,1.54) circle (1.2pt);
+\path[fill=black] (2.54,3.54) circle (1.2pt);
+\path[fill=black] (4.54,3.54) circle (1.2pt);
+\path[fill=black] (4.54,0.79) circle (1.2pt);
+\path[fill=black] (6.04,0.79) circle (1.2pt);
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (-0.37,-0.34) {$A$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (4.9,-0.34) {$B$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (4.08,0.41) {$H$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (6.19,0.67) {$M$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (1.6,1.42) {$D$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (7.19,1.42) {$C$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (2.12,3.69) {$E$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (4.4,3.69) {$F$};
+\end{tikzpicture}
+% [/HV]
+}
+Biết $HM=5$ m, $BC=10$ m, diện tích hình thang $ABFE$ bằng $2{,}2$ lần diện tích tam giác $FBC$. Biết
+chi phí làm mái tỉ lệ thuận với diện tích mái, hệ số tỉ lệ là $k$ ($k>0$). Chi phí xây phần thân nhà tỉ lệ
+thuận với chiều cao của thân nhà, hệ số tỉ lệ là $16k$. Muốn xây biệt thự có tổng chiều cao (mái$+$thân)
+là $6$ m. Hỏi số đo góc $\widehat{FMH}$ bằng bao nhiêu độ thì tổng chi phí nhỏ nhất?
+\end{ex}
+
+%---------------- Câu 13 ----------------
+\begin{ex}
+Cho hàm số đa thức bậc ba $y=f(x)$ có bảng biến thiên như hình vẽ.
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.5,espcl=2.6,deltacl=0.6]{$x$/0.7,$f'(x)$/0.7,$f(x)$/2}{$-\infty$,$0$,$2$,$+\infty$}
+\tkzTabLine{,-,z,+,z,-,}
+\tkzTabVar{+/$+\infty$,-/$-2$,+/$2$,-/$-\infty$}
+\end{tikzpicture}
+\end{center}
+Khẳng định nào sau đây là đúng?
+\choice{$f(x)=-x^3+3x^2-1$}{$f(x)=-x^3-3x-2$}{$f(x)=x^3-3x^2-1$}{$f(x)=-x^3+3x^2-2$}
+\end{ex}
+
+%---------------- Câu 14 ----------------
+% Ghi chú: trong PDF nguồn câu này không có phương án hay ô trả lời.
+\begin{ex}
+\immini{%
+Mỗi trang của một quyển sách giáo khoa Toán được thiết kế thỏa mãn các
+tiêu chí sau (trang sách có dạng hình chữ nhật $ABCD$, phần diện tích dùng
+để trình bày là $MNPQ$).
+\begin{itemize}
+\item Diện tích của trang sách $ABCD$ bằng $491{,}04$ (cm$^2$).
+\item Lề trên và lề dưới bằng nhau và bằng $22$ (mm).
+\item Lề trái phải lần lượt là $15$ (mm) và $16$ (mm).
+\end{itemize}
+Phần diện tích dùng để trình bày (sau căn chỉnh lề) đạt giá trị lớn nhất, khi
+đó chu vi mỗi trang sách bằng bao nhiêu? (đơn vị: mm).}
+{% [HV 11-14] hình vẽ lại theo toạ độ của PDF gốc
+\begin{tikzpicture}[hinh,line cap=butt]
+\fill[pattern=horizontal lines,pattern color=blue!60] (0.84,1.08) -- (2.44,1.08) -- (2.44,4.28) -- (0.84,4.28);
+\draw[line width=0.4pt] (0.04,0.04) rectangle (3.4,5.32);
+\draw[line width=0.4pt] (0.84,1.08) rectangle (2.44,4.28);
+\draw[line width=0.4pt,dash pattern=on 2.99pt off 2.99pt] (0.84,4.28) -- (0.04,4.28);
+\draw[line width=0.4pt,dash pattern=on 2.99pt off 2.99pt] (2.44,4.28) -- (3.4,4.28);
+\draw[line width=0.4pt,dash pattern=on 2.99pt off 2.99pt] (0.84,1.08) -- (0.84,0.04);
+\path[line width=0.4pt,draw,fill=white] (0.04,0.04) circle (1pt);
+\path[line width=0.4pt,draw,fill=white] (3.4,0.04) circle (1pt);
+\path[line width=0.4pt,draw,fill=white] (3.4,5.32) circle (1pt);
+\path[line width=0.4pt,draw,fill=white] (0.04,5.32) circle (1pt);
+\path[line width=0.4pt,draw,fill=white] (0.84,1.08) circle (1pt);
+\path[line width=0.4pt,draw,fill=white] (2.44,1.08) circle (1pt);
+\path[line width=0.4pt,draw,fill=white] (2.44,4.28) circle (1pt);
+\path[line width=0.4pt,draw,fill=white] (0.84,4.28) circle (1pt);
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (-0.33,-0.08) {$A$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (3.5,-0.08) {$B$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (0.99,0.19) {$22$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (0.41,0.96) {$M$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (2.52,0.96) {$N$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (0.19,4.43) {$15$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (2.31,4.4) {$P$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (2.91,4.43) {$16$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (0.7,4.44) {$Q$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (-0.35,5.2) {$D$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (3.5,5.2) {$C$};
+\end{tikzpicture}
+% [/HV]
+}
+\end{ex}
+
+%---------------- Câu 15 ----------------
+\begin{ex}
+\phuongankeotha{$2$}{$4$}{$1$}{$3$}
+Số nghiệm của phương trình $\ln\left(x-\dfrac{2}{3}\right)\ln\left(x+\dfrac{2}{3}\right)\ln\left(x+\dfrac{1}{3}\right)\ln\left(x+\dfrac{1}{6}\right)=0$ là \oktha{}.
+\end{ex}
+
+%---------------- Câu 16 ----------------
+\begin{ex}
+Cho $a$ là số thực khác $0$, mệnh đề nào sau đây là đúng?
+\choice{$\log_2^2 a^2=\dfrac{1}{4}\log_2^2|a|$}{$\log_2^2 a^2=4\log_2^2 a$}{$\log_2^2 a^2=\log_2^2 a$}{$\log_2^2 a^2=4\log_2^2|a|$}
+\end{ex}
+
+%---------------- Câu 17 ----------------
+\begin{ex}
+Cho hàm số $y=f(x)$ liên tục tại $x_0$ và có bảng biến thiên như hình vẽ.
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.5,espcl=2.6,deltacl=0.6]{$x$/0.7,$y'$/0.7,$y$/2.2}{$-\infty$,$x_0$,$0$,$x_2$,$+\infty$}
+\tkzTabLine{,-,t,+,z,-,d,+,}
+\tkzTabVar{+/$0$,-/$-1$,+/$0$,-D-/$-\infty$/$-\infty$,+/$0$}
+\end{tikzpicture}
+\end{center}
+Xét tính đúng, sai của các mệnh đề sau:
+\choiceDS
+{Hàm số có hai điểm cực tiểu và một điểm cực đại}
+{Tiếp tuyến của đồ thị tại điểm có hoành độ $x=x_0$ song song với $Ox$}
+{Đồ thị hàm số $y=\log_2\left(\dfrac{x-x_0}{(f(x))^2}\right)$ có $2$ đường tiệm cận đứng}
+{Phương trình $f(x)=0$ có $3$ nghiệm phân biệt}
+\end{ex}
+
+%---------------- Câu 18 ----------------
+% Ghi chú: trong PDF nguồn câu này không có phương án hay ô trả lời.
+\begin{ex}
+Giả sử cường độ ánh sáng $I$ dưới mặt nước biển giảm dần theo độ sâu theo công thức $I=I_0\cdot a^d$,
+trong đó $I_0$ là cường độ ánh sáng tại mặt nước biển, $a$ là một hằng số dương, $d$ là độ sâu tính từ mặt
+nước biển (đơn vị mét). Ở một vùng biển, cường độ ánh sáng tại độ sâu $1$ m bằng $95\%$ cường độ ánh
+sáng tại mặt nước biển. Tính tỉ lệ giữa cường độ ánh sáng tại độ sâu $20$ m so với cường độ ánh sáng
+tại độ sâu $10$ m ở vùng biển đó (làm tròn đến hàng phần chục).
+\end{ex}
+
+%---------------- Câu 19 ----------------
+\begin{ex}
+Gọi $M$, $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số
+\[y=6\left[\cos\left(2x+\dfrac{\pi}{3}\right)+\cos\left(2x-\dfrac{\pi}{3}\right)\right]-7\]
+trên đoạn $\left[-\dfrac{\pi}{3};\dfrac{\pi}{6}\right]$. Giá trị $M+m$ bằng
+\choice{$-11$}{$17$}{$-10$}{$-14$}
+\end{ex}
+
+%---------------- Câu 20 ----------------
+\begin{ex}
+Với số tự nhiên $n$, dãy $\{a_n\}$ được xác định bằng việc sắp xếp theo thứ tự tăng dần các số tự nhiên chỉ
+được tạo bởi các chữ số $1$ và $2$ như sau
+\[\{a_n\}:\ 1,\ 2,\ 11,\ 12,\ 21,\ 22,\ 111,\ 112,\ \ldots\]
+Ta kí hiệu $S_n$ là tổng của các số có $n$ chữ số. Xét tính đúng, sai của các mệnh đề sau:
+\choiceDS
+{Ta có $a_{11}=211$ và $a_{16}=1112$}
+{Trong dãy $\{a_n\}$ có $8$ số có $4$ chữ số mà chữ số hàng nghìn bằng $1$}
+{Nếu $a_n=21121$ thì $n=49$}
+{Số dư khi $S_{2025}$ chia cho $3$ bằng $1$}
+\end{ex}
+
+%---------------- Câu 21 ----------------
+% Ghi chú: trong PDF nguồn câu này không có phương án hay ô trả lời.
+\begin{ex}
+Số giá trị nguyên của tham số $m$ để phương trình $3\cos x-m\sin x=5$ vô nghiệm là
+\end{ex}
+
+%---------------- Câu 22 ----------------
+\begin{ex}
+Cho $0<a<\dfrac{\pi}{2}$; $\dfrac{\pi}{2}<b<\pi$ và $\tan a=3$; $\tan b=-2$. Xét tính đúng, sai của các mệnh đề sau:
+\choiceDS
+{$\tan(a+b)=-1$}
+{$\sin(a-b)=-\dfrac{\sqrt{2}}{2}$}
+\end{ex}
+
+%---------------- Câu 23 ----------------
+% Ghi chú: trong PDF nguồn câu này không có phương án hay ô trả lời.
+\begin{ex}
+Một hãng taxi đưa ra giá cước dựa trên số quãng đường di chuyển cho bởi hàm $T(x)$ (đồng) khi đi
+quãng đường $x$ (km) cho loại xe $4$ chỗ như sau
+\[T(x)=\begin{cases}
+10000 & \text{khi } 0<x\le 1\\
+a+13000(x-1) & \text{khi } 1<x\le 30\\
+b+11000(x-30) & \text{khi } x>30.
+\end{cases}\]
+Biết rằng tiền cước được cho bởi hàm số liên tục trên $(0;+\infty)$, khi đó $\dfrac{b}{a}$ bằng bao nhiêu?.
+\end{ex}
+
+%---------------- Câu 24 ----------------
+\begin{ex}
+Cho $f(x),g(x)$ là các hàm số xác định và liên tục trên $\mathbb{R}$. Xét tính đúng/sai của các mệnh đề sau.
+\choiceDS
+{$\displaystyle\int f'(x)\,\mathrm{d}x=f(x)+C$}
+{$\displaystyle\int\left[f(x)-g(x)\right]\mathrm{d}x=\int f(x)\,\mathrm{d}x-\int g(x)\,\mathrm{d}x$}
+{$\displaystyle\int kf(x)\,\mathrm{d}x=k\int f(x)\,\mathrm{d}x$ với mọi $k\in\mathbb{R}$}
+{$\displaystyle\int\left[f(x)+g(x)\right]\mathrm{d}x=\int f(x)\,\mathrm{d}x+\int g(x)\,\mathrm{d}x$}
+\end{ex}
+
+%---------------- Câu 25 ----------------
+\begin{ex}
+Cho hàm số $f(x)=\mathrm{e}^{-x}-4x$. Khẳng định nào sau đây là đúng?
+\choice{$\displaystyle\int f(x)\mathrm{d}x=\mathrm{e}^{-x}-4+C$}{$\displaystyle\int f(x)\mathrm{d}x=-\mathrm{e}^{-x}-2x^2+C$}{$\displaystyle\int f(x)\mathrm{d}x=\mathrm{e}^{-x}-2x^2+C$}{$\displaystyle\int f(x)\mathrm{d}x=-\mathrm{e}^{-x}-4+C$}
+\end{ex}
+
+%---------------- Câu 26 ----------------
+\begin{ex}
+\immini{%
+Cho hình chóp $S.ABCD$ có $SA\perp(ABCD)$, đáy $ABCD$ là hình
+thang vuông tại $A$ và $D$. Biết $AD=DC=a$, $AB=2a$, $SA=a$.
+Xét tính đúng, sai của các mệnh đề sau:
+\choiceDS
+{Khoảng cách từ $A$ đến mặt phẳng $(SCD)$ bằng $\dfrac{a\sqrt{2}}{2}$}
+{Thể tích của khối chóp là $\dfrac{a^3}{6}$}}
+{% [HV 11-26] hình vẽ lại theo toạ độ của PDF gốc
+\begin{tikzpicture}[hinh,line cap=butt]
+\draw[line width=0.4pt] (1.04,3.11) -- (0.05,0.05);
+\draw[line width=0.4pt] (1.04,3.11) -- (1.85,0.05);
+\draw[line width=0.4pt] (1.04,3.11) -- (4.64,0.86);
+\draw[line width=0.4pt] (0.05,0.05) -- (1.85,0.05) -- (4.64,0.86);
+\draw[line width=0.4pt,dash pattern=on 2.99pt off 2.99pt] (1.04,3.11) -- (1.04,0.86);
+\draw[line width=0.4pt,dash pattern=on 2.99pt off 2.99pt] (1.04,0.86) -- (4.64,0.86);
+\draw[line width=0.4pt,dash pattern=on 2.99pt off 2.99pt] (1.04,0.86) -- (0.05,0.05);
+\path[line width=0.4pt,draw,fill=white] (0.05,0.05) circle (1.15pt);
+\path[line width=0.4pt,draw,fill=white] (1.85,0.05) circle (1.15pt);
+\path[line width=0.4pt,draw,fill=white] (1.04,0.86) circle (1.15pt);
+\path[line width=0.4pt,draw,fill=white] (4.64,0.86) circle (1.15pt);
+\path[line width=0.4pt,draw,fill=white] (1.04,3.11) circle (1.15pt);
+\node[anchor=base west,inner sep=0pt,font=\normalsize] at (1.68,-0.37) {$C$};
+\node[anchor=base west,inner sep=0pt,font=\normalsize] at (-0.32,-0.29) {$D$};
+\node[anchor=base west,inner sep=0pt,font=\normalsize] at (4.74,0.71) {$B$};
+\node[anchor=base west,inner sep=0pt,font=\normalsize] at (1.02,0.95) {$A$};
+\node[anchor=base west,inner sep=0pt,font=\normalsize] at (0.9,3.23) {$S$};
+\end{tikzpicture}
+% [/HV]
+}
+\end{ex}
+
+%---------------- Câu 27 ----------------
+% Ghi chú: trong PDF nguồn câu này không có phương án hay ô trả lời.
+\begin{ex}
+Cho hình chóp tứ giác đều $S\cdot ABCD$ có cạnh đáy bằng $a$, cạnh bên bằng $2a\sqrt{2}$. Gọi $M$ là trung điểm
+$SA$. Góc giữa $BM$ và $(ABCD)$ bằng bao nhiêu độ?
+\end{ex}
+
+%---------------- Câu 28 ----------------
+% Ghi chú: trong PDF nguồn câu này không có phương án hay ô trả lời.
+\begin{ex}
+Cho tứ diện $ABCD$, $AB=AD=2a$, $CD=2a\sqrt{2}$ và $\widehat{ABC}=\widehat{DAB}=90^\circ$. Góc giữa hai đường thẳng
+$AD$ và $BC$ bằng $45^\circ$. Khoảng cách giữa hai đường thẳng $AC$ và $BD$ bằng $\dfrac{a\sqrt{2k}}{k}$. Tìm $k$.
+\end{ex}
+
+%---------------- Câu 29 ----------------
+% Ghi chú: trong PDF nguồn câu này không có phương án hay ô trả lời.
+\begin{ex}
+Cho khối chóp $S.ABCD$ có đáy là hình vuông cạnh $3$, $SA$ vuông góc với mặt phẳng đáy. Biết góc giữa
+$SD$ và $(SAC)$ bằng $30^\circ$ thì thể tích khối chóp đã cho là bao nhiêu?
+\end{ex}
+
+%---------------- Câu 30 ----------------
+% Ghi chú: trong PDF nguồn câu này không có phương án hay ô trả lời.
+\begin{ex}
+Cho lăng trụ tam giác $ABC.A'B'C'$. Trên đường thẳng $BA$ lấy một điểm $M$ sao cho $A$ nằm giữa $B$ và
+$M$ đồng thời thỏa mãn $AB=2AM$. Gọi $E$ là trung điểm $AC$ và $D$ là giao điểm của đường thẳng $BC$
+với mặt phẳng $(MB'E)$. Tính tỉ số $\dfrac{BD}{CD}$.
+\end{ex}
+
+%---------------- Câu 31 ----------------
+\begin{ex}
+\immini{%
+Cho hình chóp đều $S.ABCD$ và $O$ là tâm của đáy $ABCD$ và $G$ là
+trọng tâm tam giác $SAB$. Biết cạnh $SA=4$ và $AB=2\sqrt{2}$. Chọn
+hệ trục tọa độ $Oxyz$ như hình vẽ.
+\choiceDS
+{$G\left(\dfrac{2}{3};\dfrac{2}{3};\dfrac{2\sqrt{3}}{3}\right)$}
+{Nếu $E(a;b;c)$ là giao điểm của $CG$ và $(SBD)$ thì $ac=\sqrt{3}$}
+{$A(0;2;0)$}
+{Nếu $K(m;n;p)$ là điểm thuộc mặt phẳng $(SAC)$ sao cho $KG+KB$ đạt giá trị nhỏ nhất thì $n^2+p^2=1$}}
+{% [HV 11-31] hình vẽ lại theo toạ độ của PDF gốc
+\begin{tikzpicture}[hinh,line cap=butt]
+\draw[line width=0.4pt] (2.98,4.22) -- (0.85,0.27) -- (3.85,0.27) -- (2.98,4.22) -- (5.1,1.17) -- (3.85,0.27);
+\draw[line width=0.4pt,dash pattern=on 2.99pt off 2.99pt] (2.98,0.72) -- (2.98,4.22) -- (2.1,1.17) -- (0.85,0.27) -- (5.1,1.17) -- (2.1,1.17) -- (3.85,0.27) -- (1.98,1.89) -- (5.1,1.17);
+\path[fill=black] (2.1,1.17) circle (0.6pt);
+\path[fill=black] (0.85,0.27) circle (0.6pt);
+\path[fill=black] (3.85,0.27) circle (0.6pt);
+\path[fill=black] (2.98,4.22) circle (0.6pt);
+\path[fill=black] (2.98,0.72) circle (0.6pt);
+\path[fill=black] (5.1,1.17) circle (0.6pt);
+\path[fill=black] (1.98,1.89) circle (0.6pt);
+\draw[line width=0.4pt] (0.85,0.27) -- (0.07,0.1);
+\fill[fill=black] (0,0.09) -- (0.12,0.06) -- (0.07,0.1) -- (0.1,0.17);
+\draw[line width=0.4pt] (3.85,0.27) -- (4.31,0.03);
+\fill[fill=black] (4.38,0) -- (4.3,0.1) -- (4.31,0.03) -- (4.25,0);
+\draw[line width=0.4pt] (2.98,4.22) -- (2.98,5.2);
+\fill[fill=black] (2.98,5.27) -- (2.92,5.16) -- (2.98,5.2) -- (3.03,5.16);
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (4.42,-0.18) {$y$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (0.04,-0.13) {$x$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (0.71,-0.05) {$B$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (3.71,-0.05) {$C$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (2.84,0.4) {$O$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (1.83,1.19) {$A$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (5.09,1.19) {$D$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (1.91,1.95) {$G$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (3,4.24) {$S$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (2.74,5.34) {$z$};
+\end{tikzpicture}
+% [/HV]
+}
+\end{ex}
+
+%---------------- Câu 32 ----------------
+\begin{ex}
+Trong không gian $Oxyz$, phương trình tham số của đường thẳng đi qua điểm $A(2;0;-1)$ và vuông góc
+với mặt phẳng $(P)\colon 2x-y+z+3=0$ là
+\choice{$\heva{&x=2+2t\\&y=-1\\&z=1-t}$ $(t\in\mathbb{R})$}{$\heva{&x=2+2t\\&y=-1\\&z=-1+t}$ $(t\in\mathbb{R})$}{$\heva{&x=2+2t\\&y=-t\\&z=1-t}$ $(t\in\mathbb{R})$}{$\heva{&x=2+2t\\&y=-t\\&z=-1+t}$ $(t\in\mathbb{R})$}
+\end{ex}
+
+%---------------- Câu 33 ----------------
+% Ghi chú: trong PDF nguồn câu này không có phương án hay ô trả lời.
+\begin{ex}
+Trong không gian $Oxyz$, cho đường thẳng $\Delta\colon\dfrac{x}{1}=\dfrac{y}{-1}=\dfrac{z}{-3}$ và mặt phẳng $(P)\colon 2x-z+1=0$. Mặt
+phẳng $(\alpha)\colon ax+5y+bz+c=0$ chứa $\Delta$ và tạo với mặt phẳng $(P)$ một góc $45^\circ$. Khi đó $a+b+c$ bằng
+bao nhiêu?
+\end{ex}
+
+%---------------- Câu 34 ----------------
+\begin{ex}
+Trong không gian $Oxyz$, cho vectơ $\overrightarrow{u}=(1;0;3)$ và $\overrightarrow{v}=(x;-1;1)$. Nếu $\overrightarrow{u}\cdot\overrightarrow{v}=3$ thì độ dài của $|\overrightarrow{v}|$
+bằng
+\choice{$1$}{$2$}{$3$}{$\sqrt{2}$}
+\end{ex}
+
+%---------------- Câu 35 ----------------
+% [ĐÃ SỬA theo yêu cầu thầy] Phương án a: bản in ghi z=4+4t, sửa thành z=12+4t (đường thẳng qua M(7;38;12)).
+\begin{ex}
+\immini{%
+Ngọn hải đăng Kê Gà (Bình Thuận) cao $65$ (m) (tính từ mực
+nước biển) có thể được nhìn thấy từ khoảng cách $26$ km. Chọn
+hệ trục tọa độ $Oxyz$ trong không gian có tâm $O$ là đỉnh của ngọn
+hải đăng và đơn vị trên mỗi trục là $1$ km. Một chiếc khinh khí
+cầu bay trên một đường thẳng đi qua hai điểm $M(7;38;12)$ đến
+$N(-13;-242;-68)$.}
+{% [HV 11-35] hình vẽ lại theo toạ độ của PDF gốc
+\begin{tikzpicture}[hinh,line cap=butt]
+\draw[line width=0.4pt] (0.04,3.83) -- (5.14,2.13);
+\draw[line width=0.4pt] (0.04,0.43) -- (1.74,0.43) -- (2.16,0.85) -- (3.01,0.85) -- (3.44,0.43);
+\draw[line width=0.4pt] (2.33,0.85) -- (2.33,1.45);
+\draw[line width=0.4pt] (2.93,0.85) -- (2.93,1.45);
+\draw[line width=0.4pt] (2.33,1.45) -- (2.42,1.45) -- (2.42,1.7);
+\draw[line width=0.4pt] (2.93,1.45) -- (2.84,1.45) -- (2.84,1.7) -- (2.42,1.7);
+\draw[line width=0.4pt] (1.86,3.22) -- (2.63,1.7) -- (4.15,2.45);
+\path[fill=black] (2.63,1.7) circle (1.02pt);
+\path[fill=black] (0.04,3.83) circle (1.02pt);
+\path[fill=black] (5.14,2.13) circle (1.02pt);
+\path[fill=black] (4.15,2.45) circle (1.02pt);
+\path[fill=black] (1.86,3.22) circle (1.02pt);
+\begin{scope}\clip (0.89,2.13) rectangle (4.71,4.68);
+\draw[line width=0.4pt,dash pattern=on 2.99pt off 2.99pt] (4.33,1.7) .. controls (4.33,2.64) and (3.57,3.4) .. (2.63,3.4) .. controls (1.69,3.4) and (0.93,2.64) .. (0.93,1.7) .. controls (0.93,0.76) and (1.69,0) .. (2.63,0) .. controls (3.57,0) and (4.33,0.76) .. (4.33,1.7) -- cycle;
+\end{scope}
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (2.49,1.28) {$O$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (5.28,2) {$N$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (4,2.63) {$D$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (1.72,3.4) {$E$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (-0.45,3.7) {$M$};
+\end{tikzpicture}
+% [/HV]
+}
+\choiceDS
+{Khinh khí cầu chuyển động trên đường thẳng có phương trình là $\heva{&x=7+t\\&y=38+14t\\&z=12+4t}$}
+{Tọa độ điểm cuối cùng mà người trên khinh khí cầu còn có thể nhìn thấy ngọn hải đăng là $D(6;24;8)$}
+{Khoảng cách từ điểm đầu tiên đến điểm cuối cùng nhìn thấy khinh khí cầu là $51$ km (làm tròn đến hàng đơn vị theo đơn vị km)}
+{Nếu thời gian di chuyển của khinh khí cầu từ $M$ đến $N$ là $12$ giờ thì thời gian từ lúc người trên khinh khí cầu nhìn thấy ngọn hải đăng đến lúc không nhìn thấy là $3$ (làm tròn đến hàng đơn vị theo đơn vị giờ)}
+\end{ex}
+
+%---------------- Câu 36 ----------------
+% Ghi chú: trong PDF nguồn câu này không có phương án hay ô trả lời.
+\begin{ex}
+Có bao nhiêu hàm số $f$ từ tập $\{1;2;\ldots;6\}$ vào chính nó thỏa mãn $f(f(x))=f(x)$ với mọi $x$?
+\end{ex}
+
+%---------------- Câu 37 ----------------
+% Ghi chú: trong PDF nguồn câu này không có phương án hay ô trả lời.
+\begin{ex}
+Có bao nhiêu cặp số nguyên dương $(x;y)$ thỏa mãn $\dfrac{1}{x}+\dfrac{1}{y}=\dfrac{1}{72}$?
+\end{ex}
+
+%---------------- Câu 38 ----------------
+% Ghi chú: trong PDF nguồn câu này không có phương án hay ô trả lời.
+\begin{ex}
+Trên bảng viết các số $1,2,3,\ldots,13$. Mỗi lần thực hiện, chọn hai số $a,b$ bất kì trên bảng, xóa chúng và
+viết thêm số $a+b+ab$. Sau $12$ lần thực hiện chỉ còn lại một số duy nhất. Tính tổng các chữ số của số
+đó.
+\end{ex}
+
+%---------------- Câu 39 ----------------
+% Ghi chú: trong PDF nguồn câu này không có phương án hay ô trả lời.
+\begin{ex}
+Chọn ba số thực $x,y,z$ độc lập, mỗi số được chọn ngẫu nhiên đều trong đoạn $[0;1]$. Tính xác suất để
+$|x-y|<0{,}3$ và $|z-y|<0{,}3$.
+\end{ex}
+
+%---------------- Câu 40 ----------------
+% Ghi chú: trong PDF nguồn câu này không có phương án hay ô trả lời.
+\begin{ex}
+Tìm giá trị lớn nhất của tích $a_1a_2\cdots a_m$, trong đó $a_1,a_2,\ldots,a_m$ ($m\ge1$) là các số nguyên dương đôi
+một khác nhau có tổng bằng $38$.
+\end{ex}

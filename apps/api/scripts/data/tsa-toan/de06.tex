@@ -1,0 +1,606 @@
+%====================================================================
+%  de-thi/de06.tex  --  ĐỀ SỐ 06  (PDF nguồn: trang in 46--56)
+%====================================================================
+\deTSA{06}
+
+%---------------- Câu 1 ----------------
+\begin{ex}
+\phuongankeotha{$10$}{$21$}{$32$}{$\dfrac{267}{323}$}{$\dfrac{211}{323}$}{$\dfrac{10}{323}$}{$\dfrac{1}{19}$}
+Có hai mươi tấm thẻ được đánh số từ $1$ đến $20$. Chọn ngẫu nhiên $6$ tấm thẻ.
+\begin{itemize}
+\item Số cặp có $2$ tấm thẻ có tổng bằng $21$ là \oktha{}
+\item Xác suất để trong $6$ tấm thẻ được chọn có hai tấm thẻ mà tổng hai số ghi trên hai tấm thẻ bằng
+$21$ là \oktha{}
+\end{itemize}
+\end{ex}
+
+%---------------- Câu 2 ----------------
+\begin{ex}
+Cơn bão YAGI đã gây ra những thiệt hại lớn cho các tỉnh phía bắc, nhiều tổ chức và cá nhân đã tổ
+chức các đợt cứu trợ khẩn cấp cho người dân vùng bị ảnh hưởng. Trong đó, xã $X$ đã điều động $3$ xe (xe
+số $1$, $2$ và $3$) vừa chở hàng hoá vừa chở người. Để phối hợp vận chuyển hàng cứu trợ, $10$ tình nguyện
+viên sẽ được chọn để tham gia vào các chuyến xe này. Mỗi xe có thể chở hết $10$ tình nguyện viên và
+những người này được phân bố lần lượt lên $3$ chiếc xe một cách ngẫu nhiên.
+\choiceDS
+{Không gian mẫu của phép thử có số phần tử là $3^{10}$}
+{Số cách lên xe sao cho chỉ có xe số $3$ không có tình nguyện viên nào là $2^{10}-1$}
+{Số cách lên xe sao cho xe số $1$ không có tình nguyện viên nào là $10^2$}
+{Xác suất để xe nào cũng có tình nguyện viên là $\dfrac{18661}{19683}$}
+\end{ex}
+
+%---------------- Câu 3 ----------------
+\begin{ex}
+\immini{%
+Trong không gian $Oxyz$, với đơn vị trên mỗi trục là mét, một Cabin
+cáp treo xuất phát từ điểm $A(-2;1;5)$ và chuyển động đều theo đường
+cáp cùng hướng với vectơ $\vec{u}=(0;-2;6)$ với tốc độ $4$ m/s. Giả sử sau
+$5$ giây kể từ lúc xuất phát, Cabin đến điểm $M(a;b;c)$. Giá trị của tổng
+$a+2b+c$ bằng
+\choice{$12\sqrt{10}$}{$9$}{$6$}{$5+2\sqrt{10}$}}
+{\begin{tikzpicture}[x=1.6cm,y=-1.6cm]
+  % hình minh họa cabin cáp treo
+  \draw[line width=3pt,line cap=round] (7.42,4.70)--(7.10,5.36);
+  \draw[line width=1.6pt] (7.32,4.84) circle (0.07);
+  \draw[line width=2.5pt] (7.00,5.55) .. controls (7.05,5.10) and (7.55,5.10) .. (7.60,5.55);
+  \fill (6.98,5.52) rectangle (7.62,5.62);
+  \fill (6.94,5.62) .. controls (6.70,5.80) and (6.70,6.25) .. (6.92,6.38)
+        -- (7.66,6.38) .. controls (7.90,6.25) and (7.90,5.80) .. (7.64,5.62) -- cycle;
+  \fill (6.90,6.38) rectangle (7.68,6.44);
+  \draw[white,line width=1.2pt] (6.82,6.12)--(7.76,6.12) (6.82,6.22)--(7.76,6.22) (6.86,6.31)--(7.72,6.31);
+\end{tikzpicture}}
+\end{ex}
+
+%---------------- Câu 4 ----------------
+\begin{ex}
+Mỗi ngày bác Hương đều đi bộ để rèn luyện sức khỏe. Quãng đường đi bộ mỗi ngày (đơn vị: km) của
+bác Hương trong $20$ ngày được thống kê lại ở bảng sau:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}\hline
+Quãng đường (km) & $[2{,}7;3{,}0)$ & $[3{,}0;3{,}3)$ & $[3{,}3;3{,}6)$ & $[3{,}6;3{,}9)$ & $[3{,}9;4{,}2)$\\\hline
+Số ngày & $3$ & $6$ & $5$ & $4$ & $2$\\\hline
+\end{tabular}
+\end{center}
+Khoảng tứ phân vị của mẫu số liệu ghép nhóm trên là
+\choice{$0{,}5$}{$0{,}575$}{$0{,}9$}{$0{,}975$}
+\end{ex}
+
+%---------------- Câu 5 ----------------
+\begin{ex}
+Với mỗi số nguyên dương $n$, lấy $n+6$ điểm cách đều nhau trên đường tròn. Nối mỗi điểm với các điểm
+cách nó hai điểm trên đường tròn để tạo ra ngôi sao như hình vẽ dưới đây. Số đo (đơn vị độ) của góc
+ở đỉnh ngôi sao khi $n=94$ bằng
+\begin{hinhve}
+  \def\R{2.6}
+  \draw (0,0) circle (\R);
+  \foreach \k in {0,...,8} \fill ({80-40*\k}:\R) circle (1.2pt);
+  \foreach \k in {0,...,8} \draw ({80-40*\k}:\R)--({80-40*(\k+3)}:\R);
+  \node at (0,-\R-0.45) {$n=3$};
+\end{hinhve}
+\choice{$1{,}8^\circ$}{$169{,}2^\circ$}{$138{,}4^\circ$}{$172{,}8^\circ$}
+\end{ex}
+
+%---------------- Câu 6 ----------------
+% Ghi chú: trong PDF nguồn câu này không có phương án hay ô trả lời.
+\begin{ex}
+Cho tam giác đều có cạnh bằng $8$. Chia tam giác này đều thành $64$ tam giác đều có cạnh bằng $1$ bởi
+các đường thẳng song song với các cạnh của tam giác đều đã cho. Gọi $S$ là tập hợp các đỉnh của $64$
+tam giác đều có cạnh bằng $1$. Chọn ngẫu nhiên $4$ đỉnh của tập $S$. Xác suất để $4$ đỉnh chọn được là bốn
+đỉnh của một hình bình hành bằng $\dfrac{a}{b}$ với $a,b$ là các số tự nhiên và phân số $\dfrac{a}{b}$ tối giản. Giá trị của tổng
+$a^2+b$ bằng bao nhiêu?
+\begin{hinhve}[scale=0.58]
+  \foreach \i in {0,...,8} {
+    \draw ({\i*0.5},{\i*0.866})--({8-\i*0.5},{\i*0.866});
+    \draw ({\i},0)--({4+\i*0.5},{(8-\i)*0.866});
+    \draw ({\i},0)--({\i*0.5},{\i*0.866});}
+\end{hinhve}
+\end{ex}
+
+%---------------- Câu 7 ----------------
+% Ghi chú: trong PDF nguồn câu này không có phương án hay ô trả lời.
+\begin{ex}
+\immini{%
+Cho hàm số bậc ba $y=f(x)$ đạt cực đại tại $x=0$ có đồ thị như hình
+vẽ.\\
+Hỏi hàm số $y=f\left(x^3f(x)\right)$ có bao nhiêu cực tiểu?}
+{\begin{tikzpicture}[hinh,x=1.2cm,y=0.74cm]
+  \draw[truc] (-1.5,0)--(2.4,0) node[below] {$x$};
+  \draw[truc] (0,-4.8)--(0,3.6) node[left] {$y$};
+  \draw[line width=0.8pt,domain=-0.57:1.95,samples=80] plot (\x,{1.75*(2*(\x)^3-3*(\x)^2)-2});
+  \node[below left] at (0,0) {$O$};
+  \node[above left] at (0,-2) {$-2$};
+\end{tikzpicture}}
+\end{ex}
+
+%---------------- Câu 8 ----------------
+\begin{ex}
+Cho hình chóp $S.ABCD$ có đáy là hình bình hành, $AB=2a$, $CA=CB=CS$. Mặt bên $SAB$ là tam
+giác vuông cân tại $S$ và nằm trong mặt phẳng vuông góc với mặt phẳng đáy. Góc giữa đường thẳng
+$SC$ với mặt phẳng $(ABCD)$ bằng $30^\circ$. Gọi $H$ là trung điểm $AB$.
+\begin{hinhve}[x=1.7cm,y=-1.7cm]
+  \coordinate (S) at (3.38,0.60); \coordinate (A) at (3.75,2.22); \coordinate (D) at (5.48,2.22);
+  \coordinate (B) at (3.00,2.65); \coordinate (C) at (4.72,2.65); \coordinate (H) at (3.37,2.43);
+  \draw (S)--(B)--(C)--(D)--cycle (S)--(C);
+  \draw[khuat] (S)--(A) (S)--(H) (B)--(A)--(D) (H)--(C);
+  \gocvuong[4pt]{S}{H}{A}
+  \foreach \p in {S,A,B,C,D,H} \fill (\p) circle (0.9pt);
+  \node[above] at (S) {$S$}; \node[above left] at (A) {$A$}; \node[right] at (D) {$D$};
+  \node[below left] at (B) {$B$}; \node[below] at (C) {$C$}; \node[above left=-1pt] at (H) {$H$};
+\end{hinhve}
+\choiceDS
+{$CH$ vuông góc với $(SAB)$}
+{Thể tích khối chóp $S.ABCD$ bằng $\dfrac{2a^3\sqrt{3}}{3}$}
+{Gọi $M$ là trung điểm của $SD$. Khoảng cách giữa hai đường thẳng $SH$ và $CM$
+bằng $\dfrac{a\sqrt{21}}{7}$}
+{Gọi $\varphi$ là số đo góc nhị diện $[B,SA,C]$. Ta có $\tan\varphi=\dfrac{\sqrt{6}}{6}$}
+\end{ex}
+
+%---------------- Câu 9 ----------------
+\begin{ex}
+\immini{%
+Một chiếc cân đòn tay đang cân một vật có khối lượng $m$ (kg) được
+thiết kế với đĩa cân được giữ bởi bốn đoạn xích $SA;SB;SC;SD$ sao
+cho $S.ABCD$ là hình chóp tứ giác đều có $\widehat{ASC}=90^\circ$. Biết độ lớn
+của lực căng cho mỗi sợi xích là $5\sqrt{2}$ N. Lấy $g=10$ m/s$^2$. Khi đó giá
+trị của $m$ bằng bao nhiêu?
+\choice{$4$}{$5$}{$3$}{$2$}}
+{\begin{tikzpicture}[x=1.75cm,y=-1.75cm]
+  \tikzset{xich/.style={line width=2.2pt,black},xich2/.style={line width=0.9pt,white,dash pattern=on 3pt off 2pt}}
+  \coordinate (S) at (7.08,6.03); \coordinate (A) at (6.17,7.87); \coordinate (C) at (8.00,7.87);
+  \coordinate (B) at (7.35,7.50); \coordinate (D) at (6.68,8.18);
+  \fill[brown!70!black!70] (6.17,7.87) arc (180:360:0.92 and 0.33) -- (8.00,7.95) arc (360:180:0.92 and 0.36) -- cycle;
+  \draw[xich] (S)--(B); \draw[xich2] (S)--(B);
+  \draw[fill=white] (7.085,7.87) ellipse (0.92 and 0.33);
+  \fill[red!60] (6.80,7.80) rectangle (7.36,7.90);
+  \draw[fill=orange!70] (7.08,7.78) ellipse (0.28 and 0.06);
+  \draw[red!60!black] (6.80,7.80) arc (180:360:0.28 and 0.06) -- (7.36,7.90) arc (360:180:0.28 and 0.06) -- cycle;
+  \foreach \p in {A,C,D} {\draw[xich] (S)--(\p); \draw[xich2] (S)--(\p);}
+  \draw[line width=1.2pt,fill=white] (S) circle (0.055);
+  \foreach \p in {A,B,C,D} \fill (\p) circle (1.2pt);
+  \node[above,font=\footnotesize] at (7.08,5.92) {$S$};
+  \node[left,font=\footnotesize] at (A) {$A$}; \node[right,font=\footnotesize] at (C) {$C$};
+  \node[above right,font=\footnotesize] at (B) {$B$}; \node[below,font=\footnotesize] at (D) {$D$};
+\end{tikzpicture}}
+\end{ex}
+
+%---------------- Câu 10 ----------------
+\begin{ex}
+Tổng số đường tiệm cận đứng và tiệm cận ngang của đồ thị hàm số $y=\dfrac{2x-1-\sqrt{x^2+x+3}}{x^2-5x+6}$ là
+\choice{$2$}{$1$}{$3$}{$0$}
+\end{ex}
+
+%---------------- Câu 11 ----------------
+\begin{ex}
+\phuongankeotha{$-\dfrac{4}{3}$}{$-\dfrac{1}{2}$}{$\dfrac{2}{3}$}{$-\dfrac{\sqrt{2}}{6}$}{$\dfrac{1}{3}$}{$\dfrac{3}{4}$}
+Cho tứ diện đều $ABCD$ có cạnh bằng $2$. Gọi $E$, $F$, $M$ lần lượt là trung điểm của các cạnh $AB$, $BC$,
+$AD$ và $G$ là trực tâm tam giác $BCD$.
+\begin{itemize}
+\item $\overrightarrow{GA}\cdot\overrightarrow{MD}=$ \oktha{}
+\item Giá trị $\cos\left(\overrightarrow{GE},\overrightarrow{MF}\right)$ bằng \oktha{}
+\end{itemize}
+\end{ex}
+
+%---------------- Câu 12 ----------------
+\begin{ex}
+Cho hàm số $y=\dfrac{x^2+x-6}{x+1}$ có đồ thị là đường cong $(C)$ .
+\choiceDS
+{Trên đồ thị $(C)$ có $8$ điểm mà hoành độ và tung độ là các số nguyên}
+{Có hai tiếp tuyến của đồ thị $(C)$ song song với đường thẳng $(d)\colon y=7x+18$}
+{Đồ thị $(C)$ có tiệm cận xiên là đường thẳng $y=x$}
+{Đường tròn $(T)\colon(x+1)^2+(y+1)^2=R^2$ cắt $(C)$ tại $4$ điểm phân biệt khi và
+chỉ khi $R^2>5$}
+\end{ex}
+
+%---------------- Câu 13 ----------------
+% Ghi chú: trong PDF nguồn câu này không có phương án hay ô trả lời.
+\begin{ex}
+\immini{%
+Một bình chứa đầy nước có hình dạng hình lập phương cạnh $8$ cm. Người
+ta đặt lên miệng bình một khối cầu có đường kính bằng $10$ cm làm cho
+nước trong bình bị tràn ra ngoài. Thể tích nước còn lại trong bình là bao
+nhiêu centimét khối? (làm tròn kết quả đến hàng đơn vị).}
+{\begin{tikzpicture}[hinh,x=1.6cm,y=-1.6cm]
+  \draw (6.37,6.07) rectangle (7.68,7.35);
+  \draw (6.37,6.07)--(6.79,5.66)--(8.10,5.66)--(7.68,6.07) (8.10,5.66)--(8.10,6.94)--(7.68,7.35);
+  \draw[khuat] (6.79,5.66)--(6.79,6.94)--(6.37,7.35) (6.79,6.94)--(8.10,6.94);
+  \draw (7.22,5.20) ++(-48.6:0.88) arc (-48.6:228.6:0.88);
+  \draw[red] (7.22,5.86) ++(180:0.58) arc (180:360:0.58 and 0.18);
+  \draw[red,khuat] (7.22,5.86) ++(0:0.58) arc (0:180:0.58 and 0.18);
+\end{tikzpicture}}
+\end{ex}
+
+%---------------- Câu 14 ----------------
+\begin{ex}
+Trong không gian $Oxyz$, cho ba điểm $A(2;0;0)$, $B(0;3;1)$, $C(-3;6;4)$ điểm $M$ thuộc đoạn $BC$ sao cho
+$MC=2MB$. Độ dài đoạn $AM$ bằng
+\choice{$\sqrt{17}$}{$\sqrt{10}$}{$\sqrt{29}$}{$\sqrt{23}$}
+\end{ex}
+
+%---------------- Câu 15 ----------------
+% Ghi chú: trong PDF nguồn câu này không có phương án hay ô trả lời.
+\begin{ex}
+\immini{%
+Cho hai hàm số bậc ba $f(x)=3x^3+ax^2+bx+c$ và $g(x)=
+\dfrac{1}{3}x^3+mx^2+nx+p$. Hàm số $y=f(x)\cdot g(x)$ có đồ thị như hình
+vẽ bên. Biết rằng $x=0$ là điểm cực đại của hàm số $y=g(x)$ và
+$f(0)\ne0$. Giá trị nhỏ nhất của hàm số $f(x)$ trên đoạn $[0;3]$ bằng
+bao nhiêu?}
+{\begin{tikzpicture}[hinh,x=1cm,y=0.85cm]
+  \draw[truc] (-2.9,0)--(3.6,0) node[below] {$x$};
+  \draw[truc] (0,-0.3)--(0,5.8) node[left] {$y$};
+  \draw[line width=0.7pt,domain=-1.45:2.3,samples=120] plot (\x,{(\x+1)^2*(\x)^2*(\x-2)^2});
+  \foreach \t in {-1,1,2} {\draw (\t,0.06)--(\t,-0.06); \node[below,font=\scriptsize] at (\t,0) {$\t$};}
+  \node[below left,font=\scriptsize] at (0,0) {$O$};
+\end{tikzpicture}}
+\end{ex}
+
+%---------------- Câu 16 ----------------
+\begin{ex}
+\immini{%
+Một thùng chứa rượu làm bằng gỗ là một hình tròn xoay như hình bên
+có hai đáy là hai hình tròn bằng nhau, khoảng cách giữa hai đáy bằng
+$8$ dm. Đường cong mặt bên của thùng là một phần của đường elip có
+độ dài trục lớn bằng $10$ dm, độ dài trục bé bằng $6$ dm (tham khảo hình
+vẽ). Hỏi chiếc thùng gỗ đó đựng được bao nhiêu lít rượu?
+\choice{$\dfrac{1416\pi}{25}$ (lít)}{$\dfrac{1516\pi}{25}$ (lít)}{$\dfrac{1316\pi}{25}$ (lít)}{$\dfrac{1616\pi}{25}$ (lít)}}
+{\begin{tikzpicture}[hinh,x=1.6cm,y=-1.6cm]
+  \begin{scope}
+    \clip (6.0,0.68) rectangle (7.9,3.22);
+    \fill[orange!70!brown] (6.97,1.95) ellipse (0.88 and 1.50);
+  \end{scope}
+  \draw[line width=0.4pt] (6.97,1.95) ellipse (0.88 and 1.50);
+  \draw (6.97,0.68) ellipse (0.43 and 0.08);
+  \draw (6.54,3.22) arc (180:0:0.43 and -0.08);
+  \draw[khuat] (6.54,3.22) arc (180:360:0.43 and -0.08);
+  \draw (6.09,1.95) arc (180:360:0.88 and -0.20);
+  \draw (7.40,0.68)--(8.12,0.68) (7.40,3.22)--(8.12,3.22);
+  \draw[<->] (8.05,0.68)--(8.05,3.22) node[midway,right,font=\footnotesize] {$8$};
+\end{tikzpicture}}
+\end{ex}
+
+%---------------- Câu 17 ----------------
+\begin{ex}
+\immini{%
+Cho hình lăng trụ $ABC.A'B'C'$ có đáy $ABC$ là tam giác đều
+cạnh bằng $a$, $AA'=2a$, $\widehat{A'AB}=\widehat{A'AC}=60^\circ$. Gọi $M$ là điểm
+di động trên mặt phẳng $(ABC)$ sao cho $AM$ vuông góc với $BB'$.
+Giá trị nhỏ nhất của độ dài đoạn thẳng $B'M$ là
+\choice{$\dfrac{a\sqrt{13}}{2}$}{$\dfrac{a\sqrt{33}}{3}$}{$\dfrac{a\sqrt{3}}{2}$}{$\dfrac{3a\sqrt{3}}{2}$}}
+{\begin{tikzpicture}[hinh,x=2cm,y=-2cm]
+  \coordinate (A1) at (6.22,4.03); \coordinate (C1) at (7.97,4.03); \coordinate (B1) at (6.80,4.70);
+  \coordinate (A) at (5.65,5.66); \coordinate (C) at (7.40,5.66); \coordinate (B) at (6.20,6.32);
+  \coordinate (M) at (6.26,5.90);
+  \draw (A1)--(C1)--(B1)--cycle (A1)--(A)--(B)--(C)--(C1) (B1)--(B);
+  \draw[khuat] (A)--(C) (A)--(M);
+  \foreach \p in {A,B,C,A1,B1,C1,M} \fill (\p) circle (1pt);
+  \node[left] at (A) {$A$}; \node[right] at (C) {$C$}; \node[below] at (B) {$B$};
+  \node[left] at (A1) {$A'$}; \node[right] at (C1) {$C'$}; \node[left] at (B1) {$B'$};
+  \node[below left=-1pt] at (M) {$M$};
+\end{tikzpicture}}
+\end{ex}
+
+%---------------- Câu 18 ----------------
+\begin{ex}
+Trong không gian với hệ tọa độ $Oxyz$, cho $A(4;1;5)$, $B(3;2;1)$, $C(-3;4;2)$. Điểm $M(a;b;0)$ sao cho
+$S=MA^2+MB^2-MC^2$ nhỏ nhất. Giá trị của $3a+b$ bằng
+\choice{$-\dfrac{19}{3}$}{$-29$}{$29$}{$\dfrac{19}{3}$}
+\end{ex}
+
+%---------------- Câu 19 ----------------
+\begin{ex}
+Trong không gian với hệ tọa độ $Oxyz$, cho đường thẳng $d\colon\dfrac{x-1}{2}=\dfrac{y+2}{-1}=\dfrac{z}{3}$ và mặt phẳng
+$(P)\colon\left(m^2+1\right)x+(2m-1)y-z-m^2+m-3=0$. Có bao nhiêu số thực $m$ để đường thẳng $d$
+song song với mặt phẳng $(P)$?
+\choice{$0$}{$3$}{$1$}{$2$}
+\end{ex}
+
+%---------------- Câu 20 ----------------
+\begin{ex}
+\phuongankeotha{$-2$}{$-1$}{$1$}{$2$}
+\immini{%
+Mặt sàn của một thang máy có dạng hình vuông $ABCD$ cạnh
+bằng $2$ m được lát gạch màu trắng và được trang trí bởi một hình
+$4$ cánh giống nhau màu sẫm. Khi đặt trong hệ trục tọa độ $Oxy$
+với $O$ là tâm hình vuông sao cho $A(1;1)$ thì hai đường cong nối
+từ $O$ đến $A$ của cánh hình mẫu sẫm là một phần của đồ thị hàm
+số $y=x^2$ và $y=ax^3+bx$ (tham khảo hình vẽ bên). Biết rằng
+diện tích hình màu sẫm chiếm $\dfrac{1}{3}$ diện tích mặt sàn.}
+{\begin{tikzpicture}[hinh,scale=1.5]
+  \foreach \g in {0,90,180,270}
+    \fill[cyan!80!blue!70,rotate=\g,domain=0:1,samples=40] plot (\x,{\x*\x}) -- plot[domain=1:0] (\x,{2*(\x)^3-\x}) -- cycle;
+  \foreach \g in {0,90,180,270}
+    \draw[rotate=\g,domain=0:1,samples=40,line width=0.5pt] plot (\x,{\x*\x}) plot (\x,{2*(\x)^3-\x});
+  \draw (-1,-1) rectangle (1,1);
+  \draw[truc] (-1.5,0)--(1.55,0) node[below] {$x$};
+  \draw[truc] (0,-1.5)--(0,1.55) node[left] {$y$};
+  \foreach \p/\q/\pos in {1/1/right,-1/1/left,-1/-1/below,1/-1/right} \fill (\p,\q) circle (1pt);
+  \node[right] at (1,1) {$A$}; \node[left] at (-1,1) {$B$}; \node[below] at (-1,-1) {$C$}; \node[right] at (1,-1) {$D$};
+\end{tikzpicture}}
+\begin{itemize}
+\item Giá trị của $a=$ \oktha{}
+\item Giá trị của $b=$ \oktha{}
+\end{itemize}
+\end{ex}
+
+%---------------- Câu 21 ----------------
+\begin{ex}
+Một ô tô bắt đầu chuyển động thẳng đều với vận tốc $v_0$, sau $6$ giây thì gặp chướng ngại vật nên ô tô
+đi chậm dần với vận tốc $v(t)=-\dfrac{5}{2}t+a$ (m/s) với $t\ge6$ cho đến khi dừng hẳn. Biết rằng kể từ lúc bắt
+đầu chuyển động đến lúc dừng hẳn thì ô tô đi được quãng đường là $80$ (m). Giá trị của $v_0$ bằng
+\choice{$10$ m/s}{$35$ m/s}{$20$ m/s}{$25$ m/s}
+\end{ex}
+
+%---------------- Câu 22 ----------------
+\begin{ex}
+Biết $\displaystyle\int\limits_0^{\frac{\pi}{2}}\sin^2\dfrac{x}{4}\cos^2\dfrac{x}{4}\mathrm{d}x=\dfrac{\pi}{c}-\dfrac{a}{b}$ với $a$, $b$, $c$ là các số nguyên dương và phân số $\dfrac{a}{b}$ tối giản. Khi đó giá trị
+của $P=a+b+c$ là
+\choice{$28$}{$23$}{$32$}{$25$}
+\end{ex}
+
+%---------------- Câu 23 ----------------
+\begin{ex}
+Chọn ngẫu nhiên $3$ số tự nhiên từ tập hợp $S=\{9;10;11;\ldots;24\}$. Xác suất để tổng bình phương của
+$3$ số được chọn chia hết cho $4$ là
+\choice{$\dfrac{1}{10}$}{$\dfrac{1}{140}$}{$\dfrac{3}{5}$}{$\dfrac{2}{5}$}
+\end{ex}
+
+%---------------- Câu 24 ----------------
+\begin{ex}
+\immini{%
+Ở một số vùng đồng quê xưa ở Việt Nam, trước mỗi
+nhà thường có một khoảng sân rộng để phơi lúa vào
+mùa gặt và cũng là nơi để tổ chức một số sự kiện gia
+đình. Nhà ông $M$ dự định xây một sân trước cửa nhà
+hình chữ nhật $ABCD$ có độ dài các cạnh lần lượt là
+$AB=5$ m và $AD=12$ m. Để thuận lợi cho việc thoát
+nước khi trời mưa và khi rửa sân nên ông $M$ xây vị trí
+$B$ thấp hơn vị trí $A$ là $5$ cm, vị trí $D$ thấp hơn vị trí
+$A$ là $8$ cm (tham khảo hình vẽ). Hỏi vị trí $C$ thấp hơn
+vị trí $A$ là bao nhiêu xentimét?
+\choice{$10$}{$13$}{$14$}{$11$}}
+{\begin{tikzpicture}[hinh,x=2.1cm,y=-2.1cm,font=\footnotesize]
+  \coordinate (H) at (5.21,1.62); \coordinate (A) at (6.03,1.34); \coordinate (K) at (7.77,1.34);
+  \coordinate (D) at (7.77,1.60); \coordinate (B) at (5.21,1.90); \coordinate (C) at (6.72,2.72);
+  \draw (H)--(A)--(K)--(D) (H)--(B)--(A)--(D)--(C)--(B);
+  \foreach \p in {H,A,K,D,B,C} \fill (\p) circle (1pt);
+  \node[above left=-1pt] at (H) {$H$}; \node[below=1pt] at (A) {$A$}; \node[above] at (K) {$K$};
+  \node[below right] at (D) {$D$}; \node[below] at (B) {$B$}; \node[below] at (C) {$C$};
+  \node[left] at (5.21,1.76) {$5$ cm}; \node[right] at (7.77,1.47) {$8$ cm};
+  \node[below=1pt,sloped] at ($(B)!0.55!(A)$) {$5$ m}; \node[below=1pt,sloped] at ($(A)!0.5!(D)$) {$12$ m};
+\end{tikzpicture}}
+\end{ex}
+
+%---------------- Câu 25 ----------------
+\begin{ex}
+Cho ba số $a+\log_2 3$, $a+\log_4 3$, $a+\log_8 3$ theo thứ tự lập thành cấp số nhân. Công bội của cấp số
+nhân đó bằng
+\choice{$\dfrac{1}{2}$}{$\dfrac{1}{3}$}{$\dfrac{1}{4}$}{$1$}
+\end{ex}
+
+%---------------- Câu 26 ----------------
+\begin{ex}
+Gọi $m$, $M$ lần lượt là giá trị nhỏ nhất và giá trị lớn nhất của hàm số $f(x)=\dfrac{1}{2}x-\sqrt{x+1}$ trên đoạn
+$[0;3]$. Tổng $S=2m+3M$ là
+\choice{$-\dfrac{7}{2}$}{$-\dfrac{3}{2}$}{$4$}{$-3$}
+\end{ex}
+
+%---------------- Câu 27 ----------------
+\begin{ex}
+Thời gian hoàn thành một bài viết chính tả của các học sinh lớp 4 ở một trường được cho ở bảng sau
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}\hline
+Thời gian (phút) & $[6;7)$ & $[7;8)$ & $[8;9)$ & $[9;10)$ & $[10;11)$\\\hline
+Số học sinh & $8$ & $10$ & $12$ & $14$ & $7$\\\hline
+\end{tabular}
+\end{center}
+Khoảng biến thiên của mẫu số liệu ghép nhóm trên là
+\choice{$5$}{$1$}{$4$}{$3$}
+\end{ex}
+
+%---------------- Câu 28 ----------------
+\begin{ex}
+Cho hàm số $y=f(x)$ liên tục trên $\mathbb{R}$ và có đạo hàm $f'(x)=(1-x)^2(x+1)^3(3-x)$. Hàm số $y=f(x)$
+đồng biến trên khoảng nào dưới đây?
+\choice{$(3;+\infty)$}{$(-\infty;1)$}{$(-\infty;-1)$}{$(1;3)$}
+\end{ex}
+
+%---------------- Câu 29 ----------------
+\begin{ex}
+Cho hàm số $y=f(x)$ có bảng biến thiên như sau
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.5,espcl=2.6,deltacl=0.6]{$x$/0.7,$f'(x)$/0.7,$f(x)$/2}{$-\infty$,$-1$,$2$,$+\infty$}
+\tkzTabLine{,+,z,-,z,+,}
+\tkzTabVar{-/$-\infty$,+/$4$,-/$-3$,+/$+\infty$}
+\end{tikzpicture}
+\end{center}
+Điểm cực tiểu của hàm số $y=f(3x)$ là
+\choice{$x=-\dfrac{2}{3}$}{$x=\dfrac{2}{3}$}{$x=2$}{$x=-2$}
+\end{ex}
+
+%---------------- Câu 30 ----------------
+\begin{ex}
+Cho $a,b$ là các số thực thỏa mãn $\lim\limits_{x\to1}\dfrac{2x^3+ax^2-4x+b}{(x-1)^2}=5$. Giá trị của $2a+b$ bằng
+\choice{$7$}{$6$}{$1$}{$5$}
+\end{ex}
+
+%---------------- Câu 31 ----------------
+\begin{ex}
+Cho hàm số $f(x)$ liên tục trên $\mathbb{R}$. Gọi $F(x)$, $G(x)$ là hai nguyên hàm của $f(x)$ trên $\mathbb{R}$ thỏa mãn
+$2F(4)-G(4)=3$ và $2F(1)-G(1)=1$. Khi đó $\displaystyle\int\limits_1^2 f(3x-2)\,\mathrm{d}x$ bằng
+\choice{$3$}{$\dfrac{1}{2}$}{$2$}{$\dfrac{2}{3}$}
+\end{ex}
+
+%---------------- Câu 32 ----------------
+\begin{ex}
+Trong không gian $Oxyz$, phương trình mặt phẳng $(P)$ đi qua hai điểm $A(2;1;1)$, $B(-1;-2;-3)$ và
+vuông góc với mặt phẳng $(Q)\colon x+y+z=0$ là
+\choice{$x-y-z=0$}{$x-z-2=0$}{$x-y-1=0$}{$y-z=0$}
+\end{ex}
+
+%---------------- Câu 33 ----------------
+\begin{ex}
+Cho tứ diện $ABCD$. Gọi $A'$ là trọng tâm tam giác $BCD$ và điểm $G$ thỏa mãn $\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}+\overrightarrow{GD}=\vec{0}$.
+Tỉ số $\dfrac{GA}{GA'}$ bằng
+\choice{$3$}{$\dfrac{1}{2}$}{$\dfrac{1}{3}$}{$2$}
+\end{ex}
+
+%---------------- Câu 34 ----------------
+\begin{ex}
+Một đường hầm mô hình như hình vẽ có chiều dài $5$ cm. Khi cắt mô hình này bởi các mặt phẳng vuông
+góc với đáy của nó, ta được mặt cắt là một hình parabol có độ dài đáy gấp đôi chiều cao. Ở đó hình
+parabol là hình phẳng được giới hạn bởi một đường parabol và đoạn thẳng nối hai điểm thuộc parabol
+đồng thời vuông góc với trục đối xứng của parabol đó được gọi là đáy, khoảng cách từ đỉnh của parabol
+xuống đáy gọi là chiều cao. Chiều cao của mỗi mặt cắt hình parabol cho bởi công thức $y=3-\dfrac{2}{5}x$
+(cm), với $x$ (cm) là khoảng cách tính từ lối vào lớn hơn của đường hầm mô hình đến mặt phẳng chứa
+mặt cắt.
+\begin{hinhve}[x=1.05cm,y=1.05cm]
+  % Mặt cắt thứ s (s=0..5): tâm đáy O_s=(s;0), chiều cao h=3-0.4s;
+  % góc đáy trước F=(s-0.248h;-0.223h), đỉnh T=(s;0.48h), góc đáy sau B=(s+0.248h;0.223h).
+  % Cung F->T (phía trước) nét liền, cung T->B và đáy FB (phía sau) nét đứt.
+  \foreach \s in {0,...,5} {
+    \pgfmathsetmacro\h{3-0.4*\s}
+    \draw ({\s-0.248*\h},{-0.223*\h}) .. controls +(0.1*\h,0.4*\h) and +(-0.11*\h,-0.07*\h) .. ({\s},{0.48*\h});
+  }
+  \foreach \s in {0,...,4} {
+    \pgfmathsetmacro\h{3-0.4*\s}
+    \draw[khuat] ({\s},{0.48*\h}) .. controls +(0.13*\h,-0.02*\h) and +(-0.02*\h,0.22*\h) .. ({\s+0.248*\h},{0.223*\h});
+    \draw[khuat] ({\s-0.248*\h},{-0.223*\h})--({\s+0.248*\h},{0.223*\h});
+  }
+  % cửa nhỏ (x=5, h=1) nhìn thấy toàn bộ
+  \draw (5,0.48) .. controls +(0.13,-0.02) and +(-0.02,0.22) .. (5.248,0.223)--(4.752,-0.223);
+  % đường bao trên, đường bao dưới phía trước
+  \draw (0,1.44)--(5,0.48) (-0.744,-0.669)--(4.752,-0.223);
+  % đường bao dưới phía sau, trục hầm, chiều cao cửa lớn
+  \draw[khuat] (0.744,0.669)--(5.248,0.223) (0,0)--(5,0) (0,0)--(0,1.44);
+  \node[above left=-1pt] at (0,1.44) {$3$};
+  \node[above left=0pt,inner sep=1pt] at (0,0) {$O$};
+  \node at (5.32,-0.22) {$5$};
+\end{hinhve}
+\begin{hinhve}[scale=0.85]
+  \fill[cyan!30,domain=-1.75:1.75,samples=50] plot (\x,{3-3*\x*\x/1.75^2}) -- cycle;
+  \draw[line width=0.7pt,domain=-1.75:1.75,samples=50] plot (\x,{3-3*\x*\x/1.75^2});
+  \draw[truc] (-2.6,0)--(2.6,0) node[right] {$x$};
+  \draw[truc] (0,-0.9)--(0,3.6) node[left] {$y$};
+  \node[above right] at (0,3) {$h$};
+  \node[below] at (-1.75,0) {$-\frac{d}{2}$}; \node[below] at (1.75,0) {$\frac{d}{2}$};
+\end{hinhve}
+\choiceDS
+{Nếu một hình parabol có đáy bằng $d$ và chiều cao bằng $h$ như hình vẽ thì
+phương trình của parabol là $y=-\dfrac{4h}{d^2}x^2+h$.}
+{Diện tích cửa lớn của đường hầm mô hình bằng $12$ (cm$^2$)}
+{Chiều cao cửa nhỏ của đường hầm mô hình bằng $2$ (cm)}
+{Nếu người ta làm một khối có kích thước như mô hình đường hầm ở trên bằng
+nguyên liệu có giá $5{,}4$ triệu đồng cho mỗi cm$^3$ thì số tiền cần bỏ ra để mua
+nguyên liệu là $156$ triệu đồng}
+\end{ex}
+
+%---------------- Câu 35 ----------------
+\begin{ex}
+Cho hàm số $f(x)=x^3-3x\log_2x$.
+\choiceDS
+{Tập xác định của hàm số là $\mathscr{D}=[0;+\infty)$}
+{Đạo hàm của hàm số là $f'(x)=3x^2-3\log_2x-\dfrac{3}{\ln2}$}
+{Phương trình $f(x)=0$ có đúng một nghiệm}
+{Biểu thức $P=f(a)+f(b)+f(c)$ đạt giá trị lớn nhất là $4$, với $a,b,c$ là các số
+thực thuộc đoạn $[1;2]$ thỏa mãn $\log_2^3a+\log_2^3b+\log_2^3c\le1$}
+\end{ex}
+
+%---------------- Câu 36 ----------------
+\begin{ex}
+Cho hình lăng trụ $ABC.A'B'C'$ có đáy là tam giác vuông tại $A$, hình chiếu vuông góc của đỉnh $C'$ lên
+mặt phẳng $(ABC)$ là điểm $A$. Biết $AB=2,AC=3,AA'=3\sqrt{2}$. Xét hệ tọa độ $Oxyz$ với $O$ trùng $A$,
+các tia $Ox,Oy,Oz$ lần lượt trùng với các tia $AB,AC,AC'$, đơn vị trên mỗi trục là $1$.
+\choiceDS
+{Tọa độ đỉnh $B'$ là $(2;-3;3)$}
+{$\cos\widehat{BA'C}=\dfrac{3\sqrt{110}}{110}$}
+{Gọi $D$ là đỉnh thứ $4$ của hình chữ nhật $ABDC$, ta có $\left|\overrightarrow{DC'}+\overrightarrow{DB'}\right|=\sqrt{85}$}
+{Gọi $M(a;b;c)$ là điểm thuộc mặt phẳng $Oxy$ sao cho biểu thức\\
+$P=\overrightarrow{MA}\cdot\overrightarrow{MB'}+2\overrightarrow{MA}\cdot\overrightarrow{MC'}+3\overrightarrow{MB'}\cdot\overrightarrow{MC'}$ đạt giá trị nhỏ nhất. Khi đó
+$a+b+c=-\dfrac{1}{3}$}
+\end{ex}
+
+%---------------- Câu 37 ----------------
+\begin{ex}
+Trong không gian $Oxyz$ (đơn vị trên mỗi trục là kilômét), đài kiểm soát không lưu của một sân bay
+ở vị trí $O(0;0;0)$ và được thiết kế phát hiện máy bay ở khoảng cách tối đa $600$ km. Một máy bay $A$
+đang chuyển động với vận tốc $900$ km/h trên đường thẳng $d$ có phương trình
+\[\heva{&x=-1000+100t\\&y=-300+80t\\&z=100\sqrt{11}}\quad(t\in\mathbb{R})\]
+qua vùng kiểm soát của đài kiểm soát không lưu (như hình vẽ).
+\begin{hinhve}[x=2.3cm,y=-2.3cm,font=\footnotesize]
+  \coordinate (O) at (4.18,4.04); \coordinate (A) at (2.96,3.40); \coordinate (B) at (3.83,3.57);
+  \coordinate (C) at (4.70,3.78);
+  \draw (O) circle (0.87);
+  \draw (3.31,4.04) arc (180:360:0.87 and -0.13);
+  \draw[khuat] (3.31,4.04) arc (180:0:0.87 and -0.13);
+  \draw[khuat] (O)--(4.18,3.17) (O)--(5.05,4.04) (O)--(3.55,4.40);
+  \draw[->] (4.18,3.17)--(4.18,2.70) node[left] {$z$};
+  \draw[->] (5.05,4.04)--(5.55,4.04) node[below] {$y$};
+  \draw[->] (3.55,4.40)--(3.08,4.67) node[below] {$x$};
+  \draw (A)--(B) (C)--(5.60,3.93);
+  \draw[khuat] (B)--(C);
+  \foreach \p in {O,A,B,C} \fill (\p) circle (0.9pt);
+  \node[above left] at (A) {$A$}; \node[above] at (B) {$B$}; \node[above] at (C) {$C$};
+  \node[left=1pt,inner sep=1pt,yshift=1.5pt] at (O) {$O$}; \node[above] at (5.55,3.88) {$d$};
+\end{hinhve}
+\choiceDS
+{Ranh giới giữa bên ngoài và vùng kiểm soát của đài kiểm soát không lưu trong
+không gian là mặt cầu có bán kính bằng $300$ km}
+{Máy bay $A$ chuyển động trên đường thẳng $d$ đến vị trí điểm
+$M\left(-500;100;100\sqrt{11}\right)$. Vị trí này nằm ngoài vùng kiểm soát của đài kiểm
+soát không lưu sân bay}
+{Phương trình mặt cầu để mô tả ranh giới giữa bên ngoài và vùng kiểm soát
+của đài kiểm soát không lưu trong không gian là $x^2+y^2+z^2=360000$}
+{Thời gian đài kiểm soát không lưu kiểm soát được máy bay $A$ là không quá $42$
+phút}
+\end{ex}
+
+%---------------- Câu 38 ----------------
+% Ghi chú: trong PDF nguồn câu này không có phương án hay ô trả lời.
+\begin{ex}
+\immini{%
+Cho một cái hộp hình hộp chữ nhật có kích thước ba cạnh lần lượt
+là $3$ cm, $5$ cm, $6$ cm như hình vẽ. Một con kiến ở vị trí $A$ muốn đến
+vị trí $B$. Biết rằng con kiến chỉ có thể bò trên cạnh hay bề mặt của
+hình hộp đã cho. Quãng đường ngắn nhất của con kiến đi từ $A$ đến
+$B$ bằng bao nhiêu xentimét?}
+{\begin{tikzpicture}[hinh,x=1.7cm,y=-1.7cm,font=\footnotesize]
+  \coordinate (A) at (6.13,8.77); \coordinate (M) at (7.48,8.77); \coordinate (P) at (6.70,8.45);
+  \coordinate (N) at (8.05,8.45); \coordinate (T) at (6.13,10.07); \coordinate (R) at (7.48,10.07);
+  \coordinate (B) at (8.05,9.75); \coordinate (S) at (6.70,9.75);
+  \draw (A)--(M)--(N)--(P)--cycle (A)--(T)--(R)--(M) (R)--(B)--(N);
+  \draw[khuat] (P)--(S)--(T) (S)--(B);
+  \foreach \p in {A,M,P,N,T,R,B,S} \fill (\p) circle (0.9pt);
+  \node[left] at (A) {$A$}; \node[below right=-1pt] at (M) {$M$}; \node[left] at (P) {$P$}; \node[right] at (N) {$N$};
+  \node[left] at (T) {$T$}; \node[below] at (R) {$R$}; \node[right] at (B) {$B$}; \node[above right=-1pt] at (S) {$S$};
+  \node at (6.80,9.10) {$6$}; \node at (7.15,9.64) {$5$}; \node at (6.33,9.79) {$3$};
+\end{tikzpicture}}
+\end{ex}
+
+%---------------- Câu 39 ----------------
+% Ghi chú: trong PDF nguồn câu này không có phương án hay ô trả lời.
+\begin{ex}
+Trong năm tới, một cửa hàng điện lạnh dự định kinh doanh hai loại máy điều hòa: điều hòa hai chiều
+và điều hòa một chiều với số vốn ban đầu không vượt quá $1{,}2$ tỉ đồng. Biết rằng, giá mua vào và lợi
+nhuận dự kiến được cho bởi bảng sau:
+\begin{center}
+\begin{tabular}{|c|c|c|}\hline
+ & Điều hoà hai chiều & Điều hoà một chiều\\\hline
+Giá mua vào & $20$ triệu đồng/$1$ máy & $10$ triệu đồng/$1$ máy\\\hline
+Lợi nhuận dự kiến & $3{,}5$ triệu đồng/$1$ máy & $2$ triệu đồng/$1$ máy\\\hline
+\end{tabular}
+\end{center}
+Cửa hàng ước tính rằng tổng nhu cầu của thị trường sẽ không vượt quá $100$ máy cả hai loại. Cửa hàng
+cần đầu tư kinh doanh $x$ máy hai chiều và $y$ máy một chiều thì lợi nhuận thu được là lớn nhất. Tổng
+$x^2+y^2$ bằng bao nhiêu?
+\end{ex}
+
+%---------------- Câu 40 ----------------
+\begin{ex}
+\phuongankeotha{$195$}{$201$}{$205$}{$20$}{$-3$}{$9$}
+Trong hệ trục toạ độ $Oxyz$, cho các điểm $A(1;1;1)$, $B(-1;2;0)$, $C(3;-1;2)$, $D(-23;20;-11)$.
+\begin{itemize}
+\item Gọi $I(x_I;y_I;z_I)$ là điểm thoả mãn $3\overrightarrow{IA}+5\overrightarrow{IB}-7\overrightarrow{IC}=\vec{0}$ thì $x_I+y_I=$ \oktha{}
+\item Điểm $M$ thay đổi thuộc mặt phẳng $(\alpha)\colon 2x-y+2z+7=0$. Khi $M(a;b;c)$ thì biểu thức
+$T=\dfrac{3MA^2}{MD^2}+\dfrac{5MB^2}{MD^2}-\dfrac{7MC^2}{MD^2}$ đạt giá trị nhỏ nhất. Tổng $a^2+b^2+c^2$ bằng \oktha{}
+\end{itemize}
+\end{ex}

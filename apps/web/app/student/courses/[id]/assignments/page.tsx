@@ -299,6 +299,8 @@ export default function StudentCourseAssignments() {
                         TRUE_FALSE: 'Đúng/Sai',
                         SHORT_ANSWER: 'Trả lời ngắn',
                         ESSAY: 'Tự luận',
+                        MULTI_ANSWER: 'Chọn nhiều đáp án',
+                        DRAG_DROP: 'Kéo thả',
                       };
                       const Letters = 'ABCDEFGH';
                       const opts: any[] = Array.isArray(q.options) ? q.options : [];

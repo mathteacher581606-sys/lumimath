@@ -1,0 +1,472 @@
+%====================================================================
+%  de-thi/de27.tex  --  ĐỀ SỐ 27  (PDF nguồn: trang in 212--219)
+%  GIAI ĐOẠN 2: đã chèn hình TikZ (các khối % [HV ...] ... % [/HV])
+%====================================================================
+\deTSA{27}
+
+%---------------- Câu 1 ----------------
+\begin{ex}
+Tại một thành phố, người ta thực hiện xét nghiệm đại trà để phát hiện Virus X. Qua thống kê, tỉ lệ
+người dân có kết quả xét nghiệm Dương tính (được máy báo là nhiễm bệnh) là $12\%$. Tuy nhiên, xét
+nghiệm không chính xác tuyệt đối:
+\begin{itemize}
+\item Trong số những người có kết quả Dương tính, có $5\%$ thực chất là không nhiễm bệnh.
+\item Trong số những người có kết quả Âm tính (máy báo không nhiễm), có $2\%$ thực chất là đang nhiễm bệnh.
+\end{itemize}
+Chọn ngẫu nhiên một người vừa thực hiện xét nghiệm:
+\choiceDS
+{Xác suất để người đó có kết quả Âm tính là $0{,}98$}
+{Xác suất để người đó thực sự không nhiễm bệnh, biết rằng kết quả xét nghiệm là Âm tính, bằng $0{,}98$}
+{Xác suất để người đó thực sự không nhiễm bệnh là $0{,}8684$}
+{Xác suất để người đó có kết quả Âm tính, biết rằng người đó thực sự không nhiễm bệnh bé hơn $0{,}99$}
+\end{ex}
+
+%---------------- Câu 2 ----------------
+\begin{ex}
+Một mạng đường giao thông nối các tỉnh A, B, C, D, E, F và G như hình vẽ, trong đó số viết trên mỗi
+cạnh nối $2$ tỉnh với nhau thể hiện số con đường nối $2$ tỉnh đó. Hỏi có bao nhiêu cách đi từ tỉnh A đến
+tỉnh G?
+\begin{center}
+% [HV 27-2] hình vẽ lại theo toạ độ của PDF gốc
+\begin{tikzpicture}[hinh,line cap=butt]
+\draw[line width=0.4pt] (0.03,1.23) -- (2.43,2.43) -- (7.23,0.03) -- (9.63,1.23) -- (7.23,2.43) -- (2.43,0.03) -- (0.03,1.23);
+\path[line width=0.4pt,draw,fill=black] (0.03,1.23) circle (0.76pt);
+\path[line width=0.4pt,draw,fill=black] (2.43,2.43) circle (0.76pt);
+\path[line width=0.4pt,draw,fill=black] (2.43,0.03) circle (0.76pt);
+\path[line width=0.4pt,draw,fill=black] (4.83,1.23) circle (0.76pt);
+\path[line width=0.4pt,draw,fill=black] (7.23,2.43) circle (0.76pt);
+\path[line width=0.4pt,draw,fill=black] (7.23,0.03) circle (0.76pt);
+\path[line width=0.4pt,draw,fill=black] (9.63,1.23) circle (0.76pt);
+\node[anchor=base west,inner sep=0pt,font=\normalsize] at (2.27,-0.4) {$C$};
+\node[anchor=base west,inner sep=0pt,font=\normalsize] at (7.07,-0.4) {$F$};
+\node[anchor=base west,inner sep=0pt,font=\normalsize] at (1.13,0.22) {$8$};
+\node[anchor=base west,inner sep=0pt,font=\normalsize] at (3.53,0.22) {$6$};
+\node[anchor=base west,inner sep=0pt,font=\normalsize] at (5.93,0.22) {$3$};
+\node[anchor=base west,inner sep=0pt,font=\normalsize] at (8.33,0.22) {$4$};
+\node[anchor=base west,inner sep=0pt,font=\normalsize] at (-0.42,1.09) {$A$};
+\node[anchor=base west,inner sep=0pt,font=\normalsize] at (9.78,1.09) {$G$};
+\node[anchor=base west,inner sep=0pt,font=\normalsize] at (4.66,1.38) {$D$};
+\node[anchor=base west,inner sep=0pt,font=\normalsize] at (1.13,1.98) {$2$};
+\node[anchor=base west,inner sep=0pt,font=\normalsize] at (3.53,1.98) {$3$};
+\node[anchor=base west,inner sep=0pt,font=\normalsize] at (5.93,1.98) {$5$};
+\node[anchor=base west,inner sep=0pt,font=\normalsize] at (8.33,1.98) {$7$};
+\node[anchor=base west,inner sep=0pt,font=\normalsize] at (2.27,2.58) {$B$};
+\node[anchor=base west,inner sep=0pt,font=\normalsize] at (7.07,2.58) {$E$};
+\end{tikzpicture}
+% [/HV]
+\end{center}
+\choice{$361$}{$2\,538$}{$262\,080$}{$786$}
+\end{ex}
+
+%---------------- Câu 3 ----------------
+\begin{ex}
+Thời gian tập luyện trong một ngày (tính theo giờ) của $39$ vận động viên được ghi lại ở bảng sau:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}\hline
+Thời gian luyện tập (giờ) & $[0;2)$ & $[2;4)$ & $[4;6)$ & $[6;8)$ & $[8;10)$\\\hline
+Số vận động viên & $3$ & $8$ & $12$ & $12$ & $4$\\\hline
+\end{tabular}
+\end{center}
+\choiceDS
+{Bảng tần số ghép lớp trên có $5$ nhóm}
+{Tứ phân vị thứ ba của mẫu số liệu trên (làm tròn đến hàng phần trăm) là $7{,}04$}
+{Giá trị đại diện của nhóm $[6;8)$ là $6{,}5$}
+{Giá trị trung bình của mẫu số liệu trên (làm tròn đến hàng phần trăm) là $5{,}31$}
+\end{ex}
+
+%---------------- Câu 4 ----------------
+\begin{ex}
+Hai bạn An và Tâm tham gia hai cuộc thi khác nhau. Xác suất để An và Tâm vào chung kết cuộc thi
+của mình lần lượt là $0{,}8$ và $0{,}85$. Xác suất chỉ có Tâm được vào chung kết bằng
+\choice{$0{,}85$}{$0{,}17$}{$0{,}2$}{$0{,}65$}
+\end{ex}
+
+%---------------- Câu 5 ----------------
+\begin{ex}
+Một công ty đấu thầu hai dự án. Xác suất trúng thầu dự án thứ nhất là $0{,}8$. Nếu trúng thầu dự án
+thứ nhất thì xác suất trúng thầu dự án thứ hai là $0{,}9$. Nếu không trúng thầu dự án thứ nhất thì xác
+suất trúng thầu dự án thứ hai là $0{,}2$.
+\choiceDS
+{Xác suất để công ty không trúng thầu dự án thứ nhất là $0{,}2$}
+{Xác suất để công ty trúng thầu dự án thứ hai là $0{,}76$}
+{Xác suất để công ty trúng thầu cả hai dự án là $0{,}72$}
+{Nếu công ty không trúng thầu dự án thứ hai thì xác suất trúng thầu dự án thứ nhất là $0{,}12$}
+\end{ex}
+
+%---------------- Câu 6 ----------------
+\begin{ex}
+Khai triển $P(x)=(2x+3)^4=a_0+a_1x+a_2x^2+a_3x^3+a_4x^4$. Tính giá trị biểu thức $a_2+a_3$
+\choice{$312$}{$310$}{$311$}{$313$}
+\end{ex}
+
+%---------------- Câu 7 ----------------
+\begin{ex}
+Một hộp chứa $9$ viên bi màu xanh, $5$ viên bi màu đỏ có cùng kích thước và khối lượng. Bạn Hạnh lấy
+một viên bi từ hộp và không trả lại, sau đó đến lượt bạn Phúc lấy một viên bi từ hộp. Xác suất để hai
+bạn Hạnh và Phúc lấy được hai viên bi cùng màu bằng
+\choice{$\dfrac{46}{91}$}{$\dfrac{36}{91}$}{$\dfrac{10}{91}$}{$\dfrac{45}{91}$}
+\end{ex}
+
+%---------------- Câu 8 ----------------
+\begin{ex}
+Kết quả điều tra về khối lượng của $30$ củ khoai tây (đơn vị: gam) thu hoạch tại nông trường được cho
+ở bảng sau:
+\begin{center}
+\begin{tabular}{|c|c|c|}\hline
+Nhóm & Tần số & Tần số tích lũy\\\hline
+$[74;80)$ & $5$ & $5$\\\hline
+$[80;86)$ & $7$ & $12$\\\hline
+$[86;92)$ & $3$ & $15$\\\hline
+$[92;98)$ & $4$ & $19$\\\hline
+$[98;104)$ & $3$ & $22$\\\hline
+$[104;110]$ & $8$ & $30$\\\hline
+\end{tabular}
+\end{center}
+Khoảng tứ phân vị của mẫu số liệu ghép nhóm trên là (kết quả làm tròn tới hàng phần nghìn)
+\choice{$24{,}225$}{$23{,}125$}{$24{,}025$}{$22{,}232$}
+\end{ex}
+
+%---------------- Câu 9 ----------------
+\begin{ex}
+Mẫu số liệu ghép nhóm về nhiệt độ không khí trung bình các tháng năm $2024$ tại hai tỉnh A và B (đơn
+vị độ C) cho bởi bảng sau:
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}\hline
+Nhóm & $[14;17)$ & $[17;20)$ & $[20;23)$ & $[23;26)$ & $[26;29)$ & $[29;32)$ & \\\hline
+Tần số (tỉnh A) & $1$ & $2$ & $1$ & $4$ & $2$ & $2$ & $n=12$\\\hline
+Tần số (tỉnh B) & $1$ & $2$ & $1$ & $3$ & $2$ & $3$ & $n=12$\\\hline
+\end{tabular}
+\end{center}
+\choiceDS
+{Độ lệch chuẩn của mẫu số liệu ghép nhóm tỉnh B là $s_B\approx4{,}9$}
+{Phương sai mẫu số liệu ghép nhóm của tỉnh A là $s_A^2\approx21{,}75$}
+{Tỉnh A có nhiệt độ không khí trung bình các tháng năm $2024$ đồng đều hơn tỉnh B}
+{Số trung bình cộng của mẫu số liệu ghép nhóm tỉnh B là $\overline{x}_B=24{,}5$}
+\end{ex}
+
+%---------------- Câu 10 ----------------
+\begin{ex}
+Có bao nhiêu giá trị nguyên dương nhỏ hơn $2023$ của tham số $m$ để hàm số $y=\left|x^3-mx+1\right|$ có $5$
+điểm cực trị trên $\mathbb{R}$?
+\end{ex}
+
+%---------------- Câu 11 ----------------
+\begin{ex}
+Cho hàm số $y=f(x)$ có bảng biến thiên như sau
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.5,espcl=3,deltacl=0.6]{$x$/0.7,$y'$/0.7,$y$/2.2}{$-\infty$,$-1$,$2$,$+\infty$}
+\tkzTabLine{,+,d,-,z,+,}
+\tkzTabVar{-/$3$,+D+/$+\infty$/$4$,-/$-5$,+/$+\infty$}
+\end{tikzpicture}
+\end{center}
+Tổng số đường tiệm cận đứng và tiệm cận ngang của đồ thị hàm số bằng
+\choice{$4$}{$1$}{$2$}{$3$}
+\end{ex}
+
+%---------------- Câu 12 ----------------
+\begin{ex}
+Hai cột điện $AC$, $BD$ dựng vuông góc với mặt đất và cách nhau $100$ mét ($AB=CD=100$ mét). Một
+dây điện được treo từ đầu $A$ cột này đến đầu $B$ cột kia với $AC=BD$. Chọn hệ tọa độ $Oxy$ sao cho
+tia $Ox$ trùng với tia $OD$ ($O$ là trung điểm $CD$), tia $Oy$ cùng hướng với tia $CA$. Dây điện nằm trong
+mặt phẳng $Oxy$ và có phương trình $y=202\left(\mathrm{e}^{\frac{x}{404}}+\mathrm{e}^{-\frac{x}{404}}\right)-386$, với $-50\le x\le50$. Gọi độ võng của
+dây điện là khoảng cách từ điểm thấp nhất của dây đến đường thẳng $AB$. Tính độ võng của dây điện
+(làm tròn đến hàng phần mười).
+\end{ex}
+
+%---------------- Câu 13 ----------------
+\begin{ex}
+Một xưởng may dự định sản xuất không quá $300$ áo thun. Nếu xưởng sản xuất $x$ chiếc áo ($1\le x\le300$)
+thì doanh thu khi bán hết số áo đó là $F(x)=-2x^2+1\,312x$ (nghìn đồng), và chi phí sản xuất bình
+quân cho một chiếc áo là $G(x)=x^2-74x+1\,012+\dfrac{40\,000}{x}$ (nghìn đồng). Lợi nhuận lớn nhất mà xưởng
+may đạt được bằng bao nhiêu triệu đồng?
+\end{ex}
+
+%---------------- Câu 14 ----------------
+\begin{ex}
+Một công ty tái chế vận chuyển nguyên vật liệu gồm giấy và bìa carton từ thành phố A đến một nhà
+máy chế biến ở thành phố B dọc theo một tuyến đường cao tốc. Tốc độ tối đa cho phép trên đường
+cao tốc là $120$ (km/h) và tốc độ tối thiểu là $60$ (km/h). Gọi tốc độ xe tải vận chuyển nguyên vật liệu
+của công ty là $x$ (km/h). Biết rằng loại xe tải mà công ty đang sử dụng có tốc độ tiêu thụ nhiên liệu
+là $12+\dfrac{x^2}{450}$ lít mỗi giờ và loại nhiên liệu này có giá $20\,000$ đồng/lít. Đồng thời, công ty trả lương cho
+tài xế $120\,000$ đồng mỗi giờ lái xe. Xe tải nên được lái với tốc độ bao nhiêu km/h để chi phí mà công
+ty phải trả cho toàn bộ việc vận chuyển là ít nhất?
+\end{ex}
+
+%---------------- Câu 15 ----------------
+\begin{ex}
+Cho $a,b$ là các số thực dương, $a\ne1$ thỏa mãn $\log_ab=3$. Tính $\log_{\sqrt{a}}\left(a^2b^3\right)$.
+\end{ex}
+
+%---------------- Câu 16 ----------------
+\begin{ex}
+Biết đồ thị hàm số $y=f(x)$ đối xứng với đồ thị hàm số $y=a^x$ ($a>0$, $a\ne1$) qua điểm $I(1;1)$. Giá
+trị của biểu thức $f\left(2+\log_a\dfrac{1}{2\,026}\right)$ bằng
+\choice{$-2\,026$}{$2\,025$}{$2\,026$}{$-2\,024$}
+\end{ex}
+
+%---------------- Câu 17 ----------------
+\begin{ex}
+Mỗi khẳng định sau đây đúng hay sai?
+\choiceDS
+{$x=2$ là một nghiệm của phương trình $4^x=1$}
+{Bất phương trình $4^x>16$ có tập nghiệm là $(2;+\infty)$}
+{Phương trình $\log_4x^2=5$ có đúng hai nghiệm phân biệt}
+{Biết nghiệm của phương trình $\left(\dfrac{1}{4}\right)^x=\dfrac{32^x}{8}$ có dạng $\dfrac{a}{b}$ ($a,b\in\mathbb{N}$ và $\dfrac{a}{b}$ tối giản). Giá trị của biểu thức $P=2a+b$ bằng $11$}
+\end{ex}
+
+%---------------- Câu 18 ----------------
+\begin{ex}
+Cường độ một trận động đất $M$ độ Richter được cho bởi công thức $M=\log A-\log A_0$ với $A$ là biên
+độ rung chấn tối đa và $A_0$ là một biên độ chuẩn. Ngày $11/3/2011$ một trận siêu động đất xảy ra tại
+vùng Tohoku, Nhật Bản có cường độ $9{,}1$ độ Richter. Trước đó, vào ngày $21/5/2003$ trận động đất khác
+ở phía Bắc Algeria có cường độ $6{,}8$ độ Richter. Hỏi biên độ rung chấn tối đa của trận động đất ở vùng
+Tohoku, Nhật Bản gấp bao nhiêu lần biên độ rung chấn tối đa của trận động đất ở phía Bắc Algeria
+(làm tròn đến hàng đơn vị)?
+\end{ex}
+
+%---------------- Câu 19 ----------------
+\begin{ex}
+Tập giá trị của hàm số $y=2\sin x+1$ là
+\choice{$[-2;2]$}{$[1;2]$}{$\mathbb{R}$}{$[-1;3]$}
+\end{ex}
+
+%---------------- Câu 20 ----------------
+\begin{ex}
+Độ sâu $h$ (mét) của mực nước trong một con kênh thay đổi theo thủy triều. Tại thời điểm $t$ giờ
+($0<t\le24$), độ sâu được tính bằng công thức $h(t)=2{,}5+2\cos\left(\dfrac{\pi t}{6}\right)$.
+\choiceDS
+{Tại mọi thời điểm trong ngày, ta luôn xác định được độ sâu của con kênh}
+{Độ sâu của con kênh lúc $6$ giờ là $2{,}5$ mét}
+{Độ sâu lớn nhất của con kênh là $4{,}5$ mét}
+{Trong khoảng thời gian được khảo sát, có $3$ thời điểm mà con kênh có độ sâu là $3{,}5$ mét}
+\end{ex}
+
+%---------------- Câu 21 ----------------
+\begin{ex}
+Một công ty xây dựng cần xếp các ống thép hình trụ thành một chồng trong kho. Hàng dưới cùng
+có $50$ ống, hàng thứ hai có $49$ ống, hàng thứ ba có $48$ ống,\ldots Cứ như thế, mỗi hàng phía trên ít hơn
+hàng ngay phía dưới là $1$ ống và hàng trên cùng có $21$ ống. Biết giá tiền nhập kho của mỗi ống thép là
+$250\,000$ đồng. Tính tổng số tiền công ty đó đã chi để nhập toàn bộ số ống thép trên (kết quả làm tròn
+đến hàng đơn vị của triệu đồng).
+\end{ex}
+
+%---------------- Câu 22 ----------------
+% Ghi chú: PDF in "u_1 + v_1 = 3 + 1 = 4" ở ý a (giữ nguyên như bản gốc).
+\begin{ex}
+Cho hai dãy số $(u_n)$ và $(v_n)$ biết hai số hạng tổng quát là $u_n=3n-1$ và $v_n=2^{n-1}$, $n\in\mathbb{N}^*$.
+\choiceDS
+{Tổng hai số hạng đầu của hai dãy là $u_1+v_1=3+1=4$}
+{Dãy số $(u_n)$ là cấp số cộng có số hạng thứ hai là $u_2=5$ và công sai $d=3$}
+{Dãy số $(v_n)$ là cấp số nhân có số hạng đầu $v_1=1$ và công bội $q=2$}
+{Tổng bình phương của $10$ số hạng đầu của dãy số $(u_n)$ là số không chia hết cho số $3$}
+\end{ex}
+
+%---------------- Câu 23 ----------------
+\begin{ex}
+Cho hàm số $f(x)=\begin{cases}x^2+x+1, & \text{khi } x\ne4\\ 2a+1, & \text{khi } x=4\end{cases}$. Tìm $a$ để hàm số liên tục tại $x_0=4$.
+\end{ex}
+
+%---------------- Câu 24 ----------------
+\begin{ex}
+Một xe ô tô đang chạy với vận tốc $72$ (km/h) thì người lái xe bất ngờ phát hiện chướng ngại vật trên
+đường cách đó $110$ (m). Người lái xe phản ứng một giây, sau đó đạp phanh khẩn cấp. Kể từ thời điểm
+này, ô tô chuyển động chậm dần đều với tốc độ $v(t)=-10t+20$ (m/s), trong đó $t$ là thời gian tính
+bằng giây kể từ lúc đạp phanh. Gọi $s(t)$ là quãng đường xe ô tô đi được trong $t$ (giây) kể từ lúc đạp
+phanh.
+\choiceDS
+{Quãng đường $s(t)$ mà xe ô tô đi được trong thời gian $t$ (giây) là một nguyên hàm của hàm số $v(t)$}
+{$s(t)=-5t^2+20t$}
+{Thời gian kể từ lúc đạp phanh đến khi xe ô tô dừng hẳn là $2$ giây}
+{Xe ô tô đó va vào chướng ngại vật ở trên đường}
+\end{ex}
+
+%---------------- Câu 25 ----------------
+\begin{ex}
+\immini{%
+Trong mặt phẳng $Oxy$, cho hai đồ thị $(\mathrm{C}_1)\colon y=\sqrt{5-x}$ và
+$(\mathrm{C}_2)\colon y=\dfrac{1}{4}x$. Gọi $(H)$ là hình phẳng giới hạn bởi hai đồ thị
+$(\mathrm{C}_1)$, $(\mathrm{C}_2)$, trục hoành $Ox$. Tính thể tích $V$ của khối tròn xoay
+sinh ra khi quay $(H)$ quanh trục hoành $Ox$.
+\choice{$V=\dfrac{50}{3}\pi$}{$V=\dfrac{11}{6}\pi$}{$V=\dfrac{43}{6}\pi$}{$V=\dfrac{13}{6}\pi$}}
+{% [HV 27-25] hình vẽ lại theo toạ độ của PDF gốc
+\begin{tikzpicture}[hinh,line cap=butt]
+\draw[line width=0.4pt,draw=black!20] (0,0.35) -- (5.6,0.35);
+\draw[line width=0.4pt,draw=black!20] (0,1.05) -- (5.6,1.05);
+\draw[line width=0.4pt,draw=black!20] (0,1.75) -- (5.6,1.75);
+\draw[line width=0.4pt,draw=black!20] (0,2.45) -- (5.6,2.45);
+\draw[line width=0.4pt,draw=black!20] (0,3.15) -- (5.6,3.15);
+\draw[line width=0.4pt,draw=black!20] (0.35,0) -- (0.35,3.5);
+\draw[line width=0.4pt,draw=black!20] (1.05,0) -- (1.05,3.5);
+\draw[line width=0.4pt,draw=black!20] (1.75,0) -- (1.75,3.5);
+\draw[line width=0.4pt,draw=black!20] (2.45,0) -- (2.45,3.5);
+\draw[line width=0.4pt,draw=black!20] (3.15,0) -- (3.15,3.5);
+\draw[line width=0.4pt,draw=black!20] (3.85,0) -- (3.85,3.5);
+\draw[line width=0.4pt,draw=black!20] (4.55,0) -- (4.55,3.5);
+\draw[line width=0.4pt,draw=black!20] (5.25,0) -- (5.25,3.5);
+\draw[line width=0.4pt] (0,1.05) -- (5.53,1.05);
+\fill[fill=black] (5.6,1.05) -- (5.49,1.11) -- (5.53,1.05) -- (5.49,0.99);
+\fill[fill=white] (5.67,0.94) rectangle (5.94,1.16);
+\draw[line width=0.4pt] (1.05,0) -- (1.05,3.43);
+\fill[fill=black] (1.05,3.5) -- (0.99,3.39) -- (1.05,3.43) -- (1.11,3.39);
+\fill[fill=white] (0.92,3.57) rectangle (1.18,3.86);
+\draw[line width=0.4pt] (0.63,2.71) -- (1.54,2.5) -- (2.33,2.3) -- (3.01,2.09) -- (3.56,1.88) -- (4,1.67) -- (4.15,1.58) -- (4.31,1.46) -- (4.47,1.29) -- (4.51,1.22) -- (4.55,1.06);
+\draw[line width=0.4pt] (0.63,0.95) -- (5.25,2.1);
+\path[fill=black] (1.05,1.05) circle (0.84pt);
+\path[fill=black] (1.75,1.05) circle (0.84pt);
+\path[fill=black] (4.55,1.05) circle (0.84pt);
+\fill[fill=white] (0.7,0.72) rectangle (1.05,1.03);
+\fill[fill=white] (1.63,0.69) rectangle (1.87,0.98);
+\fill[fill=white] (4.23,0.69) rectangle (4.48,0.98);
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (1.66,0.72) {$1$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (4.27,0.72) {$5$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (0.73,0.75) {$O$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (5.71,0.97) {$x$};
+\node[anchor=base west,inner sep=0pt,font=\normalsize] at (-0.94,3.5) {v};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (0.96,3.67) {$y$};
+\end{tikzpicture}
+% [/HV]
+}
+\end{ex}
+
+%---------------- Câu 26 ----------------
+\begin{ex}
+Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có $AB=2a$, $AC=2\sqrt{2}a$, $\left(AB',(A'B'C'D')\right)=60^\circ$. Xét
+tính đúng sai của các khẳng định sau.
+\choiceDS
+{Độ dài đường chéo hình hộp chữ nhật là $2\sqrt{5}a$}
+{$B'D'\perp(ACC'A')$}
+{$(CC',AB)=45^\circ$}
+{$\left(AB',(ACC'A')\right)=30^\circ$}
+\end{ex}
+
+%---------------- Câu 27 ----------------
+\begin{ex}
+Cho hình chóp $S.ABC$ có $SA\perp(ABC)$ và $SA=\sqrt{5}$, $AB=\sqrt{2}$, $BC=2$, $\widehat{ABC}=135^\circ$. Số đo của
+góc nhị diện $[A,SC,B]$ bằng $m^\circ$. Giá trị của $m$ bằng bao nhiêu? \textit{(Kết quả làm tròn đến hàng đơn vị)}.
+\end{ex}
+
+%---------------- Câu 28 ----------------
+\begin{ex}
+Cho hình chóp $S.ABC$ có tam giác $ABC$ vuông tại $B$, $\widehat{SAB}=\widehat{SCB}=90^\circ$, $AB=4$. Biết khoảng cách
+từ $S$ đến mặt phẳng $(ABC)$ bằng $4$. Tính khoảng cách từ $A$ đến mặt phẳng $(SBC)$ (kết quả làm tròn
+đến hàng phần trăm).
+\end{ex}
+
+%---------------- Câu 29 ----------------
+\begin{ex}
+Cho lăng trụ $ABC.A'B'C'$ có đáy là tam giác đều cạnh bằng $7$. Hình chiếu vuông góc của điểm $A'$ lên
+mặt phẳng $(ABC)$ trùng với trọng tâm $G$ của tam giác $ABC$. Biết khoảng cách giữa hai đường thẳng
+$AA'$ và $BC$ bằng $\dfrac{7\sqrt{3}}{4}$. Thể tích của khối lăng trụ là bao nhiêu? (kết quả làm tròn đến hàng phần
+mười).
+\end{ex}
+
+%---------------- Câu 30 ----------------
+\begin{ex}
+Cho tứ diện $ABCD$. Gọi $I$, $J$ lần lượt là trọng tâm các tam giác $ABC$, $ABD$. Khi đó tỉ số $\dfrac{CD}{IJ}$ bằng
+bao nhiêu?
+\end{ex}
+
+%---------------- Câu 31 ----------------
+\begin{ex}
+Cho hình chóp $S.ABC$ có $SA\perp(ABC)$, $SA=5$ và đáy $ABC$ là tam giác đều cạnh bằng $2$, $O$ là trung
+điểm của BC. Thiết lập hệ tọa độ Oxyz như sau: các vectơ $\overrightarrow{OC},\overrightarrow{OA},\overrightarrow{AS}$ theo thứ tự cùng hướng với
+$\overrightarrow{i}$, $\overrightarrow{j}$, $\overrightarrow{k}$.
+\choiceDS
+{Tọa độ của điểm $A$ là $(0;\sqrt{3};0)$}
+{Tọa độ của điểm $B$ là $(-1;0;0)$}
+{Tọa độ của điểm $S$ là $(\sqrt{3};0;5)$}
+{Chân đường cao $H(a;b;c)$ của tam giác $SBC$ kẻ từ $C$. Khi đó $a+b+c>0$}
+\end{ex}
+
+%---------------- Câu 32 ----------------
+\begin{ex}
+Trong không gian $Oxyz$, mặt phẳng đi qua gốc tọa độ và nhận $\overrightarrow{n}=(-1;0;3)$ làm một vectơ pháp
+tuyến có phương trình tổng quát là
+\choice{$-y+3z=0$}{$-x+3z=0$}{$-x+3y=0$}{$-x-3z=0$}
+\end{ex}
+
+%---------------- Câu 33 ----------------
+\begin{ex}
+Trong không gian $Oxyz$, cho hai đường thẳng $d_1\colon\dfrac{x}{-1}=\dfrac{y+1}{2}=\dfrac{z}{2}$; $d_2\colon\begin{cases}x=2t\\ y=1\\ z=1-t\end{cases}$, $t\in\mathbb{R}$. Tính
+góc giữa hai đường thẳng $d_1$, $d_2$ (làm tròn kết quả đến hàng đơn vị theo đơn vị độ).
+\end{ex}
+
+%---------------- Câu 34 ----------------
+\begin{ex}
+Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có $AB=2a$, $AD=3a$, $AA'=4a$. Gọi $\alpha$ là góc giữa $2$ mặt
+phẳng $(AB'D')$ và $(A'C'D)$. Giá trị của $\cos\alpha$ bằng
+\choice{$\dfrac{\sqrt{2}}{2}$}{$\dfrac{29}{61}$}{$\dfrac{137}{169}$}{$\dfrac{27}{34}$}
+\end{ex}
+
+%---------------- Câu 35 ----------------
+\begin{ex}
+\immini{%
+Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $a$.
+\choiceDS
+{$\overrightarrow{B'B}-\overrightarrow{DB}=\overrightarrow{B'D}$}
+{$\overrightarrow{BA}+\overrightarrow{BC}+\overrightarrow{BB'}=\overrightarrow{BD}$}
+{$\left|\overrightarrow{BA}+\overrightarrow{BC}+\overrightarrow{BB'}\right|=a\sqrt{2}$}
+{$\left|\overrightarrow{BC}-\overrightarrow{BA}+\overrightarrow{C'A}\right|=a$}}
+{% [HV 27-35] hình vẽ lại theo toạ độ của PDF gốc
+\begin{tikzpicture}[hinh,line cap=butt]
+\draw[line width=0.4pt] (0.02,1.94) -- (0.62,2.6) -- (2.78,2.6) -- (2.18,1.94) -- (0.02,1.94) -- (0.02,0.02) -- (2.18,0.02) -- (2.78,0.68) -- (2.78,2.6);
+\draw[line width=0.4pt] (2.18,1.94) -- (2.18,0.02);
+\draw[line width=0.4pt,dash pattern=on 2.99pt off 2.99pt] (0.02,0.02) -- (0.62,0.68) -- (2.78,0.68);
+\draw[line width=0.4pt,dash pattern=on 2.99pt off 2.99pt] (0.62,0.68) -- (0.62,2.6);
+\path[line width=0.4pt,draw,fill=black] (0.62,0.68) circle (0.4pt);
+\path[line width=0.4pt,draw,fill=black] (0.02,0.02) circle (0.4pt);
+\path[line width=0.4pt,draw,fill=black] (2.18,0.02) circle (0.4pt);
+\path[line width=0.4pt,draw,fill=black] (2.78,0.68) circle (0.4pt);
+\path[line width=0.4pt,draw,fill=black] (0.62,2.6) circle (0.4pt);
+\path[line width=0.4pt,draw,fill=black] (0.02,1.94) circle (0.4pt);
+\path[line width=0.4pt,draw,fill=black] (2.18,1.94) circle (0.4pt);
+\path[line width=0.4pt,draw,fill=black] (2.78,2.6) circle (0.4pt);
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (2.13,-0.33) {$C$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (-0.33,-0.22) {$B$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (2.88,0.56) {$D$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (0.25,0.6) {$A$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (2.23,1.72) {$C$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (-0.41,1.85) {$B$};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{6.97}{8.37}\selectfont] at (2.5,1.85) {$\prime$};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{6.97}{8.37}\selectfont] at (-0.13,1.98) {$\prime$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (2.74,2.66) {$D$};
+\node[anchor=base west,inner sep=0pt,font=\footnotesize] at (0.4,2.71) {$A$};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{6.97}{8.37}\selectfont] at (3.04,2.79) {$\prime$};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{6.97}{8.37}\selectfont] at (0.66,2.84) {$\prime$};
+\end{tikzpicture}
+% [/HV]
+}
+\end{ex}
+
+%---------------- Câu 36 ----------------
+\begin{ex}
+Có $5$ cặp vợ chồng ngồi vào một bàn tròn có $10$ ghế (hai cách xếp coi là như nhau nếu chúng chuyển
+được cho nhau bằng phép quay bàn). Hỏi có bao nhiêu cách xếp chỗ để không có cặp vợ chồng nào
+ngồi cạnh nhau?
+\end{ex}
+
+%---------------- Câu 37 ----------------
+\begin{ex}
+Có bao nhiêu cặp số nguyên dương $(x;y)$ thỏa mãn $\dfrac{1}{x}+\dfrac{1}{y}=\dfrac{1}{60}$?
+\end{ex}
+
+%---------------- Câu 38 ----------------
+\begin{ex}
+\phuongankeotha{$6$}{$-1$}{$\frac{2}{3}$}{$5$}
+Nếu cấp số nhân $(u_n)$ có số hạng đầu $u_1=2$ và công bội $q=3$ thì giá trị của $u_2$ bằng \oktha{}.
+\end{ex}
+
+%---------------- Câu 39 ----------------
+\begin{ex}
+Có $9$ lá thư khác nhau $T_1,\ldots,T_9$ và $9$ phong bì $P_1,\ldots,P_9$ ($T_i$ đúng địa chỉ là $P_i$). Có bao nhiêu cách
+bỏ mỗi lá thư vào một phong bì khác nhau sao cho không lá nào đúng địa chỉ và riêng lá $T_1$ bỏ vào
+phong bì $P_2$?
+\end{ex}
+
+%---------------- Câu 40 ----------------
+\begin{ex}
+Sơn $6$ mặt của một khối lập phương, mỗi mặt bằng một trong $3$ màu cho trước (có thể dùng lặp màu,
+có thể không dùng hết). Hai cách sơn là như nhau nếu quay được khối này để trùng với khối kia. Có
+bao nhiêu cách sơn khác nhau?
+\end{ex}

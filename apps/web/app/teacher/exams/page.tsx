@@ -219,6 +219,10 @@ export default function ExamLibraryPage() {
       difficulty: ex.difficulty || '',
       published: ex.status === 'PUBLISHED' || !!ex.published,
       folderId: ex.folderId || '',
+      examKind: ex.examKind || 'STANDARD',
+      sectionTitle:
+        (Array.isArray(ex.sections) && ex.sections[0]?.title) ||
+        (ex.examKind === 'PRACTICE_HSA' ? 'Tư duy định lượng' : 'Tư duy Toán học'),
     });
     setEditTarget(ex);
   }
@@ -242,6 +246,18 @@ export default function ExamLibraryPage() {
           difficulty: editForm.difficulty || null,
           published: !!editForm.published,
           folderId: editForm.folderId || null,
+          examKind: editForm.examKind || 'STANDARD',
+          // Đề luyện: 1 phần thi gồm toàn bộ câu, thời gian = thời gian làm bài
+          sections:
+            editForm.examKind && editForm.examKind !== 'STANDARD'
+              ? [
+                  {
+                    title: (editForm.sectionTitle || '').trim() || 'Phần thi',
+                    duration: Number(editForm.duration) || 45,
+                    count: editTarget._count?.items ?? editTarget.itemCount ?? 0,
+                  },
+                ]
+              : null,
         }),
       });
       setEditTarget(null);
@@ -945,6 +961,30 @@ export default function ExamLibraryPage() {
                     <option key={f.id} value={f.id}>{f.label}</option>
                   ))}
                 </select>
+              </div>
+              <div className="form-group">
+                <label>Loại đề</label>
+                <select
+                  value={editForm.examKind || 'STANDARD'}
+                  onChange={(e) => setEditForm({ ...editForm, examKind: e.target.value })}
+                >
+                  <option value="STANDARD">Đề thường (giao bài, thi trên lớp)</option>
+                  <option value="PRACTICE_TSA">Luyện đề TSA — phòng thi kiểu máy tính</option>
+                  <option value="PRACTICE_HSA">Luyện đề HSA</option>
+                </select>
+                {editForm.examKind && editForm.examKind !== 'STANDARD' && (
+                  <>
+                    <label style={{ marginTop: 8 }}>Tên phần thi</label>
+                    <input
+                      value={editForm.sectionTitle || ''}
+                      onChange={(e) => setEditForm({ ...editForm, sectionTitle: e.target.value })}
+                      placeholder="Tư duy Toán học"
+                    />
+                    <p style={{ fontSize: 12, color: 'var(--color-muted)', marginTop: 4 }}>
+                      Đề hiện trong Phòng luyện đề của học sinh khi được công khai. Câu nhiều ý chấm “đúng hết mới được điểm”.
+                    </p>
+                  </>
+                )}
               </div>
               <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, marginBottom: 12 }}>
                 <input
