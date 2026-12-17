@@ -3442,9 +3442,9 @@ export class ExamsService {
   }
 
   // Lịch sử làm bài của học sinh
-  async myAttempts(studentId: string) {
+  async myAttempts(studentId: string, examId?: string) {
     const attempts = await this.prisma.examAttempt.findMany({
-      where: { studentId, submittedAt: { not: null } },
+      where: { studentId, submittedAt: { not: null }, ...(examId ? { examId } : {}) },
       include: {
         exam: {
           select: {
@@ -4075,6 +4075,199 @@ export class ExamsService {
       attempts: done[e.id]?.count ?? 0,
       inProgress: open.has(e.id),
     }));
+  }
+
+  // ===== Phòng luyện đề: tiến bộ + thống kê của học sinh =====
+  private practiceKind(examKind: string) {
+    return ['PRACTICE_TSA', 'PRACTICE_HSA', 'PRACTICE_THPT'].includes(examKind)
+      ? examKind
+      : 'PRACTICE_TSA';
+  }
+
+  async practiceProgress(studentId: string, examKind: string) {
+    const kind = this.practiceKind(examKind);
+    const exams = await this.prisma.exam.findMany({
+      where: { OR: [{ published: true }, { status: 'PUBLISHED' }], examKind: kind, archivedAt: null },
+      select: {
+        id: true,
+        title: true,
+        totalScore: true,
+        examKind: true,
+        items: {
+          select: {
+            id: true,
+            question: {
+              select: { type: true, answer: true, options: true, topic: { select: { name: true } } },
+            },
+          },
+        },
+      },
+    });
+    const byId = new Map(exams.map((e) => [e.id, e]));
+    const attempts = await this.prisma.examAttempt.findMany({
+      where: { studentId, submittedAt: { not: null }, examId: { in: exams.map((e) => e.id) } },
+      orderBy: { submittedAt: 'asc' },
+    });
+
+    const history = attempts.map((a) => {
+      const e = byId.get(a.examId)!;
+      const total = e.totalScore || 0;
+      return {
+        attemptId: a.id,
+        examId: a.examId,
+        title: e.title,
+        score: a.score ?? 0,
+        totalScore: total,
+        pct: total ? Math.round(((a.score ?? 0) / total) * 1000) / 10 : 0,
+        submittedAt: a.submittedAt,
+        timeSpent: a.timeSpent,
+      };
+    });
+
+    // Thống kê theo dạng câu / chuyên đề: lấy lượt làm GẦN NHẤT của mỗi đề
+    const latest = new Map<string, (typeof attempts)[number]>();
+    for (const a of attempts) latest.set(a.examId, a);
+    const typeStat: Record<string, { total: number; correct: number; blank: number }> = {};
+    const topicStat: Record<string, { total: number; correct: number; blank: number }> = {};
+    for (const [examId, a] of latest) {
+      const e = byId.get(examId)!;
+      const answers = (a.answers as any) || {};
+      for (const it of e.items) {
+        const q: any = it.question;
+        if (!q || q.type === QuestionType.ESSAY) continue;
+        const raw = answers[it.id];
+        const blank =
+          raw == null ||
+          raw === '' ||
+          (Array.isArray(raw) && raw.every((x: any) => x == null || x === '')) ||
+          (typeof raw === 'object' && !Array.isArray(raw) && Object.keys(raw).length === 0);
+        const right =
+          !blank &&
+          (q.type === QuestionType.TRUE_FALSE
+            ? this.tfFraction(q, raw, e.examKind === 'PRACTICE_TSA').fraction === 1
+            : this.gradeQuestion(q, raw));
+        const add = (m: typeof typeStat, key: string) => {
+          const r = (m[key] = m[key] || { total: 0, correct: 0, blank: 0 });
+          r.total++;
+          if (right) r.correct++;
+          if (blank) r.blank++;
+        };
+        add(typeStat, String(q.type));
+        if (q.topic?.name) add(topicStat, q.topic.name);
+      }
+    }
+    const toList = (m: typeof typeStat, keyName: 'type' | 'topic') =>
+      Object.entries(m)
+        .map(([k, v]) => ({
+          [keyName]: k,
+          ...v,
+          pct: v.total ? Math.round((v.correct / v.total) * 1000) / 10 : 0,
+        }))
+        .sort((x: any, y: any) => x.pct - y.pct);
+
+    const bestByExam: Record<string, number> = {};
+    for (const h of history) bestByExam[h.examId] = Math.max(bestByExam[h.examId] ?? 0, h.pct);
+    const bests = Object.values(bestByExam);
+    return {
+      summary: {
+        examsTotal: exams.length,
+        examsDone: bests.length,
+        attempts: history.length,
+        avgBestPct: bests.length ? Math.round((bests.reduce((x, y) => x + y, 0) / bests.length) * 10) / 10 : null,
+        bestPct: bests.length ? Math.max(...bests) : null,
+        totalMinutes: Math.round(history.reduce((x, h) => x + (h.timeSpent || 0), 0) / 60),
+      },
+      history,
+      byType: toList(typeStat, 'type'),
+      byTopic: toList(topicStat, 'topic'),
+    };
+  }
+
+  // Tên hiển thị trong bảng xếp hạng: người khác chỉ hiện "Họ + chữ cái đệm + tên" (VD Nguyễn V. An)
+  private rankName(fullName: string, isMe: boolean) {
+    const parts = String(fullName || '').trim().split(/\s+/).filter(Boolean);
+    if (isMe || parts.length <= 2) return parts.join(' ') || 'Học sinh';
+    const mid = parts.slice(1, -1).map((w) => w[0].toUpperCase() + '.').join(' ');
+    return `${parts[0]} ${mid} ${parts[parts.length - 1]}`;
+  }
+
+  // Bảng xếp hạng lớp: các bạn học cùng khóa học với tôi. examId có → xếp theo điểm đề đó; không có → theo điểm cao nhất trung bình
+  async practiceLeaderboard(studentId: string, examKind: string, examId?: string) {
+    const kind = this.practiceKind(examKind);
+    const mine = await this.prisma.enrollment.findMany({ where: { studentId }, select: { courseId: true } });
+    const mates = mine.length
+      ? await this.prisma.enrollment.findMany({
+          where: { courseId: { in: mine.map((m) => m.courseId) } },
+          select: { studentId: true },
+        })
+      : [];
+    const ids = Array.from(new Set([studentId, ...mates.map((m) => m.studentId)]));
+    const exams = await this.prisma.exam.findMany({
+      where: {
+        OR: [{ published: true }, { status: 'PUBLISHED' }],
+        examKind: kind,
+        archivedAt: null,
+        ...(examId ? { id: examId } : {}),
+      },
+      select: { id: true, title: true, totalScore: true },
+    });
+    const byId = new Map(exams.map((e) => [e.id, e]));
+    const attempts = await this.prisma.examAttempt.findMany({
+      where: { studentId: { in: ids }, submittedAt: { not: null }, examId: { in: exams.map((e) => e.id) } },
+      select: { studentId: true, examId: true, score: true, timeSpent: true },
+    });
+    // điểm cao nhất của mỗi (học sinh, đề)
+    const best = new Map<string, { pct: number; score: number; time: number }>();
+    for (const a of attempts) {
+      const e = byId.get(a.examId)!;
+      const pct = e.totalScore ? ((a.score ?? 0) / e.totalScore) * 100 : 0;
+      const k = a.studentId + '|' + a.examId;
+      const cur = best.get(k);
+      const t = a.timeSpent ?? 0;
+      if (!cur || pct > cur.pct || (pct === cur.pct && t < cur.time)) best.set(k, { pct, score: a.score ?? 0, time: t });
+    }
+    const per: Record<string, { pcts: number[]; score: number; time: number }> = {};
+    for (const [k, v] of best) {
+      const sid = k.split('|')[0];
+      const r = (per[sid] = per[sid] || { pcts: [], score: 0, time: 0 });
+      r.pcts.push(v.pct);
+      r.score = v.score;
+      r.time = v.time;
+    }
+    const users = await this.prisma.user.findMany({
+      where: { id: { in: Object.keys(per) } },
+      select: { id: true, fullName: true },
+    });
+    const nameOf = new Map(users.map((u) => [u.id, u.fullName]));
+    const rows = Object.entries(per)
+      .map(([sid, r]) => ({
+        studentId: sid,
+        pct: Math.round((r.pcts.reduce((x, y) => x + y, 0) / r.pcts.length) * 10) / 10,
+        score: r.score,
+        time: r.time,
+        examsDone: r.pcts.length,
+      }))
+      .sort((x, y) => y.pct - x.pct || y.examsDone - x.examsDone || x.time - y.time);
+    const ranked = rows.map((r, i) => ({
+      rank: i + 1,
+      name: this.rankName(nameOf.get(r.studentId) || '', r.studentId === studentId),
+      isMe: r.studentId === studentId,
+      pct: r.pct,
+      score: r.score,
+      examsDone: r.examsDone,
+      timeSpent: r.time,
+    }));
+    const top = ranked.slice(0, 10);
+    const me = ranked.find((r) => r.isMe) || null;
+    return {
+      scope: examId ? 'exam' : 'all',
+      examTitle: examId ? exams[0]?.title ?? null : null,
+      totalScore: examId ? exams[0]?.totalScore ?? null : null,
+      classmates: ids.length,
+      participants: ranked.length,
+      top,
+      me: me && !top.some((r) => r.isMe) ? me : null,
+    };
   }
 
   // Họ tên + mã thí sinh hiển thị ở thanh trên phòng thi (mã = 8 ký tự cuối mã tài khoản)

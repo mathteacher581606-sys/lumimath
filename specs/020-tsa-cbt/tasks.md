@@ -50,3 +50,10 @@ câu nhiều ý **đúng hết mới được điểm**; phòng thi **nền tr�
 - [x] `listPracticeRoom`: xếp Đề 1→31 theo số, chỉ tính lượt đã nộp, trả `inProgress`, `lastScore`.
 - [x] `student/practice/page.tsx`: lưới thẻ đề, tiến độ, lọc (chưa làm / làm dở / đã làm), tìm đề, nút Vào thi / Làm tiếp / Làm lại.
 - [ ] Chưa build trên VPS, chưa thử trên iPad. Chấm điểm thô từng câu (chưa IRT).
+
+## Đợt A (17/12/2026) — tính năng chung Phòng luyện đề (TSA, dùng chung cho HSA / TN THPT sau này)
+- [x] API `GET /exams/practice-room/progress?kind=` (lịch sử điểm, thống kê theo dạng câu / chuyên đề, tóm tắt) và `GET /exams/practice-room/leaderboard?kind=&examId=` (xếp hạng các bạn cùng khóa học, tên người khác rút gọn). Kiểm bằng Prisma giả.
+- [x] `GET /exams/attempts/my?examId=` lọc theo đề; trang `/student/attempts` nhận `?exam=&attempt=` để mở sẵn lần làm kèm lời giải.
+- [x] Web: 3 tab Đề luyện / Tiến bộ của tôi / Xếp hạng lớp (`components/tsa/PracticeProgress.tsx`, `PracticeRanking.tsx`); biểu đồ SVG, không thêm thư viện. Chụp ảnh thật 1366 và 390 px với API giả.
+- [ ] Thống kê theo chuyên đề chỉ có số liệu khi câu hỏi được gắn chuyên đề (31 đề TSA hiện chưa gắn).
+- [ ] Chưa có nút học sinh ẩn tên khỏi bảng xếp hạng (cần thêm cột vào bảng User, chờ duyệt).

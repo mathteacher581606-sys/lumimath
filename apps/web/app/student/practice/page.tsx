@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { apiFetch } from '@/lib/api';
 import BackButton from '@/components/BackButton';
+import PracticeProgress from '@/components/tsa/PracticeProgress';
+import PracticeRanking from '@/components/tsa/PracticeRanking';
 
 const TYPES = [
   {
@@ -40,6 +42,7 @@ export default function PracticeRoomPage() {
   const [error, setError] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
   const [q, setQ] = useState('');
+  const [tab, setTab] = useState<'exams' | 'progress' | 'ranking'>('exams');
 
   useEffect(() => {
     load(kind);
@@ -128,6 +131,25 @@ export default function PracticeRoomPage() {
         {TYPES.find((t) => t.key === kind)?.short} — Tư duy Toán học
       </h2>
 
+      <div className="tsa-tabs" role="tablist">
+        {([['exams', 'Đề luyện'], ['progress', 'Tiến bộ của tôi'], ['ranking', 'Xếp hạng lớp']] as const).map(([k, label]) => (
+          <button
+            key={k}
+            type="button"
+            role="tab"
+            aria-selected={tab === k}
+            className={`tsa-tab${tab === k ? ' on' : ''}`}
+            onClick={() => setTab(k)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {tab === 'progress' && <PracticeProgress kind={kind} />}
+      {tab === 'ranking' && <PracticeRanking kind={kind} exams={exams} />}
+
+      {tab === 'exams' && (<>
       {/* Tổng quan tiến độ */}
       {!loading && stats.total > 0 && (
         <div className="tsa-lobby-stats">
@@ -210,14 +232,22 @@ export default function PracticeRoomPage() {
                     <div className="tsa-lobby-state">Chưa làm</div>
                   )}
                 </div>
-                <Link href={`/student/exams/${e.id}/take`} className="tsa-lobby-go">
-                  {e.inProgress ? 'Làm tiếp' : e.attempts > 0 ? 'Làm lại' : 'Vào thi'}
-                </Link>
+                <div className="tsa-lobby-actions">
+                  <Link href={`/student/exams/${e.id}/take`} className="tsa-lobby-go">
+                    {e.inProgress ? 'Làm tiếp' : e.attempts > 0 ? 'Làm lại' : 'Vào thi'}
+                  </Link>
+                  {e.attempts > 0 && (
+                    <Link href={`/student/attempts?exam=${e.id}`} className="tsa-lobby-link">
+                      Xem lại + lời giải
+                    </Link>
+                  )}
+                </div>
               </div>
             );
           })}
         </div>
       )}
+      </>)}
     </div>
   );
 }

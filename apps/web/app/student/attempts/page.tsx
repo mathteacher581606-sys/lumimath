@@ -11,6 +11,7 @@ export default function AttemptHistoryPage() {
   const [loading, setLoading] = useState(true);
   const [detail, setDetail] = useState<any>(null);
   const [loadingDetail, setLoadingDetail] = useState(false);
+  const [examFilter, setExamFilter] = useState<string | null>(null);
   const [pdfBusyId, setPdfBusyId] = useState<string | null>(null);
   const [pdfMsg, setPdfMsg] = useState<{ id: string; text: string } | null>(null);
 
@@ -51,8 +52,15 @@ export default function AttemptHistoryPage() {
   async function load() {
     setLoading(true);
     try {
-      const data = await apiFetch('/exams/attempts/my');
+      // Từ Phòng luyện đề: ?exam=<id> chỉ hiện các lần làm của đề đó, ?attempt=<id> mở sẵn lần đó
+      const qs = new URLSearchParams(window.location.search);
+      const examId = qs.get('exam');
+      const openId = qs.get('attempt');
+      setExamFilter(examId);
+      const data = await apiFetch(examId ? `/exams/attempts/my?examId=${encodeURIComponent(examId)}` : '/exams/attempts/my');
       setAttempts(data);
+      const first = (openId && data.find((x: any) => x.id === openId)) || (examId && data[0]) || null;
+      if (first) openDetail(first);
     } catch (e: any) {
       console.error(e);
     } finally {
@@ -79,7 +87,7 @@ export default function AttemptHistoryPage() {
 
   return (
     <div className="page-container">
-      <BackButton to="/student/exams" label="Về Thi thử online" />
+      <BackButton to={examFilter ? '/student/practice' : '/student/exams'} label={examFilter ? 'Về Phòng luyện đề' : 'Về Thi thử online'} />
       <h1 className="page-title">Lịch sử làm bài</h1>
       <p className="page-subtitle">
         Xem lại các lần làm bài, điểm số và đáp án chi tiết của bạn.

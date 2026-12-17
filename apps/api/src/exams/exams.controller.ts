@@ -126,12 +126,32 @@ export class ExamsController {
     return this.examsService.listPracticeRoom(user.id, kind || 'PRACTICE_TSA');
   }
 
+  // Tiến bộ + thống kê theo dạng câu/chuyên đề trong phòng luyện (khai báo trước :id)
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.STUDENT)
+  @Get('practice-room/progress')
+  practiceProgress(@CurrentUser() user: any, @Query('kind') kind?: string) {
+    return this.examsService.practiceProgress(user.id, kind || 'PRACTICE_TSA');
+  }
+
+  // Bảng xếp hạng lớp (cùng khóa học). examId bỏ trống = xếp hạng tổng hợp
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.STUDENT)
+  @Get('practice-room/leaderboard')
+  practiceLeaderboard(
+    @CurrentUser() user: any,
+    @Query('kind') kind?: string,
+    @Query('examId') examId?: string,
+  ) {
+    return this.examsService.practiceLeaderboard(user.id, kind || 'PRACTICE_TSA', examId || undefined);
+  }
+
   // Lịch sử làm bài của tôi (phải khai báo trước :id)
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(Role.STUDENT)
   @Get('attempts/my')
-  myAttempts(@CurrentUser() user: any) {
-    return this.examsService.myAttempts(user.id);
+  myAttempts(@CurrentUser() user: any, @Query('examId') examId?: string) {
+    return this.examsService.myAttempts(user.id, examId || undefined);
   }
 
   // Gợi ý ôn tập cá nhân hóa (phải khai báo trước :id)
