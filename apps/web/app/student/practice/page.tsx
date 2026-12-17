@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { apiFetch } from '@/lib/api';
 import BackButton from '@/components/BackButton';
@@ -11,7 +11,7 @@ const TYPES = [
     name: 'Đánh giá tư duy',
     short: 'TSA',
     org: 'ĐH Bách khoa Hà Nội',
-    color: 'linear-gradient(120deg, var(--color-accent) 0%, var(--color-danger) 60%, var(--color-warning) 100%)',
+    color: 'linear-gradient(120deg, #8f0f19 0%, #b3121f 55%, #d9363e 100%)',
     desc: '3 phần: Tư duy Toán học · Tư duy Đọc hiểu · Tư duy Khoa học (môn Toán đang mở)',
     available: true,
   },
@@ -26,10 +26,20 @@ const TYPES = [
   },
 ];
 
+type Filter = 'all' | 'todo' | 'doing' | 'done';
+
+function shortTitle(t: string) {
+  const m = /(\d+)\s*$/.exec(t || '');
+  return m ? m[1] : '•';
+}
+
 export default function PracticeRoomPage() {
   const [kind, setKind] = useState('PRACTICE_TSA');
   const [exams, setExams] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [filter, setFilter] = useState<Filter>('all');
+  const [q, setQ] = useState('');
 
   useEffect(() => {
     load(kind);
@@ -38,18 +48,46 @@ export default function PracticeRoomPage() {
 
   async function load(k: string) {
     setLoading(true);
+    setError('');
     try {
       const data = await apiFetch(`/exams/practice-room?kind=${k}`);
       setExams(data || []);
     } catch (e) {
       console.error(e);
+      setError('Chưa tải được danh sách đề. Thử tải lại trang.');
     } finally {
       setLoading(false);
     }
   }
 
+  const stats = useMemo(() => {
+    const done = exams.filter((e) => e.attempts > 0);
+    const avg = done.length
+      ? done.reduce((s, e) => s + (e.totalScore ? (e.bestScore / e.totalScore) * 100 : 0), 0) / done.length
+      : null;
+    return { total: exams.length, done: done.length, avg };
+  }, [exams]);
+
+  const shown = useMemo(() => {
+    const kw = q.trim().toLowerCase();
+    return exams.filter((e) => {
+      if (kw && !String(e.title).toLowerCase().includes(kw)) return false;
+      if (filter === 'todo') return e.attempts === 0 && !e.inProgress;
+      if (filter === 'doing') return e.inProgress;
+      if (filter === 'done') return e.attempts > 0;
+      return true;
+    });
+  }, [exams, filter, q]);
+
+  const FILTERS: { key: Filter; label: string }[] = [
+    { key: 'all', label: 'Tất cả' },
+    { key: 'todo', label: 'Chưa làm' },
+    { key: 'doing', label: 'Đang làm dở' },
+    { key: 'done', label: 'Đã làm' },
+  ];
+
   return (
-    <div className="page-container">
+    <div className="page-container tsa-lobby">
       <BackButton to="/student" label="Về Trang chủ" />
       <h1 className="page-title">🎯 Phòng luyện đề</h1>
       <p className="page-subtitle">
@@ -57,7 +95,7 @@ export default function PracticeRoomPage() {
       </p>
 
       {/* Chọn kỳ thi */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 16, marginBottom: 28 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 16, marginBottom: 24 }}>
         {TYPES.map((t) => (
           <div
             key={t.key}
@@ -86,42 +124,98 @@ export default function PracticeRoomPage() {
         ))}
       </div>
 
-      {/* Danh sách đề */}
-      <h2 style={{ fontSize: 18, marginBottom: 14 }}>
-        {TYPES.find((t) => t.key === kind)?.short} — Đề luyện
+      <h2 style={{ fontSize: 18, marginBottom: 12 }}>
+        {TYPES.find((t) => t.key === kind)?.short} — Tư duy Toán học
       </h2>
+
+      {/* Tổng quan tiến độ */}
+      {!loading && stats.total > 0 && (
+        <div className="tsa-lobby-stats">
+          <div>
+            <b>{stats.done}/{stats.total}</b>
+            <span>đề đã làm</span>
+          </div>
+          <div>
+            <b>{stats.avg == null ? '—' : `${Math.round(stats.avg)}%`}</b>
+            <span>điểm cao nhất trung bình</span>
+          </div>
+          <div className="tsa-lobby-bar" aria-hidden>
+            <i style={{ width: `${stats.total ? (stats.done / stats.total) * 100 : 0}%` }} />
+          </div>
+        </div>
+      )}
+
+      {/* Lọc + tìm */}
+      {!loading && stats.total > 0 && (
+        <div className="tsa-lobby-tools">
+          <div className="tsa-lobby-chips" role="tablist">
+            {FILTERS.map((f) => (
+              <button
+                key={f.key}
+                type="button"
+                role="tab"
+                aria-selected={filter === f.key}
+                className={`tsa-chip${filter === f.key ? ' on' : ''}`}
+                onClick={() => setFilter(f.key)}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+          <input
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Tìm đề (ví dụ: 12)"
+            aria-label="Tìm đề"
+            style={{ maxWidth: 220 }}
+          />
+        </div>
+      )}
+
+      {/* Danh sách đề */}
       {loading ? (
         <p>Đang tải…</p>
+      ) : error ? (
+        <div className="card" style={{ padding: 24, color: 'var(--color-danger)' }}>{error}</div>
       ) : exams.length === 0 ? (
         <div className="card" style={{ textAlign: 'center', padding: 40, color: 'var(--color-muted)' }}>
           <p style={{ fontSize: 15, marginBottom: 8 }}>Chưa có đề luyện cho kỳ thi này</p>
           <p style={{ fontSize: 13 }}>Giáo viên đang soạn đề — quay lại sau nhé!</p>
         </div>
+      ) : shown.length === 0 ? (
+        <div className="card" style={{ textAlign: 'center', padding: 32, color: 'var(--color-muted)' }}>
+          Không có đề nào khớp bộ lọc.
+        </div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 16 }}>
-          {exams.map((e) => (
-            <div key={e.id} className="card" style={{ padding: 16, display: 'flex', flexDirection: 'column' }}>
-              <h3 style={{ fontSize: 15.5 }}>{e.title}</h3>
-              {e.description && (
-                <p style={{ fontSize: 12.5, color: 'var(--color-muted)', margin: '6px 0 10px' }}>{e.description}</p>
-              )}
-              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
-                <span className="badge">{e.questionCount} câu</span>
-                <span className="badge">⏱ {e.duration} phút</span>
-                {e.bestScore != null && (
-                  <span className="badge badge-success">🏆 Điểm cao nhất: {e.bestScore}/{e.totalScore}</span>
-                )}
-                {e.attempts > 0 && <span className="badge">Đã làm {e.attempts} lần</span>}
+        <div className="tsa-lobby-grid">
+          {shown.map((e) => {
+            const pct = e.bestScore != null && e.totalScore ? Math.round((e.bestScore / e.totalScore) * 100) : null;
+            return (
+              <div key={e.id} className="tsa-lobby-card">
+                <div className="tsa-lobby-num" aria-hidden>{shortTitle(e.title)}</div>
+                <div className="tsa-lobby-main">
+                  <h3>{e.title}</h3>
+                  <div className="tsa-lobby-meta">
+                    <span>{e.questionCount} câu</span>
+                    <span>⏱ {e.duration} phút</span>
+                    {e.attempts > 0 && <span>Đã làm {e.attempts} lần</span>}
+                  </div>
+                  {e.inProgress ? (
+                    <div className="tsa-lobby-state doing">Đang làm dở — vào lại để làm tiếp</div>
+                  ) : pct != null ? (
+                    <div className="tsa-lobby-state done">
+                      Cao nhất: {e.bestScore}/{e.totalScore} ({pct}%)
+                    </div>
+                  ) : (
+                    <div className="tsa-lobby-state">Chưa làm</div>
+                  )}
+                </div>
+                <Link href={`/student/exams/${e.id}/take`} className="tsa-lobby-go">
+                  {e.inProgress ? 'Làm tiếp' : e.attempts > 0 ? 'Làm lại' : 'Vào thi'}
+                </Link>
               </div>
-              <Link
-                href={`/student/exams/${e.id}/take`}
-                className="btn"
-                style={{ width: '100%', marginTop: 'auto', textDecoration: 'none' }}
-              >
-                🚀 Vào thi (giống thi thật)
-              </Link>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

@@ -44,3 +44,9 @@ câu nhiều ý **đúng hết mới được điểm**; phòng thi **nền tr�
 - [ ] Chưa build/chạy trên VPS; chưa thử trên iPad thật; chưa có phần Đọc hiểu (văn bản bên trái) và Khoa học.
 - [ ] Đề 06 câu dùng `\heva{&x=…}` lỗi với \heva của ex_test khi xuất PDF (tầng tự sửa sẽ xử lý theo câu).
 - [ ] Mã thí sinh = 8 ký tự cuối mã tài khoản (chưa có số báo danh thật).
+
+## Đợt 2 (17/12/2026) — đề có lời giải + Phòng luyện đề
+- [x] Thay `scripts/data/tsa-toan/de01..31.tex` bằng bản đầy đủ đáp án + lời giải (parser: 1240/1240 câu, 0 lỗi, 100% có lời giải; 7 câu chưa có đáp án gồm Đề 18 câu 13 thiếu hình).
+- [x] `listPracticeRoom`: xếp Đề 1→31 theo số, chỉ tính lượt đã nộp, trả `inProgress`, `lastScore`.
+- [x] `student/practice/page.tsx`: lưới thẻ đề, tiến độ, lọc (chưa làm / làm dở / đã làm), tìm đề, nút Vào thi / Làm tiếp / Làm lại.
+- [ ] Chưa build trên VPS, chưa thử trên iPad. Chấm điểm thô từng câu (chưa IRT).

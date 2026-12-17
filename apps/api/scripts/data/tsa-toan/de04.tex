@@ -9,6 +9,11 @@
 Bạn Dương có $7$ quyển truyện cổ tích, $5$ quyển truyện Ehon và $3$ quyển sách khoa học (mỗi quyển là
 khác nhau). Dương muốn chọn một quyển để được bố đọc cho trước khi đi ngủ. Số cách chọn của
 Dương là bao nhiêu?
+\shortans{15}
+\loigiai{
+Theo quy tắc cộng, số cách chọn một quyển sách từ $7$ quyển truyện cổ tích, $5$ quyển truyện Ehon và $3$ quyển sách khoa học là:
+\[7 + 5 + 3 = 15\text{ (cách)}.\]
+}
 \end{ex}
 
 %---------------- Câu 2 ----------------
@@ -17,6 +22,15 @@ Dương là bao nhiêu?
 Nhân dịp sự kiện quan trọng của nhà trường, lớp 10B đã ứng cử $11$ học sinh, gồm $5$ bạn nam và $6$ bạn
 nữ, để tham gia văn nghệ. Từ $11$ bạn này, cần chọn ra $1$ bạn nam để hát chính và $4$ bạn nữ hát phụ.
 Có bao nhiêu cách chọn?
+\shortans{75}
+\loigiai{
+Để chọn nhóm văn nghệ gồm $1$ bạn nam và $4$ bạn nữ:
+\begin{itemize}
+\item Chọn $1$ bạn nam từ $5$ bạn nam: có $C_5^1 = 5$ cách.
+\item Chọn $4$ bạn nữ từ $6$ bạn nữ: có $C_6^4 = 15$ cách.
+\end{itemize}
+Theo quy tắc nhân, số cách chọn là $5 \cdot 15 = 75$ cách.
+}
 \end{ex}
 
 %---------------- Câu 3 ----------------
@@ -24,8 +38,14 @@ Có bao nhiêu cách chọn?
 Trong không gian $Oxyz$, cho đường thẳng $d\colon\dfrac{x+1}{-1}=\dfrac{y+2}{2}=\dfrac{z+3}{3}$. Xét tính đúng, sai của các mệnh
 đề sau:
 \choiceDS
-{$\vec{u}=(1;-2;-3)$ là một vectơ chỉ phương của $d$}
+{\True $\vec{u}=(1;-2;-3)$ là một vectơ chỉ phương của $d$}
 {Đường thẳng $d$ đi qua điểm $M(1;2;3)$}
+\loigiai{
+\begin{enumerate}[a)]
+\item \textbf{Đúng.} Đường thẳng $d$ có một vectơ chỉ phương là $\vec{v} = (-1; 2; 3)$. Vì $\vec{u} = (1; -2; -3) = -\vec{v}$ cùng phương với $\vec{v}$ và khác $\vec{0}$ nên $\vec{u}$ cũng là một vectơ chỉ phương của $d$.
+\item \textbf{Sai.} Thay tọa độ điểm $M(1; 2; 3)$ vào phương trình đường thẳng $d$, ta được $\dfrac{1+1}{-1} = -2 \ne \dfrac{2+2}{2} = 2$. Do đó $M \notin d$.
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 4 ----------------
@@ -41,7 +61,14 @@ Cho hàm số $y=f(x)$ xác định trên đoạn $[-1;4]$ và có bảng biến
 Xét tính đúng, sai của các mệnh đề sau:
 \choiceDS
 {$\min\limits_{[-1;4]}f(x)=f(1)$}
-{$\max\limits_{[-1;4]}f(x)=f(-1)=f(2)$}
+{\True $\max\limits_{[-1;4]}f(x)=f(-1)=f(2)$}
+\loigiai{
+Từ bảng biến thiên trên đoạn $[-1; 4]$, ta có $f(-1) = 3$, $f(1) = 0$, $f(2) = 3$, $f(4) = -1$.
+\begin{enumerate}[a)]
+\item \textbf{Sai.} Giá trị nhỏ nhất của hàm số trên $[-1; 4]$ là $\min\limits_{[-1;4]} f(x) = f(4) = -1 < f(1) = 0$.
+\item \textbf{Đúng.} Giá trị lớn nhất của hàm số trên $[-1; 4]$ là $\max\limits_{[-1;4]} f(x) = 3 = f(-1) = f(2)$.
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 5 ----------------
@@ -50,15 +77,26 @@ Xét tính đúng, sai của các mệnh đề sau:
 Cho số thực dương $a\ne1$ và hai số thực dương $b,c$ thỏa mãn $\log_a b=2$ và $\log_a c=-1$. Kéo và thả các
 phương án lựa chọn thích hợp vào chỗ trống:
 \begin{enumerate}[a)]
-\item $\log_a(bc)=$ \oktha{}
-\item $\log_a\dfrac{1}{bc}=$ \oktha{}
+\item $\log_a(bc)=$ \oktha{$1$}
+\item $\log_a\dfrac{1}{bc}=$ \oktha{$-1$}
 \end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item $\log_a(bc) = \log_a b + \log_a c = 2 + (-1) = 1$.
+\item $\log_a\dfrac{1}{bc} = -\log_a(bc) = -1$.
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 6 ----------------
 \begin{ex}
 Tập xác định của hàm số $y=\dfrac{1}{\sqrt{1-\log_3(5-x)}}$ là
-\choice{$[2;5)$}{$(-\infty;2)$}{$(-\infty;5)$}{$(2;5)$}
+\choice{$[2;5)$}{$(-\infty;2)$}{$(-\infty;5)$}{\True $(2;5)$}
+\loigiai{
+Điều kiện xác định của hàm số là:
+\[\begin{cases} 5 - x > 0 \\ 1 - \log_3(5 - x) > 0 \end{cases} \Leftrightarrow \begin{cases} x < 5 \\ \log_3(5 - x) < 1 \end{cases} \Leftrightarrow \begin{cases} x < 5 \\ 5 - x < 3 \end{cases} \Leftrightarrow 2 < x < 5.\]
+Vậy tập xác định của hàm số là $(2; 5)$.
+}
 \end{ex}
 
 %---------------- Câu 7 ----------------
@@ -68,9 +106,17 @@ bảo tàng Louvre, Paris, Pháp. Toàn bộ kim tự tháp được xây bằng
 có dạng hình chóp tứ giác đều cao $20{,}6$ m với đáy mỗi cạnh $35$ m. Xét tính đúng, sai của các mệnh đề
 sau:
 \choiceDS
-{Khoảng cách giữa đỉnh và mặt đất bằng $20{,}6$ m}
+{\True Khoảng cách giữa đỉnh và mặt đất bằng $20{,}6$ m}
 {Cạnh bên của kim tự tháp vuông góc với mặt đất}
-{Đáy của kim tự tháp là hình vuông}
+{\True Đáy của kim tự tháp là hình vuông}
+\loigiai{
+Vì kim tự tháp có dạng hình chóp tứ giác đều cao $20{,}6$ m với cạnh đáy $35$ m:
+\begin{enumerate}[a)]
+\item \textbf{Đúng.} Khoảng cách từ đỉnh đến mặt đất chính là chiều cao của hình chóp, bằng $20{,}6$ m.
+\item \textbf{Sai.} Trong hình chóp tứ giác đều, đường cao hạ từ đỉnh vuông góc với mặt đáy tại tâm hình vuông đáy; các cạnh bên tạo với mặt đáy một góc nhọn nên không vuông góc với mặt đất.
+\item \textbf{Đúng.} Đáy của hình chóp tứ giác đều là hình vuông.
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 8 ----------------
@@ -78,6 +124,13 @@ sau:
 \begin{ex}
 Trong không gian $Oxyz$, biết $\vec{n}=(4;b;c)$ là một vectơ pháp tuyến của mặt phẳng $(P)\colon 2x-y+4z-4=
 0$. Giá trị của $b+c$ bằng bao nhiêu?
+\shortans{6}
+\loigiai{
+Mặt phẳng $(P)\colon 2x - y + 4z - 4 = 0$ có một vectơ pháp tuyến là $\vec{n}_0 = (2; -1; 4)$.
+Vì $\vec{n} = (4; b; c)$ cũng là một vectơ pháp tuyến của $(P)$ nên $\vec{n}$ cùng phương với $\vec{n}_0$:
+\[\frac{4}{2} = \frac{b}{-1} = \frac{c}{4} \Rightarrow b = -2,\ c = 8.\]
+Vậy $b + c = -2 + 8 = 6$.
+}
 \end{ex}
 
 %---------------- Câu 9 ----------------
@@ -85,12 +138,24 @@ Trong không gian $Oxyz$, biết $\vec{n}=(4;b;c)$ là một vectơ pháp tuyế
 \begin{ex}
 Cho hàm số $f(x)$ thỏa mãn $\lim\limits_{x\to2^-}f(x)=2025$, $\lim\limits_{x\to2^+}f(x)=2024-a$. Biết rằng tồn tại $\lim\limits_{x\to2}f(x)$, giá trị
 của $a$ bằng bao nhiêu?
+\shortans{-1}
+\loigiai{
+Để tồn tại $\lim\limits_{x\to 2} f(x)$, giới hạn trái và giới hạn phải tại $x = 2$ phải bằng nhau:
+\[\lim\limits_{x\to 2^-} f(x) = \lim\limits_{x\to 2^+} f(x) \Leftrightarrow 2025 = 2024 - a \Leftrightarrow a = -1.\]
+}
 \end{ex}
 
 %---------------- Câu 10 ----------------
 \begin{ex}
 Hệ số của số hạng có số mũ của $x$ bằng số mũ của $y$ trong khai triển của $\left(x^2+\dfrac{3y}{x}\right)^{14}$ là
-\choice{$\mathrm{C}_{14}^7$}{$3^7\cdot\mathrm{C}_{14}^7$}{$3\mathrm{C}_{14}^7$}{$3^{14}\cdot\mathrm{C}_{14}^7$}
+\choice{$\mathrm{C}_{14}^7$}{\True $3^7\cdot\mathrm{C}_{14}^7$}{$3\mathrm{C}_{14}^7$}{$3^{14}\cdot\mathrm{C}_{14}^7$}
+\loigiai{
+Số hạng tổng quát trong khai triển $\left(x^2 + \dfrac{3y}{x}\right)^{14}$ là:
+\[T_{k+1} = C_{14}^k \left(x^2\right)^{14-k} \left(\frac{3y}{x}\right)^k = C_{14}^k \cdot 3^k \cdot x^{28 - 3k} \cdot y^k \quad (0 \le k \le 14,\ k \in \mathbb{N}).\]
+Số mũ của $x$ bằng số mũ của $y$ khi và chỉ khi:
+\[28 - 3k = k \Leftrightarrow 4k = 28 \Leftrightarrow k = 7.\]
+Vậy hệ số của số hạng cần tìm là $3^7 \cdot C_{14}^7$.
+}
 \end{ex}
 
 %---------------- Câu 11 ----------------
@@ -98,8 +163,14 @@ Hệ số của số hạng có số mũ của $x$ bằng số mũ của $y$ tro
 Trong không gian $Oxyz$, cho ba điểm $A(1;2;3)$, $B(3;4;5)$, $C(6;7;9)$. Xét tính đúng, sai của các mệnh
 đề sau:
 \choiceDS
-{Vectơ $\overrightarrow{AB}=(2;2;2)$}
+{\True Vectơ $\overrightarrow{AB}=(2;2;2)$}
 {Ba điểm $A$, $B$, $C$ thẳng hàng}
+\loigiai{
+\begin{enumerate}[a)]
+\item \textbf{Đúng.} Ta có $\overrightarrow{AB} = (3 - 1; 4 - 2; 5 - 3) = (2; 2; 2)$.
+\item \textbf{Sai.} Ta có $\overrightarrow{AC} = (6 - 1; 7 - 2; 9 - 3) = (5; 5; 6)$. Vì $\dfrac{5}{2} = \dfrac{5}{2} \ne \dfrac{6}{2}$ nên $\overrightarrow{AB}$ và $\overrightarrow{AC}$ không cùng phương, suy ra ba điểm $A, B, C$ không thẳng hàng.
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 12 ----------------
@@ -121,7 +192,13 @@ Sau đó, nhóm trưởng sẽ bốc ngẫu nhiên một bạn để thuyết tr
 tham quan. Xét tính đúng, sai của các mệnh đề sau:
 \choiceDS
 {Mốt của mẫu số liệu trên bằng $3$}
-{Có $10$ cách để chọn một bạn thuyết trình}
+{\True Có $10$ cách để chọn một bạn thuyết trình}
+\loigiai{
+\begin{enumerate}[a)]
+\item \textbf{Sai.} Nếu xét bảng thống kê theo biến định tính ``Địa điểm'' thì địa điểm có tần số lớn nhất (bằng $3$) là \textit{Hồ Hoàn Kiếm} (mốt là Hồ Hoàn Kiếm, không phải số $3$). Còn nếu xét dãy số liệu số người đi ở các địa điểm $\{2; 1; 2; 2; 3\}$ thì giá trị xuất hiện nhiều nhất là $2$ (xuất hiện $3$ lần), nên mốt bằng $2 \ne 3$.
+\item \textbf{Đúng.} Tổng số học sinh trong nhóm là $4 + 6 = 10$ bạn (tương ứng $2 + 1 + 2 + 2 + 3 = 10$ bạn), nên có $10$ cách chọn ngẫu nhiên một bạn thuyết trình.
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 13 ----------------
@@ -130,6 +207,14 @@ tham quan. Xét tính đúng, sai của các mệnh đề sau:
 Gọi $S$ là tập hợp các số tự nhiên có $3$ chữ số. Chọn ngẫu nhiên một phần tử thuộc tập $S$, gọi $A$ là biến
 cố ``Chọn được số có chữ số hàng đơn vị bằng với chữ số hàng chục''. Biết xác suất của biến cố $A$ là
 một phân số tối giản $\dfrac{m}{n}$ $\left(m,n\in\mathbb{N}^*\right)$, giá trị của $m+n$ bằng bao nhiêu?
+\shortans{11}
+\loigiai{
+Số các số tự nhiên có $3$ chữ số là $n(\Omega) = 999 - 100 + 1 = 900$.
+Một số có $3$ chữ số dạng $\overline{abb}$ ($a \in \{1; 2; \ldots; 9\}$, $b \in \{0; 1; \ldots; 9\}$) có $9$ cách chọn $a$ và $10$ cách chọn $b$, nên $n(A) = 9 \cdot 10 = 90$.
+Xác suất của biến cố $A$ là:
+\[P(A) = \frac{n(A)}{n(\Omega)} = \frac{90}{900} = \frac{1}{10}.\]
+Vì $\dfrac{1}{10}$ là phân số tối giản nên $m = 1$, $n = 10$, suy ra $m + n = 11$.
+}
 \end{ex}
 
 %---------------- Câu 14 ----------------
@@ -137,9 +222,16 @@ một phân số tối giản $\dfrac{m}{n}$ $\left(m,n\in\mathbb{N}^*\right)$, 
 Cho hình chóp $S.ABC$ có đáy vuông tại $A$, $SB=AB$ và $SB\perp(ABC)$. Gọi $H,I,K$ lần lượt là trung
 điểm của các cạnh $SA,BC$ và $AB$. Xét tính đúng, sai của các mệnh đề sau:
 \choiceDS
-{$KI\perp(SAB)$}
-{$BH\perp SC$}
+{\True $KI\perp(SAB)$}
+{\True $BH\perp SC$}
 {$KI\perp SC$}
+\loigiai{
+\begin{enumerate}[a)]
+\item \textbf{Đúng.} Vì $K, I$ lần lượt là trung điểm của $AB, BC$ nên $KI$ là đường trung bình của $\triangle ABC$, suy ra $KI \songsong AC$. Mặt khác $AC \perp AB$ (đáy vuông tại $A$) và $AC \perp SB$ (do $SB \perp (ABC)$), nên $AC \perp (SAB)$. Từ đó suy ra $KI \perp (SAB)$.
+\item \textbf{Đúng.} Tam giác $SAB$ vuông cân tại $B$ ($SB = AB$, $SB \perp AB$) nên đường trung tuyến $BH$ cũng là đường cao: $BH \perp SA$. Hơn nữa $AC \perp (SAB)$ nên $AC \perp BH$. Do đó $BH \perp (SAC) \Rightarrow BH \perp SC$.
+\item \textbf{Sai.} Vì $AC \perp (SAB)$ nên $AC \perp SA$, tức $\triangle SAC$ vuông tại $A$. Do đó góc $\widehat{SCA}$ là góc nhọn, suy ra $AC$ không vuông góc với $SC$. Vì $KI \songsong AC$ nên $KI$ không vuông góc với $SC$.
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 15 ----------------
@@ -149,10 +241,21 @@ Trong không gian $Oxyz$, cho các điểm $A(2;-4;4)$, $B(5;-4;1)$ và điểm 
 3\overrightarrow{MI}$, $\forall M$. Cho $p,q$ là hai hằng số thỏa mãn $\overrightarrow{OI}=p\overrightarrow{OA}+q\overrightarrow{OB}$, với $O$ là gốc tọa độ. Kéo và thả các
 phương án lựa chọn thích hợp vào chỗ trống:
 \begin{enumerate}[a)]
-\item $p=$ \oktha{}
-\item $q=$ \oktha{}
-\item $\left|\overrightarrow{OI}\right|=$ \oktha{}
+\item $p=$ \oktha{$\dfrac{1}{3}$}
+\item $q=$ \oktha{$\dfrac{2}{3}$}
+\item $\left|\overrightarrow{OI}\right|=$ \oktha{$6$}
 \end{enumerate}
+\loigiai{
+Chọn $M \equiv O$ trong đẳng thức $\overrightarrow{MA} + 2\overrightarrow{MB} = 3\overrightarrow{MI}$, ta được:
+\[\overrightarrow{OA} + 2\overrightarrow{OB} = 3\overrightarrow{OI} \Leftrightarrow \overrightarrow{OI} = \frac{1}{3}\overrightarrow{OA} + \frac{2}{3}\overrightarrow{OB}.\]
+\begin{enumerate}[a)]
+\item $p = \dfrac{1}{3}$.
+\item $q = \dfrac{2}{3}$.
+\item Tọa độ điểm $I$ là:
+\[I = \left(\frac{2 + 2\cdot 5}{3}; \frac{-4 + 2\cdot(-4)}{3}; \frac{4 + 2\cdot 1}{3}\right) = (4; -4; 2).\]
+Do đó $\left|\overrightarrow{OI}\right| = \sqrt{4^2 + (-4)^2 + 2^2} = \sqrt{36} = 6$.
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 16 ----------------
@@ -160,6 +263,12 @@ phương án lựa chọn thích hợp vào chỗ trống:
 \begin{ex}
 Cho tứ diện $S.ABC$ có đáy là $\triangle ABC$ vuông tại $B$, $AB=3$, $BC=3$, $SA=6$ và $SA$ vuông góc với
 đáy. Thể tích khối tứ diện này bằng bao nhiêu?
+\shortans{9}
+\loigiai{
+Diện tích đáy là $S_{\triangle ABC} = \dfrac{1}{2}AB \cdot BC = \dfrac{1}{2}\cdot 3 \cdot 3 = \dfrac{9}{2}$.
+Vì $SA \perp (ABC)$ nên thể tích khối tứ diện $S.ABC$ là:
+\[V = \frac{1}{3} S_{\triangle ABC} \cdot SA = \frac{1}{3} \cdot \frac{9}{2} \cdot 6 = 9.\]
+}
 \end{ex}
 
 %---------------- Câu 17 ----------------
@@ -168,7 +277,7 @@ Cho tứ diện $S.ABC$ có đáy là $\triangle ABC$ vuông tại $B$, $AB=3$, 
 Cho hàm số $f(x)=ax^4+bx^2+c$ với $f(0)>a$ và có đồ thị đạo hàm
 $f'(x)$ như hình vẽ bên. Số điểm cực trị của hàm số $y=\left|f(x)-\dfrac{x^2}{2}\right|$
 là
-\choice{$2$}{$3$}{$4$}{$5$}}
+\choice{$2$}{\True $3$}{$4$}{$5$}}
 {\begin{tikzpicture}[hinh,x=1.7cm,y=1.1cm]
   \draw[truc] (-1.4,0)--(1.4,0) node[below,font=\footnotesize] {$x$};
   \draw[truc] (0,-1.6)--(0,2.2) node[left,font=\footnotesize] {$y$};
@@ -182,15 +291,38 @@ là
   \node[below left=-1pt,font=\footnotesize] at (0,-1) {$-1$};
   \node[font=\footnotesize] at (1.25,1.75) {$f'(x)$};
 \end{tikzpicture}}
+\loigiai{
+Ta có $f'(x) = 4ax^3 + 2bx$. Dựa vào đồ thị hàm số $f'(x)$:
+\begin{itemize}
+\item Khi $x \to +\infty$ thì $f'(x) \to +\infty$, nên $a > 0$.
+\item Đồ thị $f'(x)$ đi qua điểm $(1; 1)$ nên $f'(1) = 1 \Leftrightarrow 4a + 2b = 1 \Leftrightarrow b = \dfrac{1}{2} - 2a$.
+\end{itemize}
+Xét hàm số $g(x) = f(x) - \dfrac{x^2}{2} = ax^4 + \left(b - \dfrac{1}{2}\right)x^2 + c = ax^4 - 2ax^2 + c$.
+Đạo hàm: $g'(x) = 4ax^3 - 4ax = 4ax(x^2 - 1)$.
+Phương trình $g'(x) = 0 \Leftrightarrow x \in \{-1; 0; 1\}$, và $g'(x)$ đổi dấu qua cả $3$ nghiệm này. Vì $a > 0$, hàm số $g(x)$ đạt cực tiểu tại $x = \pm 1$ và đạt cực đại tại $x = 0$.
+Giá trị cực tiểu (cũng là giá trị nhỏ nhất trên $\mathbb{R}$) của $g(x)$ là:
+\[g(\pm 1) = a - 2a + c = c - a = f(0) - a > 0 \quad (\text{do giả thiết } f(0) > a).\]
+Do đó $g(x) > 0$ với mọi $x \in \mathbb{R}$, suy ra $\left|f(x) - \dfrac{x^2}{2}\right| = g(x)$ với mọi $x \in \mathbb{R}$.
+Vậy hàm số $y = \left|f(x) - \dfrac{x^2}{2}\right|$ có đúng $3$ điểm cực trị.
+}
 \end{ex}
 
 %---------------- Câu 18 ----------------
 \begin{ex}
 Cho phương trình $2^{x^2-1}=3^{x+1}$. Xét tính đúng, sai của các mệnh đề sau:
 \choiceDS
-{Phương trình đã cho tương đương với phương trình $x^2-(\log_2 3)x-\log_2 6=0$}
+{\True Phương trình đã cho tương đương với phương trình $x^2-(\log_2 3)x-\log_2 6=0$}
 {Phương trình đã cho có hai nghiệm cùng dấu}
-{Gọi $S$ là tổng các nghiệm của phương trình đã cho, khi đó $2^S=3$}
+{\True Gọi $S$ là tổng các nghiệm của phương trình đã cho, khi đó $2^S=3$}
+\loigiai{
+Lấy lôgarit cơ số $2$ hai vế phương trình $2^{x^2-1} = 3^{x+1}$, ta được:
+\[x^2 - 1 = (x + 1)\log_2 3 \Leftrightarrow x^2 - (\log_2 3)x - (1 + \log_2 3) = 0 \Leftrightarrow x^2 - (\log_2 3)x - \log_2 6 = 0.\]
+\begin{enumerate}[a)]
+\item \textbf{Đúng.} Theo phép biến đổi tương đương ở trên.
+\item \textbf{Sai.} Phương trình bậc hai có tích hai nghiệm $x_1 x_2 = -\log_2 6 < 0$ nên phương trình có hai nghiệm trái dấu (không cùng dấu).
+\item \textbf{Đúng.} Theo định lí Vi-ét, tổng hai nghiệm là $S = x_1 + x_2 = \log_2 3$, suy ra $2^S = 2^{\log_2 3} = 3$.
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 19 ----------------
@@ -199,6 +331,16 @@ Cho phương trình $2^{x^2-1}=3^{x+1}$. Xét tính đúng, sai của các mện
 Cho hai hộp A, B với mỗi hộp đựng $5$ viên bi. Một hộp có chứa $3$ viên bi xanh và $2$ viên bi đỏ, trong
 khi hộp còn lại chứa $2$ viên bi xanh và $3$ viên bi đỏ. Lấy ngẫu nhiên từ mỗi hộp ra $1$ viên bi, xác suất
 để cả $2$ viên bi này đều có màu xanh là bao nhiêu (\textit{viết kết quả dưới dạng số thập phân})?
+\shortans{0,24}
+\loigiai{
+Việc lấy bi ở hai hộp A và B là độc lập nhau.
+\begin{itemize}
+\item Xác suất lấy được bi xanh từ hộp có $3$ bi xanh, $2$ bi đỏ là $\dfrac{3}{5}$.
+\item Xác suất lấy được bi xanh từ hộp có $2$ bi xanh, $3$ bi đỏ là $\dfrac{2}{5}$.
+\end{itemize}
+Vậy xác suất để cả $2$ viên bi lấy ra đều màu xanh là:
+\[P = \frac{3}{5} \cdot \frac{2}{5} = \frac{6}{25} = 0{,}24.\]
+}
 \end{ex}
 
 %---------------- Câu 20 ----------------
@@ -207,15 +349,31 @@ khi hộp còn lại chứa $2$ viên bi xanh và $3$ viên bi đỏ. Lấy ng�
 Cho lăng trụ tam giác đều $ABC.A'B'C'$ có độ dài $AB=4$, $AA'=3$. Kéo và thả các phương án lựa
 chọn thích hợp vào chỗ trống:
 \begin{enumerate}[a)]
-\item $V_{ABC.A'B'C'}=$ \oktha{}
-\item $V_{A.BCC'B'}=$ \oktha{}
+\item $V_{ABC.A'B'C'}=$ \oktha{$12\sqrt{3}$}
+\item $V_{A.BCC'B'}=$ \oktha{$8\sqrt{3}$}
 \end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Đáy $ABC$ là tam giác đều cạnh $AB = 4$ nên diện tích đáy là $S_{\triangle ABC} = \dfrac{4^2\sqrt{3}}{4} = 4\sqrt{3}$.
+Chiều cao lăng trụ là $AA' = 3$, suy ra thể tích lăng trụ là:
+\[V_{ABC.A'B'C'} = S_{\triangle ABC} \cdot AA' = 4\sqrt{3} \cdot 3 = 12\sqrt{3}.\]
+\item Ta có $V_{A.A'B'C'} = \dfrac{1}{3} V_{ABC.A'B'C'}$, do đó:
+\[V_{A.BCC'B'} = V_{ABC.A'B'C'} - V_{A.A'B'C'} = \frac{2}{3} V_{ABC.A'B'C'} = \frac{2}{3} \cdot 12\sqrt{3} = 8\sqrt{3}.\]
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 21 ----------------
 \begin{ex}
 Gọi $S$ là tập hợp các giá trị của tham số $m$ để hàm số $y=\dfrac{mx+m+2}{x+m}$ nghịch biến trên khoảng
-$(-1;+\infty)$. Khi đó, $S=\big[$ \otraloi{} ; \otraloi{} $\big)$.
+$(-1;+\infty)$. Khi đó, $S=\big[$ \otraloi{1} ; \otraloi{2} $\big)$.
+\loigiai{
+Tập xác định $\mathscr{D} = \mathbb{R}\setminus\{-m\}$.
+Đạo hàm: $y' = \dfrac{m^2 - m - 2}{(x + m)^2}$.
+Hàm số nghịch biến trên khoảng $(-1; +\infty)$ khi và chỉ khi:
+\[\begin{cases} m^2 - m - 2 < 0 \\ -m \notin (-1; +\infty) \end{cases} \Leftrightarrow \begin{cases} -1 < m < 2 \\ -m \le -1 \end{cases} \Leftrightarrow \begin{cases} -1 < m < 2 \\ m \ge 1 \end{cases} \Leftrightarrow 1 \le m < 2.\]
+Vậy $S = [1; 2)$.
+}
 \end{ex}
 
 %---------------- Câu 22 ----------------
@@ -238,16 +396,43 @@ Cho $(H_n)$ là một chuỗi các hình vuông được sắp xếp theo quy lu
 \end{hinhve}
 Xét tính đúng, sai của các khẳng định sau:
 \choiceDS
-{Số hình vuông đơn vị trong $(H_{2025})$ là một số chính phương}
+{\True Số hình vuông đơn vị trong $(H_{2025})$ là một số chính phương}
 {Số hình vuông đơn vị trong $(H_{2025})$ bằng tổng các số tự nhiên từ $1$ đến $2025$}
 {Số hình vuông đơn vị trong $(H_{2025})$ là một số chẵn}
-{Số hình vuông đơn vị trong $(H_{2025})$ bằng tổng các số tự nhiên lẻ từ $1$ đến $4049$}
+{\True Số hình vuông đơn vị trong $(H_{2025})$ bằng tổng các số tự nhiên lẻ từ $1$ đến $4049$}
+\loigiai{
+Quan sát quy luật số hình vuông đơn vị trong $(H_n)$ theo từng hàng từ trên xuống dưới:
+\begin{itemize}
+\item $(H_1)$ có $1 = 1^2$ hình vuông đơn vị.
+\item $(H_2)$ có $1 + 3 = 4 = 2^2$ hình vuông đơn vị.
+\item $(H_3)$ có $1 + 3 + 5 = 9 = 3^2$ hình vuông đơn vị.
+\end{itemize}
+Tổng quát, $(H_n)$ gồm tổng $n$ số tự nhiên lẻ đầu tiên: $1 + 3 + 5 + \cdots + (2n - 1) = n^2$.
+Với $n = 2025$, ta có $2n - 1 = 4049$ và số hình vuông đơn vị trong $(H_{2025})$ là $2025^2$.
+\begin{enumerate}[a)]
+\item \textbf{Đúng.} $2025^2$ là một số chính phương.
+\item \textbf{Sai.} Tổng các số tự nhiên từ $1$ đến $2025$ là $\dfrac{2025\cdot 2026}{2} \ne 2025^2$.
+\item \textbf{Sai.} Vì $2025$ là số lẻ nên $2025^2$ là số lẻ (không phải số chẵn).
+\item \textbf{Đúng.} Số hình vuông đơn vị trong $(H_{2025})$ bằng $1 + 3 + 5 + \cdots + 4049 = 2025^2$.
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 23 ----------------
 \begin{ex}
 Với giá trị nào của tham số $m$ thì hàm số $y=mx^3+x^2+\left(m^2-6\right)x+1$ đạt cực tiểu tại điểm $x=1$?
-\choice{$m=-4$}{$m=-2$}{$m=2$}{$m=1$}
+\choice{$m=-4$}{$m=-2$}{$m=2$}{\True $m=1$}
+\loigiai{
+Ta có $y' = 3mx^2 + 2x + m^2 - 6$ và $y'' = 6mx + 2$.
+Điều kiện cần để hàm số đạt cực tiểu tại $x = 1$ là:
+\[y'(1) = 0 \Leftrightarrow 3m + 2 + m^2 - 6 = 0 \Leftrightarrow m^2 + 3m - 4 = 0 \Leftrightarrow \left[\begin{array}{l} m = 1 \\ m = -4. \end{array}\right.\]
+Thử lại bằng điều kiện đủ:
+\begin{itemize}
+\item Với $m = 1$: $y''(1) = 6(1) + 2 = 8 > 0$, nên hàm số đạt cực tiểu tại $x = 1$ (thỏa mãn).
+\item Với $m = -4$: $y''(1) = 6(-4) + 2 = -22 < 0$, nên hàm số đạt cực đại tại $x = 1$ (loại).
+\end{itemize}
+Vậy $m = 1$.
+}
 \end{ex}
 
 %---------------- Câu 24 ----------------
@@ -257,18 +442,30 @@ Cho cấp số cộng $(u_n)$ có $u_1=5$ và $u_3=10$. Trên mặt phẳng tọ
 \choice
 {Tập hợp các điểm $A_1,A_2,A_3,\ldots,A_n$ nằm trên đường thẳng $\Delta\colon y=5x+5$}
 {Tập hợp các điểm $A_1,A_2,A_3,\ldots,A_n$ nằm trên đường thẳng $\Delta\colon y=5x+10$}
-{Tập hợp các điểm $A_1,A_2,A_3,\ldots,A_n$ nằm trên đường thẳng $\Delta\colon y=\dfrac{5}{2}x+\dfrac{5}{2}$}
+{\True Tập hợp các điểm $A_1,A_2,A_3,\ldots,A_n$ nằm trên đường thẳng $\Delta\colon y=\dfrac{5}{2}x+\dfrac{5}{2}$}
 {Tập hợp các điểm $A_1,A_2,A_3,\ldots,A_n$ nằm trên đường thẳng $\Delta\colon y=\dfrac{5}{2}x+5$}
+\loigiai{
+Gọi $d$ là công sai của cấp số cộng $(u_n)$. Ta có:
+\[u_3 = u_1 + 2d \Leftrightarrow 10 = 5 + 2d \Leftrightarrow d = \frac{5}{2}.\]
+Số hạng tổng quát của cấp số cộng là:
+\[u_n = u_1 + (n - 1)d = 5 + \frac{5}{2}(n - 1) = \frac{5}{2}n + \frac{5}{2}.\]
+Do đó tọa độ mọi điểm $A_n(n; u_n)$ đều thỏa mãn phương trình đường thẳng $\Delta\colon y = \dfrac{5}{2}x + \dfrac{5}{2}$.
+}
 \end{ex}
 
 %---------------- Câu 25 ----------------
 \begin{ex}
 Tập xác định $\mathscr{D}$ của hàm số $y=\dfrac{1}{\cos^2x-\sin^2x}$ là
 \choice
-{$\mathscr{D}=\mathbb{R}\setminus\left\{\dfrac{\pi}{4}+k\dfrac{\pi}{2}\;\middle|\;k\in\mathbb{Z}\right\}$}
+{\True $\mathscr{D}=\mathbb{R}\setminus\left\{\dfrac{\pi}{4}+k\dfrac{\pi}{2}\;\middle|\;k\in\mathbb{Z}\right\}$}
 {$\mathscr{D}=\mathbb{R}\setminus\left\{\dfrac{\pi}{2}+k\dfrac{\pi}{2}\;\middle|\;k\in\mathbb{Z}\right\}$}
 {$\mathscr{D}=\mathbb{R}\setminus\left\{\dfrac{\pi}{4}+k\pi\;\middle|\;k\in\mathbb{Z}\right\}$}
 {$\mathscr{D}=\mathbb{R}\setminus\left\{\dfrac{\pi}{2}+k\pi\;\middle|\;k\in\mathbb{Z}\right\}$}
+\loigiai{
+Hàm số xác định khi và chỉ khi:
+\[\cos^2 x - \sin^2 x \ne 0 \Leftrightarrow \cos 2x \ne 0 \Leftrightarrow 2x \ne \frac{\pi}{2} + k\pi \Leftrightarrow x \ne \frac{\pi}{4} + k\frac{\pi}{2}\quad (k \in \mathbb{Z}).\]
+Vậy tập xác định là $\mathscr{D} = \mathbb{R}\setminus\left\{\dfrac{\pi}{4} + k\dfrac{\pi}{2} \;\middle|\; k \in \mathbb{Z}\right\}$.
+}
 \end{ex}
 
 %---------------- Câu 26 ----------------
@@ -277,6 +474,16 @@ Tập xác định $\mathscr{D}$ của hàm số $y=\dfrac{1}{\cos^2x-\sin^2x}$ 
 Cần chọn ra $6$ bạn từ một nhóm học sinh gồm $10$ bạn nam và $8$ bạn nữ để đi quyên góp sách cho thư
 viện. Có bao nhiêu cách chọn ra $6$ bạn trong đó có cả nam và nữ, đồng thời số học sinh nam không ít
 hơn số học sinh nữ?
+\shortans{14616}
+\loigiai{
+Để chọn $6$ bạn có cả nam và nữ, đồng thời số bạn nam không ít hơn số bạn nữ, ta xét $3$ trường hợp:
+\begin{itemize}
+\item Trường hợp 1: $3$ nam và $3$ nữ: có $C_{10}^3 \cdot C_8^3 = 120 \cdot 56 = 6720$ cách.
+\item Trường hợp 2: $4$ nam và $2$ nữ: có $C_{10}^4 \cdot C_8^2 = 210 \cdot 28 = 5880$ cách.
+\item Trường hợp 3: $5$ nam và $1$ nữ: có $C_{10}^5 \cdot C_8^1 = 252 \cdot 8 = 2016$ cách.
+\end{itemize}
+Theo quy tắc cộng, tổng số cách chọn là $6720 + 5880 + 2016 = 14616$ cách.
+}
 \end{ex}
 
 %---------------- Câu 27 ----------------
@@ -284,6 +491,18 @@ hơn số học sinh nữ?
 \begin{ex}
 Phương trình $\log_2\dfrac{2x^2+2}{5x+1}=-4x^2+10x-2$ có hai nghiệm $x_1,x_2$ thỏa mãn $x_1+x_2=\dfrac{a}{b}$ với $\dfrac{a}{b}$ là phân
 số tối giản và $a,b\in\mathbb{N}^*$. Tổng $a+b$ bằng bao nhiêu?
+\shortans{7}
+\loigiai{
+Điều kiện xác định: $5x + 1 > 0 \Leftrightarrow x > -\dfrac{1}{5}$ (vì $2x^2 + 2 > 0$ với mọi $x$).
+Biến đổi phương trình đã cho:
+\[\log_2\left(2x^2 + 2\right) - \log_2(5x + 1) = -2\left(2x^2 + 2\right) + 2(5x + 1)\]
+\[\Leftrightarrow \log_2\left(2x^2 + 2\right) + 2\left(2x^2 + 2\right) = \log_2(5x + 1) + 2(5x + 1).\]
+Xét hàm đặc trưng $f(t) = \log_2 t + 2t$ trên khoảng $(0; +\infty)$. Ta có $f'(t) = \dfrac{1}{t\ln 2} + 2 > 0$ với mọi $t > 0$, nên $f(t)$ đồng biến trên $(0; +\infty)$.
+Do đó phương trình tương đương với:
+\[2x^2 + 2 = 5x + 1 \Leftrightarrow 2x^2 - 5x + 1 = 0.\]
+Phương trình bậc hai này có hai nghiệm phân biệt $x_{1,2} = \dfrac{5 \pm \sqrt{17}}{4}$, cả hai đều lớn hơn $0 > -\dfrac{1}{5}$ (thỏa mãn điều kiện).
+Theo định lí Vi-ét, $x_1 + x_2 = \dfrac{5}{2}$, suy ra $a = 5$, $b = 2$ và $a + b = 7$.
+}
 \end{ex}
 
 %---------------- Câu 28 ----------------
@@ -291,14 +510,32 @@ số tối giản và $a,b\in\mathbb{N}^*$. Tổng $a+b$ bằng bao nhiêu?
 Cho hàm số $y=\dfrac{2x+3}{x-1}$. Xét tính đúng, sai của các mệnh đề sau:
 \choiceDS
 {Hàm số đã cho nghịch biến trên khoảng $(-\infty;1)\cup(1;+\infty)$}
-{Đồ thị hàm số đã cho đi qua điểm $M(2;7)$}
+{\True Đồ thị hàm số đã cho đi qua điểm $M(2;7)$}
+\loigiai{
+Tập xác định $\mathscr{D} = \mathbb{R}\setminus\{1\}$. Đạo hàm $y' = \dfrac{-5}{(x - 1)^2} < 0$ với mọi $x \ne 1$.
+\begin{enumerate}[a)]
+\item \textbf{Sai.} Hàm số nghịch biến trên \textit{mỗi khoảng} $(-\infty; 1)$ và $(1; +\infty)$, không được viết là nghịch biến trên hợp $(-\infty; 1) \cup (1; +\infty)$ (chẳng hạn $0 < 2$ nhưng $y(0) = -3 < y(2) = 7$).
+\item \textbf{Đúng.} Với $x = 2$, ta có $y(2) = \dfrac{2\cdot 2 + 3}{2 - 1} = 7$, nên đồ thị hàm số đi qua điểm $M(2; 7)$.
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 29 ----------------
 \begin{ex}
 Gọi $S$ là tập hợp các số tự nhiên có $2$ chữ số khác nhau được tạo thành từ tập $\{1;2;3;4;5;6;7\}$. Chọn
 ngẫu nhiên hai số từ $S$, xác suất để tích hai số chọn được chia hết cho $10$ là
-\choice{$\dfrac{36}{287}$}{$\dfrac{18}{287}$}{$\dfrac{6}{41}$}{$\dfrac{7}{41}$}
+\choice{\True $\dfrac{36}{287}$}{$\dfrac{18}{287}$}{$\dfrac{6}{41}$}{$\dfrac{7}{41}$}
+\loigiai{
+Số các số tự nhiên có $2$ chữ số khác nhau lập từ tập $\{1; 2; 3; 4; 5; 6; 7\}$ là $|S| = A_7^2 = 7\cdot 6 = 42$.
+Số cách chọn ngẫu nhiên $2$ số từ $S$ là $n(\Omega) = C_{42}^2 = 861$.
+Vì tập chữ số không chứa $0$ nên không có số nào trong $S$ chia hết cho $10$. Do đó tích hai số chia hết cho $10$ khi và chỉ khi một số chia hết cho $2$ (tận cùng là $2, 4$ hoặc $6$) và một số chia hết cho $5$ (tận cùng là $5$).
+\begin{itemize}
+\item Số các số chẵn trong $S$: có $3$ cách chọn chữ số hàng đơn vị và $6$ cách chọn chữ số hàng chục, tức $3\cdot 6 = 18$ số.
+\item Số các số chia hết cho $5$ trong $S$: có $1$ cách chọn chữ số hàng đơn vị (là $5$) và $6$ cách chọn chữ số hàng chục, tức $6$ số.
+\end{itemize}
+Hai tập hợp này rời nhau nên số cặp thuận lợi là $18 \cdot 6 = 108$.
+Vậy xác suất cần tìm là $P = \dfrac{108}{861} = \dfrac{36}{287}$.
+}
 \end{ex}
 
 %---------------- Câu 30 ----------------
@@ -306,9 +543,16 @@ ngẫu nhiên hai số từ $S$, xác suất để tích hai số chọn đượ
 Trong các số tự nhiên từ $1$ đến $n$, số các số chia hết cho $p$ được xác định bởi công thức $\left\lfloor\dfrac{n}{p}\right\rfloor$, với $\lfloor k\rfloor$
 chỉ số nguyên lớn nhất không vượt quá $k$, chẳng hạn: $\left\lfloor\dfrac{1}{2}\right\rfloor=0$, $\lfloor 2{,}99\rfloor=2$.
 \begin{enumerate}[a)]
-\item Từ $1$ đến $1000$, có \otraloi{} số chia hết cho $3$.
-\item Từ $1$ đến $1000$, có \otraloi{} số chia hết cho $3$ nhưng không chia hết cho $5$.
+\item Từ $1$ đến $1000$, có \otraloi{333} số chia hết cho $3$.
+\item Từ $1$ đến $1000$, có \otraloi{267} số chia hết cho $3$ nhưng không chia hết cho $5$.
 \end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Từ $1$ đến $1000$, số các số chia hết cho $3$ là $\left\lfloor\dfrac{1000}{3}\right\rfloor = 333$.
+\item Một số vừa chia hết cho $3$ vừa chia hết cho $5$ khi và chỉ khi nó chia hết cho $15$. Từ $1$ đến $1000$, số các số chia hết cho $15$ là $\left\lfloor\dfrac{1000}{15}\right\rfloor = 66$.
+Vậy số các số chia hết cho $3$ nhưng không chia hết cho $5$ là $333 - 66 = 267$.
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 31 ----------------
@@ -318,6 +562,14 @@ Khanh được một người bạn tặng cho $30$ quả bóng. Bạn Khanh vi�
 này sao cho mỗi số chỉ xuất hiện trên $10$ quả bóng ($10$ quả được đánh số $1$, $10$ quả được đánh số $2$,
 $10$ quả được đánh số $3$). Khanh chọn ra ngẫu nhiên $4$ quả, xác suất để cả $4$ quả đó đều được đánh số
 giống nhau bằng bao nhiêu (\textit{làm tròn đến chữ số thập phân thứ ba})?
+\shortans{0,023}
+\loigiai{
+Số cách chọn ngẫu nhiên $4$ quả bóng từ $30$ quả bóng là $n(\Omega) = C_{30}^4 = 27405$.
+Số cách chọn $4$ quả bóng đều mang cùng một số (hoặc đều số $1$, hoặc đều số $2$, hoặc đều số $3$) là:
+\[n(A) = 3 \cdot C_{10}^4 = 3 \cdot 210 = 630.\]
+Xác suất cần tìm là:
+\[P(A) = \frac{630}{27405} = \frac{2}{87} \approx 0{,}022989 \approx 0{,}023.\]
+}
 \end{ex}
 
 %---------------- Câu 32 ----------------
@@ -325,6 +577,14 @@ giống nhau bằng bao nhiêu (\textit{làm tròn đến chữ số thập phâ
 \begin{ex}
 Cho hình lăng trụ đứng $ABC.A'B'C'$ có $AA'=a\sqrt{2}$, $AB=a$, đáy $ABC$ là tam giác vuông cân tại $B$.
 Góc giữa $AC$ và mặt phẳng $(AA'B'B)$ bằng bao nhiêu độ?
+\shortans{45}
+\loigiai{
+Vì $ABC.A'B'C'$ là lăng trụ đứng nên $BB' \perp (ABC) \Rightarrow BB' \perp BC$.
+Mặt khác $\triangle ABC$ vuông cân tại $B$ nên $BC \perp AB$ và $BC = AB = a$.
+Từ $BC \perp AB$ và $BC \perp BB'$, suy ra $BC \perp (AA'B'B)$ tại $B$.
+Do đó hình chiếu vuông góc của $AC$ lên mặt phẳng $(AA'B'B)$ là $AB$, nên góc giữa $AC$ và $(AA'B'B)$ là $\widehat{CAB}$.
+Vì $\triangle ABC$ vuông cân tại $B$ nên $\widehat{CAB} = 45^\circ$.
+}
 \end{ex}
 
 %---------------- Câu 33 ----------------
@@ -333,6 +593,16 @@ Góc giữa $AC$ và mặt phẳng $(AA'B'B)$ bằng bao nhiêu độ?
 Cho hình lập phương $ABCD.A'B'C'D'$ có độ dài các cạnh bằng $1$. Gọi $M,N$ lần lượt là trung điểm
 của $AC$ và $B'C'$. Khoảng cách giữa $MN$ và $B'D'$ bằng phân số tối giản $\dfrac{x}{y}$ $\left(x,y\in\mathbb{N}^*\right)$. Khi đó giá trị
 biểu thức $x+y$ bằng bao nhiêu?
+\shortans{4}
+\loigiai{
+Chọn hệ trục tọa độ $Oxyz$ với $A(0;0;0)$, $B(1;0;0)$, $C(1;1;0)$, $D(0;1;0)$, $A'(0;0;1)$, $B'(1;0;1)$, $C'(1;1;1)$, $D'(0;1;1)$.
+Khi đó $M\left(\dfrac{1}{2}; \dfrac{1}{2}; 0\right)$ là trung điểm $AC$, và $N\left(1; \dfrac{1}{2}; 1\right)$ là trung điểm $B'C'$.
+Ta có $\overrightarrow{MN} = \left(\dfrac{1}{2}; 0; 1\right) \songsong \vec{u}_1 = (1; 0; 2)$ và $\overrightarrow{B'D'} = (-1; 1; 0) = \vec{u}_2$.
+Tích có hướng: $\left[\vec{u}_1, \vec{u}_2\right] = (-2; -2; 1)$.
+Vectơ $\overrightarrow{MB'} = \left(\dfrac{1}{2}; -\dfrac{1}{2}; 1\right)$. Khoảng cách giữa hai đường thẳng chéo nhau $MN$ và $B'D'$ là:
+\[d(MN, B'D') = \frac{\left|\overrightarrow{MB'}\cdot\left[\vec{u}_1, \vec{u}_2\right]\right|}{\left|\left[\vec{u}_1, \vec{u}_2\right]\right|} = \frac{\left|-1 + 1 + 1\right|}{\sqrt{(-2)^2 + (-2)^2 + 1^2}} = \frac{1}{3}.\]
+Vì $\dfrac{1}{3}$ là phân số tối giản nên $x = 1$, $y = 3$, suy ra $x + y = 4$.
+}
 \end{ex}
 
 %---------------- Câu 34 ----------------
@@ -340,14 +610,29 @@ biểu thức $x+y$ bằng bao nhiêu?
 Cho hàm số $y=a^x$ $(a>0,a\ne1)$. Xét tính đúng, sai của các mệnh đề sau:
 \choiceDS
 {Hàm số có tập giá trị là $\mathbb{R}$}
-{Hàm số nghịch biến trên $\mathbb{R}$ khi $a\in(0;1)$}
+{\True Hàm số nghịch biến trên $\mathbb{R}$ khi $a\in(0;1)$}
 {Hàm số có đạo hàm $y'=xa^{x-1}$, $\forall x\in\mathbb{R}$}
+\loigiai{
+\begin{enumerate}[a)]
+\item \textbf{Sai.} Hàm số mũ $y = a^x$ ($a > 0, a \ne 1$) có tập giá trị là $(0; +\infty)$, không phải $\mathbb{R}$.
+\item \textbf{Đúng.} Khi $0 < a < 1$, ta có $y' = a^x \ln a < 0$ với mọi $x \in \mathbb{R}$, nên hàm số nghịch biến trên $\mathbb{R}$.
+\item \textbf{Sai.} Đạo hàm của hàm số mũ $y = a^x$ là $y' = a^x \ln a$ (công thức $x a^{x-1}$ là nhầm lẫn với hàm lũy thừa).
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 35 ----------------
 % Ghi chú: trong PDF nguồn câu này không có phương án hay ô trả lời.
 \begin{ex}
 Hệ số của $x^6$ trong khai triển $\left(\dfrac{1}{\sqrt[3]{x}}-3x^2\right)^{10}$ (với $x>0$) là bao nhiêu?
+\shortans{17010}
+\loigiai{
+Số hạng tổng quát trong khai triển $\left(x^{-\frac{1}{3}} - 3x^2\right)^{10}$ là:
+\[T_{k+1} = C_{10}^k \left(x^{-\frac{1}{3}}\right)^{10-k} \left(-3x^2\right)^k = C_{10}^k (-3)^k x^{\frac{7k - 10}{3}} \quad (0 \le k \le 10,\ k \in \mathbb{N}).\]
+Số hạng chứa $x^6$ ứng với:
+\[\frac{7k - 10}{3} = 6 \Leftrightarrow 7k - 10 = 18 \Leftrightarrow k = 4.\]
+Vậy hệ số của $x^6$ là $C_{10}^4 \cdot (-3)^4 = 210 \cdot 81 = 17010$.
+}
 \end{ex}
 
 %---------------- Câu 36 ----------------
@@ -356,6 +641,13 @@ Hệ số của $x^6$ trong khai triển $\left(\dfrac{1}{\sqrt[3]{x}}-3x^2\righ
 Biết đa thức $P(x)=\left(x^2-x\right)^{2025}$ có dạng $\sum\limits_{k=0}^{4050}a_kx^k$. Giá trị tuyệt đối của tổng các hệ số đan dấu
 $\left|\sum\limits_{k=0}^{4050}(-1)^ka_k\right|$ bằng $m^n$, trong đó $m$ là số nguyên tố và $n$ là số nguyên dương. Tổng $m+n$ bằng bao
 nhiêu?
+\shortans{2027}
+\loigiai{
+Thay $x = -1$ vào khai triển $P(x) = \left(x^2 - x\right)^{2025} = \displaystyle\sum_{k=0}^{4050} a_k x^k$, ta được:
+\[\sum_{k=0}^{4050} (-1)^k a_k = P(-1) = \left((-1)^2 - (-1)\right)^{2025} = 2^{2025}.\]
+Do đó $\left|\displaystyle\sum_{k=0}^{4050} (-1)^k a_k\right| = 2^{2025} = m^n$. Vì $m$ là số nguyên tố và $n \in \mathbb{N}^*$ nên $m = 2$ và $n = 2025$.
+Vậy $m + n = 2 + 2025 = 2027$.
+}
 \end{ex}
 
 %---------------- Câu 37 ----------------
@@ -367,7 +659,16 @@ $(t\in[-1;1])$. Xét tính đúng, sai của các mệnh đề sau:
 $t^2+(1-4m)t+3m^2-m=0$ có nghiệm thực (không ràng buộc $t\in[-1;1]$)}
 {Phương trình đã cho có đúng $1$ nghiệm trên đoạn $[0;\pi]$ khi\\
 $t^2+(1-4m)t+3m^2-m=0$ có nghiệm kép}
-{Phương trình đã cho có đúng $1$ nghiệm trên đoạn $[0;\pi]$ khi $m=1$}
+{\True Phương trình đã cho có đúng $1$ nghiệm trên đoạn $[0;\pi]$ khi $m=1$}
+\loigiai{
+Ta phân tích phương trình ẩn $t$ thành nhân tử:
+\[t^2 + (1 - 4m)t + 3m^2 - m = 0 \Leftrightarrow (t - m)(t - 3m + 1) = 0 \Leftrightarrow \left[\begin{array}{l} t = m \\ t = 3m - 1. \end{array}\right.\]
+\begin{enumerate}[a)]
+\item \textbf{Sai.} Phương trình bậc hai theo $t$ luôn có hai nghiệm thực $t = m$ và $t = 3m - 1$ với mọi $m \in \mathbb{R}$, nhưng phương trình lượng giác $\sin x = t$ chỉ có nghiệm khi có ít nhất một nghiệm $t \in [-1; 1]$. Chẳng hạn với $m = 2$, ta có $t = 2$ hoặc $t = 5$ (đều ngoài $[-1; 1]$) nên phương trình lượng giác vô nghiệm.
+\item \textbf{Sai.} Phương trình ẩn $t$ có nghiệm kép khi và chỉ khi $m = 3m - 1 \Leftrightarrow m = \dfrac{1}{2}$, khi đó $t = \dfrac{1}{2}$. Phương trình $\sin x = \dfrac{1}{2}$ có $2$ nghiệm trên đoạn $[0; \pi]$ là $x = \dfrac{\pi}{6}$ và $x = \dfrac{5\pi}{6}$ (không phải $1$ nghiệm).
+\item \textbf{Đúng.} Khi $m = 1$, phương trình ẩn $t$ có hai nghiệm $t = 1$ (nhận) và $t = 2$ (loại). Với $\sin x = 1$, trên đoạn $[0; \pi]$ phương trình có đúng $1$ nghiệm là $x = \dfrac{\pi}{2}$.
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 38 ----------------
@@ -381,12 +682,12 @@ cắt bỏ phần ngoài theo đường nét đứt, Phước gập bốn góc c
 thành một khối chóp tứ giác đều có đáy là hình vuông $MNPQ$ và đỉnh
 sau khi gập là $S$. Xét tính đúng, sai của các mệnh đề sau:
 \choiceDS
-{Tổng trung đoạn của hình chóp và khoảng cách
+{\True Tổng trung đoạn của hình chóp và khoảng cách
 từ tâm đáy đến trung điểm một cạnh đáy bằng
 $5\sqrt{2}$ cm; cạnh bên nhỏ hơn $5\sqrt{2}$ cm}
 {Sau khi gập, chiều cao của chiếc đèn lồng luôn
 bằng $5\sqrt{2}$ cm}
-{Thể tích tối đa có thể của chiếc đèn lồng này
+{\True Thể tích tối đa có thể của chiếc đèn lồng này
 bằng xấp xỉ $33{,}73$ cm$^3$}}
 {\begin{tikzpicture}[hinh,x=2.1cm,y=-2.1cm]
   \coordinate (TL) at (6.08,7.78); \coordinate (TR) at (8.26,7.78);
@@ -400,6 +701,22 @@ bằng xấp xỉ $33{,}73$ cm$^3$}}
   \node[below] at (M) {$M$}; \node[left] at (N) {$N$}; \node[above] at (P) {$P$}; \node[right] at (Q) {$Q$};
   \node[above,font=\footnotesize] at (7.17,7.78) {$10$ (cm)};
 \end{tikzpicture}}
+\loigiai{
+Gọi $O$ là tâm mảnh giấy hình vuông cạnh $10$ cm (cũng là tâm hình vuông đáy $MNPQ$), $H$ là trung điểm cạnh $MN$, đặt $OH = x$ (cm). Khi đó cạnh đáy hình vuông $MNPQ$ là $MN = 2x$ và nửa đường chéo mảnh giấy hình vuông bằng $\dfrac{10\sqrt{2}}{2} = 5\sqrt{2}$ cm.
+Khi gập bốn góc thành đỉnh $S$, trung đoạn của hình chóp là $SH = 5\sqrt{2} - x$. Điều kiện để gập được hình chóp là $SH > OH \Leftrightarrow 5\sqrt{2} - x > x \Leftrightarrow 0 < x < \dfrac{5\sqrt{2}}{2}$.
+\begin{enumerate}[a)]
+\item \textbf{Đúng.} Ta có $SH + OH = (5\sqrt{2} - x) + x = 5\sqrt{2}$ cm.
+Cạnh bên của hình chóp là:
+\[SM = \sqrt{SH^2 + HM^2} = \sqrt{\left(5\sqrt{2} - x\right)^2 + x^2} = \sqrt{50 - 2x\left(5\sqrt{2} - x\right)} < \sqrt{50} = 5\sqrt{2}\text{ cm}\]
+vì $0 < x < \dfrac{5\sqrt{2}}{2} < 5\sqrt{2}$.
+\item \textbf{Sai.} Chiều cao của hình chóp là $SO = \sqrt{SH^2 - OH^2} = \sqrt{\left(5\sqrt{2} - x\right)^2 - x^2} = \sqrt{50 - 10\sqrt{2}\,x}$, phụ thuộc vào $x$ và luôn nhỏ hơn $5\sqrt{2}$ cm.
+\item \textbf{Đúng.} Thể tích chiếc đèn lồng là:
+\[V(x) = \frac{1}{3} S_{MNPQ} \cdot SO = \frac{1}{3}(2x)^2\sqrt{50 - 10\sqrt{2}\,x} = \frac{4}{3}\sqrt{50x^4 - 10\sqrt{2}\,x^5}.\]
+Xét $g(x) = 50x^4 - 10\sqrt{2}\,x^5$ trên $\left(0; \dfrac{5\sqrt{2}}{2}\right)$. Ta có $g'(x) = 200x^3 - 50\sqrt{2}\,x^4 = 0 \Leftrightarrow x = 2\sqrt{2} \in \left(0; \dfrac{5\sqrt{2}}{2}\right)$.
+Hàm số đạt cực đại (cũng là giá trị lớn nhất) tại $x = 2\sqrt{2}$, khi đó:
+\[V_{\max} = \frac{4}{3}\cdot\left(2\sqrt{2}\right)^2\sqrt{50 - 10\sqrt{2}\cdot 2\sqrt{2}} = \frac{32\sqrt{10}}{3} \approx 33{,}73\text{ cm}^3.\]
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 39 ----------------
@@ -407,6 +724,14 @@ bằng xấp xỉ $33{,}73$ cm$^3$}}
 \begin{ex}
 Cho hàm số $f(x)$ có đạo hàm trên $\mathbb{R}$ sao cho $f(4)=5$ và $\displaystyle\int\limits_0^2 x^2f(2x)\,\mathrm{d}x=10$. Khi đó, $\displaystyle\int\limits_0^4 x^3f'(x)\,\mathrm{d}x$
 bằng bao nhiêu?
+\shortans{80}
+\loigiai{
+Đặt $t = 2x \Rightarrow x = \dfrac{t}{2}$ và $\mathrm{d}x = \dfrac{\mathrm{d}t}{2}$. Đổi cận: $x = 0 \Rightarrow t = 0$, $x = 2 \Rightarrow t = 4$.
+Ta có:
+\[10 = \int_0^2 x^2 f(2x)\,\mathrm{d}x = \int_0^4 \frac{t^2}{4} f(t)\,\frac{\mathrm{d}t}{2} = \frac{1}{8}\int_0^4 t^2 f(t)\,\mathrm{d}t \Rightarrow \int_0^4 x^2 f(x)\,\mathrm{d}x = 80.\]
+Áp dụng công thức tích phân từng phần cho $I = \displaystyle\int_0^4 x^3 f'(x)\,\mathrm{d}x$ (đặt $u = x^3$, $\mathrm{d}v = f'(x)\,\mathrm{d}x$):
+\[I = \left. x^3 f(x) \right|_0^4 - 3\int_0^4 x^2 f(x)\,\mathrm{d}x = 4^3 f(4) - 0 - 3\cdot 80 = 64\cdot 5 - 240 = 80.\]
+}
 \end{ex}
 
 %---------------- Câu 40 ----------------
@@ -415,5 +740,17 @@ Cho các số thực $x,y,z$ thỏa mãn $3^x+9^y+27^z=11$. Xét tính đúng, s
 \choiceDS
 {$0\le z\le\dfrac{2}{3}$}
 {Với $x,y\ge0$ thì $3^x\cdot9^y\le3^x+9^y+1$}
-{Với $x,y,z\ge0$ thì $\min(x+2y+3z)=2$}
+{\True Với $x,y,z\ge0$ thì $\min(x+2y+3z)=2$}
+\loigiai{
+Đặt $a = 3^x > 0$, $b = 9^y = 3^{2y} > 0$, $c = 27^z = 3^{3z} > 0$. Giả thiết trở thành $a + b + c = 11$ và $x + 2y + 3z = \log_3(abc)$.
+\begin{enumerate}[a)]
+\item \textbf{Sai.} Đề bài chỉ cho $x, y, z \in \mathbb{R}$ (chưa có điều kiện $x, y, z \ge 0$), nên $z$ có thể nhận giá trị âm (chẳng hạn $z = -1$) hoặc lớn hơn $\dfrac{2}{3}$ (chẳng hạn $z = 0{,}7$ vì $27^{0{,}7} \approx 10{,}04 < 11$, vẫn tồn tại $x, y \in \mathbb{R}$ thỏa mãn $3^x + 9^y = 11 - 27^{0{,}7}$).
+\item \textbf{Sai.} Phản ví dụ: chọn $3^x = 5$, $9^y = 5$, $27^z = 1$ (tức $x = \log_3 5 > 0$, $y = \log_9 5 > 0$, $z = 0$), ta có $3^x + 9^y + 27^z = 11$, nhưng $3^x \cdot 9^y = 25 > 11 = 3^x + 9^y + 1$.
+\item \textbf{Đúng.} Với $x, y, z \ge 0$, ta có $a \ge 1$, $b \ge 1$, $c \ge 1$ và $a + b + c = 11$, suy ra $1 \le c = 11 - a - b \le 9$.
+Vì $(a - 1)(b - 1) \ge 0 \Leftrightarrow ab \ge a + b - 1 = 10 - c$, ta có:
+\[abc \ge (10 - c)c = 9 + (c - 1)(9 - c) \ge 9 \quad (\text{do } 1 \le c \le 9).\]
+Suy ra $x + 2y + 3z = \log_3(abc) \ge \log_3 9 = 2$.
+Dấu bằng xảy ra chẳng hạn khi $a = 1, b = 1, c = 9 \Leftrightarrow x = 0, y = 0, z = \dfrac{2}{3}$. Vậy $\min(x + 2y + 3z) = 2$.
+\end{enumerate}
+}
 \end{ex}

@@ -11,10 +11,21 @@ tuyệt đối hoàn hảo nên một thư rác bị chặn với xác suất $0
 bị chặn với xác suất $0{,}01$. Thống kê cho thấy tỉ lệ thư rác là $3\%$.\\
 Xét biến cố $A$: ``Thư đó là thư rác''. Xét biến cố $B$: ``Thư đó bị chặn''.
 \choiceDS
-{Chọn ngẫu nhiên một thư bị chặn. Xác suất để đó là thư rác là $\mathrm{P}(A\mid B)$}
+{\True Chọn ngẫu nhiên một thư bị chặn. Xác suất để đó là thư rác là $\mathrm{P}(A\mid B)$}
 {Chọn ngẫu nhiên một thư bị chặn. Xác suất để đó là thư rác là $\dfrac{282}{385}$}
-{Chọn ngẫu nhiên một thư không bị chặn. Xác suất để đó là thư đúng là $\dfrac{3201}{3206}$}
+{\True Chọn ngẫu nhiên một thư không bị chặn. Xác suất để đó là thư đúng là $\dfrac{3201}{3206}$}
 {Trong số các thư không bị chặn, có khoảng $2{,}56\%$ là thư rác}
+\loigiai{
+Ta có $P(A)=0{,}03$, $P(\overline{A})=0{,}97$, $P(B\mid A)=0{,}95$, $P(B\mid\overline{A})=0{,}01$.
+Theo công thức xác suất toàn phần:
+\[P(B)=0{,}03\cdot 0{,}95+0{,}97\cdot 0{,}01=0{,}0285+0{,}0097=0{,}0382\Rightarrow P(\overline{B})=1-0{,}0382=0{,}9618.\]
+\begin{itemize}
+\item[a)] \textbf{Đúng.} Theo định nghĩa xác suất có điều kiện, xác suất thư đó là thư rác biết nó bị chặn là $\mathrm{P}(A\mid B)$.
+\item[b)] \textbf{Sai.} Theo công thức Bayes: $\mathrm{P}(A\mid B)=\dfrac{0{,}0285}{0{,}0382}=\dfrac{285}{382}\ne\dfrac{282}{385}$.
+\item[c)] \textbf{Đúng.} Ta có $\mathrm{P}(\overline{A}\mid\overline{B})=\dfrac{P(\overline{A})P(\overline{B}\mid\overline{A})}{P(\overline{B})}=\dfrac{0{,}97\cdot 0{,}99}{0{,}9618}=\dfrac{0{,}9603}{0{,}9618}=\dfrac{3201}{3206}$.
+\item[d)] \textbf{Sai.} Tỉ lệ thư rác trong số thư không bị chặn là $\mathrm{P}(A\mid\overline{B})=1-\dfrac{3201}{3206}=\dfrac{5}{3206}\approx 0{,}156\%\ne 2{,}56\%$.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 2 ----------------
@@ -24,13 +35,27 @@ mỗi ý hỏi học sinh chỉ cần trả lời đúng hoặc chỉ trả lờ
 điểm, đúng $2$ ý được $0{,}25$ điểm, đúng $3$ ý được $0{,}5$ điểm và đúng cả $4$ ý được $1$ điểm. Giả sử một thí
 sinh làm bài bằng cách chọn phương án ngẫu nhiên để trả lời cho $2$ câu hỏi loại đúng sai này. Hỏi có
 bao nhiêu cách chọn phương án để học sinh đó được $1$ điểm ở phần trả lời $2$ câu hỏi này.
-\choice{$17$}{$18$}{$16$}{$8$}
+\choice{$17$}{\True $18$}{$16$}{$8$}
+\loigiai{
+Điểm của mỗi câu đúng/sai nhận một trong các giá trị $\{0;\,0{,}1;\,0{,}25;\,0{,}5;\,1\}$.
+Để tổng điểm $2$ câu bằng $1$ điểm, có $3$ trường hợp phân phối điểm giữa hai câu:
+\begin{itemize}
+\item Câu 1 được $1$ điểm (đúng $4$ ý: $C_4^4=1$ cách) và Câu 2 được $0$ điểm (đúng $0$ ý: $C_4^0=1$ cách): có $1\cdot 1=1$ cách.
+\item Câu 1 được $0$ điểm và Câu 2 được $1$ điểm: có $1\cdot 1=1$ cách.
+\item Mỗi câu được $0{,}5$ điểm (mỗi câu đúng $3$ ý: $C_4^3=4$ cách): có $4\cdot 4=16$ cách.
+\end{itemize}
+Vậy tổng số cách chọn phương án là $1+1+16=18$ cách.
+}
 \end{ex}
 
 %---------------- Câu 3 ----------------
 \begin{ex}
 Cho $A$ và $B$ là hai biến cố độc lập. Biết $P(A)=0{,}4$ và $P(B)=0{,}2$. Xác suất của biến cố $P(A\overline{B})$ bằng
-\choice{$0{,}48$}{$0{,}12$}{$0{,}08$}{$0{,}32$}
+\choice{$0{,}48$}{$0{,}12$}{$0{,}08$}{\True $0{,}32$}
+\loigiai{
+Vì $A$ và $B$ độc lập nên $A$ và $\overline{B}$ cũng độc lập.
+Do đó $P(A\overline{B})=P(A)\cdot P(\overline{B})=0{,}4\cdot(1-0{,}2)=0{,}4\cdot 0{,}8=0{,}32$.
+}
 \end{ex}
 
 %---------------- Câu 4 ----------------
@@ -39,7 +64,13 @@ Bài kiểm tra môn toán có $20$ câu trắc nghiệm khách quan; mỗi câu
 án đúng. Một câu đúng được cộng $0{,}5$ điểm, câu sai không được cộng điểm. Một học sinh không học
 bài nên làm bài bằng cách lựa chọn ngẫu nhiên một phương án trả lời cho mỗi câu hỏi. Xác suất \textit{(làm
 tròn kết quả đến hàng phần trăm)} để bài kiểm tra học sinh đó được $2$ điểm là:
-\choice{$0{,}19$}{$0{,}39$}{$0{,}29$}{$0{,}18$}
+\choice{\True $0{,}19$}{$0{,}39$}{$0{,}29$}{$0{,}18$}
+\loigiai{
+Để đạt $2$ điểm, học sinh cần trả lời đúng đúng $\dfrac{2}{0{,}5}=4$ câu và sai $16$ câu.
+Xác suất trả lời đúng mỗi câu là $\dfrac{1}{4}=0{,}25$, sai là $\dfrac{3}{4}=0{,}75$.
+Theo công thức Bernoulli:
+\[P=C_{20}^4\cdot\left(\dfrac{1}{4}\right)^4\cdot\left(\dfrac{3}{4}\right)^{16}\approx 0{,}1897\approx 0{,}19.\]
+}
 \end{ex}
 
 %---------------- Câu 5 ----------------
@@ -56,15 +87,37 @@ Số học sinh lớp $12$B & $2$ & $2$ & $13$ & $18$ & $5$\\\hline
 \choiceDS
 {Độ lệch chuẩn chiều cao của các học sinh lớp $12A$ nhỏ hơn lớp $12B$}
 {Có không quá $25\%$ số học sinh của lớp $12B$ có chiều cao từ $167$ cm trở lên}
-{Chiều cao trung bình của học sinh lớp $12A$ là $163{,}625$ cm}
-{Mốt của mẫu số liệu ghép nhóm về chiều cao của học sinh lớp $12B$ (làm tròn đến hàng phần chục) là $M_0=166{,}4$ cm}
+{\True Chiều cao trung bình của học sinh lớp $12A$ là $163{,}625$ cm}
+{\True Mốt của mẫu số liệu ghép nhóm về chiều cao của học sinh lớp $12B$ (làm tròn đến hàng phần chục) là $M_0=166{,}4$ cm}
+\loigiai{
+Cỡ mẫu của mỗi lớp là $n=40$. Giá trị đại diện của $5$ nhóm lần lượt là $152{,}5;\;157{,}5;\;162{,}5;\;167{,}5;\;172{,}5$.
+\begin{itemize}
+\item Lớp $12$A: $\overline{x}_A=\dfrac{4\cdot 152{,}5+5\cdot 157{,}5+12\cdot 162{,}5+16\cdot 167{,}5+3\cdot 172{,}5}{40}=163{,}625$ (cm); $s_A\approx 5{,}42$ (cm).
+\item Lớp $12$B: $\overline{x}_B=\dfrac{2\cdot 152{,}5+2\cdot 157{,}5+13\cdot 162{,}5+18\cdot 167{,}5+5\cdot 172{,}5}{40}=165{,}25$ (cm); $s_B\approx 4{,}74$ (cm).
+\end{itemize}
+Xét từng mệnh đề:
+\begin{itemize}
+\item[a)] \textbf{Sai.} Vì $s_A\approx 5{,}42>4{,}74\approx s_B$.
+\item[b)] \textbf{Sai.} Tứ phân vị thứ ba của lớp $12$B (với $\dfrac{3n}{4}=30$, nhóm $[165;170)$ có tần số $18$, tần số tích lũy trước là $17$):
+\[Q_3=165+\dfrac{30-17}{18}\cdot 5\approx 168{,}61\text{ (cm)}>167\text{ (cm)}.\]
+Do đó có hơn $25\%$ số học sinh lớp $12$B có chiều cao từ $167$ cm trở lên.
+\item[c)] \textbf{Đúng.} $\overline{x}_A=163{,}625$ cm.
+\item[d)] \textbf{Đúng.} Nhóm chứa mốt của lớp $12$B là $[165;170)$ (tần số lớn nhất là $18$):
+\[M_0=165+\dfrac{18-13}{(18-13)+(18-5)}\cdot 5=165+\dfrac{25}{18}\approx 166{,}4\text{ (cm)}.\]
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 6 ----------------
 \begin{ex}
 Một hộp đựng $4$ viên bi xanh, $3$ viên bi đỏ và $2$ viên bi vàng. Chọn ngẫu nhiên $2$ viên bi, tính xác suất
 để chọn được $2$ viên bi cùng màu.
-\choice{$\dfrac{5}{8}$}{$\dfrac{5}{18}$}{$\dfrac{7}{18}$}{$\dfrac{11}{18}$}
+\choice{$\dfrac{5}{8}$}{\True $\dfrac{5}{18}$}{$\dfrac{7}{18}$}{$\dfrac{11}{18}$}
+\loigiai{
+Tổng số bi trong hộp là $4+3+2=9$. Không gian mẫu có $n(\Omega)=C_9^2=36$.
+Số cách chọn $2$ viên bi cùng màu là $C_4^2+C_3^2+C_2^2=6+3+1=10$.
+Xác suất cần tìm là $P=\dfrac{10}{36}=\dfrac{5}{18}$.
+}
 \end{ex}
 
 %---------------- Câu 7 ----------------
@@ -79,10 +132,25 @@ Số học sinh & $x$ & $120$ & $y$ & $70$ & $60$\\\hline
 \end{center}
 Biết rằng $x$, $y$ là các số nguyên dương và khoảng tứ phân vị của mẫu số liệu là $\dfrac{845}{21}$.
 \choiceDS
-{$x+y=150$}
-{Thời gian tự học môn Toán trung bình của mỗi học sinh lớp $12$ là $48{,}5$ phút}
-{Có tối đa $100$ học sinh lớp $12$ có thời gian tự học môn Toán không vượt quá $28{,}3$ phút}
-{Có tối đa $300$ học sinh lớp $12$ có thời gian tự học môn Toán không vượt quá số tứ phân vị $Q_3$}
+{\True $x+y=150$}
+{\True Thời gian tự học môn Toán trung bình của mỗi học sinh lớp $12$ là $48{,}5$ phút}
+{\True Có tối đa $100$ học sinh lớp $12$ có thời gian tự học môn Toán không vượt quá $28{,}3$ phút}
+{\True Có tối đa $300$ học sinh lớp $12$ có thời gian tự học môn Toán không vượt quá số tứ phân vị $Q_3$}
+\loigiai{
+Tổng số học sinh là $n=400$, nên $x+120+y+70+60=400\Leftrightarrow x+y=150$.
+Xét nhóm chứa $Q_3$ (ứng với $\dfrac{3n}{4}=300$): tổng tần số của $3$ nhóm đầu là $x+120+y=270<300$, cộng thêm nhóm $[60;80)$ là $270+70=340\ge 300$, nên $Q_3$ thuộc nhóm $[60;80)$:
+\[Q_3=60+\dfrac{300-270}{70}\cdot 20=60+\dfrac{60}{7}=\dfrac{480}{7}.\]
+Theo giả thiết $\Delta_Q=Q_3-Q_1=\dfrac{845}{21}\Rightarrow Q_1=\dfrac{480}{7}-\dfrac{845}{21}=\dfrac{595}{21}=\dfrac{85}{3}\approx 28{,}33\in[20;40)$.
+Từ công thức $Q_1$ trên nhóm $[20;40)$:
+\[20+\dfrac{100-x}{120}\cdot 20=\dfrac{85}{3}\Leftrightarrow \dfrac{100-x}{6}=\dfrac{25}{3}\Leftrightarrow 100-x=50\Leftrightarrow x=50\Rightarrow y=100.\]
+Kiểm tra các mệnh đề:
+\begin{itemize}
+\item[a)] \textbf{Đúng.} $x+y=150$.
+\item[b)] \textbf{Đúng.} Giá trị trung bình $\overline{x}=\dfrac{50\cdot 10+120\cdot 30+100\cdot 50+70\cdot 70+60\cdot 90}{400}=\dfrac{19\,400}{400}=48{,}5$ phút.
+\item[c)] \textbf{Đúng.} Vì $Q_1=\dfrac{85}{3}\approx 28{,}33>28{,}3$, theo phân bố ghép nhóm ứng với $25\%$ ($=100$ học sinh) không vượt quá $Q_1$, số học sinh có thời gian tự học không vượt quá $28{,}3$ phút không vượt quá $100$.
+\item[d)] \textbf{Đúng.} Theo ý nghĩa tứ phân vị thứ ba $Q_3$ trên cỡ mẫu $400$, số học sinh có thời gian tự học không vượt quá $Q_3$ chiếm $75\%$, tức tối đa $300$ học sinh.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 8 ----------------
@@ -95,7 +163,12 @@ Số học sinh & $1$ & $5$ & $10$ & $13$ & $11$ & $4$\\\hline
 \end{tabular}
 \end{center}
 Điểm trung bình môn Toán của học sinh lớp $12$A \textit{(kết quả làm tròn đến hàng phần trăm)} là
-\choice{$7{,}39$}{$7{,}41$}{$7{,}42$}{$7{,}40$}
+\choice{$7{,}39$}{\True $7{,}41$}{$7{,}42$}{$7{,}40$}
+\loigiai{
+Giá trị đại diện của $6$ nhóm lần lượt là $4{,}5;\;5{,}5;\;6{,}5;\;7{,}5;\;8{,}5;\;9{,}5$.
+Điểm trung bình của $44$ học sinh lớp $12$A là:
+\[\overline{x}=\dfrac{1\cdot 4{,}5+5\cdot 5{,}5+10\cdot 6{,}5+13\cdot 7{,}5+11\cdot 8{,}5+4\cdot 9{,}5}{44}=\dfrac{326}{44}=\dfrac{163}{22}\approx 7{,}41.\]
+}
 \end{ex}
 
 %---------------- Câu 9 ----------------
@@ -110,9 +183,20 @@ Số học sinh & $5$ & $9$ & $12$ & $10$ & $6$\\\hline
 \end{center}
 \choiceDS
 {Giá trị đại diện của nhóm $2$ là $9$}
-{Tần số tích lũy của nhóm $3$ là $26$}
-{Mốt của mẫu số liệu là $52$}
+{\True Tần số tích lũy của nhóm $3$ là $26$}
+{\True Mốt của mẫu số liệu là $52$}
 {Tứ phân vị thứ nhất của mẫu số liệu là $42$}
+\loigiai{
+Cỡ mẫu $n=5+9+12+10+6=42$.
+\begin{itemize}
+\item[a)] \textbf{Sai.} Giá trị đại diện của nhóm $2$ là $[20;40)$ bằng $\dfrac{20+40}{2}=30$ (còn $9$ là tần số).
+\item[b)] \textbf{Đúng.} Tần số tích lũy của nhóm $3$ là $5+9+12=26$.
+\item[c)] \textbf{Đúng.} Nhóm chứa mốt là $[40;60)$ (tần số lớn nhất bằng $12$):
+\[M_0=40+\dfrac{12-9}{(12-9)+(12-10)}\cdot 20=40+\dfrac{3}{5}\cdot 20=52.\]
+\item[d)] \textbf{Sai.} Với $\dfrac{n}{4}=10{,}5$, nhóm chứa $Q_1$ là $[20;40)$:
+\[Q_1=20+\dfrac{10{,}5-5}{9}\cdot 20=20+\dfrac{110}{9}\approx 32{,}22\ne 42.\]
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 10 ----------------
@@ -130,6 +214,13 @@ còn $10$ mg/lít. Để đạt hiệu quả điều trị, bác sĩ sẽ tiêm 
 của bệnh nhân giảm xuống và còn ít nhất $6$ mg/lít.\\
 Theo mô hình trên, để đạt hiệu quả điều trị thì khoảng thời gian nhiều nhất giữa hai lần tiêm thuốc là
 bao nhiêu giờ \textit{(kết quả làm tròn đến hàng đơn vị)}?
+\shortans{9}
+\loigiai{
+Ta có $C_0=C(0)=15$ và $C(4)=15\mathrm{e}^{-4r}=10\Rightarrow \mathrm{e}^{-4r}=\dfrac{2}{3}\Rightarrow r=\dfrac{1}{4}\ln\dfrac{3}{2}$.
+Để nồng độ thuốc còn ít nhất $6$ mg/lít:
+\[C(t)=15\cdot\left(\dfrac{2}{3}\right)^{\frac{t}{4}}\ge 6\Leftrightarrow \left(\dfrac{2}{3}\right)^{\frac{t}{4}}\ge\dfrac{2}{5}\Leftrightarrow \dfrac{t}{4}\le\log_{\frac{2}{3}}\dfrac{2}{5}=\dfrac{\ln\frac{5}{2}}{\ln\frac{3}{2}}\Leftrightarrow t\le 4\dfrac{\ln 2{,}5}{\ln 1{,}5}\approx 9{,}04\text{ (giờ)}.\]
+Làm tròn đến hàng đơn vị, khoảng thời gian nhiều nhất giữa hai lần tiêm là $9$ giờ.
+}
 \end{ex}
 
 %---------------- Câu 11 ----------------
@@ -138,6 +229,15 @@ Quan sát một đàn ong trong $20$ tuần, người ta ước lượng đượ
 $P(t)=\dfrac{20\,000}{1+10\,000\mathrm{e}^{-t}}$, trong đó $t$ là thời gian tính theo tuần kể từ khi bắt đầu quan sát, $0\le t\le20$.
 Tại thời điểm nào thì số lượng ong của đàn tăng nhanh nhất \textit{(làm tròn kết quả đến hàng đơn vị của
 tuần)}.
+\shortans{9}
+\loigiai{
+Số lượng ong tăng nhanh nhất khi tốc độ tăng $P'(t)$ đạt giá trị lớn nhất trên $[0;20]$.
+Đặt $u=10\,000\mathrm{e}^{-t}>0$, ta có $u'=-u$ và:
+\[P'(t)=\dfrac{20\,000\cdot u}{(1+u)^2}=\dfrac{20\,000}{u+\dfrac{1}{u}+2}.\]
+Theo bất đẳng thức AM--GM, $u+\dfrac{1}{u}\ge 2$, dấu bằng xảy ra khi và chỉ khi:
+\[u=1\Leftrightarrow 10\,000\mathrm{e}^{-t}=1\Leftrightarrow \mathrm{e}^t=10\,000\Leftrightarrow t=\ln 10\,000\approx 9{,}21\text{ (tuần)}.\]
+Làm tròn đến hàng đơn vị, thời điểm đó là tuần thứ $9$.
+}
 \end{ex}
 
 %---------------- Câu 12 ----------------
@@ -194,12 +294,32 @@ mét vuông (làm tròn đến hàng đơn vị)?}
 \end{tikzpicture}
 % [/HV]
 }
+\shortans{111}
+\loigiai{
+Xét hàm số $f(x)=\dfrac{-x^2+5x-4}{x}=-x+5-\dfrac{4}{x}$ trên $[1;4]$ (ta có $f(1)=f(4)=0$ và $f_{\max}=f(2)=1$).
+Gọi $y\in(0;1)$ là tung độ chung của hai đỉnh $A(x_1;y)$ và $B(x_2;y)$ ($1<x_1<2<x_2<4$).
+Khi đó $x_1,x_2$ là hai nghiệm của phương trình:
+\[-x+5-\dfrac{4}{x}=y\Leftrightarrow x^2-(5-y)x+4=0.\]
+Theo định lí Viète: $x_1+x_2=5-y$ và $x_1x_2=4$, nên chiều dài $AB$ (theo đơn vị hệ trục) là:
+\[AB=x_2-x_1=\sqrt{(x_1+x_2)^2-4x_1x_2}=\sqrt{(5-y)^2-16}.\]
+Diện tích hình chữ nhật $ABCD$ (theo đơn vị hệ trục) là $S(y)=y\sqrt{(5-y)^2-16}$.
+Xét $g(y)=S^2(y)=y^2\left(y^2-10y+9\right)=y^4-10y^3+9y^2$ trên $(0;1)$:
+\[g'(y)=4y^3-30y^2+18y=2y\left(2y^2-15y+9\right)=0\Leftrightarrow y=\dfrac{15-3\sqrt{17}}{4}\approx 0{,}6577\in(0;1).\]
+Tại $y_0=\dfrac{15-3\sqrt{17}}{4}$, ta được $S_{\max}=S(y_0)\approx 1{,}1114$ (đơn vị diện tích hệ trục).
+Vì $1$ đơn vị trên mỗi trục ứng với $10$ m nên $1$ đơn vị diện tích ứng với $100\text{ m}^2$.
+Vậy diện tích lớn nhất của hình chữ nhật $ABCD$ là $1{,}1114\cdot 100\approx 111\text{ m}^2$.
+}
 \end{ex}
 
 %---------------- Câu 13 ----------------
 \begin{ex}
 Cho hàm số $y=f(x)$ có đạo hàm $f'(x)=(x-1)(3-x)$. Khi đó điểm cực đại của hàm số $y=f(x)$ là
-\choice{$x=2$}{$x=0$}{$x=3$}{$x=1$}
+\choice{$x=2$}{$x=0$}{\True $x=3$}{$x=1$}
+\loigiai{
+Ta có $f'(x)=(x-1)(3-x)=-x^2+4x-3=0\Leftrightarrow \hoac{&x=1\\&x=3.}$
+Bảng xét dấu: $f'(x)<0$ trên $(-\infty;1)\cup(3;+\infty)$ và $f'(x)>0$ trên $(1;3)$.
+Do $f'(x)$ đổi dấu từ dương sang âm khi qua $x=3$ nên điểm cực đại của hàm số là $x=3$.
+}
 \end{ex}
 
 %---------------- Câu 14 ----------------
@@ -208,6 +328,13 @@ Cân nặng trung bình của một em bé trong độ tuổi từ $0$ đến $3
 hàm số $w(t)=0{,}00076t^3-0{,}06t^2+1{,}8t+8{,}2$, trong đó $t$ được tính bằng tháng và $w$ được tính bằng
 pound. Tính tốc độ thay đổi cân nặng của em bé đó tại thời điểm $15$ tháng tuổi (kết quả làm tròn đến
 hàng phần trăm).
+\shortans{0,51}
+\loigiai{
+Tốc độ thay đổi cân nặng tại thời điểm $t$ là đạo hàm $w'(t)$:
+\[w'(t)=0{,}00228t^2-0{,}12t+1{,}8.\]
+Tại thời điểm $t=15$ tháng tuổi:
+\[w'(15)=0{,}00228\cdot 15^2-0{,}12\cdot 15+1{,}8=0{,}513\approx 0{,}51\text{ (pound/tháng)}.\]
+}
 \end{ex}
 
 %---------------- Câu 15 ----------------
@@ -215,23 +342,47 @@ hàng phần trăm).
 Một khu rừng có trữ lượng gỗ là $4\cdot10^5$ m$^3$. Biết tốc độ sinh trưởng của các cây lấy gỗ trong khu rừng
 này là $4\%$ mỗi năm. Sau $5$ năm không khai thác, khu rừng sẽ có số mét khối gỗ là $4abc61{,}161$ m$^3$ với
 $a,b,c$ là số tự nhiên. Tính giá trị $a-b+c$.
+\shortans{8}
+\loigiai{
+Sau $5$ năm không khai thác với tốc độ sinh trưởng $4\%$/năm, trữ lượng gỗ của khu rừng là:
+\[V=4\cdot 10^5\cdot(1+0{,}04)^5=400\,000\cdot 1{,}2166529024=486\,661{,}16096\approx 486\,661{,}161\text{ (m}^3\text{)}.\]
+Đối chiếu với $4abc61{,}161$, ta được $a=8$, $b=6$, $c=6$.
+Vậy $a-b+c=8-6+6=8$.
+}
 \end{ex}
 
 %---------------- Câu 16 ----------------
 \begin{ex}
 Cho hàm số $f(x)=2x+m+\log_2\left[mx^2-2(m-2)x+2m-1\right]$ ($m$ là tham số). Tìm tất cả các giá trị
 $m$ để hàm số $f(x)$ xác định với mọi $x\in\mathbb{R}$.
-\choice{$m>0$}{$m>1$}{$m>1$ hoặc $m<-4$}{$m<-4$}
+\choice{$m>0$}{\True $m>1$}{$m>1$ hoặc $m<-4$}{$m<-4$}
+\loigiai{
+Hàm số $f(x)$ xác định với mọi $x\in\mathbb{R}$ khi và chỉ khi $g(x)=mx^2-2(m-2)x+2m-1>0$ với mọi $x\in\mathbb{R}$.
+\begin{itemize}
+\item Với $m=0$: $g(x)=4x-1$ không dương với mọi $x\in\mathbb{R}$ (loại).
+\item Với $m\ne 0$: cần $\heva{&m>0\\&\Delta'=(m-2)^2-m(2m-1)<0}\Leftrightarrow \heva{&m>0\\&-m^2-3m+4<0}\Leftrightarrow \heva{&m>0\\&m>1\text{ hoặc }m<-4}\Leftrightarrow m>1$.
+\end{itemize}
+Vậy $m>1$.
+}
 \end{ex}
 
 %---------------- Câu 17 ----------------
 \begin{ex}
 Cho hàm số $f(x)=\log_2x$.
 \choiceDS
-{Phương trình $f(x)=1$ có một nghiệm $x=2$}
+{\True Phương trình $f(x)=1$ có một nghiệm $x=2$}
 {$f(2025)>f(2026)$}
 {Tập xác định của hàm số $f(x)$ là $\mathcal{D}=[0;+\infty)$}
-{Bất phương trình $f(x)>0$ có tập nghiệm là $S=(1;+\infty)$}
+{\True Bất phương trình $f(x)>0$ có tập nghiệm là $S=(1;+\infty)$}
+\loigiai{
+Xét hàm số $f(x)=\log_2 x$ (cơ số $2>1$ nên đồng biến trên $(0;+\infty)$):
+\begin{itemize}
+\item[a)] \textbf{Đúng.} $f(x)=1\Leftrightarrow \log_2 x=1\Leftrightarrow x=2$.
+\item[b)] \textbf{Sai.} Vì hàm số đồng biến trên $(0;+\infty)$ và $2025<2026$ nên $f(2025)<f(2026)$.
+\item[c)] \textbf{Sai.} Tập xác định của hàm số là $\mathcal{D}=(0;+\infty)$ (không chứa $0$).
+\item[d)] \textbf{Đúng.} $f(x)>0\Leftrightarrow \log_2 x>0\Leftrightarrow x>1$, tập nghiệm là $S=(1;+\infty)$.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 18 ----------------
@@ -240,6 +391,17 @@ Vào đầu tháng $1$ anh Huy gửi vào ngân hàng $1$ tỉ đồng với lã
 tháng bắt đầu từ tháng thứ hai anh Huy đến ngân hàng rút ra $30$ triệu đồng để tiêu xài. Hỏi sau bao
 nhiêu tháng anh Huy rút hết tiền trong ngân hàng (tháng cuối cùng có thể rút được ít hơn $30$ triệu
 đồng).
+\shortans{37}
+\loigiai{
+Gọi $A=1\,000$ (triệu đồng) là số tiền gửi ban đầu, $r=0{,}5\%=0{,}005$ là lãi suất tháng, $X=30$ (triệu đồng) là số tiền rút mỗi tháng bắt đầu từ đầu tháng thứ $2$ (sau $1$ tháng gửi).
+Số tiền còn lại ngay sau lần rút thứ $n$ (sau $n$ tháng) là:
+\[T_n=A(1+r)^n-X\dfrac{(1+r)^n-1}{r}.\]
+Giải phương trình $T_n=0$:
+\[(1+r)^n\left(A-\dfrac{X}{r}\right)=-\dfrac{X}{r}\Leftrightarrow (1{,}005)^n=\dfrac{X}{X-Ar}=\dfrac{30}{30-1\,000\cdot 0{,}005}=\dfrac{30}{25}=1{,}2.\]
+Suy ra $n=\log_{1{,}005}(1{,}2)\approx 36{,}56$.
+Cụ thể sau $36$ tháng rút đủ $30$ triệu đồng/lần, số dư còn khoảng $16{,}60$ triệu đồng, sang tháng thứ $37$ (cộng lãi thành $16{,}68$ triệu đồng) anh Huy rút hết số tiền còn lại.
+Vậy sau $37$ tháng anh Huy rút hết tiền trong ngân hàng.
+}
 \end{ex}
 
 %---------------- Câu 19 ----------------
@@ -248,8 +410,12 @@ Trong các khẳng định sau, khẳng định nào \textbf{sai}?
 \choice
 {Hàm số $y=\sin x$ đồng biến trên mỗi khoảng $\left(-\dfrac{\pi}{2}+k2\pi;\dfrac{\pi}{2}+k2\pi\right)$ và nghịch biến trên mỗi khoảng $\left(\dfrac{\pi}{2}+k2\pi;\dfrac{3\pi}{2}+k2\pi\right)$, $k\in\mathbb{Z}$}
 {Hàm số $y=\cos x$ đồng biến trên mỗi khoảng $(-\pi+k2\pi;k2\pi)$ và nghịch biến trên mỗi khoảng $(k2\pi;\pi+k2\pi)$, $k\in\mathbb{Z}$}
-{Hàm số $y=\tan x$ đồng biến trên mỗi khoảng $(k\pi;\pi+k\pi)$, $k\in\mathbb{Z}$}
+{\True Hàm số $y=\tan x$ đồng biến trên mỗi khoảng $(k\pi;\pi+k\pi)$, $k\in\mathbb{Z}$}
 {Hàm số $y=\cot x$ nghịch biến trên mỗi khoảng $(k\pi;\pi+k\pi)$, $k\in\mathbb{Z}$}
+\loigiai{
+Hàm số $y=\tan x$ không xác định tại $x=\dfrac{\pi}{2}+k\pi$ ($k\in\mathbb{Z}$), điểm này nằm chính giữa khoảng $(k\pi;\pi+k\pi)$.
+Do đó khẳng định ``Hàm số $y=\tan x$ đồng biến trên mỗi khoảng $(k\pi;\pi+k\pi)$, $k\in\mathbb{Z}$'' là \textbf{sai} (đúng phải là trên mỗi khoảng $\left(-\dfrac{\pi}{2}+k\pi;\dfrac{\pi}{2}+k\pi\right)$).
+}
 \end{ex}
 
 %---------------- Câu 20 ----------------
@@ -257,10 +423,20 @@ Trong các khẳng định sau, khẳng định nào \textbf{sai}?
 Hằng ngày, mực nước của con kênh lên xuống theo thủy triều. Độ sâu $h$ (m) của mực nước trong kênh
 tại thời điểm $t$ (h) ($0\le t\le24$) được cho bởi công thức $h=3\cos\left(\dfrac{\pi t}{6}+\dfrac{\pi}{3}\right)+12$.
 \choiceDS
-{Độ sâu của mực nước trong kênh nhỏ nhất bằng $9$ (m)}
+{\True Độ sâu của mực nước trong kênh nhỏ nhất bằng $9$ (m)}
 {Độ sâu của mực nước trong kênh lớn nhất bằng $16$ (m)}
-{Trong $1$ ngày có đúng $2$ thời điểm mà độ sâu của mực nước trong kênh đạt giá trị lớn nhất}
-{Độ sâu của mực nước trong kênh tại thời điểm $12$ (h) bằng $13{,}5$ (m)}
+{\True Trong $1$ ngày có đúng $2$ thời điểm mà độ sâu của mực nước trong kênh đạt giá trị lớn nhất}
+{\True Độ sâu của mực nước trong kênh tại thời điểm $12$ (h) bằng $13{,}5$ (m)}
+\loigiai{
+Xét hàm số $h(t)=3\cos\left(\dfrac{\pi t}{6}+\dfrac{\pi}{3}\right)+12$ trên $[0;24]$:
+\begin{itemize}
+\item[a)] \textbf{Đúng.} $h_{\min}=-3+12=9$ (m).
+\item[b)] \textbf{Sai.} $h_{\max}=3+12=15\text{ (m)}\ne 16\text{ (m)}$.
+\item[c)] \textbf{Đúng.} $h(t)=15\Leftrightarrow \cos\left(\dfrac{\pi t}{6}+\dfrac{\pi}{3}\right)=1\Leftrightarrow \dfrac{\pi t}{6}+\dfrac{\pi}{3}=k2\pi\Leftrightarrow t=12k-2$ ($k\in\mathbb{Z}$).
+  Với $t\in[0;24]$, ta được đúng $2$ thời điểm là $t=10$ (h) và $t=22$ (h).
+\item[d)] \textbf{Đúng.} Tại $t=12$: $h(12)=3\cos\left(2\pi+\dfrac{\pi}{3}\right)+12=3\cdot\dfrac{1}{2}+12=13{,}5$ (m).
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 21 ----------------
@@ -269,22 +445,44 @@ Một công ty mua một cái máy với giá $1$ tỉ $800$ triệu đồng. C�
 tốc độ khấu hao là $25\%$ trên một năm (tức là sau mỗi một năm, giá trị còn lại của chiếc máy bằng $75\%$
 giá trị của năm trước đó). Sau $5$ năm, giá trị của cái máy đó còn khoảng bao nhiêu triệu đồng (làm
 tròn kết quả đến hàng đơn vị)?
+\shortans{427}
+\loigiai{
+Giá trị ban đầu là $1\,800$ triệu đồng. Sau mỗi năm, giá trị còn lại bằng $75\%=0{,}75$ giá trị năm trước đó.
+Sau $5$ năm, giá trị còn lại của chiếc máy là:
+\[V_5=1\,800\cdot(0{,}75)^5=1\,800\cdot\dfrac{243}{1024}\approx 427{,}15\approx 427\text{ (triệu đồng)}.\]
+}
 \end{ex}
 
 %---------------- Câu 22 ----------------
 \begin{ex}
 Cho dãy số $(u_n)$, biết $\begin{cases}u_1=-1\\ u_{n+1}=u_n+3\end{cases}$ với $n\ge1$. Khi đó
 \choiceDS
-{Dãy số đã cho là dãy số vô hạn}
+{\True Dãy số đã cho là dãy số vô hạn}
 {Ba số hạng đầu của dãy số lần lượt là $-1;2;4$}
 {Dãy số $(u_n)$ giảm}
 {Dãy số $(u_n)$ bị chặn}
+\loigiai{
+Dãy số $(u_n)$ là cấp số cộng có $u_1=-1$, công sai $d=3$, số hạng tổng quát $u_n=3n-4$ ($n\in\mathbb{N}^*$).
+\begin{itemize}
+\item[a)] \textbf{Đúng.} Dãy số xác định với mọi $n\in\mathbb{N}^*$ nên là dãy số vô hạn.
+\item[b)] \textbf{Sai.} Ba số hạng đầu là $u_1=-1$, $u_2=2$, $u_3=5$ (không phải $4$).
+\item[c)] \textbf{Sai.} Do $u_{n+1}-u_n=3>0$ nên $(u_n)$ là dãy số tăng.
+\item[d)] \textbf{Sai.} Do $\lim\limits_{n\to+\infty}u_n=+\infty$ nên $(u_n)$ không bị chặn trên, tức không phải dãy bị chặn.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 23 ----------------
 \begin{ex}
 Có $1$ kg chất phóng xạ. Sau mỗi chu kì bán rã $24\,000$ năm, khối lượng giảm một nửa. Cần ít nhất bao
 nhiêu chu kì để khối lượng chất phóng xạ còn lại nhỏ hơn $10^{-9}$ kg?
+\shortans{30}
+\loigiai{
+Sau $n$ chu kì bán rã, khối lượng chất phóng xạ còn lại là $m_n=\left(\dfrac{1}{2}\right)^n$ (kg).
+Theo yêu cầu bài toán:
+\[\left(\dfrac{1}{2}\right)^n<10^{-9}\Leftrightarrow 2^n>10^9\Leftrightarrow n>\log_2\left(10^9\right)=9\log_2 10\approx 29{,}90.\]
+Vì $n\in\mathbb{N}^*$ nên cần ít nhất $30$ chu kì.
+}
 \end{ex}
 
 %---------------- Câu 24 ----------------
@@ -294,10 +492,27 @@ tốc độ tăng trưởng là $P'(t)=a\mathrm{e}^{0{,}1t}+150\mathrm{e}^{-0{,}
 sát, quần thể có $200\,000$ vi khuẩn và đạt tốc độ tăng trưởng là $300$ vi khuẩn/phút. Xét tính đúng sai
 của các mệnh đề sau:
 \choiceDS
-{Giá trị của $a=150$}
+{\True Giá trị của $a=150$}
 {$P(t)=1\,500\mathrm{e}^{0{,}1t}-5\,000\mathrm{e}^{-0{,}03t}+200\,000$}
-{Sau $10$ phút số lượng vi khuẩn trong quần thể $A$ lớn hơn $203\,800$ con}
-{Sau $10$ phút, một quần thể vi khuẩn $B$ có tốc độ tăng trưởng là $G'(t)=500\mathrm{e}^{0{,}2t}$ (vi khuẩn/phút) bắt đầu cạnh tranh nguồn thức ăn trực tiếp với quần thể $A$. Một cá thể tại quần thể $B$ triệt tiêu một cá thể tại quần thể $A$. Sau $5$ phút cạnh tranh quần thể $A$ bị triệt tiêu hoàn toàn. Số lượng vi khuẩn của quần thể $B$ ở thời điểm bắt đầu cạnh tranh lớn hơn $202\,730$ con}
+{\True Sau $10$ phút số lượng vi khuẩn trong quần thể $A$ lớn hơn $203\,800$ con}
+{\True Sau $10$ phút, một quần thể vi khuẩn $B$ có tốc độ tăng trưởng là $G'(t)=500\mathrm{e}^{0{,}2t}$ (vi khuẩn/phút) bắt đầu cạnh tranh nguồn thức ăn trực tiếp với quần thể $A$. Một cá thể tại quần thể $B$ triệt tiêu một cá thể tại quần thể $A$. Sau $5$ phút cạnh tranh quần thể $A$ bị triệt tiêu hoàn toàn. Số lượng vi khuẩn của quần thể $B$ ở thời điểm bắt đầu cạnh tranh lớn hơn $202\,730$ con}
+\loigiai{
+Ta có $P'(t)=a\mathrm{e}^{0{,}1t}+150\mathrm{e}^{-0{,}03t}$, $P(0)=200\,000$ và $P'(0)=300$.
+\begin{itemize}
+\item[a)] \textbf{Đúng.} $P'(0)=a+150=300\Rightarrow a=150$.
+\item[b)] \textbf{Sai.} Lấy nguyên hàm của $P'(t)$:
+\[P(t)=1\,500\mathrm{e}^{0{,}1t}-5\,000\mathrm{e}^{-0{,}03t}+C.\]
+Từ $P(0)=1\,500-5\,000+C=200\,000\Rightarrow C=203\,500$ (không phải $200\,000$).
+\item[c)] \textbf{Đúng.} Sau $10$ phút:
+\[P(10)=1\,500\mathrm{e}^{1}-5\,000\mathrm{e}^{-0{,}3}+203\,500\approx 203\,873{,}33>203\,800.\]
+\item[d)] \textbf{Đúng.} Tổng số cá thể quần thể $A$ tạo ra tính đến phút thứ $15$ là:
+\[P(15)=1\,500\mathrm{e}^{1{,}5}-5\,000\mathrm{e}^{-0{,}45}+203\,500\approx 207\,034{,}39.\]
+Trong $5$ phút cạnh tranh, số cá thể quần thể $B$ tăng thêm là:
+\[\Delta G=\int_0^5 500\mathrm{e}^{0{,}2t}\,\mathrm{d}t=\left.2\,500\mathrm{e}^{0{,}2t}\right|_0^5=2\,500(\mathrm{e}-1)\approx 4\,295{,}70.\]
+Để sau $5$ phút quần thể $A$ bị triệt tiêu hoàn toàn, số cá thể ban đầu của quần thể $B$ ở thời điểm bắt đầu cạnh tranh phải thỏa mãn:
+\[B_0\ge P(15)-\Delta G\approx 207\,034{,}39-4\,295{,}70=202\,738{,}69>202\,730.\]
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 25 ----------------
@@ -305,7 +520,7 @@ của các mệnh đề sau:
 \immini{%
 Cho đồ thị hàm số $y=\sqrt{4-x^2}$, $(-2\le x\le2)$ như hình vẽ bên,\\
 hãy tính tích phân $I=\displaystyle\int\limits_0^2\sqrt{4-x^2}\,\mathrm{d}x$
-\choice{$I=4$}{$I=4\pi$}{$I=\pi$}{$I=3$}}
+\choice{$I=4$}{$I=4\pi$}{\True $I=\pi$}{$I=3$}}
 {% [HV 28-25] hình vẽ lại theo toạ độ của PDF gốc
 \begin{tikzpicture}[hinh,line cap=butt]
 \draw[line width=0.4pt] (0,0.49) -- (5.81,0.49);
@@ -326,6 +541,11 @@ hãy tính tích phân $I=\displaystyle\int\limits_0^2\sqrt{4-x^2}\,\mathrm{d}x$
 \end{tikzpicture}
 % [/HV]
 }
+\loigiai{
+Đồ thị $y=\sqrt{4-x^2}$ với $0\le x\le 2$ là cung phần tư thứ nhất của đường tròn tâm $O(0;0)$ bán kính $R=2$.
+Do đó tích phân $I=\displaystyle\int_0^2\sqrt{4-x^2}\,\mathrm{d}x$ bằng diện tích một phần tư hình tròn bán kính $R=2$:
+\[I=\dfrac{1}{4}\pi R^2=\dfrac{1}{4}\pi\cdot 2^2=\pi.\]
+}
 \end{ex}
 
 %---------------- Câu 26 ----------------
@@ -333,7 +553,7 @@ hãy tính tích phân $I=\displaystyle\int\limits_0^2\sqrt{4-x^2}\,\mathrm{d}x$
 \phuongankeotha{$\widehat{ABC'}=90^\circ$}{$\widehat{A'B'B}=90^\circ$}{$\widehat{ABC}=90^\circ$}{$\widehat{A'C'B'}=90^\circ$}
 \immini{%
 Cho hình lăng trụ $ABC.A'B'C'$ có đường vuông góc chung của $AA'$ và $BC'$
-là $AB$. Khi đó nhận xét sai là \oktha{}.}
+là $AB$. Khi đó nhận xét sai là \oktha{$\widehat{A'C'B'}=90^\circ$}.}
 {% [HV 28-26] hình vẽ lại theo toạ độ của PDF gốc
 \begin{tikzpicture}[hinh,line cap=butt]
 \draw[line width=0.4pt] (0.05,0.05) -- (2.21,0.05) -- (3.02,0.86);
@@ -358,12 +578,37 @@ là $AB$. Khi đó nhận xét sai là \oktha{}.}
 \end{tikzpicture}
 % [/HV]
 }
+\loigiai{
+Vì $AB$ là đường vuông góc chung của $AA'$ và $BC'$ nên $AB\perp AA'$ và $AB\perp BC'$.
+\begin{itemize}
+\item Từ $AB\perp BC'$ suy ra $\widehat{ABC'}=90^\circ$ (đúng).
+\item Vì $AA'\parallel BB'$ và $A'B'\parallel AB$ nên từ $AB\perp AA'$ suy ra $A'B'\perp BB'$, tức $\widehat{A'B'B}=90^\circ$ (đúng).
+\item Vì $AB\perp BB'$ và $AB\perp BC'$ nên $AB\perp(BCC'B')$, suy ra $AB\perp BC$, tức $\widehat{ABC}=90^\circ$ (đúng).
+\item Trong tam giác $A'B'C'$ ta có $\widehat{A'B'C'}=\widehat{ABC}=90^\circ$, nên $\widehat{A'C'B'}<90^\circ$.
+\end{itemize}
+Vậy nhận xét sai là $\widehat{A'C'B'}=90^\circ$.
+}
 \end{ex}
 
 %---------------- Câu 27 ----------------
 \begin{ex}
 Cho tứ diện $ABCD$ có $\widehat{ABC}=\widehat{BCD}=\widehat{CDA}=90^\circ$, $BC=CD=a$, $AD=a\sqrt{2}$. Số đo của góc nhị
 diện $[B,AC,D]$ bằng $m^\circ$. Tính $2m$.
+\shortans{240}
+\loigiai{
+Đặt hệ trục tọa độ $Oxyz$ với $C(0;0;0)$, $B(a;0;0)$, $D(0;a;0)$ (thỏa $BC=CD=a$ và $\widehat{BCD}=90^\circ$).
+Gọi $A(x;y;z)$ với $z>0$:
+\begin{itemize}
+\item $\widehat{ABC}=90^\circ\Leftrightarrow \overrightarrow{BA}\cdot\overrightarrow{BC}=0\Leftrightarrow (x-a)(-a)=0\Leftrightarrow x=a$.
+\item $\widehat{CDA}=90^\circ\Leftrightarrow \overrightarrow{DA}\cdot\overrightarrow{DC}=0\Leftrightarrow (y-a)(-a)=0\Leftrightarrow y=a$.
+\item $AD=a\sqrt{2}\Leftrightarrow a^2+z^2=2a^2\Leftrightarrow z=a$.
+\end{itemize}
+Suy ra $A(a;a;a)$. Chuẩn hóa $a=1$, ta có $A(1;1;1)$, $B(1;0;0)$, $C(0;0;0)$, $D(0;1;0)$ và $\overrightarrow{CA}=(1;1;1)$.
+Hình chiếu vuông góc của $B$ và $D$ lên $CA$ cùng là điểm $H\left(\dfrac{1}{3};\dfrac{1}{3};\dfrac{1}{3}\right)$ (vì $\overrightarrow{CB}\cdot\overrightarrow{CA}=\overrightarrow{CD}\cdot\overrightarrow{CA}=1$, $|\overrightarrow{CA}|^2=3$).
+Khi đó $\overrightarrow{HB}=\left(\dfrac{2}{3};-\dfrac{1}{3};-\dfrac{1}{3}\right)$ và $\overrightarrow{HD}=\left(-\dfrac{1}{3};\dfrac{2}{3};-\dfrac{1}{3}\right)$ đều vuông góc với $AC$:
+\[\cos[B,AC,D]=\cos\left(\overrightarrow{HB},\overrightarrow{HD}\right)=\dfrac{-\frac{2}{9}-\frac{2}{9}+\frac{1}{9}}{\frac{\sqrt{6}}{3}\cdot\frac{\sqrt{6}}{3}}=\dfrac{-\frac{3}{9}}{\frac{6}{9}}=-\dfrac{1}{2}.\]
+Suy ra $m=120$, do đó $2m=240$.
+}
 \end{ex}
 
 %---------------- Câu 28 ----------------
@@ -371,11 +616,24 @@ diện $[B,AC,D]$ bằng $m^\circ$. Tính $2m$.
 Cho hình lăng trụ đứng $ABC.A'B'C'$ có đáy $ABC$ là tam giác vuông tại $B$, $AB=1$, $AA'=2$, $M$ là
 trung điểm $CC'$. Khoảng cách từ điểm $M$ đến mặt phẳng $(A'BC)$ bằng bao nhiêu (không làm tròn kết
 quả các phép tính trung gian, chỉ làm tròn kết quả cuối cùng đến hàng phần trăm)?
+\shortans{0,45}
+\loigiai{
+Vì $ABC.A'B'C'$ là lăng trụ đứng có đáy vuông tại $B$, ta đặt hệ trục tọa độ $Oxyz$ với $B(0;0;0)$, $A(1;0;0)$, $C(0;b;0)$ ($b>0$), $A'(1;0;2)$, $C'(0;b;2)$ và trung điểm $M$ của $CC'$ là $M(0;b;1)$.
+Mặt phẳng $(A'BC)$ đi qua $B(0;0;0)$, $C(0;b;0)$ và $A'(1;0;2)$ nên chứa trục $Oy$ và có phương trình $2x-z=0$.
+Khoảng cách từ $M(0;b;1)$ đến mặt phẳng $(A'BC)$ là:
+\[\mathrm{d}\left(M,(A'BC)\right)=\dfrac{|2\cdot 0-1|}{\sqrt{2^2+(-1)^2}}=\dfrac{1}{\sqrt{5}}\approx 0{,}447\approx 0{,}45.\]
+}
 \end{ex}
 
 %---------------- Câu 29 ----------------
 \begin{ex}
 Khối hộp $ABCD.A'B'C'D'$ có thể tích bằng $27$ thì thể tích khối tứ diện $ACB'D'$ bằng
+\shortans{9}
+\loigiai{
+Khối hộp $ABCD.A'B'C'D'$ có thể tích $V=27$ được ghép từ khối tứ diện $ACB'D'$ và $4$ khối tứ diện xung quanh là $B.ACB'$, $D.ACD'$, $A'.AB'D'$ và $C'.CB'D'$.
+Mỗi khối tứ diện xung quanh có thể tích bằng $\dfrac{1}{6}V$, nên thể tích khối tứ diện $ACB'D'$ là:
+\[V_{ACB'D'}=V-4\cdot\dfrac{1}{6}V=\dfrac{1}{3}V=\dfrac{27}{3}=9.\]
+}
 \end{ex}
 
 %---------------- Câu 30 ----------------
@@ -383,23 +641,43 @@ Khối hộp $ABCD.A'B'C'D'$ có thể tích bằng $27$ thì thể tích khối
 Cho tứ diện $ABCD$, $M$ là trọng tâm của tam giác $ABC$, $E$ là trung điểm của $AB$. Gọi $N$ là hình
 chiếu song song của điểm $M$ theo phương $CD$ lên mặt phẳng $(ABD)$. Khi đó $\dfrac{ND}{ED}$ bằng bao nhiêu?
 (làm tròn kết quả đến hàng phần trăm).
+\shortans{0,67}
+\loigiai{
+Xét mặt phẳng $(ECD)$: vì $M$ là trọng tâm $\triangle ABC$ và $E$ là trung điểm $AB$ nên $M$ nằm trên đoạn $CE$ với $\dfrac{EM}{EC}=\dfrac{1}{3}$.
+Đường thẳng qua $M$ song song với $CD$ nằm trong mặt phẳng $(ECD)$ và cắt cạnh $ED\subset(ABD)$ tại điểm $N$ (chính là hình chiếu song song của $M$ theo phương $CD$ lên $(ABD)$).
+Theo định lí Thalès trong tam giác $ECD$:
+\[\dfrac{EN}{ED}=\dfrac{EM}{EC}=\dfrac{1}{3}\Rightarrow \dfrac{ND}{ED}=1-\dfrac{1}{3}=\dfrac{2}{3}\approx 0{,}67.\]
+}
 \end{ex}
 
 %---------------- Câu 31 ----------------
 \begin{ex}
 Trong không gian $Oxyz$, cho bốn điểm $A(0;-2;1)$, $B(1;0;-2)$, $C(3;1;-2)$, $D(-2;-2;-1)$.
 \choiceDS
-{Góc giữa hai vectơ $\overrightarrow{AB}$ và $\overrightarrow{CD}$ là góc tù}
-{Tam giác $ABD$ là tam giác cân tại $B$}
+{\True Góc giữa hai vectơ $\overrightarrow{AB}$ và $\overrightarrow{CD}$ là góc tù}
+{\True Tam giác $ABD$ là tam giác cân tại $B$}
 {Ba điểm $A$, $C$, $D$ thẳng hàng}
-{Tam giác $ACD$ là tam giác vuông tại $A$}
+{\True Tam giác $ACD$ là tam giác vuông tại $A$}
+\loigiai{
+Tính các vectơ: $\overrightarrow{AB}=(1;2;-3)$, $\overrightarrow{CD}=(-5;-3;1)$, $\overrightarrow{AC}=(3;3;-3)$, $\overrightarrow{AD}=(-2;0;-2)$, $\overrightarrow{BD}=(-3;-2;1)$.
+\begin{itemize}
+\item[a)] \textbf{Đúng.} $\overrightarrow{AB}$ và $\overrightarrow{CD}$ không cùng phương và $\overrightarrow{AB}\cdot\overrightarrow{CD}=1(-5)+2(-3)+(-3)(1)=-14<0$, nên góc giữa hai vectơ là góc tù.
+\item[b)] \textbf{Đúng.} $BA=|\overrightarrow{AB}|=\sqrt{1+4+9}=\sqrt{14}$ và $BD=|\overrightarrow{BD}|=\sqrt{9+4+1}=\sqrt{14}$, nên tam giác $ABD$ cân tại $B$.
+\item[c)] \textbf{Sai.} $\left[\overrightarrow{AC},\overrightarrow{AD}\right]=(-6;12;6)\ne\vec{0}$ nên $A,C,D$ không thẳng hàng.
+\item[d)] \textbf{Đúng.} $\overrightarrow{AC}\cdot\overrightarrow{AD}=3(-2)+3\cdot 0+(-3)(-2)=0$, nên tam giác $ACD$ vuông tại $A$.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 32 ----------------
 \begin{ex}
 Trong không gian $Oxyz$, cho hai điểm $A(-1;2;1)$, $B(2;1;0)$. Mặt phẳng đi qua điểm $B$ và vuông góc
 với đường thẳng $AB$ có phương trình là
-\choice{$3x-y-z+5=0$}{$3x-y-z-5=0$}{$x+3y+z-5=0$}{$x+3y+z-6=0$}
+\choice{$3x-y-z+5=0$}{\True $3x-y-z-5=0$}{$x+3y+z-5=0$}{$x+3y+z-6=0$}
+\loigiai{
+Mặt phẳng vuông góc với đường thẳng $AB$ nhận $\overrightarrow{AB}=(3;-1;-1)$ làm vectơ pháp tuyến và đi qua $B(2;1;0)$ có phương trình:
+\[3(x-2)-1(y-1)-1(z-0)=0\Leftrightarrow 3x-y-z-5=0.\]
+}
 \end{ex}
 
 %---------------- Câu 33 ----------------
@@ -410,14 +688,25 @@ với đường thẳng $AB$ có phương trình là
 {$\begin{cases}x=1-3t\\ y=-3-2t\\ z=4-11t\end{cases}$}
 {$\begin{cases}x=1+t\\ y=-1-3t\\ z=-8-4t\end{cases}$}
 Trong không gian $Oxyz$, cho $A(1;-3;4)$, $B(-2;-5;-7)$, $C(6;-3;-1)$. Phương trình đường trung
-tuyến $AM$ của tam giác $ABC$ là \oktha{}.
+tuyến $AM$ của tam giác $ABC$ là \oktha{$\begin{cases}x=1+t\\ y=-3-t\\ z=4-8t\end{cases}$}.
+\loigiai{
+Trung điểm $M$ của đoạn thẳng $BC$ có tọa độ:
+\[M\left(\dfrac{-2+6}{2};\dfrac{-5-3}{2};\dfrac{-7-1}{2}\right)=(2;-4;-4).\]
+Đường trung tuyến $AM$ đi qua $A(1;-3;4)$ và có vectơ chỉ phương $\overrightarrow{AM}=(1;-1;-8)$, nên có phương trình tham số:
+\[\begin{cases}x=1+t\\ y=-3-t\\ z=4-8t.\end{cases}\]
+}
 \end{ex}
 
 %---------------- Câu 34 ----------------
 \begin{ex}
 Trong không gian $Oxyz$ cho hai mặt phẳng $(P)\colon2x-3y-z+1=0$ và $(Q)\colon-4x+6y+2z+26=0$.
 Khoảng cách giữa hai mặt phẳng $(P)$ và $(Q)$ bằng
-\choice{$\dfrac{25\sqrt{14}}{14}$}{$\sqrt{14}$}{$\dfrac{27\sqrt{14}}{14}$}{$\sqrt{3}$}
+\choice{$\dfrac{25\sqrt{14}}{14}$}{\True $\sqrt{14}$}{$\dfrac{27\sqrt{14}}{14}$}{$\sqrt{3}$}
+\loigiai{
+Chia hai vế phương trình $(Q)$ cho $-2$, ta được $(Q)\colon 2x-3y-z-13=0$, song song với $(P)\colon 2x-3y-z+1=0$.
+Khoảng cách giữa hai mặt phẳng song song $(P)$ và $(Q)$ là:
+\[\mathrm{d}((P),(Q))=\dfrac{|1-(-13)|}{\sqrt{2^2+(-3)^2+(-1)^2}}=\dfrac{14}{\sqrt{14}}=\sqrt{14}.\]
+}
 \end{ex}
 
 %---------------- Câu 35 ----------------
@@ -425,10 +714,26 @@ Khoảng cách giữa hai mặt phẳng $(P)$ và $(Q)$ bằng
 Trong không gian $Oxyz$, cho các điểm $A(3;-2;1)$, $B(1;3;-1)$ và $C(0;2;5)$. Xét tính đúng sai của các
 mệnh đề sau.
 \choiceDS
-{Điểm $N$ thuộc trục tung sao cho $NA^2+2NB^2-5NC^2$ đạt giá trị lớn nhất thì $N$ có tọa độ là $N(0;3;0)$}
-{Điểm $M$ thuộc trục hoành sao cho tam giác $ABM$ vuông tại $A$ thì điểm $M$ có hoành độ lớn hơn $6$}
-{$\overrightarrow{AB}\cdot\overrightarrow{AC}=18$}
+{\True Điểm $N$ thuộc trục tung sao cho $NA^2+2NB^2-5NC^2$ đạt giá trị lớn nhất thì $N$ có tọa độ là $N(0;3;0)$}
+{\True Điểm $M$ thuộc trục hoành sao cho tam giác $ABM$ vuông tại $A$ thì điểm $M$ có hoành độ lớn hơn $6$}
+{\True $\overrightarrow{AB}\cdot\overrightarrow{AC}=18$}
 {Tứ giác $ABCD$ là hình bình hành thì $D(2;-3;3)$}
+\loigiai{
+Ta kiểm tra từng mệnh đề:
+\begin{itemize}
+\item[a)] \textbf{Đúng.} Gọi $N(0;y;0)\in Oy$. Ta có:
+\begin{align*}
+T&=NA^2+2NB^2-5NC^2\\
+&=\left[9+(y+2)^2+1\right]+2\left[1+(y-3)^2+1\right]-5\left[0+(y-2)^2+25\right]\\
+&=-2y^2+12y-109=-2(y-3)^2-91\le -91.
+\end{align*}
+Do đó $T$ đạt giá trị lớn nhất khi $y=3$, tức $N(0;3;0)$.
+\item[b)] \textbf{Đúng.} Gọi $M(x;0;0)\in Ox$. Ta có $\overrightarrow{AB}=(-2;5;-2)$ và $\overrightarrow{AM}=(x-3;2;-1)$.
+Tam giác $ABM$ vuông tại $A\Leftrightarrow \overrightarrow{AB}\cdot\overrightarrow{AM}=0\Leftrightarrow -2(x-3)+10+2=0\Leftrightarrow x=9>6$.
+\item[c)] \textbf{Đúng.} $\overrightarrow{AC}=(-3;4;4)\Rightarrow \overrightarrow{AB}\cdot\overrightarrow{AC}=(-2)(-3)+5\cdot 4+(-2)\cdot 4=6+20-8=18$.
+\item[d)] \textbf{Sai.} Tứ giác $ABCD$ là hình bình hành $\Leftrightarrow \overrightarrow{AD}=\overrightarrow{BC}\Leftrightarrow D=A+C-B=(2;-3;7)\ne(2;-3;3)$.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 36 ----------------
@@ -436,12 +741,37 @@ mệnh đề sau.
 Một chiếc vòng tròn được xâu từ $12$ hạt cườm xếp đều quanh vòng, mỗi hạt tô bằng một trong $2$ màu
 cho trước. Hai cách tô là như nhau nếu chúng chuyển được cho nhau bằng phép quay vòng (không lật
 mặt). Có bao nhiêu cách tô khác nhau?
+\shortans{352}
+\loigiai{
+Áp dụng bổ đề Burnside cho nhóm cyclic $C_{12}$ gồm $12$ phép quay chiếc vòng $12$ hạt cườm (mỗi hạt tô bằng $2$ màu):
+Với phép quay góc $\dfrac{2\pi k}{12}$ ($k=0,1,\ldots,11$), số chu trình của các hạt cườm là $\gcd(12,k)$, nên số cách tô bất biến qua phép quay thứ $k$ là $2^{\gcd(12,k)}$.
+Đếm theo giá trị $d=\gcd(12,k)$ (số lượng $k$ ứng với ước $d$ là $\varphi(12/d)$):
+\begin{itemize}
+\item $d=12$ ($1$ phép): $2^{12}=4096$;
+\item $d=6$ ($1$ phép): $2^6=64$;
+\item $d=4$ ($2$ phép): $2\cdot 2^4=32$;
+\item $d=3$ ($2$ phép): $2\cdot 2^3=16$;
+\item $d=2$ ($2$ phép): $2\cdot 2^2=8$;
+\item $d=1$ ($4$ phép): $4\cdot 2^1=8$.
+\end{itemize}
+Tổng số cách tô khác nhau là:
+\[N=\dfrac{4096+64+32+16+8+8}{12}=\dfrac{4224}{12}=352.\]
+}
 \end{ex}
 
 %---------------- Câu 37 ----------------
 \begin{ex}
 Có bao nhiêu tập con (kể cả tập rỗng) của tập $\{1;2;\ldots;14\}$ mà tổng các phần tử của nó chia cho $7$ dư
 $5$?
+\shortans{2340}
+\loigiai{
+Xét đa thức $P(x)=\displaystyle\prod_{k=1}^{14}(1+x^k)$ và gọi $\omega=\mathrm{e}^{\frac{2\pi i}{7}}$ là căn bậc $7$ nguyên thủy của đơn vị.
+Với mỗi $j\in\{1;2;3;4;5;6\}$, khi $k$ chạy từ $1$ đến $14$ thì $jk\pmod 7$ quét đúng hai vòng qua $\{0;1;2;3;4;5;6\}$, nên:
+\[P(\omega^j)=\left[\prod_{r=0}^6(1+\omega^r)\right]^2=\left[(1+1)\prod_{r=1}^6(1+\omega^r)\right]^2.\]
+Vì $\displaystyle\prod_{r=1}^6(x-\omega^r)=\dfrac{x^7-1}{x-1}=x^6+x^5+x^4+x^3+x^2+x+1$, thay $x=-1$ ta được $\displaystyle\prod_{r=1}^6(1+\omega^r)=1$, suy ra $P(\omega^j)=2^2=4$ với mọi $j=1,\ldots,6$.
+Theo bộ lọc nghiệm của đơn vị, số tập con có tổng chia $7$ dư $5$ là:
+\[N_5=\dfrac{1}{7}\sum_{j=0}^6 \omega^{-5j}P(\omega^j)=\dfrac{1}{7}\left(2^{14}+4\sum_{j=1}^6\omega^{-5j}\right)=\dfrac{2^{14}+4(-1)}{7}=\dfrac{16\,384-4}{7}=2\,340.\]
+}
 \end{ex}
 
 %---------------- Câu 38 ----------------
@@ -449,16 +779,47 @@ $5$?
 Một người chơi có $7$ nghìn đồng, chơi nhiều ván liên tiếp; mỗi ván người đó thắng thêm $1$ nghìn đồng hoặc thua mất
 $1$ nghìn đồng với xác suất mỗi khả năng đều bằng $\dfrac{1}{2}$ (các ván độc lập). Người đó dừng khi có đúng $10$ nghìn
 đồng (thắng cuộc) hoặc hết tiền (phá sản). Tính xác suất (tính theo phần trăm) người đó thắng cuộc.
+\shortans{70\%}
+\loigiai{
+Gọi $p_k$ là xác suất thắng cuộc (đạt $10$ nghìn đồng trước khi về $0$) khi người chơi đang có $k$ nghìn đồng ($0\le k\le 10$).
+Ta có điều kiện biên $p_0=0$, $p_{10}=1$ và hệ thức truy hồi với $1\le k\le 9$:
+\[p_k=\dfrac{1}{2}p_{k+1}+\dfrac{1}{2}p_{k-1}\Leftrightarrow p_{k+1}-p_k=p_k-p_{k-1}.\]
+Suy ra $(p_k)$ là cấp số cộng với $p_k=\dfrac{k}{10}$.
+Khi bắt đầu với $7$ nghìn đồng, xác suất người đó thắng cuộc là $p_7=\dfrac{7}{10}=0{,}7=70\%$.
+}
 \end{ex}
 
 %---------------- Câu 39 ----------------
 \begin{ex}
 Trên một đường tròn lấy $9$ điểm phân biệt, nối từng cặp điểm bằng một đoạn thẳng. Giả sử không có ba đoạn thẳng
 nào đồng quy tại một điểm nằm trong hình tròn. Hỏi các đoạn thẳng đó chia hình tròn thành bao nhiêu miền?
+\shortans{163}
+\loigiai{
+Với $n=9$ điểm trên đường tròn và mọi dây cung nối từng cặp điểm sao cho không có $3$ dây cung nào đồng quy bên trong đường tròn:
+\begin{itemize}
+\item Số giao điểm bên trong hình tròn bằng số cách chọn $4$ điểm (mỗi bộ $4$ điểm tạo đúng $1$ giao điểm trong): $C_9^4=126$.
+\item Tổng số đỉnh của đồ thị phẳng là $V=9+C_9^4=135$.
+\item Tổng số cung và đoạn cạnh bên trong: $9$ cung tròn ngoài cộng với $C_9^2=36$ dây cung (mỗi giao điểm trong cắt hai dây cung nên tăng thêm $2$ cạnh), suy ra $E=9+C_9^2+2C_9^4=9+36+252=297$.
+\end{itemize}
+Theo công thức Euler cho đồ thị phẳng liên thông ($V-E+F=2$, trừ $1$ miền vô hạn bên ngoài), số miền bên trong hình tròn là:
+\[R=E-V+1=1+C_9^2+C_9^4=1+36+126=163.\]
+}
 \end{ex}
 
 %---------------- Câu 40 ----------------
 \begin{ex}
 Tìm giá trị lớn nhất của tích $a_1a_2\cdots a_m$, trong đó $a_1,a_2,\ldots,a_m$ $(m\ge1)$ là các số nguyên dương đôi một
 khác nhau có tổng bằng $40$.
+\shortans{90720}
+\loigiai{
+Để tích các số nguyên dương đôi một khác nhau có tổng bằng $40$ đạt giá trị lớn nhất:
+\begin{itemize}
+\item Không dùng số $1$ (vì gộp $1$ vào số lớn nhất luôn làm tích tăng).
+\item Cần nhiều thừa số nhất có thể bắt đầu từ $2$. Ta có tổng liên tiếp:
+\[2+3+4+5+6+7+8=35<40,\qquad 2+3+4+5+6+7+8+9=44>40.\]
+\item Phân tích $40$ thành $7$ số nguyên dương phân biệt $\ge 2$ bằng cách lấy tập $\{2;3;4;5;6;7;8;9\}$ (tổng $44$) và bỏ đi số $4$ (hiệu $44-40=4$), thu được bộ $\{2;3;5;6;7;8;9\}$ (đây cũng là kết quả tối ưu khi cộng phân bố phần dư $5$ vào $5$ số lớn nhất của $\{2;3;4;5;6;7;8\}$).
+\end{itemize}
+Giá trị lớn nhất của tích là:
+\[2\cdot 3\cdot 5\cdot 6\cdot 7\cdot 8\cdot 9=90\,720.\]
+}
 \end{ex}

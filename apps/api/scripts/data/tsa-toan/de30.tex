@@ -7,21 +7,42 @@
 %---------------- Câu 1 ----------------
 \begin{ex}
 Có bao nhiêu số chẵn mà mỗi số có $4$ chữ số đôi một khác nhau?
-\choice{$2296$}{$5000$}{$4500$}{$2520$}
+\choice{\True $2296$}{$5000$}{$4500$}{$2520$}
+\loigiai{
+Gọi số cần tìm là $\overline{abcd}$ với $a,b,c,d\in\{0;1;2;\ldots;9\}$, $a\ne0$, các chữ số đôi một khác nhau và $d$ chẵn. Ta xét hai trường hợp:
+\begin{itemize}
+\item Trường hợp 1: $d=0$. Khi đó chọn $a,b,c$ từ $9$ chữ số còn lại có $\mathrm{A}_9^3=504$ cách.
+\item Trường hợp 2: $d\in\{2;4;6;8\}$ (có $4$ cách chọn $d$). Chọn $a\ne0$ và $a\ne d$ có $8$ cách; chọn $b,c$ từ $8$ chữ số còn lại có $\mathrm{A}_8^2=56$ cách. Do đó có $4\cdot8\cdot56=1\,792$ số.
+\end{itemize}
+Vậy tổng số các số thỏa mãn là $504+1\,792=2\,296$ số.
+}
 \end{ex}
 
 %---------------- Câu 2 ----------------
 \begin{ex}
 Cho tập hợp $A=\{0;1;2;3;4;5;6;7\}$. Hỏi từ tập $A$ có thể lập được bao nhiêu số tự nhiên gồm $5$ chữ
 số đôi một khác nhau sao cho một trong $3$ chữ số đầu tiên phải bằng $1$?
-\choice{$2\,280$}{$65$}{$2\,520$}{$2\,802$}
+\choice{\True $2\,280$}{$65$}{$2\,520$}{$2\,802$}
+\loigiai{
+Gọi số cần lập là $\overline{a_1a_2a_3a_4a_5}$ với $a_1\ne0$ và các chữ số đôi một khác nhau lấy từ $A$ ($|A|=8$).
+\begin{itemize}
+\item Trường hợp 1: $a_1=1$. Chọn $4$ chữ số còn lại từ $7$ chữ số khác $1$ có $\mathrm{A}_7^4=840$ cách.
+\item Trường hợp 2: $a_2=1$ hoặc $a_3=1$ (có $2$ cách chọn vị trí cho chữ số $1$). Khi đó chọn $a_1\in A\setminus\{0;1\}$ có $6$ cách; chọn $3$ chữ số còn lại từ $6$ chữ số còn lại của $A$ có $\mathrm{A}_6^3=120$ cách. Do đó có $2\cdot6\cdot120=1\,440$ số.
+\end{itemize}
+Vậy có tất cả $840+1\,440=2\,280$ số thỏa mãn.
+}
 \end{ex}
 
 %---------------- Câu 3 ----------------
 \begin{ex}
 Gieo một đồng xu cân đối và đồng chất hai lần liên tiếp. Gọi $A$ là biến cố ``Lần thứ nhất đồng xu xuất
 hiện mặt sấp'', $B$ là biến cố ``Lần thứ hai đồng xu xuất hiện mặt ngửa''. Khẳng định nào sau đây \textbf{sai}?
-\choice{$\overline{A}$ và $B$ là hai biến cố độc lập}{$A$ và $B$ là hai biến cố xung khắc}{$A$ và $\overline{B}$ là hai biến cố độc lập}{$A$ và $B$ không là hai biến cố xung khắc}
+\choice{$\overline{A}$ và $B$ là hai biến cố độc lập}{\True $A$ và $B$ là hai biến cố xung khắc}{$A$ và $\overline{B}$ là hai biến cố độc lập}{$A$ và $B$ không là hai biến cố xung khắc}
+\loigiai{
+Không gian mẫu là $\Omega=\{SS;SN;NS;NN\}$. Ta có $A=\{SS;SN\}$ và $B=\{SN;NN\}$.\\
+Vì $A\cap B=\{SN\}\ne\varnothing$ nên $A$ và $B$ có thể đồng thời xảy ra, tức là $A$ và $B$ \textbf{không} là hai biến cố xung khắc.\\
+Ngoài ra, kết quả hai lần gieo là độc lập nên các cặp $(\overline{A};B)$ và $(A;\overline{B})$ đều độc lập. Vậy khẳng định sai là ``$A$ và $B$ là hai biến cố xung khắc''.
+}
 \end{ex}
 
 %---------------- Câu 4 ----------------
@@ -29,7 +50,13 @@ hiện mặt sấp'', $B$ là biến cố ``Lần thứ hai đồng xu xuất hi
 Trong một cuộc khảo sát về các môn học yêu thích đối với $40$ học sinh lớp 11A. Kết quả $25$ học sinh
 thích môn Lý, $20$ học sinh thích môn Hóa và $14$ học sinh thích cả Lý và Hóa. Chọn ngẫu nhiên một
 học sinh. Xác suất để chọn được học sinh thích môn Lý hoặc môn Hóa là
-\choice{$0{,}775$}{$0{,}125$}{$0{,}4$}{$0{,}5$}
+\choice{\True $0{,}775$}{$0{,}125$}{$0{,}4$}{$0{,}5$}
+\loigiai{
+Gọi $A$ là biến cố ``học sinh thích môn Lý'' và $B$ là biến cố ``học sinh thích môn Hóa''.\\
+Ta có $P(A)=\dfrac{25}{40}$, $P(B)=\dfrac{20}{40}$, $P(AB)=\dfrac{14}{40}$.\\
+Xác suất để học sinh được chọn thích môn Lý hoặc môn Hóa là:
+\[P(A\cup B)=P(A)+P(B)-P(AB)=\dfrac{25+20-14}{40}=\dfrac{31}{40}=0{,}775.\]
+}
 \end{ex}
 
 %---------------- Câu 5 ----------------
@@ -41,10 +68,23 @@ mặt là nhân viên thì hệ thống mới mở cửa để người đó và
 Đối với khách, hệ thống nhận diện nhầm là nhân viên với xác suất $15\%$.\\
 Biết rằng trong sảnh của công ty, tỉ lệ nhân viên công ty là $90\%$, còn lại là khách.
 \choiceDS
-{Xác suất hệ thống từ chối mở cửa cho một khách là $0{,}85$}
+{\True Xác suất hệ thống từ chối mở cửa cho một khách là $0{,}85$}
 {Xác suất hệ thống mở cửa cho một người bất kì đi vào là $0{,}9$}
-{Một người được hệ thống mở cửa cho vào, xác suất người đó là khách nhỏ hơn $0{,}02$}
-{Giả sử tất cả mọi người trong sảnh đã được hệ thống quét nhận diện gương mặt, chọn ngẫu nhiên một người trong số đó. Xác suất để người đó đã bị hệ thống nhận diện nhầm là $0{,}024$}
+{\True Một người được hệ thống mở cửa cho vào, xác suất người đó là khách nhỏ hơn $0{,}02$}
+{\True Giả sử tất cả mọi người trong sảnh đã được hệ thống quét nhận diện gương mặt, chọn ngẫu nhiên một người trong số đó. Xác suất để người đó đã bị hệ thống nhận diện nhầm là $0{,}024$}
+\loigiai{
+Gọi $N$ là biến cố ``người đó là nhân viên'', $K=\overline{N}$ là biến cố ``người đó là khách'', và $M$ là biến cố ``hệ thống mở cửa''.\\
+Theo đề bài: $P(N)=0{,}9$; $P(K)=0{,}1$; $P(M\mid N)=0{,}99$; $P(M\mid K)=0{,}15$.
+\begin{itemize}
+\item a) \textbf{Đúng.} Xác suất hệ thống từ chối mở cửa cho một khách là $P(\overline{M}\mid K)=1-P(M\mid K)=1-0{,}15=0{,}85$.
+\item b) \textbf{Sai.} Theo công thức xác suất toàn phần:
+\[P(M)=P(N)\cdot P(M\mid N)+P(K)\cdot P(M\mid K)=0{,}9\cdot0{,}99+0{,}1\cdot0{,}15=0{,}891+0{,}015=0{,}906\ne0{,}9.\]
+\item c) \textbf{Đúng.} Theo công thức Bayes:
+\[P(K\mid M)=\dfrac{P(K)\cdot P(M\mid K)}{P(M)}=\dfrac{0{,}015}{0{,}906}=\dfrac{5}{302}\approx0{,}0166<0{,}02.\]
+\item d) \textbf{Đúng.} Hệ thống nhận diện nhầm khi nhân viên không được mở cửa hoặc khách được mở cửa. Xác suất nhận diện nhầm là:
+\[P(N)\cdot P(\overline{M}\mid N)+P(K)\cdot P(M\mid K)=0{,}9\cdot0{,}01+0{,}1\cdot0{,}15=0{,}009+0{,}015=0{,}024.\]
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 6 ----------------
@@ -52,11 +92,28 @@ Biết rằng trong sảnh của công ty, tỉ lệ nhân viên công ty là $9
 Có hai hộp bi: hộp I có $5$ bi đỏ, $3$ bi xanh; hộp II có $3$ bi đỏ, $6$ bi xanh. Người ta chọn hộp I với xác
 suất $\dfrac{1}{3}$ (còn lại chọn hộp II), rồi lấy ngẫu nhiên một viên bi từ hộp được chọn. Biết viên bi lấy ra màu
 đỏ, tính xác suất để nó thuộc hộp I (làm tròn đến hàng phần trăm).
+\shortans{0,48}
+\loigiai{
+Gọi $H_1$, $H_2$ lần lượt là biến cố chọn hộp I, hộp II và $D$ là biến cố lấy được bi đỏ.\\
+Ta có $P(H_1)=\dfrac{1}{3}$, $P(H_2)=\dfrac{2}{3}$, $P(D\mid H_1)=\dfrac{5}{8}$, $P(D\mid H_2)=\dfrac{3}{9}=\dfrac{1}{3}$.\\
+Xác suất lấy được bi đỏ là:
+\[P(D)=P(H_1)\cdot P(D\mid H_1)+P(H_2)\cdot P(D\mid H_2)=\dfrac{1}{3}\cdot\dfrac{5}{8}+\dfrac{2}{3}\cdot\dfrac{1}{3}=\dfrac{5}{24}+\dfrac{2}{9}=\dfrac{31}{72}.\]
+Theo công thức Bayes, xác suất để viên bi đỏ thuộc hộp I là:
+\[P(H_1\mid D)=\dfrac{P(H_1)\cdot P(D\mid H_1)}{P(D)}=\dfrac{\dfrac{5}{24}}{\dfrac{31}{72}}=\dfrac{15}{31}\approx0{,}48.\]
+}
 \end{ex}
 
 %---------------- Câu 7 ----------------
 \begin{ex}
 Có bao nhiêu bộ số nguyên $(x_1;\ldots;x_3)$ thỏa mãn $x_1+x_2+x_3\le11$ và $x_i\ge2$ với mọi $i$?
+\shortans{56}
+\loigiai{
+Đặt $y_i=x_i-2\ge0$ ($i=1,2,3$). Bất phương trình trở thành $y_1+y_2+y_3\le5$ với $y_1,y_2,y_3\in\mathbb{N}$.\\
+Đặt thêm biến phụ $y_4=5-(y_1+y_2+y_3)\in\mathbb{N}$, ta có phương trình:
+\[y_1+y_2+y_3+y_4=5\quad (y_1,y_2,y_3,y_4\in\mathbb{N}).\]
+Theo bài toán chia kẹo Euler, số nghiệm nguyên không âm của phương trình là:
+\[\mathrm{C}_{5+4-1}^{4-1}=\mathrm{C}_8^3=56.\]
+}
 \end{ex}
 
 %---------------- Câu 8 ----------------
@@ -73,7 +130,18 @@ Số lượng khách mua & $2$ & $6$ & $4$\\
 \end{tabular}
 \end{center}
 Khoảng tứ phân vị của mẫu số liệu ghép nhóm trên là
-\choice{$\dfrac{55}{3}$}{$\dfrac{65}{6}$}{$\dfrac{312}{5}$}{$\dfrac{12}{5}$}
+\choice{$\dfrac{55}{3}$}{\True $\dfrac{65}{6}$}{$\dfrac{312}{5}$}{$\dfrac{12}{5}$}
+\loigiai{
+Cỡ mẫu $n=2+6+4=12$.
+\begin{itemize}
+\item Ta có $\dfrac{n}{4}=3$. Tần số tích lũy đến nhóm $[40;50)$ là $2<3$, đến nhóm $[50;60)$ là $8\ge3$ nên nhóm chứa $Q_1$ là $[50;60)$:
+\[Q_1=50+\dfrac{3-2}{6}\cdot10=50+\dfrac{5}{3}=\dfrac{155}{3}.\]
+\item Ta có $\dfrac{3n}{4}=9$. Tần số tích lũy đến nhóm $[50;60)$ là $8<9$, đến nhóm $[60;70)$ là $12\ge9$ nên nhóm chứa $Q_3$ là $[60;70)$:
+\[Q_3=60+\dfrac{9-8}{4}\cdot10=60+\dfrac{5}{2}=\dfrac{125}{2}.\]
+\end{itemize}
+Khoảng tứ phân vị của mẫu số liệu là:
+\[\Delta_Q=Q_3-Q_1=\dfrac{125}{2}-\dfrac{155}{3}=\dfrac{65}{6}.\]
+}
 \end{ex}
 
 %---------------- Câu 9 ----------------
@@ -91,6 +159,14 @@ Lớp 11B & $0$ & $6$ & $8$ & $14$ & $12$\\
 \end{tabular}
 \end{center}
 Gọi $A$, $B$ lần lượt là khoảng biến thiên của lớp 11A và lớp 11B. Giá trị của $A^2-B^2$ bằng
+\shortans{9}
+\loigiai{
+\begin{itemize}
+\item Đối với lớp 11A, nhóm đầu tiên có tần số khác $0$ là $[5;6)$ và nhóm cuối cùng có tần số khác $0$ là $[9;10)$. Suy ra $A=10-5=5$.
+\item Đối với lớp 11B, nhóm đầu tiên có tần số khác $0$ là $[6;7)$ và nhóm cuối cùng có tần số khác $0$ là $[9;10)$. Suy ra $B=10-6=4$.
+\end{itemize}
+Do đó $A^2-B^2=5^2-4^2=9$.
+}
 \end{ex}
 
 %---------------- Câu 10 ----------------
@@ -100,18 +176,49 @@ Cho hàm số $f(x)=\mathrm{e}^{x^3-3x^2-9x+2026}$.
 {Hàm số đã cho có đạo hàm là $f'(x)=\mathrm{e}^{x^3-3x^2-9x+2026}$}
 {Hàm số $f(x)$ đồng biến trên khoảng $(-\infty;+\infty)$}
 {Hàm số $f(x)$ có hai giá trị cực trị trái dấu}
-{Tích giá trị lớn nhất và giá trị nhỏ nhất của hàm số $f(x)$ trên đoạn $[-2;2]$ bằng $\mathrm{e}^{4035}$}
+{\True Tích giá trị lớn nhất và giá trị nhỏ nhất của hàm số $f(x)$ trên đoạn $[-2;2]$ bằng $\mathrm{e}^{4035}$}
+\loigiai{
+Đặt $u(x)=x^3-3x^2-9x+2026$, khi đó $f(x)=\mathrm{e}^{u(x)}>0$ với mọi $x\in\mathbb{R}$.
+\begin{itemize}
+\item a) \textbf{Sai.} Đạo hàm đúng là $f'(x)=u'(x)\mathrm{e}^{u(x)}=(3x^2-6x-9)\mathrm{e}^{x^3-3x^2-9x+2026}$.
+\item b) \textbf{Sai.} $f'(x)=0\Leftrightarrow 3x^2-6x-9=0\Leftrightarrow x=-1$ hoặc $x=3$. Trên $(-1;3)$ có $f'(x)<0$ nên hàm số nghịch biến trên $(-1;3)$.
+\item c) \textbf{Sai.} Vì $f(x)=\mathrm{e}^{u(x)}>0$ với mọi $x\in\mathbb{R}$ nên cả hai giá trị cực trị đều dương (cùng dấu).
+\item d) \textbf{Đúng.} Trên đoạn $[-2;2]$, $u'(x)=0\Leftrightarrow x=-1\in[-2;2]$. Tính các giá trị:
+\[u(-2)=2024,\quad u(-1)=2031,\quad u(2)=2004.\]
+Do hàm $t\mapsto\mathrm{e}^t$ đồng biến nên $\max\limits_{[-2;2]}f(x)=\mathrm{e}^{2031}$ và $\min\limits_{[-2;2]}f(x)=\mathrm{e}^{2004}$.\\
+Suy ra tích giá trị lớn nhất và giá trị nhỏ nhất là $\mathrm{e}^{2031}\cdot\mathrm{e}^{2004}=\mathrm{e}^{4035}$.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 11 ----------------
 \begin{ex}
 Số tiệm cận đứng của đồ thị hàm số $y=\dfrac{\sqrt{x+9}-3}{x^2+x}$ là
-\choice{$0$}{$3$}{$1$}{$2$}
+\choice{$0$}{$3$}{\True $1$}{$2$}
+\loigiai{
+Điều kiện xác định: $x\ge-9$, $x\ne0$ và $x\ne-1$.\\
+Với $x\ne0$, ta nhân liên hợp:
+\[y=\dfrac{(\sqrt{x+9}-3)(\sqrt{x+9}+3)}{x(x+1)(\sqrt{x+9}+3)}=\dfrac{x}{x(x+1)(\sqrt{x+9}+3)}=\dfrac{1}{(x+1)(\sqrt{x+9}+3)}.\]
+Ta tính các giới hạn:
+\begin{itemize}
+\item $\lim\limits_{x\to0}y=\dfrac{1}{1\cdot6}=\dfrac{1}{6}$ (hữu hạn) nên $x=0$ không phải tiệm cận đứng.
+\item $\lim\limits_{x\to(-1)^+}y=+\infty$ nên $x=-1$ là tiệm cận đứng duy nhất.
+\end{itemize}
+Vậy đồ thị hàm số có $1$ tiệm cận đứng.
+}
 \end{ex}
 
 %---------------- Câu 12 ----------------
 \begin{ex}
 Có bao nhiêu giá trị nguyên của tham số $m$ để hàm số $y=\dfrac{x+m}{2x+m}$ đồng biến trên khoảng $(2;+\infty)$?
+\shortans{4}
+\loigiai{
+Tập xác định: $\mathscr{D}=\mathbb{R}\setminus\left\{-\dfrac{m}{2}\right\}$. Đạo hàm:
+\[y'=\dfrac{1\cdot m-2\cdot m}{(2x+m)^2}=\dfrac{-m}{(2x+m)^2}.\]
+Hàm số đồng biến trên khoảng $(2;+\infty)$ khi và chỉ khi:
+\[\begin{cases}-m>0\\ -\dfrac{m}{2}\notin(2;+\infty)\end{cases}\Leftrightarrow\begin{cases}m<0\\ -\dfrac{m}{2}\le2\end{cases}\Leftrightarrow -4\le m<0.\]
+Vì $m\in\mathbb{Z}$ nên $m\in\{-4;-3;-2;-1\}$. Vậy có $4$ giá trị nguyên của $m$.
+}
 \end{ex}
 
 %---------------- Câu 13 ----------------
@@ -120,7 +227,7 @@ Có bao nhiêu giá trị nguyên của tham số $m$ để hàm số $y=\dfrac{
 Cho hàm số $y=f(x)$. Hàm số $y=f'(x)$ có đồ thị như
 hình vẽ bên. Tìm giá trị nhỏ nhất của hàm số $g(x)=$
 $f(2x^2-x)+6x^2-3x$ trên nửa khoảng $[1;+\infty)$.
-\choice{$\min\limits_{[1;+\infty)}g(x)=f(1)$}{$\min\limits_{[1;+\infty)}g(x)=f(2)$}{$\min\limits_{[1;+\infty)}g(x)=f(1)+3$}{$\min\limits_{[1;+\infty)}g(x)=f(2)+18$}}
+\choice{$\min\limits_{[1;+\infty)}g(x)=f(1)$}{$\min\limits_{[1;+\infty)}g(x)=f(2)$}{\True $\min\limits_{[1;+\infty)}g(x)=f(1)+3$}{$\min\limits_{[1;+\infty)}g(x)=f(2)+18$}}
 {% [HV 30-13] hình vẽ lại theo toạ độ của PDF gốc
 \begin{tikzpicture}[hinh,line cap=butt]
 \draw[line width=0.4pt] (0,3.78) -- (6.73,3.78);
@@ -149,18 +256,38 @@ $f(2x^2-x)+6x^2-3x$ trên nửa khoảng $[1;+\infty)$.
 \end{tikzpicture}
 % [/HV]
 }
+\loigiai{
+Đặt $t=2x^2-x$. Với $x\in[1;+\infty)$, ta có $t'=4x-1>0$ nên $t$ đồng biến và nhận mọi giá trị trên $[1;+\infty)$.\\
+Khi đó $g(x)=f(t)+3t=h(t)$ với $t\in[1;+\infty)$.\\
+Ta có $h'(t)=f'(t)+3$. Từ đồ thị của $y=f'(x)$, với mọi $t\ge1$ đồ thị $y=f'(t)$ nằm không thấp hơn đường thẳng $y=-3$ (chỉ chạm tại $t=1$ và $t=2$), tức là $f'(t)\ge-3$ với mọi $t\ge1$.\\
+Suy ra $h'(t)\ge0$ với mọi $t\ge1$ và chỉ bằng $0$ tại hữu hạn điểm, nên $h(t)$ đồng biến trên $[1;+\infty)$.\\
+Vậy $\min\limits_{[1;+\infty)}g(x)=\min\limits_{[1;+\infty)}h(t)=h(1)=f(1)+3$.
+}
 \end{ex}
 
 %---------------- Câu 14 ----------------
 \begin{ex}
 Gọi $M$, $m$ lần lượt là giá trị lớn nhất và giá trị nhỏ nhất của hàm số $f(x)=\dfrac{x+1}{x-1}$ trên đoạn $[3;5]$.
 Khi đó $3M-2m$ bằng
+\shortans{3}
+\loigiai{
+Ta có $f'(x)=\dfrac{-2}{(x-1)^2}<0$ với mọi $x\in[3;5]$, nên hàm số nghịch biến trên đoạn $[3;5]$.\\
+Do đó:
+\[M=\max\limits_{[3;5]}f(x)=f(3)=\dfrac{4}{2}=2,\qquad m=\min\limits_{[3;5]}f(x)=f(5)=\dfrac{6}{4}=\dfrac{3}{2}.\]
+Vậy $3M-2m=3\cdot2-2\cdot\dfrac{3}{2}=3$.
+}
 \end{ex}
 
 %---------------- Câu 15 ----------------
 \begin{ex}
 Biết rằng $5^{2x}=3$ và $\dfrac{5^{3x}+5^{-3x}}{5^x+5^{-x}}=\dfrac{m}{n}$ với $\dfrac{m}{n}$ là phân số tối giản $(m,n\in\mathbb{N}^*)$. Giá trị của tổng $m+n$
 bằng bao nhiêu?
+\shortans{10}
+\loigiai{
+Áp dụng hằng đẳng thức $a^3+b^3=(a+b)(a^2-ab+b^2)$ với $a=5^x$, $b=5^{-x}$ (có $ab=1$):
+\[\dfrac{5^{3x}+5^{-3x}}{5^x+5^{-x}}=5^{2x}-1+5^{-2x}=3-1+\dfrac{1}{3}=\dfrac{7}{3}.\]
+Vì $\dfrac{7}{3}$ là phân số tối giản nên $m=7$, $n=3$. Vậy $m+n=10$.
+}
 \end{ex}
 
 %---------------- Câu 16 ----------------
@@ -168,7 +295,14 @@ bằng bao nhiêu?
 Cho hai hàm số $y=a^{x-1}$, $y=\log_a(ax)$ với $a>1$ và điểm $I(-2;-1)$. Gọi $A$ là điểm chung của đồ thị
 hai hàm số đã cho và $IA=5$. Tính khoảng cách từ $A$ tới gốc tọa độ (kết quả làm tròn đến hàng phần
 trăm).
-\choice{$2{,}83$}{$2{,}00$}{$3{,}41$}{$1{,}41$}
+\choice{\True $2{,}83$}{$2{,}00$}{$3{,}41$}{$1{,}41$}
+\loigiai{
+Xét $y=a^{x-1}\Leftrightarrow x-1=\log_a y\Leftrightarrow x=\log_a(ay)$. Do đó hai hàm số $y=a^{x-1}$ và $y=\log_a(ax)$ là hai hàm số ngược của nhau, nên đồ thị của chúng đối xứng nhau qua đường thẳng $y=x$.\\
+Hơn nữa, với $a>1$ thì cả hai hàm số đều đồng biến, nên mọi điểm chung $A$ của hai đồ thị đều nằm trên đường thẳng $y=x$ (tức $A(t;t)$ với $t>0$ do $y=a^{x-1}>0$).\\
+Từ $IA=5$, ta có:
+\[(t+2)^2+(t+1)^2=25\Leftrightarrow 2t^2+6t-20=0\Leftrightarrow t^2+3t-10=0\Leftrightarrow\left[\begin{array}{l}t=2\\ t=-5\text{ (loại).}\end{array}\right.\]
+Suy ra $A(2;2)$. Khoảng cách từ $A$ đến gốc tọa độ là $OA=\sqrt{2^2+2^2}=2\sqrt{2}\approx2{,}83$.
+}
 \end{ex}
 
 %---------------- Câu 17 ----------------
@@ -177,8 +311,16 @@ Cho bất phương trình $\log_{0,3}(2x+1)\le\log_{0,3}(3x)$
 \choiceDS
 {Điều kiện xác định của bất phương trình là $x>-\dfrac{1}{2}$}
 {Bất phương trình tương đương với $2x+1\le3x$}
-{Tập nghiệm của bất phương trình là $S=(0;1]$}
-{$x=\dfrac{1}{2}$ thuộc tập nghiệm của bất phương trình đã cho}
+{\True Tập nghiệm của bất phương trình là $S=(0;1]$}
+{\True $x=\dfrac{1}{2}$ thuộc tập nghiệm của bất phương trình đã cho}
+\loigiai{
+\begin{itemize}
+\item a) \textbf{Sai.} Điều kiện xác định là $\begin{cases}2x+1>0\\ 3x>0\end{cases}\Leftrightarrow x>0$.
+\item b) \textbf{Sai.} Vì cơ số $0{,}3\in(0;1)$ nên bất phương trình đổi chiều thành $2x+1\ge3x$ (kết hợp điều kiện $x>0$).
+\item c) \textbf{Đúng.} Với $x>0$, ta có $2x+1\ge3x\Leftrightarrow x\le1$. Vậy tập nghiệm là $S=(0;1]$.
+\item d) \textbf{Đúng.} Vì $0<\dfrac{1}{2}\le1$ nên $x=\dfrac{1}{2}\in S$.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 18 ----------------
@@ -186,22 +328,42 @@ Cho bất phương trình $\log_{0,3}(2x+1)\le\log_{0,3}(3x)$
 Dân số trung bình sơ bộ năm $2021$ của tỉnh X là $1936780$ người, tăng $1{,}04\%$ so với năm $2020$. Hỏi với
 tốc độ tăng dân số được duy trì mức $1{,}04\%$ một năm thì đến năm bao nhiêu dân số tỉnh X lần đầu
 vượt $3041975$ người?
+\shortans{2065}
+\loigiai{
+Sau $n$ năm kể từ năm $2021$, dân số của tỉnh X là $P_n=1\,936\,780\cdot(1+0{,}0104)^n$.\\
+Yêu cầu bài toán tương đương:
+\[1\,936\,780\cdot(1{,}0104)^n>3\,041\,975\Leftrightarrow (1{,}0104)^n>\dfrac{3\,041\,975}{1\,936\,780}\Leftrightarrow n>\log_{1,0104}\dfrac{3\,041\,975}{1\,936\,780}\approx43{,}64.\]
+Vì $n$ là số nguyên dương nhỏ nhất thỏa mãn nên $n=44$.\\
+Vậy đến năm $2021+44=2065$ thì dân số tỉnh X lần đầu vượt $3\,041\,975$ người.
+}
 \end{ex}
 
 %---------------- Câu 19 ----------------
 \begin{ex}
 Hàm số nào trong các hàm số dưới đây là hàm số chẵn?
-\choice{$y=\sin\left(x+\dfrac{\pi}{2}\right)$}{$y=\cos\left(x+\dfrac{\pi}{2}\right)$}{$y=\sin2x$}{$y=\tan x-\sin2x$}
+\choice{\True $y=\sin\left(x+\dfrac{\pi}{2}\right)$}{$y=\cos\left(x+\dfrac{\pi}{2}\right)$}{$y=\sin2x$}{$y=\tan x-\sin2x$}
+\loigiai{
+Ta có $y=\sin\left(x+\dfrac{\pi}{2}\right)=\cos x$. Hàm số xác định trên $\mathbb{R}$ và thỏa mãn $\cos(-x)=\cos x$ với mọi $x\in\mathbb{R}$, nên đây là hàm số chẵn.\\
+Các hàm số còn lại gồm $y=\cos\left(x+\dfrac{\pi}{2}\right)=-\sin x$, $y=\sin2x$ và $y=\tan x-\sin2x$ đều là hàm số lẻ.
+}
 \end{ex}
 
 %---------------- Câu 20 ----------------
 \begin{ex}
 Cho hàm số lượng giác $f(x)=2\cos x-\sqrt{3}$.
 \choiceDS
-{Tập xác định của hàm số là $\mathscr{D}=\mathbb{R}$}
-{Hàm số có chu kì tuần hoàn là $2\pi$}
-{Tập giá trị của hàm số là tập hợp $[-2-\sqrt{3};2-\sqrt{3}]$}
+{\True Tập xác định của hàm số là $\mathscr{D}=\mathbb{R}$}
+{\True Hàm số có chu kì tuần hoàn là $2\pi$}
+{\True Tập giá trị của hàm số là tập hợp $[-2-\sqrt{3};2-\sqrt{3}]$}
 {Số nghiệm thuộc đoạn $[-\pi,\pi]$ của phương trình $f(x)=0$ là $3$}
+\loigiai{
+\begin{itemize}
+\item a) \textbf{Đúng.} Hàm số $\cos x$ xác định với mọi $x\in\mathbb{R}$ nên $\mathscr{D}=\mathbb{R}$.
+\item b) \textbf{Đúng.} Chu kì tuần hoàn của $f(x)=2\cos x-\sqrt{3}$ là $T=2\pi$.
+\item c) \textbf{Đúng.} Vì $-1\le\cos x\le1\Leftrightarrow -2-\sqrt{3}\le 2\cos x-\sqrt{3}\le 2-\sqrt{3}$ nên tập giá trị là $[-2-\sqrt{3};2-\sqrt{3}]$.
+\item d) \textbf{Sai.} Ta có $f(x)=0\Leftrightarrow\cos x=\dfrac{\sqrt{3}}{2}\Leftrightarrow x=\pm\dfrac{\pi}{6}+k2\pi$ ($k\in\mathbb{Z}$). Trên đoạn $[-\pi;\pi]$, phương trình chỉ có $2$ nghiệm là $x=-\dfrac{\pi}{6}$ và $x=\dfrac{\pi}{6}$.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 21 ----------------
@@ -209,6 +371,13 @@ Cho hàm số lượng giác $f(x)=2\cos x-\sqrt{3}$.
 Một kĩ sư được một công ty thuê với mức lương hằng tháng là $26$ triệu đồng và nhận được mức tăng
 lương sau mỗi $6$ tháng là $6\%$. Hỏi mức lương tháng đầu của người kĩ sư đó trong năm thứ ba làm việc
 cho công ty là bao nhiêu triệu đồng? (Kết quả làm tròn đến một chữ số thập phân).
+\shortans{32,8}
+\loigiai{
+Tháng đầu của năm thứ ba làm việc là tháng thứ $25$, tức là sau $24$ tháng làm việc.\\
+Do cứ mỗi $6$ tháng lương lại tăng $6\%$, nên đến tháng đầu của năm thứ ba, người kĩ sư đã được tăng lương $\dfrac{24}{6}=4$ lần.\\
+Mức lương tháng đầu của năm thứ ba là:
+\[26\cdot(1+0{,}06)^4=26\cdot1{,}06^4\approx32{,}8244\approx32{,}8\text{ (triệu đồng)}.\]
+}
 \end{ex}
 
 %---------------- Câu 22 ----------------
@@ -280,10 +449,19 @@ vuông bằng nhau và vẽ hoa văn ở hình vuông trung tâm (hình minh h�
 % [/HV]
 \end{center}
 \choiceDS
-{Diện tích phần đã được robot vẽ hoa văn trang trí ở lần thứ nhất là $\dfrac{1}{9}$}
+{\True Diện tích phần đã được robot vẽ hoa văn trang trí ở lần thứ nhất là $\dfrac{1}{9}$}
 {Diện tích phần chưa được robot vẽ hoa văn trang trí ở lần thứ hai là $\dfrac{8}{81}$}
-{Diện tích phần đã được robot vẽ hoa văn trang trí ở lần thứ ba là $\dfrac{217}{729}$}
+{\True Diện tích phần đã được robot vẽ hoa văn trang trí ở lần thứ ba là $\dfrac{217}{729}$}
 {Công thức tính tổng diện tích đã được robot vẽ hoa văn trang trí ở lần thứ $n$ là $\dfrac{1}{9}\left[1-\left(\dfrac{8}{9}\right)^n\right]$}
+\loigiai{
+Sau mỗi lần vẽ, diện tích phần \emph{chưa} vẽ hoa văn còn lại bằng $\dfrac{8}{9}$ diện tích phần chưa vẽ ngay trước đó. Do đó sau lần thứ $n$, diện tích phần chưa vẽ hoa văn là $\left(\dfrac{8}{9}\right)^n$ và tổng diện tích phần đã vẽ hoa văn là $S_n=1-\left(\dfrac{8}{9}\right)^n$.
+\begin{itemize}
+\item a) \textbf{Đúng.} Với $n=1$: $S_1=1-\dfrac{8}{9}=\dfrac{1}{9}$.
+\item b) \textbf{Sai.} Diện tích phần chưa vẽ ở lần thứ hai là $\left(\dfrac{8}{9}\right)^2=\dfrac{64}{81}\ne\dfrac{8}{81}$.
+\item c) \textbf{Đúng.} Với $n=3$: $S_3=1-\left(\dfrac{8}{9}\right)^3=1-\dfrac{512}{729}=\dfrac{217}{729}$.
+\item d) \textbf{Sai.} Công thức đúng là $S_n=\dfrac{1}{9}\cdot\dfrac{1-\left(\dfrac{8}{9}\right)^n}{1-\dfrac{8}{9}}=1-\left(\dfrac{8}{9}\right)^n$.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 23 ----------------
@@ -291,45 +469,95 @@ vuông bằng nhau và vẽ hoa văn ở hình vuông trung tâm (hình minh h�
 Cho hàm số
 \[f(x)=\begin{cases}\dfrac{\sqrt{x+3}-2}{x-1}, & \text{khi } x>1\\[2mm] -x^2+m, & \text{khi } x\le1\end{cases}\]
 Với giá trị nào của $m$ thì hàm số liên tục tại $x=1$?
+\shortans{1,25}
+\loigiai{
+Ta có $f(1)=\lim\limits_{x\to1^-}f(x)=-1+m$ và:
+\[\lim\limits_{x\to1^+}f(x)=\lim\limits_{x\to1^+}\dfrac{\sqrt{x+3}-2}{x-1}=\lim\limits_{x\to1^+}\dfrac{x-1}{(x-1)(\sqrt{x+3}+2)}=\lim\limits_{x\to1^+}\dfrac{1}{\sqrt{x+3}+2}=\dfrac{1}{4}.\]
+Để hàm số liên tục tại $x=1$ thì $\lim\limits_{x\to1^+}f(x)=f(1)\Leftrightarrow -1+m=\dfrac{1}{4}\Leftrightarrow m=\dfrac{5}{4}=1{,}25$.
+}
 \end{ex}
 
 %---------------- Câu 24 ----------------
 \begin{ex}
 Gọi $F(x)$, $G(x)$ là nguyên hàm của $f(x)$. Hàm số $y=f(x)$ liên tục trên $\mathbb{R}$.
 \choiceDS
-{Với mọi số thực $k$, $k\cdot F(x)$ là một nguyên hàm của $k\cdot f(x)$}
+{\True Với mọi số thực $k$, $k\cdot F(x)$ là một nguyên hàm của $k\cdot f(x)$}
 {$\displaystyle\int\limits_a^bf(x)\,\mathrm{d}x=G(a)-G(b)$}
 {$F(x)-G(x)=0,\forall x\in\mathbb{R}$}
-{Cho $F(1)-5G(2)=3$ và $F(2)-5G(1)=15$. Giá trị $\displaystyle\int\limits_1^2f(x)\,\mathrm{d}x=2$}
+{\True Cho $F(1)-5G(2)=3$ và $F(2)-5G(1)=15$. Giá trị $\displaystyle\int\limits_1^2f(x)\,\mathrm{d}x=2$}
+\loigiai{
+\begin{itemize}
+\item a) \textbf{Đúng.} Với mọi $k\in\mathbb{R}$, ta có $(k\cdot F(x))'=k\cdot F'(x)=k\cdot f(x)$ nên $k\cdot F(x)$ là một nguyên hàm của $k\cdot f(x)$.
+\item b) \textbf{Sai.} Theo công thức Newton--Leibniz, $\displaystyle\int\limits_a^bf(x)\,\mathrm{d}x=G(b)-G(a)$.
+\item c) \textbf{Sai.} Hai nguyên hàm của cùng một hàm số sai khác nhau một hằng số $C\in\mathbb{R}$, tức $F(x)-G(x)=C$ (không nhất thiết bằng $0$).
+\item d) \textbf{Đúng.} Lấy vế trừ vế của hai đẳng thức đã cho:
+\[\big(F(2)-5G(1)\big)-\big(F(1)-5G(2)\big)=15-3=12\Leftrightarrow \big(F(2)-F(1)\big)+5\big(G(2)-G(1)\big)=12.\]
+Vì $F(2)-F(1)=G(2)-G(1)=\displaystyle\int\limits_1^2f(x)\,\mathrm{d}x$, ta được $6\displaystyle\int\limits_1^2f(x)\,\mathrm{d}x=12\Leftrightarrow\displaystyle\int\limits_1^2f(x)\,\mathrm{d}x=2$.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 25 ----------------
 \begin{ex}
 Thể tích vật thể tròn xoay khi quay hình phẳng giới hạn bởi các đường $y=1-x^2$, $y=0$ quanh trục
 $Ox$ có kết quả dạng $\dfrac{a\pi}{b}$ (với $\dfrac{a}{b}$ là phân số tối giản). Khi đó $a+b$ có kết quả là
-\choice{$31$}{$-1$}{$1$}{$-31$}
+\choice{\True $31$}{$-1$}{$1$}{$-31$}
+\loigiai{
+Phương trình hoành độ giao điểm: $1-x^2=0\Leftrightarrow x=\pm1$.\\
+Thể tích khối tròn xoay là:
+\[V=\pi\int\limits_{-1}^{1}(1-x^2)^2\,\mathrm{d}x=2\pi\int\limits_{0}^{1}(1-2x^2+x^4)\,\mathrm{d}x=2\pi\left.\left(x-\dfrac{2}{3}x^3+\dfrac{1}{5}x^5\right)\right|_0^1=2\pi\cdot\dfrac{8}{15}=\dfrac{16\pi}{15}.\]
+Suy ra $a=16$, $b=15$. Vậy $a+b=31$.
+}
 \end{ex}
 
 %---------------- Câu 26 ----------------
 \begin{ex}
 Cho hình chóp $S.ABCD$ có $SA\perp(ABCD)$, $SA=2a\sqrt{3}$, $ABCD$ là hình vuông cạnh bằng $2a$. Khi đó
 \choiceDS
-{$BD\perp(SAC)$}
-{$SA\perp AB$}
-{Gọi $H$ là hình chiếu của $A$ lên $SB$. Khi đó $AH\perp BC$}
+{\True $BD\perp(SAC)$}
+{\True $SA\perp AB$}
+{\True Gọi $H$ là hình chiếu của $A$ lên $SB$. Khi đó $AH\perp BC$}
 {Góc giữa đường thẳng $AC$ và mặt phẳng $(SBC)$ là góc $60^\circ$}
+\loigiai{
+\begin{itemize}
+\item a) \textbf{Đúng.} Do $ABCD$ là hình vuông nên $BD\perp AC$. Mặt khác $SA\perp(ABCD)\Rightarrow SA\perp BD$. Từ đó $BD\perp(SAC)$.
+\item b) \textbf{Đúng.} Vì $SA\perp(ABCD)$ và $AB\subset(ABCD)$ nên $SA\perp AB$.
+\item c) \textbf{Đúng.} Ta có $BC\perp AB$ và $BC\perp SA$ nên $BC\perp(SAB)$. Vì $AH\subset(SAB)$ suy ra $AH\perp BC$.
+\item d) \textbf{Sai.} Do $AH\perp SB$ và $AH\perp BC$ nên $AH\perp(SBC)$. Khi đó hình chiếu của $AC$ lên $(SBC)$ là $HC$, nên $\big(AC,(SBC)\big)=\widehat{ACH}$.\\
+Trong tam giác vuông $SAB$, $AH=\dfrac{SA\cdot AB}{\sqrt{SA^2+AB^2}}=\dfrac{2a\sqrt{3}\cdot 2a}{\sqrt{12a^2+4a^2}}=a\sqrt{3}$.\\
+Cạnh $AC=2a\sqrt{2}$, suy ra $\sin\widehat{ACH}=\dfrac{AH}{AC}=\dfrac{a\sqrt{3}}{2a\sqrt{2}}=\dfrac{\sqrt{6}}{4}\ne\dfrac{\sqrt{3}}{2}=\sin60^\circ$.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 27 ----------------
 \begin{ex}
 Cho hình chóp tứ giác đều $S.ABCD$ có cạnh đáy bằng $a\sqrt{2}$, cạnh bên bằng $2a$. Gọi $M$ là trung điểm
 cạnh $SC$. Tính góc (theo độ) giữa hai mặt phẳng $(MBD)$ và $(ABCD)$.
+\shortans{60}
+\loigiai{
+Gọi $O=AC\cap BD$. Vì $S.ABCD$ là hình chóp tứ giác đều nên $SO\perp(ABCD)$ và $BD\perp AC$.\\
+Ta có $BD\perp AC$ và $BD\perp SO$ nên $BD\perp(SAC)$, suy ra $BD\perp OM$ và $BD\perp OC$.\\
+Do đó góc giữa hai mặt phẳng $(MBD)$ và $(ABCD)$ là góc $\widehat{MOC}$.\\
+Hình vuông $ABCD$ cạnh $a\sqrt{2}$ có đường chéo $AC=a\sqrt{2}\cdot\sqrt{2}=2a$.\\
+Tam giác $SAC$ có $SA=SC=AC=2a$ nên là tam giác đều. Vì $O,M$ lần lượt là trung điểm $AC,SC$ nên $OM\parallel SA$, suy ra $\widehat{MOC}=\widehat{SAC}=60^\circ$.\\
+Vậy góc giữa $(MBD)$ và $(ABCD)$ bằng $60^\circ$.
+}
 \end{ex}
 
 %---------------- Câu 28 ----------------
 \begin{ex}
 Cho hình lăng trụ đứng $ABCD.A'B'C'D'$ có đáy $ABCD$ là hình thang vuông tại $B$ và $C$; biết $BC=CD=DD'=15$, $AB=30$.
 Tính khoảng cách giữa hai đường thẳng $B'C'$ và $A'D$ \textit{(Kết quả làm tròn đến hàng phần mười)}.
+\shortans{21,2}
+\loigiai{
+Chọn hệ trục tọa độ $Oxyz$ sao cho $C(0;0;0)$, $D(15;0;0)$, $B(0;15;0)$, $A(30;15;0)$ và $C'(0;0;15)$, $B'(0;15;15)$, $A'(30;15;15)$.\\
+Đường thẳng $B'C'$ đi qua $C'(0;0;15)$ và có vectơ chỉ phương $\overrightarrow{u}_1=(0;1;0)$.\\
+Đường thẳng $A'D$ đi qua $D(15;0;0)$ và có vectơ chỉ phương $\overrightarrow{DA'}=(15;15;15)\parallel\overrightarrow{u}_2=(1;1;1)$.\\
+Ta có $[\overrightarrow{u}_1,\overrightarrow{u}_2]=(1;0;-1)$ và $\overrightarrow{DC'}=(-15;0;15)$.\\
+Khoảng cách giữa hai đường thẳng $B'C'$ và $A'D$ là:
+\[\mathrm{d}(B'C',A'D)=\dfrac{\left|[\overrightarrow{u}_1,\overrightarrow{u}_2]\cdot\overrightarrow{DC'}\right|}{\left|[\overrightarrow{u}_1,\overrightarrow{u}_2]\right|}=\dfrac{|-15+0-15|}{\sqrt{1^2+0^2+(-1)^2}}=\dfrac{30}{\sqrt{2}}=15\sqrt{2}\approx21{,}2.\]
+}
 \end{ex}
 
 %---------------- Câu 29 ----------------
@@ -338,40 +566,91 @@ Cho hình lăng trụ $ABCD.A'B'C'D'$ có đáy $ABCD$ là hình thoi, số đo 
 $C'A=C'B=C'C$. Góc giữa mặt phẳng $(BCC'B')$ và mặt phẳng $(ABC)$ bằng $45^\circ$. Khoảng cách giữa
 hai đường thẳng $AA'$ và $BC$ bằng $6\sqrt{3}$. Thể tích khối lăng trụ đã cho bằng $a\sqrt{2}$, giá trị của $a$ bằng
 bao nhiêu?
+\shortans{864}
+\loigiai{
+Đặt cạnh hình thoi $ABCD$ là $x$ ($x>0$). Vì $\widehat{ABC}=60^\circ$ nên $\triangle ABC$ là tam giác đều cạnh $x$.\\
+Gọi $H$ là hình chiếu vuông góc của $C'$ lên $(ABC)$ và $M$ là trung điểm $BC$. Vì $C'A=C'B=C'C$ nên $H$ là tâm đường tròn ngoại tiếp (đồng thời là trọng tâm) của tam giác đều $ABC$.\\
+Ta có $AM=\dfrac{x\sqrt{3}}{2}\Rightarrow HM=\dfrac{1}{3}AM=\dfrac{x\sqrt{3}}{6}$.\\
+Do $BC\perp HM$ và $BC\perp C'H$ nên $BC\perp(C'HM)$, suy ra góc giữa $(BCC'B')$ và $(ABC)$ là $\widehat{C'MH}=45^\circ$.\\
+Tam giác $C'HM$ vuông cân tại $H$ nên $C'H=HM=\dfrac{x\sqrt{3}}{6}$ và đường cao $HK$ hạ từ $H$ xuống $C'M$ (chính là $\mathrm{d}(H,(BCC'B'))$) bằng $\dfrac{HM}{\sqrt{2}}=\dfrac{x\sqrt{6}}{12}$.\\
+Vì $AA'\parallel BB'\subset(BCC'B')$ nên:
+\[\mathrm{d}(AA',BC)=\mathrm{d}\big(AA',(BCC'B')\big)=\mathrm{d}\big(A,(BCC'B')\big)=3\,\mathrm{d}\big(H,(BCC'B')\big)=\dfrac{x\sqrt{6}}{4}.\]
+Theo giả thiết $\dfrac{x\sqrt{6}}{4}=6\sqrt{3}\Leftrightarrow x=12\sqrt{2}$.\\
+Diện tích đáy $S_{ABCD}=2S_{\triangle ABC}=\dfrac{x^2\sqrt{3}}{2}$, chiều cao $h=C'H=\dfrac{x\sqrt{3}}{6}$.\\
+Thể tích khối lăng trụ là:
+\[V=S_{ABCD}\cdot h=\dfrac{x^2\sqrt{3}}{2}\cdot\dfrac{x\sqrt{3}}{6}=\dfrac{x^3}{4}=\dfrac{(12\sqrt{2})^3}{4}=864\sqrt{2}.\]
+Vậy $a=864$.
+}
 \end{ex}
 
 %---------------- Câu 30 ----------------
 \begin{ex}
 Cho tứ diện $ABCD$, $G$ là trọng tâm của $\triangle ABD$ và $M$ là một điểm trên cạnh $BC$ sao cho $MB=kMC$
 $(k\in\mathbb{R})$. Biết $MG$ song song với $(ACD)$. Tìm $k$.
+\shortans{2}
+\loigiai{
+Gọi $N$ là trung điểm $AD$. Vì $G$ là trọng tâm $\triangle ABD$ nên $G$ thuộc đoạn $BN$ và $\dfrac{BG}{BN}=\dfrac{2}{3}$.\\
+Xét mặt phẳng $(BCN)$ chứa đường thẳng $MG$ và cắt $(ACD)$ theo giao tuyến $CN$.\\
+Vì $MG\parallel(ACD)$ nên $MG\parallel CN$. Theo định lí Thales trong $\triangle BCN$, ta có:
+\[\dfrac{BM}{BC}=\dfrac{BG}{BN}=\dfrac{2}{3}\Rightarrow MB=2MC.\]
+Vậy $k=2$.
+}
 \end{ex}
 
 %---------------- Câu 31 ----------------
 \begin{ex}
 Trong không gian với hệ tọa độ $Oxyz$, cho tam giác $ABC$ với $A(1;2;4)$, $B(0;-2;3)$ và $C(4;-2;3)$.
 \choiceDS
-{Độ dài của vectơ $\overrightarrow{AB}-\overrightarrow{BC}$ bằng $\sqrt{42}$}
-{Diện tích của tam giác $ABC$ bằng $2\sqrt{17}$}
+{\True Độ dài của vectơ $\overrightarrow{AB}-\overrightarrow{BC}$ bằng $\sqrt{42}$}
+{\True Diện tích của tam giác $ABC$ bằng $2\sqrt{17}$}
 {Nếu $ABCD$ là hình bình hành thì tọa độ điểm $D$ là $(5;-2;-4)$}
-{Tích vô hướng $\overrightarrow{AB}\cdot\overrightarrow{AC}=14$}
+{\True Tích vô hướng $\overrightarrow{AB}\cdot\overrightarrow{AC}=14$}
+\loigiai{
+Ta tính $\overrightarrow{AB}=(-1;-4;-1)$, $\overrightarrow{BC}=(4;0;0)$, $\overrightarrow{AC}=(3;-4;-1)$.
+\begin{itemize}
+\item a) \textbf{Đúng.} $\overrightarrow{AB}-\overrightarrow{BC}=(-5;-4;-1)\Rightarrow\left|\overrightarrow{AB}-\overrightarrow{BC}\right|=\sqrt{(-5)^2+(-4)^2+(-1)^2}=\sqrt{42}$.
+\item b) \textbf{Đúng.} $[\overrightarrow{AB},\overrightarrow{AC}]=(0;-4;16)\Rightarrow S_{\triangle ABC}=\dfrac{1}{2}\sqrt{0^2+(-4)^2+16^2}=\dfrac{1}{2}\sqrt{272}=2\sqrt{17}$.
+\item c) \textbf{Sai.} $ABCD$ là hình bình hành $\Leftrightarrow\overrightarrow{AD}=\overrightarrow{BC}\Leftrightarrow D=A+\overrightarrow{BC}=(5;2;4)\ne(5;-2;-4)$.
+\item d) \textbf{Đúng.} $\overrightarrow{AB}\cdot\overrightarrow{AC}=(-1)\cdot3+(-4)\cdot(-4)+(-1)\cdot(-1)=-3+16+1=14$.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 32 ----------------
 \begin{ex}
 Trong không gian $Oxyz$, phương trình nào sau đây là phương trình tổng quát của mặt phẳng?
-\choice{$x^2z+2y+4z-2=0$}{$2x-3y+4z^2-5=0$}{$x-3x^2y+z-1=0$}{$-2x+7y+4z-1=0$}
+\choice{$x^2z+2y+4z-2=0$}{$2x-3y+4z^2-5=0$}{$x-3x^2y+z-1=0$}{\True $-2x+7y+4z-1=0$}
+\loigiai{
+Phương trình tổng quát của mặt phẳng trong không gian $Oxyz$ có dạng bậc nhất $Ax+By+Cz+D=0$ với $A^2+B^2+C^2>0$.\\
+Chỉ có phương trình $-2x+7y+4z-1=0$ thỏa mãn dạng này.
+}
 \end{ex}
 
 %---------------- Câu 33 ----------------
 \begin{ex}
 Trong không gian $Oxyz$, cho hai điểm $A(2;0;1)$ và $B(-1;-6;7)$ và mặt phẳng $(P)\colon x-y+z-3=0$.
 Xét điểm $M$ thuộc mặt phẳng $(P)$, tìm giá trị nhỏ nhất của $2MA^2+MB^2$.
+\shortans{63}
+\loigiai{
+Gọi $I$ là điểm thỏa mãn $2\overrightarrow{IA}+\overrightarrow{IB}=\overrightarrow{0}$. Tọa độ điểm $I$ là:
+\[I=\left(\dfrac{2\cdot2+(-1)}{3};\dfrac{2\cdot0+(-6)}{3};\dfrac{2\cdot1+7}{3}\right)=(1;-2;3).\]
+Ta có $\overrightarrow{IA}=(1;2;-2)\Rightarrow IA^2=9$ và $\overrightarrow{IB}=(-2;-4;4)\Rightarrow IB^2=36$.\\
+Biến đổi biểu thức:
+\[2MA^2+MB^2=2(\overrightarrow{MI}+\overrightarrow{IA})^2+(\overrightarrow{MI}+\overrightarrow{IB})^2=3MI^2+2IA^2+IB^2=3MI^2+54.\]
+Vì $M\in(P)$ nên $MI$ nhỏ nhất khi $M$ là hình chiếu vuông góc của $I$ lên $(P)$, lúc đó:
+\[MI_{\min}=\mathrm{d}\big(I,(P)\big)=\dfrac{|1-(-2)+3-3|}{\sqrt{1^2+(-1)^2+1^2}}=\dfrac{3}{\sqrt{3}}=\sqrt{3}.\]
+Vậy giá trị nhỏ nhất của $2MA^2+MB^2$ là $3\cdot(\sqrt{3})^2+54=63$.
+}
 \end{ex}
 
 %---------------- Câu 34 ----------------
 \begin{ex}
 Trong không gian $Oxyz$, khoảng cách từ $M(-1;0;3)$ đến mặt phẳng $(P)\colon2x-y-2z-1=0$ bằng
-\choice{$3$}{$2$}{$\dfrac{8}{3}$}{$\dfrac{1}{3}$}
+\choice{\True $3$}{$2$}{$\dfrac{8}{3}$}{$\dfrac{1}{3}$}
+\loigiai{
+Khoảng cách từ điểm $M(-1;0;3)$ đến mặt phẳng $(P)$ là:
+\[\mathrm{d}\big(M,(P)\big)=\dfrac{|2\cdot(-1)-0-2\cdot3-1|}{\sqrt{2^2+(-1)^2+(-2)^2}}=\dfrac{|-9|}{3}=3.\]
+}
 \end{ex}
 
 %---------------- Câu 35 ----------------
@@ -379,21 +658,50 @@ Trong không gian $Oxyz$, khoảng cách từ $M(-1;0;3)$ đến mặt phẳng $
 Trong không gian $Oxyz$, cho đường thẳng $d$ đi qua gốc tọa độ $O$ có $\overrightarrow{v}=(1;2;3)$ là vectơ chỉ phương
 và mặt cầu $(S)\colon x^2+y^2+(z-1)^2=9$.
 \choiceDS
-{Đường thẳng $d$ có phương trình chính tắc là $\dfrac{x}{1}=\dfrac{y}{2}=\dfrac{z}{3}$}
+{\True Đường thẳng $d$ có phương trình chính tắc là $\dfrac{x}{1}=\dfrac{y}{2}=\dfrac{z}{3}$}
 {Đường thẳng $d$ đi qua $A(-1;2;3)$}
 {Đường thẳng $d$ và mặt cầu $(S)$ có một điểm chung duy nhất là $B(1;2;3)$}
-{Khi mặt phẳng $(P)$ song song $d$ và trục $Ox$ thì $(P)$ nhận $\overrightarrow{a}=(0;-3;2)$ làm một vectơ pháp tuyến}
+{\True Khi mặt phẳng $(P)$ song song $d$ và trục $Ox$ thì $(P)$ nhận $\overrightarrow{a}=(0;-3;2)$ làm một vectơ pháp tuyến}
+\loigiai{
+\begin{itemize}
+\item a) \textbf{Đúng.} Đường thẳng $d$ đi qua $O(0;0;0)$ và có vectơ chỉ phương $\overrightarrow{v}=(1;2;3)$ nên phương trình chính tắc là $\dfrac{x}{1}=\dfrac{y}{2}=\dfrac{z}{3}$.
+\item b) \textbf{Sai.} Thay $A(-1;2;3)$ vào phương trình $d$: $\dfrac{-1}{1}\ne\dfrac{2}{2}$, nên $A\notin d$.
+\item c) \textbf{Sai.} Tham số hóa $d$: $(t;2t;3t)$. Thay vào $(S)$:
+\[t^2+4t^2+(3t-1)^2=9\Leftrightarrow 14t^2-6t-8=0\Leftrightarrow 7t^2-3t-4=0\Leftrightarrow t=1\text{ hoặc }t=-\dfrac{4}{7}.\]
+Do đó $d$ cắt $(S)$ tại $2$ điểm phân biệt.
+\item d) \textbf{Đúng.} Trục $Ox$ có vectơ chỉ phương $\overrightarrow{i}=(1;0;0)$. Mặt phẳng $(P)$ song song với $d$ và $Ox$ nên nhận vectơ $[\overrightarrow{i},\overrightarrow{v}]=(0;-3;2)=\overrightarrow{a}$ làm một vectơ pháp tuyến.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 36 ----------------
 \begin{ex}
 Một người lên cầu thang có $15$ bậc, mỗi bước chỉ được lên đúng một trong các số bậc $2,5$. Hỏi có bao
 nhiêu cách đi lên hết cầu thang (hai cách khác nhau nếu thứ tự các bước khác nhau)?
+\shortans{7}
+\loigiai{
+Gọi $x,y\in\mathbb{N}$ lần lượt là số bước $2$ bậc và số bước $5$ bậc. Ta có $2x+5y=15$.\\
+Các nghiệm tự nhiên $(x;y)$ là:
+\begin{itemize}
+\item $y=3\Rightarrow x=0$: có $1$ cách là $(5;5;5)$.
+\item $y=1\Rightarrow x=5$: tổng cộng $6$ bước gồm một bước $5$ và năm bước $2$, có $\mathrm{C}_6^1=6$ cách xếp thứ tự.
+\end{itemize}
+Vậy có tất cả $1+6=7$ cách đi lên hết cầu thang.
+}
 \end{ex}
 
 %---------------- Câu 37 ----------------
 \begin{ex}
 Có bao nhiêu cặp số nguyên dương $(x;y)$ thỏa mãn $\dfrac{1}{x}+\dfrac{1}{y}=\dfrac{1}{30}$?
+\shortans{27}
+\loigiai{
+Biến đổi phương trình (với $x,y\in\mathbb{N}^*$):
+\[\dfrac{1}{x}+\dfrac{1}{y}=\dfrac{1}{30}\Leftrightarrow 30(x+y)=xy\Leftrightarrow (x-30)(y-30)=900.\]
+Vì $x,y>0$ và $\dfrac{1}{x}<\dfrac{1}{30}$, $\dfrac{1}{y}<\dfrac{1}{30}$ nên $x-30>0$ và $y-30>0$.\\
+Mỗi ước nguyên dương của $900$ ứng với duy nhất một cặp $(x-30;y-30)$, tức một cặp $(x;y)$ thỏa mãn.\\
+Phân tích $900=2^2\cdot3^2\cdot5^2$, số ước nguyên dương của $900$ là $(2+1)(2+1)(2+1)=27$.\\
+Vậy có $27$ cặp số nguyên dương $(x;y)$ thỏa mãn.
+}
 \end{ex}
 
 %---------------- Câu 38 ----------------
@@ -401,16 +709,56 @@ Có bao nhiêu cặp số nguyên dương $(x;y)$ thỏa mãn $\dfrac{1}{x}+\dfr
 Hai người chơi lần lượt bốc sỏi từ một đống có $n$ viên; mỗi lượt phải bốc đúng một số viên thuộc tập
 $\{1,2,5\}$. Người nào đến lượt mà không bốc được (không đủ sỏi cho bất kì số nào trong tập) thì thua.
 Cả hai chơi tối ưu, người A đi trước. Có bao nhiêu giá trị $n\in\{1;2;\ldots;89\}$ để A chắc chắn thắng?
+\shortans{60}
+\loigiai{
+Xét trạng thái thua $L$ (người đến lượt sẽ thua nếu đối thủ chơi tối ưu) và trạng thái thắng $W$:
+\begin{itemize}
+\item $n=0$: thua ($L$).
+\item $n=1,2$: bốc $1$ hoặc $2$ để đưa về $0$ nên là $W$.
+\item $n=3$: chỉ có thể bốc $1$ (về $2\in W$) hoặc $2$ (về $1\in W$) nên $n=3\in L$.
+\end{itemize}
+Ta chứng minh bằng quy nạp rằng $n\in L\Leftrightarrow n\equiv0\pmod3$:
+\begin{itemize}
+\item Nếu $n\equiv0\pmod3$: bốc $1$, $2$ hoặc $5$ sẽ để lại số sỏi chia $3$ dư $2$, $1$ hoặc $1$ (đều không chia hết cho $3$, tức đều thuộc $W$), nên $n\in L$.
+\item Nếu $n\equiv1\pmod3$: bốc $1$ để đưa về $n-1\equiv0\pmod3$ (thuộc $L$), nên $n\in W$.
+\item Nếu $n\equiv2\pmod3$: bốc $2$ để đưa về $n-2\equiv0\pmod3$ (thuộc $L$), nên $n\in W$.
+\end{itemize}
+Trong tập $\{1;2;\ldots;89\}$ có $\left\lfloor\dfrac{89}{3}\right\rfloor=29$ số chia hết cho $3$.\\
+Vậy có $89-29=60$ giá trị $n$ để người A chắc chắn thắng.
+}
 \end{ex}
 
 %---------------- Câu 39 ----------------
 \begin{ex}
 Một que dài $1$ m được bẻ gãy tại hai điểm chọn ngẫu nhiên độc lập, đều trên que, thành ba đoạn. Tính
 xác suất để cả ba đoạn đều có độ dài nhỏ hơn $0{,}45$ m.
+\shortans{0,1225}
+\loigiai{
+Gọi $x,y\in[0;1]$ là tọa độ hai điểm bẻ (chọn độc lập, đều trên $[0;1]$, không gian mẫu là hình vuông đơn vị có diện tích $1$).\\
+Do tính đối xứng giữa $x$ và $y$, xét trước trường hợp $0\le x\le y\le1$. Ba đoạn thẳng có độ dài $x$, $y-x$ và $1-y$. Điều kiện cả ba đoạn nhỏ hơn $0{,}45$ là:
+\[\begin{cases}0\le x<0{,}45\\ 0\le y-x<0{,}45\\ 1-y<0{,}45\end{cases}\Leftrightarrow\begin{cases}x<0{,}45\\ y>0{,}55\\ y-x<0{,}45.\end{cases}\]
+Miền này là tam giác vuông cân có các đỉnh $(0{,}1;0{,}55)$, $(0{,}45;0{,}55)$ và $(0{,}45;0{,}9)$, cạnh góc vuông bằng $0{,}45-0{,}1=0{,}35$, nên có diện tích $\dfrac{1}{2}\cdot(0{,}35)^2$.\\
+Tính cả hai trường hợp $x\le y$ và $y\le x$, xác suất cần tìm là:
+\[P=2\cdot\dfrac{1}{2}\cdot(0{,}35)^2=0{,}1225.\]
+}
 \end{ex}
 
 %---------------- Câu 40 ----------------
 \begin{ex}
 Cho đa thức $P(x)$ bậc $6$ có hệ số của $x^6$ bằng $1$ và thỏa mãn $P(1)=5$, $P(2)=10$, $P(3)=15$, $P(4)=20$,
 $P(5)=25$. Tính $P(10)+P(-4)$.
+\shortans{211710}
+\loigiai{
+Xét đa thức $Q(x)=P(x)-5x$. Khi đó $Q(x)$ có bậc $6$, hệ số cao nhất bằng $1$ và có $5$ nghiệm là $1,2,3,4,5$.\\
+Suy ra tồn tại số thực $r$ sao cho:
+\[Q(x)=(x-1)(x-2)(x-3)(x-4)(x-5)(x-r),\]
+hay $P(x)=(x-1)(x-2)(x-3)(x-4)(x-5)(x-r)+5x$.\\
+Ta tính:
+\begin{itemize}
+\item $P(10)=9\cdot8\cdot7\cdot6\cdot5\cdot(10-r)+50=15\,120(10-r)+50$.
+\item $P(-4)=(-5)(-6)(-7)(-8)(-9)(-4-r)-20=-15\,120(-4-r)-20=15\,120(4+r)-20$.
+\end{itemize}
+Cộng hai đẳng thức lại, tham số $r$ tự triệt tiêu:
+\[P(10)+P(-4)=15\,120\cdot(10-r+4+r)+30=15\,120\cdot14+30=211\,710.\]
+}
 \end{ex}

@@ -43,12 +43,36 @@ phía $B$ và không đi qua các con đường nằm bên trong hồ?}
 \end{tikzpicture}
 % [/HV]
 }
+\shortans{204}
+\loigiai{Gắn hệ trục tọa độ lên lưới ô vuông $6\times 5$ sao cho mỗi ô vuông có cạnh bằng $1$, đỉnh $A(0;5)$ và đỉnh $B(6;0)$. Người giao hàng chỉ đi sang phải $(x\to x+1)$ hoặc đi xuống $(y\to y-1)$.
+\begin{itemize}
+\item Hồ số $2$ chiếm miền hình chữ nhật $[0;3]\times[1;3]$ ($6$ ô vuông), nên các đoạn đường nằm bên trong hồ số $2$ đi qua hai đỉnh trong $(1;2)$ và $(2;2)$ đều bị cấm.
+\item Hồ số $1$ chiếm miền hình chữ nhật $[4;6]\times[2;4]$ ($4$ ô vuông), nên các đoạn đường nằm bên trong hồ số $1$ đi qua đỉnh trong $(5;3)$ bị cấm.
+\end{itemize}
+Kí hiệu $f(x;y)$ là số cách đi hợp lệ từ $A(0;5)$ đến điểm $(x;y)$. Tại mỗi điểm, $f(x;y)$ bằng tổng số cách từ điểm bên trái $(x-1;y)$ (nếu đoạn ngang không nằm trong hồ) và từ điểm phía trên $(x;y+1)$ (nếu đoạn dọc không nằm trong hồ). Lập bảng giá trị $f(x;y)$ từ trên xuống dưới ($y$ từ $5$ về $0$) và từ trái sang phải ($x$ từ $0$ đến $6$):
+\begin{itemize}
+\item Hàng $y=5$: $1,\; 1,\; 1,\; 1,\; 1,\; 1,\; 1$.
+\item Hàng $y=4$: $1,\; 2,\; 3,\; 4,\; 5,\; 6,\; 7$.
+\item Hàng $y=3$: $1,\; 3,\; 6,\; 10,\; 15,\; 0\text{ (trong hồ $1$)},\; 7$.
+\item Hàng $y=2$: $1,\; 0,\; 0\text{ (trong hồ $2$)},\; 10,\; 25,\; 25,\; 32$.
+\item Hàng $y=1$: $1,\; 1,\; 1,\; 11,\; 36,\; 61,\; 93$.
+\item Hàng $y=0$: $1,\; 2,\; 3,\; 14,\; 50,\; 111,\; 204$.
+\end{itemize}
+Vậy người giao hàng có tất cả $f(6;0)=204$ cách đi.
+}
 \end{ex}
 
 %---------------- Câu 2 ----------------
 \begin{ex}
 Tìm hệ số của số hạng chứa $x^3$ trong khai triển $(x-2)(2x+1)^4$.
-\choice{$-24$}{$-40$}{$24$}{$40$}
+\choice{$-24$}{\True $-40$}{$24$}{$40$}
+\loigiai{Ta có khai triển:
+\[(2x+1)^4 = \sum_{k=0}^{4} C_4^k (2x)^k \cdot 1^{4-k} = \sum_{k=0}^{4} C_4^k 2^k x^k.\]
+Khi đó:
+\[(x-2)(2x+1)^4 = x\sum_{k=0}^{4} C_4^k 2^k x^k - 2\sum_{k=0}^{4} C_4^k 2^k x^k.\]
+Hệ số của $x^3$ ứng với $k=2$ ở tổng thứ nhất và $k=3$ ở tổng thứ hai:
+\[C_4^2 \cdot 2^2 - 2\cdot C_4^3 \cdot 2^3 = 6\cdot 4 - 2\cdot 4\cdot 8 = 24 - 64 = -40.\]
+}
 \end{ex}
 
 %---------------- Câu 3 ----------------
@@ -90,13 +114,29 @@ $R=a-b$ bằng bao nhiêu?}
 \end{tikzpicture}
 % [/HV]
 }
+\shortans{-49}
+\loigiai{Bảng $12\times 12$ được tạo bởi $13$ đường thẳng ngang (đánh số $0;1;\ldots;12$) và $13$ đường thẳng dọc (đánh số $0;1;\ldots;12$). Mỗi hình chữ nhật được xác định duy nhất bởi $2$ đường thẳng ngang và $2$ đường thẳng dọc, nên tổng số hình chữ nhật là:
+\[n(\Omega) = C_{13}^2 \cdot C_{13}^2 = 78^2 = 6\,084.\]
+Diện tích hình chữ nhật là số lẻ khi và chỉ khi cả chiều dài và chiều rộng đều là số lẻ. Một đoạn có độ dài lẻ khi và chỉ khi hai đầu mút có tính chẵn lẻ khác nhau. Trong $13$ đường thẳng đánh số từ $0$ đến $12$, có $7$ đường số chẵn và $6$ đường số lẻ, nên số cách chọn $2$ đường tạo thành độ dài lẻ là $7\cdot 6 = 42$.\\
+Số hình chữ nhật có diện tích lẻ là $42^2 = 1\,764$.\\
+Xác suất để hình chữ nhật có diện tích chẵn là:
+\[P = 1 - \dfrac{42^2}{78^2} = 1 - \left(\dfrac{7}{13}\right)^2 = 1 - \dfrac{49}{169} = \dfrac{120}{169}.\]
+Vì $\dfrac{120}{169}$ tối giản nên $a=120$, $b=169$. Suy ra $R = a - b = 120 - 169 = -49$.
+}
 \end{ex}
 
 %---------------- Câu 4 ----------------
 \begin{ex}
 Một hộp kín chứa $15$ viên bi màu đỏ, $16$ viên bi màu xanh, $17$ viên bi màu vàng. Lấy ngẫu nhiên $10$ bi
 từ hộp. Xác suất để $10$ viên bi lấy được có đủ ba màu bằng
-\choice{$0{,}031$}{$0{,}983$}{$0{,}017$}{$0{,}969$}
+\choice{$0{,}031$}{$0{,}983$}{$0{,}017$}{\True $0{,}969$}
+\loigiai{Tổng số viên bi trong hộp là $15+16+17=48$. Số cách lấy ngẫu nhiên $10$ viên bi là $n(\Omega)=C_{48}^{10}$.\\
+Gọi $A$ là biến cố ``$10$ viên bi lấy được có đủ ba màu''. Biến cố đối $\overline{A}$ là ``$10$ viên bi lấy được thiếu ít nhất một màu''.\\
+Theo nguyên lí bù trừ, số cách chọn sao cho thiếu ít nhất một màu là:
+\[n(\overline{A}) = \left(C_{33}^{10} + C_{32}^{10} + C_{31}^{10}\right) - \left(C_{17}^{10} + C_{16}^{10} + C_{15}^{10}\right).\]
+Xác suất cần tìm là:
+\[P(A) = 1 - \dfrac{C_{33}^{10} + C_{32}^{10} + C_{31}^{10} - C_{17}^{10} - C_{16}^{10} - C_{15}^{10}}{C_{48}^{10}} \approx 0{,}969.\]
+}
 \end{ex}
 
 %---------------- Câu 5 ----------------
@@ -106,10 +146,21 @@ lực của khán giả. Người ta cho rằng $1\%$ số khán giả không u�
 rượu làm xác suất khán giả có hành vi bạo lực tăng lên gấp $10$ lần. Biết ở trận chung kết, một nửa số
 người có mặt trên sân đã uống rượu trước đó. Chọn ngẫu nhiên một khán giả ở trận chung kết đó.
 \choiceDS
-{Xác suất để khán giả đó uống rượu là $0{,}5$}
+{\True Xác suất để khán giả đó uống rượu là $0{,}5$}
 {Xác suất để khán giả đó vừa uống rượu, vừa có hành vi bạo lực là $0{,}1$}
-{Xác suất để khán giả đó có hành vi bạo lực là $5{,}5\%$}
+{\True Xác suất để khán giả đó có hành vi bạo lực là $5{,}5\%$}
 {Người ta tính rằng có $60\%$ số người có mặt trên sân trận đấu đó là người hâm mộ cuồng nhiệt, còn lại là những người hâm mộ trung lập. Biết việc uống rượu và có hành vi bạo lực độc lập với việc người đó là người hâm mộ cuồng nhiệt hay người hâm mộ trung lập. Xác suất của biến cố: ``Người đó là người hâm mộ trung lập và không có hành vi bạo lực'' lớn hơn $0{,}38$}
+\loigiai{Gọi $U$ là biến cố ``khán giả đã uống rượu'' và $B$ là biến cố ``khán giả có hành vi bạo lực''. Theo giả thiết: $P(U) = 0{,}5$, $P(\overline{U}) = 0{,}5$, $P(B\mid\overline{U}) = 0{,}01$ và $P(B\mid U) = 10\cdot 0{,}01 = 0{,}1$.
+\begin{enumerate}[a)]
+\item \textbf{Đúng.} Do một nửa số khán giả trên sân đã uống rượu nên $P(U) = 0{,}5$.
+\item \textbf{Sai.} Xác suất để khán giả vừa uống rượu, vừa có hành vi bạo lực là:
+\[P(U\cap B) = P(U)\cdot P(B\mid U) = 0{,}5 \cdot 0{,}1 = 0{,}05 \ne 0{,}1.\]
+\item \textbf{Đúng.} Theo công thức xác suất toàn phần:
+\[P(B) = P(U)\cdot P(B\mid U) + P(\overline{U})\cdot P(B\mid\overline{U}) = 0{,}5\cdot 0{,}1 + 0{,}5\cdot 0{,}01 = 0{,}055 = 5{,}5\%.\]
+\item \textbf{Sai.} Tỉ lệ người hâm mộ trung lập là $1 - 60\% = 40\% = 0{,}4$. Xác suất không có hành vi bạo lực là $P(\overline{B}) = 1 - 0{,}055 = 0{,}945$. Do hai biến cố độc lập, xác suất cần tính là:
+\[0{,}4 \cdot 0{,}945 = 0{,}378 < 0{,}38.\]
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 6 ----------------
@@ -118,12 +169,28 @@ Có hai đội thi đấu môn Bắn cung. Đội I có $4$ vận động viên,
 huy chương bạc của mỗi vận động viên đội I và đội II tương ứng là $0{,}7$ và $0{,}6$. Chọn ngẫu nhiên một
 vận động viên. Giả sử vận động viên được chọn đạt huy chương bạc. Tính xác suất để vận động viên
 này thuộc đội I (kết quả làm tròn đến hàng phần trăm).
+\shortans{0,44}
+\loigiai{Tổng số vận động viên của hai đội là $4+6=10$. Gọi $A_1$, $A_2$ lần lượt là biến cố chọn được vận động viên thuộc đội I, đội II; $B$ là biến cố vận động viên đó đạt huy chương bạc.\\
+Ta có $P(A_1) = \dfrac{4}{10} = 0{,}4$, $P(A_2) = \dfrac{6}{10} = 0{,}6$, $P(B\mid A_1) = 0{,}7$, $P(B\mid A_2) = 0{,}6$.\\
+Theo công thức xác suất toàn phần:
+\[P(B) = P(A_1)P(B\mid A_1) + P(A_2)P(B\mid A_2) = 0{,}4\cdot 0{,}7 + 0{,}6\cdot 0{,}6 = 0{,}64.\]
+Theo công thức Bayes, xác suất để vận động viên đạt huy chương bạc thuộc đội I là:
+\[P(A_1\mid B) = \dfrac{P(A_1)P(B\mid A_1)}{P(B)} = \dfrac{0{,}28}{0{,}64} = \dfrac{7}{16} = 0{,}4375 \approx 0{,}44.\]
+}
 \end{ex}
 
 %---------------- Câu 7 ----------------
 \begin{ex}
 Xét khai triển $(2a+b+c)^{12}$. Hỏi có tất cả bao nhiêu số hạng trong khai triển sao cho số mũ của $a$ lớn
 hơn $3$?
+\shortans{45}
+\loigiai{Mỗi số hạng trong khai triển $(2a+b+c)^{12}$ có dạng $k\cdot a^x b^y c^z$ với $x, y, z \in \mathbb{N}$ và $x+y+z=12$.\\
+Vì số mũ của $a$ lớn hơn $3$ nên $x \ge 4$. Đặt $x' = x - 4 \ge 0$, phương trình trở thành:
+\[x' + y + z = 8 \quad (x', y, z \in \mathbb{N}).\]
+Theo bài toán chia kẹo Euler, số bộ nghiệm nguyên không âm $(x';y;z)$ là:
+\[C_{8+3-1}^{3-1} = C_{10}^2 = 45.\]
+Vậy có tất cả $45$ số hạng thỏa mãn yêu cầu bài toán.
+}
 \end{ex}
 
 %---------------- Câu 8 ----------------
@@ -137,7 +204,11 @@ Số học sinh & $1$ & $4$ & $15$ & $16$ & $4$\\\hline
 \end{tabular}
 \end{center}
 Số trung bình cộng của mẫu số liệu ghép nhóm trên bằng
-\choice{$6{,}1$}{$5{,}8$}{$6$}{$5{,}9$}
+\choice{$6{,}1$}{$5{,}8$}{$6$}{\True $5{,}9$}
+\loigiai{Giá trị đại diện của các nhóm lần lượt là $1;\; 3;\; 5;\; 7;\; 9$. Tổng số học sinh là $n = 1+4+15+16+4 = 40$.\\
+Số trung bình cộng của mẫu số liệu ghép nhóm là:
+\[\overline{x} = \dfrac{1\cdot 1 + 4\cdot 3 + 15\cdot 5 + 16\cdot 7 + 4\cdot 9}{40} = \dfrac{236}{40} = 5{,}9.\]
+}
 \end{ex}
 
 %---------------- Câu 9 ----------------
@@ -152,10 +223,20 @@ Số nhân viên & $3$ & $5$ & $5$ & $25$ & $2$\\\hline
 \end{tabular}
 \end{center}
 \choiceDS
-{Số phần tử (cỡ mẫu) của mẫu số liệu trên là $n=40$}
-{Số trung bình cộng của mẫu số liệu trên bằng $118{,}5$}
+{\True Số phần tử (cỡ mẫu) của mẫu số liệu trên là $n=40$}
+{\True Số trung bình cộng của mẫu số liệu trên bằng $118{,}5$}
 {Phương sai của mẫu số liệu trên bằng $945$}
 {Độ lệch chuẩn của mẫu số liệu trên bằng $3\sqrt{105}$}
+\loigiai{Giá trị đại diện của các nhóm lần lượt là $45;\; 75;\; 105;\; 135;\; 165$.
+\begin{enumerate}[a)]
+\item \textbf{Đúng.} Cỡ mẫu là $n = 3+5+5+25+2 = 40$.
+\item \textbf{Đúng.} Số trung bình cộng của mẫu số liệu là:
+\[\overline{x} = \dfrac{3\cdot 45 + 5\cdot 75 + 5\cdot 105 + 25\cdot 135 + 2\cdot 165}{40} = \dfrac{4\,740}{40} = 118{,}5.\]
+\item \textbf{Sai.} Phương sai của mẫu số liệu ghép nhóm là:
+\[s^2 = \dfrac{3(45-118{,}5)^2 + 5(75-118{,}5)^2 + 5(105-118{,}5)^2 + 25(135-118{,}5)^2 + 2(165-118{,}5)^2}{40} = \dfrac{37\,710}{40} = 942{,}75 \ne 945.\]
+\item \textbf{Sai.} Độ lệch chuẩn của mẫu số liệu là $s = \sqrt{942{,}75} = \dfrac{3\sqrt{419}}{2} \approx 30{,}70 \ne 3\sqrt{105}$.
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 10 ----------------
@@ -163,15 +244,27 @@ Số nhân viên & $3$ & $5$ & $5$ & $25$ & $2$\\\hline
 Cho hàm số $y=x^3-\dfrac{3}{2}x^2-6x+1$.
 \choiceDS
 {Hàm số đã cho có đạo hàm là $y'=x^2-x-2$}
-{Hàm số nghịch biến trên $(-1;2)$}
+{\True Hàm số nghịch biến trên $(-1;2)$}
 {Hàm số đạt cực đại tại $x=2$}
-{Đường thẳng đi qua hai điểm cực trị của đồ thị hàm số có hệ số góc bằng $-4{,}5$}
+{\True Đường thẳng đi qua hai điểm cực trị của đồ thị hàm số có hệ số góc bằng $-4{,}5$}
+\loigiai{\begin{enumerate}[a)]
+\item \textbf{Sai.} Đạo hàm của hàm số là $y' = 3x^2 - 3x - 6$.
+\item \textbf{Đúng.} Ta có $y' = 3(x^2 - x - 2) = 0 \Leftrightarrow x = -1$ hoặc $x = 2$. Vì $y' < 0$ trên khoảng $(-1;2)$ nên hàm số nghịch biến trên $(-1;2)$.
+\item \textbf{Sai.} Bảng xét dấu $y'$ cho thấy $y'$ đổi dấu từ dương sang âm qua $x=-1$ và từ âm sang dương qua $x=2$, nên hàm số đạt cực đại tại $x=-1$ và cực tiểu tại $x=2$.
+\item \textbf{Đúng.} Hai điểm cực trị của đồ thị hàm số là $A\left(-1;\dfrac{9}{2}\right)$ và $B(2;-9)$. Hệ số góc của đường thẳng $AB$ là:
+\[k = \dfrac{-9 - \dfrac{9}{2}}{2 - (-1)} = \dfrac{-\dfrac{27}{2}}{3} = -\dfrac{9}{2} = -4{,}5.\]
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 11 ----------------
 \begin{ex}
 Đường tiệm cận xiên của đồ thị hàm số $y=\dfrac{x^2-2x}{x+1}$ có phương trình là
-\choice{$y=x-1$}{$y=x-3$}{$y=x+1$}{$y=x$}
+\choice{$y=x-1$}{\True $y=x-3$}{$y=x+1$}{$y=x$}
+\loigiai{Ta có:
+\[y = \dfrac{x^2-2x}{x+1} = \dfrac{(x+1)(x-3)+3}{x+1} = x - 3 + \dfrac{3}{x+1}.\]
+Vì $\lim\limits_{x\to\pm\infty}\left[y-(x-3)\right] = \lim\limits_{x\to\pm\infty}\dfrac{3}{x+1} = 0$ nên đường thẳng $y=x-3$ là tiệm cận xiên của đồ thị hàm số.
+}
 \end{ex}
 
 %---------------- Câu 12 ----------------
@@ -223,12 +316,26 @@ phần mười).}
 \end{tikzpicture}
 % [/HV]
 }
+\shortans{4,3}
+\loigiai{Với $-\dfrac{\pi}{2} \le \theta \le 0$, ta có $-\pi \le 2\theta \le 0 \Rightarrow \sin 2\theta \le 0$, suy ra $y_P = 3\theta\sin 2\theta \ge 0$.\\
+Hai điểm $O(0;0)$ và $Q(\pi;0)$ nằm trên trục $Ox$ với $OQ = \pi$. Diện tích tam giác $OPQ$ là:
+\[A(\theta) = \dfrac{1}{2} OQ \cdot y_P = \dfrac{3\pi}{2}\,\theta\sin 2\theta, \quad \theta\in\left[-\dfrac{\pi}{2};0\right].\]
+Ta có $A'(\theta) = \dfrac{3\pi}{2}\left(\sin 2\theta + 2\theta\cos 2\theta\right) = 0 \Leftrightarrow \tan 2\theta = -2\theta$.\\
+Đặt $u = -2\theta \in [0;\pi]$, phương trình trở thành $\tan u = u$. Trên $(0;\pi)$, phương trình này có nghiệm duy nhất $u \approx 2{,}02876$ (rad), ứng với $\theta_0 \approx -1{,}01438$.\\
+Thay $\theta_0$ vào công thức diện tích (tại hai đầu mút $A(0)=A(-\pi/2)=0$):
+\[A_{\max} = A(\theta_0) \approx \dfrac{3\pi}{2}\cdot(-1{,}01438)\cdot\sin(-2{,}02876) \approx 4{,}2876 \approx 4{,}3.\]
+}
 \end{ex}
 
 %---------------- Câu 13 ----------------
 \begin{ex}
 Đồ thị hàm số $y=f(x)=\dfrac{x^2-1}{x^2-3x+2}$ có bao nhiêu đường tiệm cận đứng?
-\choice{$2$}{$1$}{$3$}{$0$}
+\choice{$2$}{\True $1$}{$3$}{$0$}
+\loigiai{Tập xác định: $\mathscr{D} = \mathbb{R}\setminus\{1;2\}$. Rút gọn biểu thức với $x\ne 1$:
+\[f(x) = \dfrac{(x-1)(x+1)}{(x-1)(x-2)} = \dfrac{x+1}{x-2}.\]
+Ta có $\lim\limits_{x\to 1} f(x) = \dfrac{1+1}{1-2} = -2$ (hữu hạn) nên $x=1$ không phải tiệm cận đứng.\\
+Còn $\lim\limits_{x\to 2^+} f(x) = +\infty$ nên $x=2$ là đường tiệm cận đứng duy nhất của đồ thị hàm số.
+}
 \end{ex}
 
 %---------------- Câu 14 ----------------
@@ -240,17 +347,40 @@ chai, bao bì là $35$ nghìn đồng cho một lít sữa; chi phí bảo dư�
 tải là $C_v(x)=0{,}00\,003(x-200)^3$ (triệu đồng). Giá bán mỗi lít sữa là $60$ nghìn đồng. Biết cơ sở bán hết
 lượng sữa sản xuất trong ngày. Hỏi mỗi ngày cơ sở có lợi nhuận (đơn vị: triệu đồng) đạt được nhiều
 nhất là bao nhiêu \textit{(kết quả làm tròn đến hàng phần trăm)}?
+\shortans{3,81}
+\loigiai{Đổi đơn vị: giá bán là $0{,}06$ triệu đồng/lít, chi phí nguyên vật liệu là $0{,}035$ triệu đồng/lít.\\
+Doanh thu bán $x$ lít sữa ($0\le x\le 300$) là $R(x) = 0{,}06x$ (triệu đồng).\\
+Tổng chi phí sản xuất là:
+\[C(x) = \begin{cases} 1 + 0{,}035x + 0{,}00001x^2 & \text{khi } 0\le x\le 200,\\ 1 + 0{,}035x + 0{,}00001x^2 + 0{,}00003(x-200)^3 & \text{khi } 200<x\le 300. \end{cases}\]
+Suy ra hàm lợi nhuận $L(x) = R(x) - C(x)$ là:
+\begin{itemize}
+\item Trên $[0;200]$: $L(x) = -0{,}00001x^2 + 0{,}025x - 1$. Đạo hàm $L'(x) = -0{,}00002x + 0{,}025 > 0$ với mọi $x\in[0;200]$, nên $L(x)$ đồng biến trên $[0;200]$ và đạt lớn nhất tại $x=200$ với $L(200) = 3{,}6$ (triệu đồng).
+\item Trên $(200;300]$: $L(x) = -0{,}00003(x-200)^3 - 0{,}00001x^2 + 0{,}025x - 1$. Đặt $t = x - 200 \in (0;100]$, ta có:
+\[L'(x) = -0{,}00009t^2 - 0{,}00002(t+200) + 0{,}025 = -0{,}00009t^2 - 0{,}00002t + 0{,}021.\]
+Giải $L'(x) = 0$ với $t>0$ được $t_0 = \dfrac{-2 + \sqrt{4 + 4\cdot 9\cdot 2\,100}}{18} = \dfrac{-1 + \sqrt{18\,901}}{9} \approx 15{,}1645$, tức $x_0 \approx 215{,}1645 \in (200;300]$.
+\end{itemize}
+Tại $x_0 \approx 215{,}1645$, lợi nhuận đạt cực đại $L(x_0) \approx 3{,}81154$ triệu đồng (nếu lấy $x=215$ lít nguyên thì $L(215)=3{,}8115$ triệu đồng). Làm tròn đến hàng phần trăm, lợi nhuận lớn nhất là $3{,}81$ triệu đồng.
+}
 \end{ex}
 
 %---------------- Câu 15 ----------------
 \begin{ex}
 Rút gọn biểu thức $A=\dfrac{a^{\sqrt{3}-2}\cdot a^{4-\sqrt{3}}}{\left(a^{\sqrt{3}+1}\right)^{\sqrt{3}-1}}$ $(a>0)$ ta được $a^k$, khi đó $k$ bằng bao nhiêu?
+\shortans{0}
+\loigiai{Với $a>0$, ta có:
+\[A = \dfrac{a^{(\sqrt{3}-2)+(4-\sqrt{3})}}{a^{(\sqrt{3}+1)(\sqrt{3}-1)}} = \dfrac{a^2}{a^{3-1}} = \dfrac{a^2}{a^2} = a^0.\]
+Vậy $k=0$.
+}
 \end{ex}
 
 %---------------- Câu 16 ----------------
 \begin{ex}
 Trong các hàm số dưới đây, hàm số nào nghịch biến trên tập số thực $\mathbb{R}$?
-\choice{$y=\left(\dfrac{\pi}{3}\right)^x$}{$y=\log_{\frac{1}{2}}x$}{$y=\log_{\frac{\pi}{4}}(2x+1)$}{$y=\left(\dfrac{2}{\mathrm{e}}\right)^x$}
+\choice{$y=\left(\dfrac{\pi}{3}\right)^x$}{$y=\log_{\frac{1}{2}}x$}{$y=\log_{\frac{\pi}{4}}(2x+1)$}{\True $y=\left(\dfrac{2}{\mathrm{e}}\right)^x$}
+\loigiai{Các hàm số lôgarit $y=\log_{\frac{1}{2}}x$ và $y=\log_{\frac{\pi}{4}}(2x+1)$ không có tập xác định là $\mathbb{R}$.\\
+Hàm số $y=\left(\dfrac{\pi}{3}\right)^x$ có cơ số $\dfrac{\pi}{3} > 1$ nên đồng biến trên $\mathbb{R}$.\\
+Hàm số $y=\left(\dfrac{2}{\mathrm{e}}\right)^x$ có tập xác định $\mathbb{R}$ và cơ số $0 < \dfrac{2}{\mathrm{e}} < 1$ (vì $\mathrm{e}\approx 2{,}718 > 2$) nên nghịch biến trên $\mathbb{R}$.
+}
 \end{ex}
 
 %---------------- Câu 17 ----------------
@@ -259,22 +389,43 @@ Dân số của thành phố X năm $2025$ ước tính là $10\,030\,000$ ngư�
 với năm liền trước) của thành phố X là $r=0{,}84\%$. Biết rằng sau $t$ năm, dân số của thành phố (tính
 từ mốc là năm $2025$) được tính theo công thức $S=A\mathrm{e}^{rt}$ (người).
 \choiceDS
-{Sau $1$ năm, dân số của thành phố X (làm tròn đến hàng nghìn) là $10\,115\,000$ người}
+{\True Sau $1$ năm, dân số của thành phố X (làm tròn đến hàng nghìn) là $10\,115\,000$ người}
 {Đến năm $2032$, dân số của thành phố X (làm tròn đến hàng nghìn) là $10\,643\,000$ người}
-{Người ta ước tính rằng, đến năm $2037$, mức sinh của thành phố X có xu hướng giảm. Tỉ lệ tăng dân số hằng năm (so với năm liền trước) chỉ còn $r=0{,}45\%$. Dân số của thành phố X vào năm $2042$ nhiều hơn $11\,300\,000$ người}
+{\True Người ta ước tính rằng, đến năm $2037$, mức sinh của thành phố X có xu hướng giảm. Tỉ lệ tăng dân số hằng năm (so với năm liền trước) chỉ còn $r=0{,}45\%$. Dân số của thành phố X vào năm $2042$ nhiều hơn $11\,300\,000$ người}
 {Dân số của thành phố X sẽ vượt mức $11\,000\,000$ người trong vòng $10$ năm nữa}
+\loigiai{Ta có $A = 10\,030\,000$ và $r = 0{,}84\% = 0{,}0084$.
+\begin{enumerate}[a)]
+\item \textbf{Đúng.} Sau $t=1$ năm: $S(1) = 10\,030\,000\cdot \mathrm{e}^{0{,}0084} \approx 10\,114\,607$. Làm tròn đến hàng nghìn được $10\,115\,000$ người.
+\item \textbf{Sai.} Đến năm $2032$ ($t=7$): $S(7) = 10\,030\,000\cdot \mathrm{e}^{0{,}0084\cdot 7} \approx 10\,637\,448$. Làm tròn đến hàng nghìn là $10\,637\,000 \ne 10\,643\,000$.
+\item \textbf{Đúng.} Đến năm $2037$ ($t=12$), dân số là $S_{2037} = 10\,030\,000\cdot \mathrm{e}^{0{,}0084\cdot 12} \approx 11\,093\,736$ người. Sau $5$ năm nữa (năm $2042$) với $r'=0{,}0045$:
+\[S_{2042} = S_{2037}\cdot \mathrm{e}^{0{,}0045\cdot 5} \approx 11\,346\,174 > 11\,300\,000.\]
+\item \textbf{Sai.} Sau $t=10$ năm: $S(10) = 10\,030\,000\cdot \mathrm{e}^{0{,}0084\cdot 10} \approx 10\,908\,918 < 11\,000\,000$.
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 18 ----------------
 \begin{ex}
 Có bao nhiêu $m$ nguyên dương để bất phương trình $3^{2x+2}-3^x\left(3^{m+2}+1\right)+3^m<0$ có không quá $30$
 nghiệm nguyên?
+\shortans{29}
+\loigiai{Đặt $t = 3^x > 0$. Bất phương trình trở thành:
+\[9t^2 - \left(9\cdot 3^m + 1\right)t + 3^m < 0 \Leftrightarrow (9t - 1)\left(t - 3^m\right) < 0.\]
+Vì $m$ nguyên dương nên $\dfrac{1}{9} < 3^m$. Do đó bất phương trình tương đương với:
+\[\dfrac{1}{9} < 3^x < 3^m \Leftrightarrow -2 < x < m.\]
+Các nghiệm nguyên của bất phương trình là $x\in\{-1;0;1;\ldots;m-1\}$, gồm $m+1$ nghiệm nguyên.\\
+Để bất phương trình có không quá $30$ nghiệm nguyên thì $m+1 \le 30 \Leftrightarrow m \le 29$.\\
+Do $m$ nguyên dương nên $m\in\{1;2;\ldots;29\}$, có tất cả $29$ giá trị thỏa mãn.
+}
 \end{ex}
 
 %---------------- Câu 19 ----------------
 \begin{ex}
 Cho $f(x)$ và $g(x)$ là các hàm số có giới hạn hữu hạn khi $x\to x_0$. Khi đó
-\choice{$\displaystyle\lim_{x\to x_0}|f(x)+g(x)|=\left|\lim_{x\to x_0}\left[f(x)+g(x)\right]\right|$}{$\displaystyle\lim_{x\to x_0}|f(x)+g(x)|=\lim_{x\to x_0}f(x)+\lim_{x\to x_0}g(x)$}{$\displaystyle\lim_{x\to x_0}|f(x)+g(x)|=\lim_{x\to x_0}|f(x)|+\lim_{x\to x_0}|g(x)|$}{$\displaystyle\lim_{x\to x_0}|f(x)+g(x)|=\left|\lim_{x\to x_0}f(x)\right|+\left|\lim_{x\to x_0}g(x)\right|$}
+\choice{\True $\displaystyle\lim_{x\to x_0}|f(x)+g(x)|=\left|\lim_{x\to x_0}\left[f(x)+g(x)\right]\right|$}{$\displaystyle\lim_{x\to x_0}|f(x)+g(x)|=\lim_{x\to x_0}f(x)+\lim_{x\to x_0}g(x)$}{$\displaystyle\lim_{x\to x_0}|f(x)+g(x)|=\lim_{x\to x_0}|f(x)|+\lim_{x\to x_0}|g(x)|$}{$\displaystyle\lim_{x\to x_0}|f(x)+g(x)|=\left|\lim_{x\to x_0}f(x)\right|+\left|\lim_{x\to x_0}g(x)\right|$}
+\loigiai{Vì $f(x)$ và $g(x)$ có giới hạn hữu hạn khi $x\to x_0$ nên $f(x)+g(x)$ cũng có giới hạn hữu hạn khi $x\to x_0$. Do hàm trị tuyệt đối liên tục trên $\mathbb{R}$, ta có:
+\[\lim_{x\to x_0}|f(x)+g(x)| = \left|\lim_{x\to x_0}\left[f(x)+g(x)\right]\right|.\]
+}
 \end{ex}
 
 %---------------- Câu 20 ----------------
@@ -282,25 +433,46 @@ Cho $f(x)$ và $g(x)$ là các hàm số có giới hạn hữu hạn khi $x\to 
 Cho phương trình $2\cos x=m-1$, với $m$ là tham số. Các mệnh đề sau đúng hay sai?
 \choiceDS
 {Khi $m=1$, nghiệm của phương trình là $x=\dfrac{\pi}{2}+k2\pi$ ($k\in\mathbb{Z}$)}
-{Khi $m=3$, nghiệm của phương trình là $x=k2\pi$ ($k\in\mathbb{Z}$)}
-{Khi $m=-1$, nghiệm của phương trình là $x=\pi+k2\pi$ ($k\in\mathbb{Z}$)}
-{Tổng các giá trị nguyên của tham số $m$ để phương trình có nghiệm là $5$}
+{\True Khi $m=3$, nghiệm của phương trình là $x=k2\pi$ ($k\in\mathbb{Z}$)}
+{\True Khi $m=-1$, nghiệm của phương trình là $x=\pi+k2\pi$ ($k\in\mathbb{Z}$)}
+{\True Tổng các giá trị nguyên của tham số $m$ để phương trình có nghiệm là $5$}
+\loigiai{Phương trình tương đương với $\cos x = \dfrac{m-1}{2}$.
+\begin{enumerate}[a)]
+\item \textbf{Sai.} Khi $m=1$: $\cos x = 0 \Leftrightarrow x = \dfrac{\pi}{2} + k\pi$ ($k\in\mathbb{Z}$), không phải $x=\dfrac{\pi}{2}+k2\pi$.
+\item \textbf{Đúng.} Khi $m=3$: $\cos x = 1 \Leftrightarrow x = k2\pi$ ($k\in\mathbb{Z}$).
+\item \textbf{Đúng.} Khi $m=-1$: $\cos x = -1 \Leftrightarrow x = \pi + k2\pi$ ($k\in\mathbb{Z}$).
+\item \textbf{Đúng.} Phương trình có nghiệm khi và chỉ khi $-1 \le \dfrac{m-1}{2} \le 1 \Leftrightarrow -1 \le m \le 3$. Các giá trị nguyên là $m\in\{-1;0;1;2;3\}$, có tổng bằng $-1+0+1+2+3 = 5$.
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 21 ----------------
 \begin{ex}
 Giá của một chiếc xe ô tô lúc mới mua là $680$ triệu đồng. Cứ sau mỗi năm sử dụng, giá của chiếc xe ô
 tô giảm $55$ triệu đồng. Tính giá còn lại của chiếc xe sau $5$ năm sử dụng.
+\shortans{405}
+\loigiai{Sau $5$ năm sử dụng, giá của chiếc xe giảm đi $5\cdot 55 = 275$ (triệu đồng).\\
+Giá còn lại của chiếc xe sau $5$ năm là:
+\[680 - 275 = 405 \text{ (triệu đồng)}.\]
+}
 \end{ex}
 
 %---------------- Câu 22 ----------------
 \begin{ex}
 Cho dãy số $(u_n)$ biết $u_n=\dfrac{2n-13}{3n-2}$.
 \choiceDS
-{Dãy số $(u_n)$ có số hạng thứ mười là $\dfrac{1}{4}$}
+{\True Dãy số $(u_n)$ có số hạng thứ mười là $\dfrac{1}{4}$}
 {Dãy số $(u_n)$ là dãy không tăng, không giảm}
-{Dãy số $(u_n)$ là dãy bị chặn}
+{\True Dãy số $(u_n)$ là dãy bị chặn}
 {Dãy số $(u_n)$ bị chặn trên bởi $\dfrac{1}{3}$}
+\loigiai{Ta biến đổi $u_n = \dfrac{2n-13}{3n-2} = \dfrac{2}{3} - \dfrac{35}{3(3n-2)}$ với mọi $n\in\mathbb{N}^*$.
+\begin{enumerate}[a)]
+\item \textbf{Đúng.} Số hạng thứ mười là $u_{10} = \dfrac{2\cdot 10 - 13}{3\cdot 10 - 2} = \dfrac{7}{28} = \dfrac{1}{4}$.
+\item \textbf{Sai.} Khi $n$ tăng thì $3n-2 > 0$ tăng, nên $\dfrac{35}{3(3n-2)}$ giảm, suy ra $u_n$ là dãy số tăng.
+\item \textbf{Đúng.} Vì $(u_n)$ là dãy tăng và $\lim u_n = \dfrac{2}{3}$ nên $u_1 = -11 \le u_n < \dfrac{2}{3}$ với mọi $n\in\mathbb{N}^*$. Do đó $(u_n)$ bị chặn.
+\item \textbf{Sai.} Với $n=14$, ta có $u_{14} = \dfrac{28-13}{42-2} = \dfrac{15}{40} = \dfrac{3}{8} > \dfrac{1}{3}$, nên dãy số không bị chặn trên bởi $\dfrac{1}{3}$.
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 23 ----------------
@@ -308,16 +480,31 @@ Cho dãy số $(u_n)$ biết $u_n=\dfrac{2n-13}{3n-2}$.
 Cho hàm số
 \[f(x)=\begin{cases}\dfrac{3-\sqrt{9-x}}{x} & \text{khi } 0<x\le9\\[2mm] m & \text{khi } x\le0\end{cases}\]
 . Giá trị của tham số $m$ để hàm số liên tục trên $[0;9]$ bằng (làm tròn đến hàng phần trăm)
+\shortans{0,17}
+\loigiai{Trên $(0;9]$, hàm số $f(x)=\dfrac{3-\sqrt{9-x}}{x}$ liên tục. Để hàm số liên tục trên $[0;9]$ thì hàm số phải liên tục phải tại $x=0$, tức là $\lim\limits_{x\to 0^+} f(x) = f(0) = m$.\\
+Ta tính:
+\[\lim_{x\to 0^+} \dfrac{3-\sqrt{9-x}}{x} = \lim_{x\to 0^+} \dfrac{9-(9-x)}{x\left(3+\sqrt{9-x}\right)} = \lim_{x\to 0^+} \dfrac{1}{3+\sqrt{9-x}} = \dfrac{1}{6}.\]
+Vậy $m = \dfrac{1}{6} \approx 0{,}17$.
+}
 \end{ex}
 
 %---------------- Câu 24 ----------------
 \begin{ex}
 Cho hàm số $f(x)=x^2+2x$ và $F(x)$ là một nguyên hàm của hàm số $f(x)$. Khi đó
 \choiceDS
-{$\displaystyle\int\limits_{1}^{3}f(x)\,\mathrm{d}x=F(3)-F(1)$}
+{\True $\displaystyle\int\limits_{1}^{3}f(x)\,\mathrm{d}x=F(3)-F(1)$}
 {Nếu $F(0)=1$ thì $F(2)=\dfrac{25}{3}$}
-{Nếu $\displaystyle\int\limits_{0}^{2}kf(x)\,\mathrm{d}x=2$ thì $k=\dfrac{3}{10}$}
+{\True Nếu $\displaystyle\int\limits_{0}^{2}kf(x)\,\mathrm{d}x=2$ thì $k=\dfrac{3}{10}$}
 {Biết $\displaystyle\int\limits_{1}^{3}\dfrac{f(x)}{x^2}\,\mathrm{d}x=a+a\ln b$, với $a,b\in\mathbb{Z}$. Khi đó $3a-5b=-8$}
+\loigiai{\begin{enumerate}[a)]
+\item \textbf{Đúng.} Theo định nghĩa tích phân, $\displaystyle\int\limits_{1}^{3} f(x)\,\mathrm{d}x = F(3) - F(1)$.
+\item \textbf{Sai.} Ta có $\displaystyle\int\limits_{0}^{2} (x^2+2x)\,\mathrm{d}x = \left.\left(\dfrac{x^3}{3}+x^2\right)\right|_0^2 = \dfrac{8}{3}+4 = \dfrac{20}{3}$. Nếu $F(0)=1$ thì $F(2) = F(0) + \dfrac{20}{3} = 1 + \dfrac{20}{3} = \dfrac{23}{3} \ne \dfrac{25}{3}$.
+\item \textbf{Đúng.} Ta có $\displaystyle\int\limits_{0}^{2} kf(x)\,\mathrm{d}x = k\cdot\dfrac{20}{3} = 2 \Leftrightarrow k = \dfrac{3}{10}$.
+\item \textbf{Sai.} Ta có:
+\[\int\limits_{1}^{3} \dfrac{x^2+2x}{x^2}\,\mathrm{d}x = \int\limits_{1}^{3}\left(1+\dfrac{2}{x}\right)\mathrm{d}x = \left.\left(x+2\ln|x|\right)\right|_1^3 = 2 + 2\ln 3.\]
+Suy ra $a=2$, $b=3$, khi đó $3a - 5b = 3\cdot 2 - 5\cdot 3 = -9 \ne -8$.
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 25 ----------------
@@ -325,7 +512,7 @@ Cho hàm số $f(x)=x^2+2x$ và $F(x)$ là một nguyên hàm của hàm số $f
 \immini{%
 Kí hiệu $S$ là diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=f(x)$, trục hoành, đường thẳng $x=a$, $x=b$ (như hình vẽ). Khi đó
 $S$ bằng
-\choice{$\left|\displaystyle\int\limits_{a}^{c}f(x)\mathrm{d}x+\int\limits_{c}^{b}f(x)\mathrm{d}x\right|$}{$-\displaystyle\int\limits_{a}^{c}f(x)\mathrm{d}x+\int\limits_{c}^{b}f(x)\mathrm{d}x$}{$\displaystyle\int\limits_{a}^{c}f(x)\mathrm{d}x+\int\limits_{c}^{b}f(x)\mathrm{d}x$}{$\displaystyle\int\limits_{a}^{b}f(x)\mathrm{d}x$}}
+\choice{$\left|\displaystyle\int\limits_{a}^{c}f(x)\mathrm{d}x+\int\limits_{c}^{b}f(x)\mathrm{d}x\right|$}{\True $-\displaystyle\int\limits_{a}^{c}f(x)\mathrm{d}x+\int\limits_{c}^{b}f(x)\mathrm{d}x$}{$\displaystyle\int\limits_{a}^{c}f(x)\mathrm{d}x+\int\limits_{c}^{b}f(x)\mathrm{d}x$}{$\displaystyle\int\limits_{a}^{b}f(x)\mathrm{d}x$}}
 {% [HV 19-25] hình vẽ lại theo toạ độ của PDF gốc
 \begin{tikzpicture}[hinh,line cap=butt]
 \draw[line width=0.4pt] (0,2.43) -- (5.53,2.43);
@@ -350,6 +537,9 @@ $S$ bằng
 \end{tikzpicture}
 % [/HV]
 }
+\loigiai{Dựa vào đồ thị, ta thấy $f(x)\le 0$ trên $[a;c]$ và $f(x)\ge 0$ trên $[c;b]$. Do đó diện tích hình phẳng $S$ là:
+\[S = \int\limits_{a}^{b}|f(x)|\,\mathrm{d}x = \int\limits_{a}^{c}|f(x)|\,\mathrm{d}x + \int\limits_{c}^{b}|f(x)|\,\mathrm{d}x = -\int\limits_{a}^{c}f(x)\,\mathrm{d}x + \int\limits_{c}^{b}f(x)\,\mathrm{d}x.\]
+}
 \end{ex}
 
 %---------------- Câu 26 ----------------
@@ -357,9 +547,16 @@ $S$ bằng
 Cho hình hộp $ABCD.A'B'C'D'$.
 \choiceDS
 {$(DCB'A')\parallel(ABB'A')$}
-{$DC\parallel AB$}
+{\True $DC\parallel AB$}
 {Giao tuyến của mặt phẳng $(B'BD)$ và $(A'B'C'D')$ là đường thẳng $B'B$}
-{$DC\parallel(ABB'A')$}
+{\True $DC\parallel(ABB'A')$}
+\loigiai{\begin{enumerate}[a)]
+\item \textbf{Sai.} Hai mặt phẳng $(DCB'A')$ và $(ABB'A')$ có chung đường thẳng $A'B'$ nên chúng cắt nhau, không song song.
+\item \textbf{Đúng.} Do đáy $ABCD$ là hình bình hành nên $DC\parallel AB$.
+\item \textbf{Sai.} Hai mặt phẳng $(B'BD)$ và $(A'B'C'D')$ có điểm chung $B'$, đồng thời $BD\parallel B'D'$ và $B'D'\subset(A'B'C'D')$ nên giao tuyến của chúng là đường thẳng $B'D'$, không phải $B'B$.
+\item \textbf{Đúng.} Ta có $DC\parallel AB$, $AB\subset(ABB'A')$ và $DC\not\subset(ABB'A')$, suy ra $DC\parallel(ABB'A')$.
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 27 ----------------
@@ -368,6 +565,14 @@ Cho hình hộp $ABCD.A'B'C'D'$.
 Một miếng pho mát có dạng khối lăng trụ đứng với chiều cao $10$ cm và đáy là tam giác vuông cân có
 cạnh góc vuông bằng $12$ cm (như hình vẽ). Tính khối lượng của miếng pho mát theo đơn vị gam, biết
 khối lượng riêng của loại pho mát đó là $3$ g/cm$^3$.
+\shortans{2160}
+\loigiai{Diện tích đáy tam giác vuông cân có cạnh góc vuông $12$ cm là:
+\[S = \dfrac{1}{2}\cdot 12\cdot 12 = 72 \text{ (cm}^2\text{)}.\]
+Thể tích miếng pho mát là:
+\[V = S\cdot h = 72\cdot 10 = 720 \text{ (cm}^3\text{)}.\]
+Khối lượng của miếng pho mát là:
+\[m = D\cdot V = 3\cdot 720 = 2\,160 \text{ (g)}.\]
+}
 \end{ex}
 
 %---------------- Câu 28 ----------------
@@ -415,18 +620,44 @@ mâm tầng giữa cho kệ để đồ đúng vị trí.}
 \end{tikzpicture}
 % [/HV]
 }
+\shortans{40}
+\loigiai{Vì ba mặt phẳng $(ABCD)$, $(IJKL)$, $(EFGH)$ đôi một song song và lần lượt cắt hai đường thẳng $AE$, $CG$ tại các điểm $A, I, E$ và $C, K, G$, nên theo định lí Thalès trong không gian ta có:
+\[\dfrac{EI}{EA} = \dfrac{GK}{GC} \Rightarrow GK = GC\cdot\dfrac{EI}{EA} = 80\cdot\dfrac{35}{70} = 40 \text{ (cm)}.\]
+}
 \end{ex}
 
 %---------------- Câu 29 ----------------
 \begin{ex}
 Cho tứ diện $ABCD$ có $\widehat{ABC}=\widehat{BCD}=\widehat{CDA}=90^\circ$, $BC=CD=a$, $AD=a\sqrt{2}$. Số đo của góc nhị
 diện $[B,AC,D]$ bằng $m^\circ$. Tính $2m$.
+\shortans{240}
+\loigiai{Không mất tính tổng quát, chọn $a=1$ và gắn hệ trục tọa độ $Oxyz$ sao cho $C(0;0;0)$, $D(1;0;0)$, $B(0;1;0)$ (thỏa mãn $\widehat{BCD}=90^\circ$ và $BC=CD=1$).\\
+Vì $\widehat{CDA}=90^\circ$ nên $\overrightarrow{DA}\cdot\overrightarrow{DC}=0 \Rightarrow x_A = 1$.\\
+Vì $\widehat{ABC}=90^\circ$ nên $\overrightarrow{BA}\cdot\overrightarrow{BC}=0 \Rightarrow (x_A; y_A-1; z_A)\cdot(0;-1;0)=0 \Rightarrow y_A = 1$.\\
+Lại có $AD = \sqrt{2} \Rightarrow (1-1)^2 + (1-0)^2 + z_A^2 = 2 \Rightarrow z_A = 1$ (chọn $z_A>0$). Vậy $A(1;1;1)$.\\
+Hình chiếu vuông góc của $B$ và $D$ trên cạnh chung $AC$ là các điểm $H_1, H_2$ thỏa mãn:
+\[\overrightarrow{CH_1} = \dfrac{\overrightarrow{CB}\cdot\overrightarrow{CA}}{CA^2}\overrightarrow{CA} = \dfrac{1}{3}\overrightarrow{CA}, \qquad \overrightarrow{CH_2} = \dfrac{\overrightarrow{CD}\cdot\overrightarrow{CA}}{CA^2}\overrightarrow{CA} = \dfrac{1}{3}\overrightarrow{CA}.\]
+Suy ra $H_1 \equiv H_2 \equiv H\left(\dfrac{1}{3};\dfrac{1}{3};\dfrac{1}{3}\right)$, nên góc nhị diện $[B,AC,D]$ chính là góc $\widehat{BHD}$.\\
+Ta có $\overrightarrow{HB} = \left(-\dfrac{1}{3};\dfrac{2}{3};-\dfrac{1}{3}\right)$, $\overrightarrow{HD} = \left(\dfrac{2}{3};-\dfrac{1}{3};-\dfrac{1}{3}\right)$. Suy ra:
+\[\cos\widehat{BHD} = \dfrac{\overrightarrow{HB}\cdot\overrightarrow{HD}}{|\overrightarrow{HB}|\cdot|\overrightarrow{HD}|} = \dfrac{-\dfrac{2}{9}-\dfrac{2}{9}+\dfrac{1}{9}}{\dfrac{\sqrt{6}}{3}\cdot\dfrac{\sqrt{6}}{3}} = -\dfrac{1}{2} \Rightarrow \widehat{BHD} = 120^\circ.\]
+Vậy $m = 120$, suy ra $2m = 240$.
+}
 \end{ex}
 
 %---------------- Câu 30 ----------------
 \begin{ex}
 Cho hình hộp $ABCD.A'B'C'D'$. Gọi $Q$, $R$ lần lượt là tâm các mặt bên $BCC'B'$ và $CDD'C'$; $M$ là
 giao điểm của cạnh $CC'$ với mặt phẳng $(AQR)$. Tính tỉ số $\dfrac{MC}{MC'}$.
+\shortans{2}
+\loigiai{Tỉ số độ dài đoạn thẳng trên cùng một đường thẳng bất biến qua phép biến đổi afin, nên ta có thể xét hình hộp $ABCD.A'B'C'D'$ là hình lập phương đơn vị với $A(0;0;0)$, $B(1;0;0)$, $D(0;1;0)$, $A'(0;0;1)$.\\
+Khi đó $C(1;1;0)$, $C'(1;1;1)$, tâm mặt $BCC'B'$ là $Q\left(1;\dfrac{1}{2};\dfrac{1}{2}\right)$ và tâm mặt $CDD'C'$ là $R\left(\dfrac{1}{2};1;\dfrac{1}{2}\right)$.\\
+Một vectơ pháp tuyến của mặt phẳng $(AQR)$ là:
+\[\overrightarrow{n} = \left[\overrightarrow{AQ},\overrightarrow{AR}\right] = \left(-\dfrac{1}{4};-\dfrac{1}{4};\dfrac{3}{4}\right) \parallel (1;1;-3).\]
+Phương trình mặt phẳng $(AQR)$ đi qua $A(0;0;0)$ là $x + y - 3z = 0$.\\
+Điểm $M\in CC'$ có tọa độ $M(1;1;t)$ ($0\le t\le 1$). Thay vào phương trình $(AQR)$:
+\[1 + 1 - 3t = 0 \Leftrightarrow t = \dfrac{2}{3}.\]
+Suy ra $MC = \dfrac{2}{3}$ và $MC' = 1 - \dfrac{2}{3} = \dfrac{1}{3}$. Vậy $\dfrac{MC}{MC'} = 2$.
+}
 \end{ex}
 
 %---------------- Câu 31 ----------------
@@ -434,16 +665,32 @@ giao điểm của cạnh $CC'$ với mặt phẳng $(AQR)$. Tính tỉ số $\d
 Trong không gian $Oxyz$, cho $\triangle ABC$, biết $A(-1;0;3)$, $B(4;2;0)$, $C(3;1;-3)$.
 \choiceDS
 {Khi $ABCD$ là hình bình hành thì điểm $D(-2;-1;-1)$}
-{Khi $\overrightarrow{u}=(2;2;3m)$ cùng phương với $\overrightarrow{BC}$ thì $m$ có giá trị là $2$}
-{Tích vô hướng của hai vectơ $\overrightarrow{AB}$ và $\overrightarrow{BC}$ bằng $2$}
+{\True Khi $\overrightarrow{u}=(2;2;3m)$ cùng phương với $\overrightarrow{BC}$ thì $m$ có giá trị là $2$}
+{\True Tích vô hướng của hai vectơ $\overrightarrow{AB}$ và $\overrightarrow{BC}$ bằng $2$}
 {Điểm $E(a,b,c)$ là chân đường cao hạ từ điểm $A$ của $\triangle ABC$. Khi đó $a+b+c=76$}
+\loigiai{Ta có $\overrightarrow{AB} = (5;2;-3)$, $\overrightarrow{BC} = (-1;-1;-3)$.
+\begin{enumerate}[a)]
+\item \textbf{Sai.} Để $ABCD$ là hình bình hành thì $\overrightarrow{AD} = \overrightarrow{BC} \Rightarrow D = A + \overrightarrow{BC} = (-2;-1;0) \ne (-2;-1;-1)$.
+\item \textbf{Đúng.} Vectơ $\overrightarrow{u}=(2;2;3m)$ cùng phương với $\overrightarrow{BC}=(-1;-1;-3)$ khi và chỉ khi:
+\[\dfrac{2}{-1} = \dfrac{2}{-1} = \dfrac{3m}{-3} \Leftrightarrow -2 = -m \Leftrightarrow m = 2.\]
+\item \textbf{Đúng.} Tích vô hướng $\overrightarrow{AB}\cdot\overrightarrow{BC} = 5(-1) + 2(-1) + (-3)(-3) = -5 - 2 + 9 = 2$.
+\item \textbf{Sai.} Điểm $E\in BC$ nên $\overrightarrow{BE} = t\overrightarrow{BC} = (-t;-t;-3t) \Rightarrow E(4-t;\; 2-t;\; -3t)$.\\
+Ta có $\overrightarrow{AE} = (5-t;\; 2-t;\; -3t-3)$. Vì $AE\perp BC$ nên $\overrightarrow{AE}\cdot\overrightarrow{BC} = 0$:
+\[-(5-t) - (2-t) - 3(-3t-3) = 0 \Leftrightarrow 11t + 2 = 0 \Leftrightarrow t = -\dfrac{2}{11}.\]
+Suy ra $E\left(\dfrac{46}{11};\dfrac{24}{11};\dfrac{6}{11}\right)$, khi đó $a+b+c = \dfrac{76}{11} \ne 76$.
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 32 ----------------
 \begin{ex}
 Trong không gian $Oxyz$, cosin của góc giữa hai mặt phẳng $(P)\colon x+2y-2z+1=0$ và $(Q)\colon x+y+z-1=0$
 bằng
-\choice{$\dfrac{\sqrt{3}}{3}$}{$\dfrac{\sqrt{3}}{9}$}{$-\dfrac{\sqrt{3}}{9}$}{$-\dfrac{\sqrt{3}}{3}$}
+\choice{$\dfrac{\sqrt{3}}{3}$}{\True $\dfrac{\sqrt{3}}{9}$}{$-\dfrac{\sqrt{3}}{9}$}{$-\dfrac{\sqrt{3}}{3}$}
+\loigiai{Hai mặt phẳng $(P)$ và $(Q)$ lần lượt có vectơ pháp tuyến là $\overrightarrow{n}_P = (1;2;-2)$ và $\overrightarrow{n}_Q = (1;1;1)$.\\
+Cosin của góc giữa hai mặt phẳng $(P)$ và $(Q)$ là:
+\[\cos((P),(Q)) = \dfrac{|\overrightarrow{n}_P\cdot\overrightarrow{n}_Q|}{|\overrightarrow{n}_P|\cdot|\overrightarrow{n}_Q|} = \dfrac{|1\cdot 1 + 2\cdot 1 + (-2)\cdot 1|}{\sqrt{1^2+2^2+(-2)^2}\cdot\sqrt{1^2+1^2+1^2}} = \dfrac{1}{3\sqrt{3}} = \dfrac{\sqrt{3}}{9}.\]
+}
 \end{ex}
 
 %---------------- Câu 33 ----------------
@@ -451,13 +698,23 @@ bằng
 Trong không gian $Oxyz$, một viên đạn được bắn ra từ điểm $A(1;2;3)$, trong $3$ giây viên đạn đi với vận
 tốc không đổi, vectơ vận tốc (trên giây) cùng phương với $\overrightarrow{v}=(2;1;5)$. Khi viên đạn trúng mục tiêu
 tại điểm $B(-5;a;b)$ thì giá trị của biểu thức $a+b$ bằng bao nhiêu?
+\shortans{-13}
+\loigiai{Vì viên đạn chuyển động thẳng đều từ $A(1;2;3)$ đến $B(-5;a;b)$ với vectơ vận tốc cùng phương với $\overrightarrow{v}=(2;1;5)$, nên $\overrightarrow{AB} = (-6;\; a-2;\; b-3)$ cùng phương với $\overrightarrow{v}=(2;1;5)$.\\
+Tồn tại $k\in\mathbb{R}$ sao cho:
+\[\begin{cases} -6 = 2k\\ a-2 = k\\ b-3 = 5k \end{cases} \Leftrightarrow \begin{cases} k = -3\\ a = -1\\ b = -12. \end{cases}\]
+Vậy $a+b = (-1) + (-12) = -13$.
+}
 \end{ex}
 
 %---------------- Câu 34 ----------------
 \begin{ex}
 Trong không gian tọa độ $Oxyz$, cho hai điểm $M(3;1;-2)$ và $N(1;-3;4)$. Mặt phẳng trung trực của
 đoạn thẳng $MN$ là
-\choice{$x+2y+3z-3=0$}{$x+2y-3z+3=0$}{$x+2y-3z-3=0$}{$x+2y+3z+3=0$}
+\choice{$x+2y+3z-3=0$}{\True $x+2y-3z+3=0$}{$x+2y-3z-3=0$}{$x+2y+3z+3=0$}
+\loigiai{Trung điểm của đoạn thẳng $MN$ là $I\left(\dfrac{3+1}{2};\dfrac{1-3}{2};\dfrac{-2+4}{2}\right) = (2;-1;1)$.\\
+Vectơ $\overrightarrow{NM} = (2;4;-6) = 2(1;2;-3)$, nên mặt phẳng trung trực của $MN$ nhận $\overrightarrow{n}=(1;2;-3)$ làm vectơ pháp tuyến và đi qua $I(2;-1;1)$:
+\[1(x-2) + 2(y+1) - 3(z-1) = 0 \Leftrightarrow x + 2y - 3z + 3 = 0.\]
+}
 \end{ex}
 
 %---------------- Câu 35 ----------------
@@ -467,9 +724,22 @@ Trong không gian $Oxyz$ (đơn vị mỗi trục là $1$ mét), một tàu ng�
 hình cầu $(S)$ có tâm $C(200;-300;60)$ và bán kính $R=80$ mét.
 \choiceDS
 {Vectơ chỉ phương của đường thẳng $\Delta$ vuông góc với $\overrightarrow{OC}$}
-{Đường thẳng $\Delta$ nằm trong mặt phẳng $(P)\colon 4x+3y=140$}
-{Tàu ngầm sẽ đi vào khu vực nguy hiểm $(S)$}
+{\True Đường thẳng $\Delta$ nằm trong mặt phẳng $(P)\colon 4x+3y=140$}
+{\True Tàu ngầm sẽ đi vào khu vực nguy hiểm $(S)$}
 {Biết tốc độ tàu ngầm không đổi là $5$ m/s. Thời gian để tàu ngầm di chuyển từ vị trí hiện tại $A(50;-20;10)$ đến điểm $M$ mà tàu bắt đầu đi vào khu vực nguy hiểm là $63{,}54$ giây \textit{(kết quả làm tròn đến hàng phần trăm)}}
+\loigiai{Đường thẳng $\Delta$ đi qua $A(50;-20;10)$ và có vectơ chỉ phương $\overrightarrow{u} = (3;-4;1)$.
+\begin{enumerate}[a)]
+\item \textbf{Sai.} Ta có $\overrightarrow{u}\cdot\overrightarrow{OC} = 3\cdot 200 + (-4)(-300) + 1\cdot 60 = 1\,860 \ne 0$, nên $\overrightarrow{u}$ không vuông góc với $\overrightarrow{OC}$.
+\item \textbf{Đúng.} Mặt phẳng $(P)\colon 4x+3y-140=0$ có vectơ pháp tuyến $\overrightarrow{n}_P=(4;3;0)$. Ta có $\overrightarrow{u}\cdot\overrightarrow{n}_P = 3\cdot 4 + (-4)\cdot 3 + 1\cdot 0 = 0$ và $4\cdot 50 + 3(-20) = 140$ (tức $A\in(P)$), suy ra $\Delta\subset(P)$.
+\item \textbf{Đúng.} Ta có $\overrightarrow{AC} = (150;-280;50)$, tích có hướng $\left[\overrightarrow{AC},\overrightarrow{u}\right] = (-80;\; 0;\; 240)$. Khoảng cách từ tâm $C$ đến $\Delta$ là:
+\[d(C,\Delta) = \dfrac{\left|\left[\overrightarrow{AC},\overrightarrow{u}\right]\right|}{|\overrightarrow{u}|} = \dfrac{\sqrt{(-80)^2+0^2+240^2}}{\sqrt{3^2+(-4)^2+1^2}} = \dfrac{80\sqrt{10}}{\sqrt{26}} \approx 49{,}61 < 80 = R.\]
+Hơn nữa hai giao điểm ứng với $t>0$ (ở ý d), nên tàu ngầm sẽ đi vào khu vực nguy hiểm $(S)$.
+\item \textbf{Sai.} Phương trình tham số của $\Delta$ là $x=50+3t$, $y=-20-4t$, $z=10+t$. Giao điểm của $\Delta$ và $(S)$ thỏa mãn:
+\[(3t-150)^2 + (-4t+280)^2 + (t-50)^2 = 80^2 \Leftrightarrow 26t^2 - 3\,240t + 97\,000 = 0 \Leftrightarrow t = 50 \text{ hoặc } t = \dfrac{970}{13} \approx 74{,}62.\]
+Điểm $M$ tàu bắt đầu vào $(S)$ ứng với $t_1 = 50$. Quãng đường từ $A$ đến $M$ là $AM = 50|\overrightarrow{u}| = 50\sqrt{26}$ (m).\\
+Thời gian di chuyển là $\dfrac{50\sqrt{26}}{5} = 10\sqrt{26} \approx 50{,}99$ giây $\ne 63{,}54$ giây.
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 36 ----------------
@@ -477,6 +747,17 @@ hình cầu $(S)$ có tâm $C(200;-300;60)$ và bán kính $R=80$ mét.
 Một chiếc vòng tròn được xâu từ $8$ hạt cườm xếp đều quanh vòng, mỗi hạt tô bằng một trong $2$ màu
 cho trước. Hai cách tô là như nhau nếu chúng chuyển được cho nhau bằng phép quay vòng (không lật
 mặt). Có bao nhiêu cách tô khác nhau?
+\shortans{36}
+\loigiai{Áp dụng bổ đề Burnside cho nhóm các phép quay vòng gồm $8$ phần tử (quay một góc $\dfrac{2\pi k}{8}$ với $k=0;1;\ldots;7$). Phép quay thứ $k$ phân hoạch $8$ vị trí thành $\gcd(8;k)$ chu trình, nên số cách tô bất biến dưới phép quay thứ $k$ là $2^{\gcd(8;k)}$:
+\begin{itemize}
+\item $k=0$: $\gcd(8;0)=8 \Rightarrow 2^8 = 256$.
+\item $k\in\{1;3;5;7\}$ ($4$ giá trị): $\gcd(8;k)=1 \Rightarrow 4\cdot 2^1 = 8$.
+\item $k\in\{2;6\}$ ($2$ giá trị): $\gcd(8;k)=2 \Rightarrow 2\cdot 2^2 = 8$.
+\item $k=4$: $\gcd(8;4)=4 \Rightarrow 2^4 = 16$.
+\end{itemize}
+Số cách tô khác nhau là:
+\[\dfrac{256 + 8 + 8 + 16}{8} = \dfrac{288}{8} = 36.\]
+}
 \end{ex}
 
 %---------------- Câu 37 ----------------
@@ -485,7 +766,7 @@ mặt). Có bao nhiêu cách tô khác nhau?
 Trong trò chơi dò mìn, con số ghi trên một ô cho biết số quả mìn nằm trong các
 ô có chung ít nhất một đỉnh với ô đó. Một ô có số thì không thể chứa mìn, còn
 các ô trống thì chưa xác định. Số cách đặt mìn cho cấu hình bên bằng?
-\choice{$95$}{$90$}{$96$}{$92$}}
+\choice{\True $95$}{$90$}{$96$}{$92$}}
 {% [HV 19-37] hình vẽ lại theo toạ độ của PDF gốc
 \begin{tikzpicture}[hinh,line cap=butt]
 \draw[line width=0.4pt] (0,0) -- (3.3,0);
@@ -508,6 +789,18 @@ các ô trống thì chưa xác định. Số cách đặt mìn cho cấu hình 
 \end{tikzpicture}
 % [/HV]
 }
+\loigiai{Chia bảng $3\times 6$ thành $6$ cột (từ trái sang phải là cột $1$ đến cột $6$). Các ô có số nằm ở hàng giữa tại cột $2$ (số $2$), cột $4$ (số $1$) và cột $6$ (số $2$).\\
+Gọi $a, b, c, d, e, f$ lần lượt là số quả mìn nằm trong các ô trống của cột $1, 2, 3, 4, 5, 6$. Do mỗi ô có số không chứa mìn nên $a, c, e\in\{0;1;2;3\}$ (mỗi cột có $3$ ô trống) và $b, d, f\in\{0;1;2\}$ (mỗi cột có $2$ ô trống).\\
+Điều kiện của ba ô ghi số là:
+\[a + b + c = 2, \qquad c + d + e = 1, \qquad e + f = 2.\]
+Ta xét các trường hợp của $(c, e)$ thỏa mãn $c + d + e = 1$:
+\begin{itemize}
+\item \textbf{Trường hợp 1:} $c=0, e=0 \Rightarrow d=1$ (có $C_2^1=2$ cách). Khi đó $a+b=2$ trên $3+2=5$ ô của cột $1, 2$ (có $C_5^2=10$ cách) và $f=2$ trên $2$ ô của cột $6$ (có $C_2^2=1$ cách). Số cách: $10\cdot 2\cdot 1 = 20$.
+\item \textbf{Trường hợp 2:} $c=1, e=0 \Rightarrow d=0$ (có $1$ cách). Chọn $1$ ô ở cột $3$ có $C_3^1=3$ cách; $a+b=1$ trên $5$ ô cột $1, 2$ có $C_5^1=5$ cách; $f=2$ trên $2$ ô cột $6$ có $C_2^2=1$ cách. Số cách: $5\cdot 3\cdot 1\cdot 1 = 15$.
+\item \textbf{Trường hợp 3:} $c=0, e=1 \Rightarrow d=0$ (có $1$ cách). Chọn $1$ ô ở cột $5$ có $C_3^1=3$ cách; $a+b=2$ trên $5$ ô cột $1, 2$ có $C_5^2=10$ cách; $f=1$ trên $2$ ô cột $6$ có $C_2^1=2$ cách. Số cách: $10\cdot 1\cdot 3\cdot 2 = 60$.
+\end{itemize}
+Tổng số cách đặt mìn là $20 + 15 + 60 = 95$.
+}
 \end{ex}
 
 %---------------- Câu 38 ----------------
@@ -515,9 +808,9 @@ các ô trống thì chưa xác định. Số cách đặt mìn cho cấu hình 
 \phuongankeotha{$90$}{$91$}{$77$}{$76$}
 \immini{%
 Người ta điền các số lẻ vào các ô vuông như hình. (1) Số được
-tô màu ở hình thứ $20$ là \oktha{}.\\
+tô màu ở hình thứ $20$ là \oktha{$77$}.\\
 (2) Từ hình thứ $1$ đến hình thứ $50$ số hình vuông ghi số $109$ là
-\oktha{}.}
+\oktha{$90$}.}
 {% [HV 19-38] hình vẽ lại theo toạ độ của PDF gốc
 \begin{tikzpicture}[hinh,line cap=butt]
 \path[draw,line width=0.4pt,fill={cmyk,1:cyan,0;magenta,0.7;yellow,0;black,0.3}] (0,0) rectangle (0.6,0.6);
@@ -551,17 +844,54 @@ tô màu ở hình thứ $20$ là \oktha{}.\\
 \end{tikzpicture}
 % [/HV]
 }
+\loigiai{Quan sát quy luật của dãy hình (lưu ý: hình thứ $1$ trong quy luật gồm duy nhất $1$ ô vuông tô màu ghi số $1$; hai hình vẽ minh họa trong đề tương ứng với hình thứ $2$ và hình thứ $3$):
+\begin{itemize}
+\item Hình thứ $1$: gồm $1$ ô vuông tô màu ghi số $1$.
+\item Hình thứ $2$: chữ U gồm $5$ ô vuông, ô góc dưới trái tô màu ghi số $5$, hai nhánh đi lên và đi vào giữa giảm dần $2$ đơn vị về $3$.
+\item Hình thứ $3$: chữ U gồm $9$ ô vuông, ô góc dưới trái tô màu ghi số $9$, giảm dần $2$ đơn vị về $5$.
+\end{itemize}
+Tổng quát, ở hình thứ $n$ ($n\ge 2$):
+\begin{itemize}
+\item Ô tô màu ở góc dưới bên trái ghi số $4n - 3$ (công thức này đúng cả với $n=1$). Do đó, ở hình thứ $20$, số được tô màu là $4\cdot 20 - 3 = 77$.
+\item Các số xuất hiện trong hình thứ $n$ ($n\ge 2$) là các số lẻ từ $2n-1$ đến $4n-3$, trong đó: số nhỏ nhất $2n-1$ xuất hiện $3$ lần; số lớn nhất $4n-3$ xuất hiện $2$ lần; mỗi số lẻ ở giữa (từ $2n+1$ đến $4n-5$) xuất hiện đúng $4$ lần.
+\end{itemize}
+Xét số $109$ xuất hiện trong các hình từ $n=1$ đến $n=50$:
+\begin{itemize}
+\item $4n-3 = 109 \Leftrightarrow n = 28$: xuất hiện $2$ lần.
+\item $2n-1 = 109 \Leftrightarrow n = 55 > 50$: không xảy ra trong $50$ hình đầu.
+\item $2n+1 \le 109 \le 4n-5 \Leftrightarrow 28{,}5 \le n \le 54$. Vì $n\le 50$ nên $n\in\{29;30;\ldots;50\}$ (gồm $22$ hình), mỗi hình xuất hiện $4$ lần.
+\end{itemize}
+Vậy tổng số hình vuông ghi số $109$ từ hình thứ $1$ đến hình thứ $50$ là $2 + 22\cdot 4 = 90$.
+}
 \end{ex}
 
 %---------------- Câu 39 ----------------
 \begin{ex}
 Có bao nhiêu dãy số nguyên dương $1=x_0<x_1<\cdots<x_{10}=10^5$ sao cho với mỗi $m=0,1,\ldots,9$ thì
 $\dfrac{x_{m+1}}{x_m}$ là một số nguyên tố?
-\choice{$252$}{$126$}{$210$}{$330$}
+\choice{\True $252$}{$126$}{$210$}{$330$}
+\loigiai{Ta có phân tích thừa số nguyên tố $10^5 = 2^5\cdot 5^5$.\\
+Đặt $p_m = \dfrac{x_{m+1}}{x_m}$ ($m=0;1;\ldots;9$). Vì mỗi $p_m$ là số nguyên tố và
+\[p_0 p_1 \cdots p_9 = \dfrac{x_{10}}{x_0} = 10^5 = 2^5 \cdot 5^5,\]
+nên bộ $(p_0; p_1; \ldots; p_9)$ gồm đúng $5$ thừa số bằng $2$ và $5$ thừa số bằng $5$. Mỗi cách chọn vị trí cho $5$ thừa số bằng $2$ trong $10$ vị trí xác định duy nhất một dãy $(x_m)$ thỏa mãn.\\
+Vậy số dãy thỏa mãn là $C_{10}^5 = 252$.
+}
 \end{ex}
 
 %---------------- Câu 40 ----------------
 \begin{ex}
 Một vé số có mã gồm $6$ chữ số (mỗi chữ số từ $0$ đến $9$, cho phép chữ số $0$ đứng đầu). Vé được gọi là
 ``may mắn'' nếu tổng $3$ chữ số đầu bằng tổng $3$ chữ số cuối. Có bao nhiêu mã vé may mắn?
+\shortans{55252}
+\loigiai{Gọi mã vé là $\overline{a_1a_2a_3b_1b_2b_3}$ với $a_i, b_i\in\{0;1;\ldots;9\}$. Tổng $3$ chữ số $S = a_1+a_2+a_3$ nhận giá trị nguyên từ $0$ đến $27$.\\
+Gọi $N(S)$ là số bộ $(a_1;a_2;a_3)$ có tổng bằng $S$. Khi đó số mã vé may mắn là $\displaystyle\sum_{S=0}^{27} \left[N(S)\right]^2$.\\
+Ta có tính đối xứng $N(27-S) = N(S)$ (ứng với phép đổi $a_i\mapsto 9-a_i$). Với $0\le S\le 13$, áp dụng nguyên lí bù trừ cho phương trình $a_1+a_2+a_3 = S$ với $0\le a_i\le 9$:
+\begin{itemize}
+\item Với $0\le S\le 9$: $N(S) = C_{S+2}^2$. Lần lượt cho $S=0;1;\ldots;9$ ta được $N(S)$ bằng $1;\; 3;\; 6;\; 10;\; 15;\; 21;\; 28;\; 36;\; 45;\; 55$.
+\item Với $10\le S\le 13$: $N(S) = C_{S+2}^2 - 3C_{S-8}^2$. Lần lượt cho $S=10;11;12;13$ ta được:
+\[N(10) = 66 - 3 = 63,\quad N(11) = 78 - 9 = 69,\quad N(12) = 91 - 18 = 73,\quad N(13) = 105 - 30 = 75.\]
+\end{itemize}
+Tổng số mã vé may mắn là:
+\[2\sum_{S=0}^{13} \left[N(S)\right]^2 = 2\left(1^2+3^2+6^2+10^2+15^2+21^2+28^2+36^2+45^2+55^2+63^2+69^2+73^2+75^2\right) = 2\cdot 27\,626 = 55\,252.\]
+}
 \end{ex}

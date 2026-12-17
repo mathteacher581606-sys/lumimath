@@ -5733,3 +5733,29 @@ span.bk-stats-h { cursor: default; }
 .tsa-room.tsa-inline .tsa-opts, .tsa-room.tsa-inline .tsa-tf, .tsa-room.tsa-inline .tsa-fills { margin-top: 4px; }
 .tsa-room.tsa-inline .tsa-qtext:empty { display: none; }
 .tsa-room h1, .tsa-room h2 { font-family: var(--font-body, 'Be Vietnam Pro', system-ui, sans-serif); letter-spacing: 0; }
+
+
+/* ===== Phòng luyện đề TSA — danh sách đề (nền sáng, điểm nhấn đỏ như phòng thi) ===== */
+.tsa-lobby { --tsa-red: #b3121f; }
+.tsa-lobby-stats { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; padding: 14px 18px; margin-bottom: 14px; border: 1px solid var(--color-rule); border-radius: 12px; background: var(--color-surface); }
+.tsa-lobby-stats > div:not(.tsa-lobby-bar) { display: flex; flex-direction: column; line-height: 1.25; }
+.tsa-lobby-stats b { font-size: 22px; color: var(--tsa-red); }
+.tsa-lobby-stats span { font-size: 12.5px; color: var(--color-muted); }
+.tsa-lobby-bar { flex: 1 1 160px; height: 8px; border-radius: 999px; background: var(--color-rule); overflow: hidden; }
+.tsa-lobby-bar i { display: block; height: 100%; background: var(--tsa-red); border-radius: 999px; transition: transform .2s var(--ease-out, ease-out); transform-origin: left; }
+.tsa-lobby-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.tsa-lobby-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.tsa-chip { border: 1px solid var(--color-rule); background: var(--color-surface); color: var(--color-ink); border-radius: 999px; padding: 6px 14px; font-size: 13px; cursor: pointer; min-height: 36px; }
+.tsa-chip.on { background: var(--tsa-red); border-color: var(--tsa-red); color: #fff; font-weight: 700; }
+.tsa-lobby-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.tsa-lobby-card { display: flex; align-items: center; gap: 14px; padding: 14px; border: 1px solid var(--color-rule); border-radius: 14px; background: var(--color-surface); }
+.tsa-lobby-num { flex: none; width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; font-weight: 800; color: #fff; background: var(--tsa-red); }
+.tsa-lobby-main { flex: 1; min-width: 0; }
+.tsa-lobby-main h3 { font-size: 15px; margin: 0 0 4px; }
+.tsa-lobby-meta { display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--color-muted); }
+.tsa-lobby-state { margin-top: 6px; font-size: 12.5px; color: var(--color-muted); }
+.tsa-lobby-state.done { color: var(--color-success); font-weight: 700; }
+.tsa-lobby-state.doing { color: var(--tsa-red); font-weight: 700; }
+.tsa-lobby-go { flex: none; text-decoration: none; background: var(--tsa-red); color: #fff; font-weight: 700; font-size: 13.5px; padding: 10px 16px; border-radius: 10px; min-height: 40px; display: inline-flex; align-items: center; }
+.tsa-lobby-go:hover { filter: brightness(1.08); }
+@media (max-width: 480px) { .tsa-lobby-card { flex-wrap: wrap; } .tsa-lobby-go { width: 100%; justify-content: center; } }

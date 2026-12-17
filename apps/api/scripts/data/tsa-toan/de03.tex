@@ -7,21 +7,40 @@
 \begin{ex}
 \yeucau{Điền một số tự nhiên thích hợp vào chỗ trống.}
 Anh Long vừa mua một chiếc xe ô tô của hãng $X$ với giá $1$ tỉ $470$ triệu đồng. Biết giá của xe giảm $120$
-triệu đồng mỗi năm sau khi sử dụng. Sau khi sử dụng $5$ năm, giá xe sẽ là \otraloi{} triệu đồng.
+triệu đồng mỗi năm sau khi sử dụng. Sau khi sử dụng $5$ năm, giá xe sẽ là \otraloi{870} triệu đồng.
+\loigiai{
+Đổi $1$ tỉ $470$ triệu đồng $= 1470$ triệu đồng.
+Sau $5$ năm sử dụng, giá trị chiếc xe giảm đi $5 \cdot 120 = 600$ (triệu đồng).
+Vậy giá xe sau $5$ năm sử dụng là $1470 - 600 = 870$ (triệu đồng).
+}
 \end{ex}
 
 %---------------- Câu 2 ----------------
 \begin{ex}
 \yeucau{Điền một số tự nhiên vào chỗ trống.}
 Tủ quần áo của bạn An có $4$ chiếc áo khác nhau và $5$ chiếc quần khác nhau. Số cách bạn An chọn một
-bộ quần áo từ tủ quần áo để mặc là \otraloi{}.
+bộ quần áo từ tủ quần áo để mặc là \otraloi{20}.
+\loigiai{
+Để chọn một bộ quần áo gồm $1$ chiếc áo và $1$ chiếc quần:
+\begin{itemize}
+\item Chọn $1$ chiếc áo: có $4$ cách.
+\item Chọn $1$ chiếc quần: có $5$ cách.
+\end{itemize}
+Theo quy tắc nhân, số cách chọn một bộ quần áo là $4 \cdot 5 = 20$ cách.
+}
 \end{ex}
 
 %---------------- Câu 3 ----------------
 \begin{ex}
 \yeucau{Điền một số nguyên dương thích hợp vào chỗ trống.}
 Cho hàm số $f(x)=\begin{cases}\dfrac{x^2-1}{\sqrt{x^2+1}-\sqrt{2}} & \text{khi } x\ne\pm1\\[2mm] m\sqrt{2} & \text{khi } x=1\end{cases}$, với $m$ là tham số. Biết hàm số liên tục tại điểm
-$x=1$, khi đó, $m=$ \otraloi{}.
+$x=1$, khi đó, $m=$ \otraloi{2}.
+\loigiai{
+Hàm số $f(x)$ liên tục tại $x = 1$ khi và chỉ khi $\lim\limits_{x\to 1} f(x) = f(1)$.
+Ta tính giới hạn:
+\[\lim\limits_{x\to 1} \frac{x^2-1}{\sqrt{x^2+1}-\sqrt{2}} = \lim\limits_{x\to 1} \frac{(x^2-1)\left(\sqrt{x^2+1}+\sqrt{2}\right)}{(x^2+1)-2} = \lim\limits_{x\to 1} \left(\sqrt{x^2+1}+\sqrt{2}\right) = 2\sqrt{2}.\]
+Do $f(1) = m\sqrt{2}$ nên $m\sqrt{2} = 2\sqrt{2} \Leftrightarrow m = 2$.
+}
 \end{ex}
 
 %---------------- Câu 4 ----------------
@@ -29,16 +48,36 @@ $x=1$, khi đó, $m=$ \otraloi{}.
 \phuongankeotha{$1$}{$-2$}{$2$}{$3$}
 \yeucau{Kéo và thả các số thích hợp vào các chỗ trống.}
 Cho hàm số $f(x)=x^2-2x+3$. Biết rằng tồn tại hằng số $k$ sao cho $f(k-x)=f(x)$ đúng với mọi số
-thực $x$. Giá trị của $k$ bằng \oktha{}.
+thực $x$. Giá trị của $k$ bằng \oktha{$2$}.
+\loigiai{
+Ta có $f(x) = x^2 - 2x + 3 = (x - 1)^2 + 2$.
+Đồ thị hàm số là parabol có trục đối xứng $x = 1$, do đó $f(2 - x) = (1 - x)^2 + 2 = (x - 1)^2 + 2 = f(x)$ với mọi $x \in \mathbb{R}$.
+Hoặc biến đổi trực tiếp:
+\[f(k-x) = f(x) \Leftrightarrow (k-x)^2 - 2(k-x) + 3 = x^2 - 2x + 3 \Leftrightarrow (4 - 2k)x + k^2 - 2k = 0,\ \forall x \in \mathbb{R}.\]
+Suy ra $\begin{cases} 4 - 2k = 0 \\ k^2 - 2k = 0 \end{cases} \Leftrightarrow k = 2$.
+}
 \end{ex}
 
 %---------------- Câu 5 ----------------
 \begin{ex}
 Cho hàm số $f(x)=\sqrt{x^2+1}-x$. Mỗi phát biểu sau là đúng hay sai?
 \choiceDS
-{Hàm số không có cực trị}
-{Đồ thị hàm số $y=f(x)$ có một tiệm cận ngang}
+{\True Hàm số không có cực trị}
+{\True Đồ thị hàm số $y=f(x)$ có một tiệm cận ngang}
 {Đồ thị hàm số $y=f(x)$ không có tiệm cận xiên}
+\loigiai{
+Tập xác định $\mathscr{D} = \mathbb{R}$.
+\begin{enumerate}[a)]
+\item \textbf{Đúng.} Ta có $f'(x) = \dfrac{x}{\sqrt{x^2+1}} - 1$. Vì $x < \sqrt{x^2+1}$ với mọi $x \in \mathbb{R}$ nên $\dfrac{x}{\sqrt{x^2+1}} < 1 \Rightarrow f'(x) < 0$ với mọi $x \in \mathbb{R}$. Do đó hàm số nghịch biến trên $\mathbb{R}$ và không có cực trị.
+\item \textbf{Đúng.} Ta có:
+\[\lim\limits_{x\to+\infty} f(x) = \lim\limits_{x\to+\infty} \frac{1}{\sqrt{x^2+1}+x} = 0; \qquad \lim\limits_{x\to-\infty} f(x) = +\infty.\]
+Suy ra đồ thị hàm số có đúng một tiệm cận ngang là đường thẳng $y = 0$ (khi $x \to +\infty$).
+\item \textbf{Sai.} Khi $x \to -\infty$, ta có:
+\[a = \lim\limits_{x\to-\infty} \frac{f(x)}{x} = \lim\limits_{x\to-\infty} \left(-\sqrt{1+\frac{1}{x^2}} - 1\right) = -2,\]
+\[b = \lim\limits_{x\to-\infty} \left(f(x) + 2x\right) = \lim\limits_{x\to-\infty} \left(\sqrt{x^2+1} + x\right) = \lim\limits_{x\to-\infty} \frac{1}{\sqrt{x^2+1} - x} = 0.\]
+Vậy đồ thị hàm số có một tiệm cận xiên là đường thẳng $y = -2x$ (khi $x \to -\infty$).
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 6 ----------------
@@ -47,15 +86,28 @@ Giả sử một cơn sóng biển đi qua một cái cọc ở ngoài khơi, ch
 hàm số $h(t)=3\sin\left(\dfrac{\pi}{2}t\right)$, trong đó $h(t)$ là độ cao tính bằng mét trên mực nước biển trung bình tại
 thời điểm $t$ giây. Khoảng cách theo phương thẳng đứng giữa đáy và đỉnh của sóng được gọi là chiều
 cao của sóng. Chu kì (giây) và chiều cao (mét) của sóng lần lượt là:
-\choice{$4$; $6$}{$2$; $6$}{$6$; $4$}{$6$; $2$}
+\choice{\True $4$; $6$}{$2$; $6$}{$6$; $4$}{$6$; $2$}
+\loigiai{
+Hàm số $h(t) = 3\sin\left(\dfrac{\pi}{2}t\right)$ là hàm số tuần hoàn với chu kì $T = \dfrac{2\pi}{\frac{\pi}{2}} = 4$ (giây).
+Vì $-1 \le \sin\left(\dfrac{\pi}{2}t\right) \le 1$ nên độ cao lớn nhất (đỉnh sóng) là $h_{\max} = 3$ m và độ cao nhỏ nhất (đáy sóng) là $h_{\min} = -3$ m.
+Chiều cao của sóng là $h_{\max} - h_{\min} = 3 - (-3) = 6$ (mét).
+Vậy chu kì và chiều cao của sóng lần lượt là $4$ giây và $6$ mét.
+}
 \end{ex}
 
 %---------------- Câu 7 ----------------
 \begin{ex}
 Biết rằng $\displaystyle\int f(x)\,\mathrm{d}x=x^4+C$. Mỗi phát biểu sau là đúng hay sai?
 \choiceDS
-{$f(x)=4x^3$}
-{$\displaystyle\int f(3x)\,\mathrm{d}x=27x^4+C_1$}
+{\True $f(x)=4x^3$}
+{\True $\displaystyle\int f(3x)\,\mathrm{d}x=27x^4+C_1$}
+\loigiai{
+\begin{enumerate}[a)]
+\item \textbf{Đúng.} Vì $\displaystyle\int f(x)\,\mathrm{d}x = x^4 + C$ nên $f(x) = (x^4)' = 4x^3$.
+\item \textbf{Đúng.} Ta có $f(3x) = 4(3x)^3 = 108x^3$, do đó
+\[\int f(3x)\,\mathrm{d}x = \int 108x^3\,\mathrm{d}x = 27x^4 + C_1.\]
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 8 ----------------
@@ -63,8 +115,16 @@ Biết rằng $\displaystyle\int f(x)\,\mathrm{d}x=x^4+C$. Mỗi phát biểu sa
 Cho phương trình lượng giác: $\sin x-\cos x=m$, với $m$ là một tham số. Mỗi phát biểu sau là đúng hay
 sai?
 \choiceDS
-{Khi $m=1$ thì phương trình có nghiệm $x=\pi$}
+{\True Khi $m=1$ thì phương trình có nghiệm $x=\pi$}
 {Có tất cả hai giá trị nguyên của $m$ để phương trình có nghiệm}
+\loigiai{
+\begin{enumerate}[a)]
+\item \textbf{Đúng.} Khi $m = 1$, thay $x = \pi$ vào vế trái ta được $\sin\pi - \cos\pi = 0 - (-1) = 1$, thỏa mãn phương trình.
+\item \textbf{Sai.} Phương trình $\sin x - \cos x = m$ có nghiệm khi và chỉ khi
+\[m^2 \le 1^2 + (-1)^2 = 2 \Leftrightarrow -\sqrt{2} \le m \le \sqrt{2}.\]
+Vì $m \in \mathbb{Z}$ nên $m \in \{-1; 0; 1\}$, tức có tất cả $3$ giá trị nguyên của $m$ (không phải $2$).
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 9 ----------------
@@ -94,14 +154,25 @@ ellipsoid.
 \end{tikzpicture}
 \end{center}
 Thể tích $V$ của khối ellipsoid này bằng
-\choice{$\dfrac{4\pi a^2b}{3}$}{$\dfrac{\pi a^2b}{3}$}{$\dfrac{4\pi ab^2}{3}$}{$\dfrac{\pi ab^2}{3}$}
+\choice{$\dfrac{4\pi a^2b}{3}$}{$\dfrac{\pi a^2b}{3}$}{\True $\dfrac{4\pi ab^2}{3}$}{$\dfrac{\pi ab^2}{3}$}
+\loigiai{
+Từ phương trình elip $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1$, ta có $y^2 = \dfrac{b^2}{a^2}(a^2 - x^2)$ với $x \in [-a; a]$.
+Khi quay elip quanh trục $Ox$, thể tích khối tròn xoay tạo thành là:
+\[V = \pi \int_{-a}^{a} y^2\,\mathrm{d}x = \pi \frac{b^2}{a^2} \int_{-a}^{a} (a^2 - x^2)\,\mathrm{d}x = \left. \frac{\pi b^2}{a^2} \left(a^2 x - \frac{x^3}{3}\right) \right|_{-a}^{a} = \frac{\pi b^2}{a^2} \cdot \frac{4a^3}{3} = \frac{4\pi ab^2}{3}.\]
+}
 \end{ex}
 
 %---------------- Câu 10 ----------------
 \begin{ex}
 \yeucau{Điền một số nguyên dương thích hợp vào chỗ trống.}
 Cho $a$, $b$ là các số thực dương thỏa mãn $\log_4 a+\log_2 b=\dfrac{11}{4}$ và $\log_2 a+\log_8(2b)=\dfrac{5}{2}$. Giá trị $\log_2\left(a^2b\right)=$
-\otraloi{}.
+\otraloi{5}.
+\loigiai{
+Đặt $x = \log_2 a$ và $y = \log_2 b$. Ta biến đổi hệ phương trình đã cho:
+\[\begin{cases} \dfrac{1}{2}\log_2 a + \log_2 b = \dfrac{11}{4} \\[6pt] \log_2 a + \dfrac{1}{3}(1 + \log_2 b) = \dfrac{5}{2} \end{cases} \Leftrightarrow \begin{cases} \dfrac{1}{2}x + y = \dfrac{11}{4} \\[6pt] x + \dfrac{1}{3}y = \dfrac{13}{6} \end{cases} \Leftrightarrow \begin{cases} x + 2y = \dfrac{11}{2} \\[6pt] 3x + y = \dfrac{13}{2} \end{cases}.\]
+Giải hệ phương trình trên ta được $x = \dfrac{3}{2}$ và $y = 2$.
+Vậy $\log_2(a^2 b) = 2\log_2 a + \log_2 b = 2x + y = 2 \cdot \dfrac{3}{2} + 2 = 5$.
+}
 \end{ex}
 
 %---------------- Câu 11 ----------------
@@ -111,9 +182,21 @@ Xác suất tuyệt chủng của một quần thể được tính theo công t
 trong đó, $N$ là dân số tại thời điểm $t=0$, $b$ là tỉ lệ sinh và $d$ là tỉ lệ chết $(b\ne d)$. Biết $\lim\limits_{h\to0}\dfrac{e^h-1}{h}=1$.\\
 Mỗi phát biểu sau là đúng hay sai?
 \choiceDS
-{Nếu $b<d$ thì $\lim\limits_{t\to+\infty}p=1$}
+{\True Nếu $b<d$ thì $\lim\limits_{t\to+\infty}p=1$}
 {Nếu $b>d$ thì $\lim\limits_{t\to+\infty}p=1$}
-{Với $t>0$ bất kì thì $\lim\limits_{b\to d}p=\left(\dfrac{d\cdot t}{d\cdot t+1}\right)^N$}
+{\True Với $t>0$ bất kì thì $\lim\limits_{b\to d}p=\left(\dfrac{d\cdot t}{d\cdot t+1}\right)^N$}
+\loigiai{
+\begin{enumerate}[a)]
+\item \textbf{Đúng.} Khi $b < d$ thì $b - d < 0$, nên $\lim\limits_{t\to+\infty} e^{(b-d)t} = 0$. Do đó:
+\[\lim\limits_{t\to+\infty} p = \left(\frac{d(0 - 1)}{b\cdot 0 - d}\right)^N = \left(\frac{-d}{-d}\right)^N = 1.\]
+\item \textbf{Sai.} Khi $b > d$ thì $b - d > 0$, nên $\lim\limits_{t\to+\infty} e^{(b-d)t} = +\infty$. Chia cả tử và mẫu cho $e^{(b-d)t}$, ta được:
+\[\lim\limits_{t\to+\infty} p = \lim\limits_{t\to+\infty} \left(\frac{d\left(1 - e^{-(b-d)t}\right)}{b - d e^{-(b-d)t}}\right)^N = \left(\frac{d}{b}\right)^N < 1.\]
+\item \textbf{Đúng.} Đặt $h = (b - d)t$. Khi $b \to d$ thì $h \to 0$ và $b = d + \dfrac{h}{t}$. Ta có:
+\[\frac{d\left(e^{(b-d)t} - 1\right)}{b e^{(b-d)t} - d} = \frac{d(e^h - 1)}{b(e^h - 1) + (b - d)} = \frac{d\cdot\dfrac{e^h - 1}{h}}{b\cdot\dfrac{e^h - 1}{h} + \dfrac{1}{t}}.\]
+Cho $b \to d$ (tức $h \to 0$), sử dụng $\lim\limits_{h\to 0}\dfrac{e^h - 1}{h} = 1$, ta thu được:
+\[\lim\limits_{b\to d} p = \left(\frac{d}{d + \dfrac{1}{t}}\right)^N = \left(\frac{d\cdot t}{d\cdot t + 1}\right)^N.\]
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 12 ----------------
@@ -121,10 +204,18 @@ Mỗi phát biểu sau là đúng hay sai?
 Một số tự nhiên được gọi là số chính phương nếu nó là bình phương của một số tự nhiên. Xét tính
 đúng, sai của các khẳng định sau.
 \choiceDS
-{Có $10$ số chính phương nhỏ hơn $100$}
-{Nếu số chính phương chia hết cho $3$ thì nó cũng chia hết cho $9$}
+{\True Có $10$ số chính phương nhỏ hơn $100$}
+{\True Nếu số chính phương chia hết cho $3$ thì nó cũng chia hết cho $9$}
 {Nếu số chính phương chia hết cho $8$ thì nó cũng chia hết cho $64$}
 {Số chính phương lớn nhất có $3$ chữ số là $900$}
+\loigiai{
+\begin{enumerate}[a)]
+\item \textbf{Đúng.} Các số chính phương nhỏ hơn $100$ là $0^2; 1^2; 2^2; 3^2; 4^2; 5^2; 6^2; 7^2; 8^2; 9^2$, gồm tất cả $10$ số.
+\item \textbf{Đúng.} Giả sử $k^2 \;\vdots\; 3$ ($k \in \mathbb{N}$). Vì $3$ là số nguyên tố nên $k \;\vdots\; 3$, suy ra $k^2 \;\vdots\; 9$.
+\item \textbf{Sai.} Phản ví dụ: số chính phương $16 = 4^2$ chia hết cho $8$ nhưng không chia hết cho $64$.
+\item \textbf{Sai.} Vì $31^2 = 961 < 1000 < 32^2 = 1024$ nên số chính phương lớn nhất có $3$ chữ số là $961$ (không phải $900$).
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 13 ----------------
@@ -135,12 +226,22 @@ trong đó $I_0$ là cường độ ánh sáng ban đầu (tính theo đơn vị
 (tính theo đơn vị m$^{-1}$), $d$ là độ dày của môi trường (tính theo đơn vị m). Vào những ngày thời tiết có
 sương mù, kết hợp với bụi mịn trong không khí, hệ số hấp thụ ánh sáng của môi trường là $0{,}1$ (m$^{-1}$).
 \begin{enumerate}[a)]
-\item Khi đó, đèn ô tô cần có cường độ ánh sáng tối thiểu bằng \otraloi{} lumen (làm tròn đến
+\item Khi đó, đèn ô tô cần có cường độ ánh sáng tối thiểu bằng \otraloi{13445} lumen (làm tròn đến
 chữ số hàng đơn vị) để đạt được độ sáng $3000$ lumen ở khoảng cách $15$ m.
 \item Với đèn pha ô tô có cường độ sáng ban đầu bằng $24000$ lumen thì có thể chiếu xa tối đa bằng
-\otraloi{} mét (\textit{làm tròn đến hàng phần chục}) sao cho vị trí chiếu sáng, cường độ ánh sáng
+\otraloi{22,6} mét (\textit{làm tròn đến hàng phần chục}) sao cho vị trí chiếu sáng, cường độ ánh sáng
 đạt ít nhất $2500$ lumen.
 \end{enumerate}
+\loigiai{
+\begin{enumerate}[a)]
+\item Với $a = 0{,}1\text{ m}^{-1}$, $d = 15\text{ m}$ và $I \ge 3000$ lumen, ta có:
+\[I_0 e^{-0{,}1 \cdot 15} \ge 3000 \Leftrightarrow I_0 \ge 3000 e^{1{,}5} \approx 13445{,}07.\]
+Làm tròn đến chữ số hàng đơn vị, cường độ ánh sáng tối thiểu là $13445$ lumen.
+\item Với $I_0 = 24000$ lumen, $a = 0{,}1\text{ m}^{-1}$ và $I \ge 2500$ lumen, ta có:
+\[24000 e^{-0{,}1 d} \ge 2500 \Leftrightarrow e^{-0{,}1 d} \ge \frac{2500}{24000} = \frac{5}{48} \Leftrightarrow -0{,}1 d \ge \ln\frac{5}{48} \Leftrightarrow d \le 10\ln\frac{48}{5} \approx 22{,}618.\]
+Làm tròn đến hàng phần chục, đèn pha có thể chiếu xa tối đa $22{,}6$ mét.
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 14 ----------------
@@ -148,7 +249,7 @@ chữ số hàng đơn vị) để đạt được độ sáng $3000$ lumen ở 
 \immini{%
 Cho hình phẳng $R$ được giới hạn bởi đồ thị các hàm số $f(x)=x^2$,
 $g(x)=2-x$ và trục hoành. Diện tích của $R$ là
-\choice{$\dfrac{1}{3}$}{$\dfrac{1}{2}$}{$\dfrac{1}{6}$}{$\dfrac{5}{6}$}}
+\choice{$\dfrac{1}{3}$}{$\dfrac{1}{2}$}{$\dfrac{1}{6}$}{\True $\dfrac{5}{6}$}}
 {\begin{tikzpicture}[hinh,scale=0.8]
   \fill[blue!30,domain=0:1,samples=30] (0,0) -- plot (\x,{\x*\x}) -- (2,0) -- cycle;
   \draw[truc] (-1.4,0)--(4.4,0) node[above,font=\scriptsize] {$x$};
@@ -164,6 +265,13 @@ $g(x)=2-x$ và trục hoành. Diện tích của $R$ là
   \node[font=\scriptsize] at (1.1,0.35) {$R$};
   \node[blue!70!black,font=\scriptsize,right] at (2.9,-0.9) {$g(x)=2-x$};
 \end{tikzpicture}}
+\loigiai{
+Xét hoành độ giao điểm của $y = x^2$ và $y = 2 - x$:
+\[x^2 = 2 - x \Leftrightarrow x^2 + x - 2 = 0 \Leftrightarrow \left[\begin{array}{l} x = 1 \\ x = -2. \end{array}\right.\]
+Dựa vào hình vẽ, miền $R$ nằm trên trục hoành, giới hạn bởi $y = x^2$ trên $[0; 1]$ và $y = 2 - x$ trên $[1; 2]$.
+Do đó diện tích miền $R$ là:
+\[S = \int_{0}^{1} x^2\,\mathrm{d}x + \int_{1}^{2} (2 - x)\,\mathrm{d}x = \left.\frac{x^3}{3}\right|_{0}^{1} + \left.\left(2x - \frac{x^2}{2}\right)\right|_{1}^{2} = \frac{1}{3} + \frac{1}{2} = \frac{5}{6}.\]
+}
 \end{ex}
 
 %---------------- Câu 15 ----------------
@@ -173,8 +281,20 @@ hay sai?
 \choiceDS
 {Hàm số $f(x)$ có đạo hàm cấp hai là\\
 $f''(x)=3^{6x^2+(m-13)x+2}\cdot(12x+m-13)^2\cdot\ln^2 3$}
-{Với mỗi số $m\in\mathbb{R}$, hàm số $f(x)$ có một điểm cực trị}
+{\True Với mỗi số $m\in\mathbb{R}$, hàm số $f(x)$ có một điểm cực trị}
 {Có duy nhất một giá trị của $m$ thỏa mãn $f\left(\dfrac{1}{6}\right)=0$}
+\loigiai{
+Đặt $u(x) = 6x^2 + (m - 13)x + 2$, suy ra $u'(x) = 12x + m - 13$ và $u''(x) = 12$.
+Ta có $f'(x) = 3^{u(x)} \cdot u'(x)\ln 3 - 12m$.
+\begin{enumerate}[a)]
+\item \textbf{Sai.} Lấy đạo hàm cấp hai ta được:
+\[f''(x) = 3^{u(x)} \cdot \left[u'(x)\right]^2 \ln^2 3 + 3^{u(x)} \cdot u''(x)\ln 3 = 3^{6x^2+(m-13)x+2}\left[(12x+m-13)^2\ln^2 3 + 12\ln 3\right].\]
+Biểu thức ở đề bài bị thiếu hạng tử $+12\ln 3 \cdot 3^{6x^2+(m-13)x+2}$.
+\item \textbf{Đúng.} Từ công thức $f''(x)$ ở trên, ta thấy $f''(x) > 0$ với mọi $x \in \mathbb{R}$, nên $f'(x)$ đồng biến liên tục trên $\mathbb{R}$. Hơn nữa $\lim\limits_{x\to-\infty} f'(x) = -\infty$ và $\lim\limits_{x\to+\infty} f'(x) = +\infty$. Do đó phương trình $f'(x) = 0$ luôn có duy nhất một nghiệm và $f'(x)$ đổi dấu từ âm sang dương qua nghiệm đó. Vậy với mỗi $m \in \mathbb{R}$, hàm số $f(x)$ có đúng một điểm cực trị.
+\item \textbf{Sai.} Ta có $f\left(\dfrac{1}{6}\right) = 3^{\frac{6}{36} + \frac{m-13}{6} + 2} - 2m - 9 = 3^{\frac{m}{6}} - 2m - 9$.
+Xét hàm số $g(m) = 3^{\frac{m}{6}} - 2m - 9$ trên $\mathbb{R}$. Ta có $g''(m) = 3^{\frac{m}{6}}\left(\dfrac{\ln 3}{6}\right)^2 > 0$ với mọi $m \in \mathbb{R}$, nên $g'(m)$ đồng biến. Ta có $g(0) = 1 - 9 = -8 < 0$, trong khi $\lim\limits_{m\to-\infty} g(m) = +\infty$ và $\lim\limits_{m\to+\infty} g(m) = +\infty$. Do đó phương trình $g(m) = 0$ có đúng $2$ nghiệm phân biệt (một nghiệm âm $m_1 \approx -4{,}27$ và một nghiệm dương $m_2 \approx 21{,}60$).
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 16 ----------------
@@ -183,7 +303,7 @@ $f''(x)=3^{6x^2+(m-13)x+2}\cdot(12x+m-13)^2\cdot\ln^2 3$}
 \yeucau{Điền một số tự nhiên thích hợp vào chỗ trống.}
 Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật, $AB=a$, $AD=
 a\sqrt{3}$. Cạnh bên $SA$ vuông góc với đáy và cạnh bên $SD=a\sqrt{15}$. Góc giữa
-cạnh bên $SC$ và mặt đáy $(ABCD)$ có số đo bằng \otraloi{} độ.}
+cạnh bên $SC$ và mặt đáy $(ABCD)$ có số đo bằng \otraloi{60} độ.}
 {\begin{tikzpicture}[hinh,x=2.1cm,y=-2.1cm]
   \coordinate (S) at (6.84,8.22); \coordinate (A) at (6.84,9.30); \coordinate (D) at (8.05,9.35);
   \coordinate (B) at (6.50,9.75); \coordinate (C) at (7.68,9.75);
@@ -194,6 +314,16 @@ cạnh bên $SC$ và mặt đáy $(ABCD)$ có số đo bằng \otraloi{} độ.}
   \node[above] at (S) {$S$}; \node[below right=-1pt] at (A) {$A$}; \node[below left] at (B) {$B$};
   \node[below] at (C) {$C$}; \node[right] at (D) {$D$};
 \end{tikzpicture}}
+\loigiai{
+Vì $SA \perp (ABCD)$ nên hình chiếu vuông góc của $SC$ lên mặt phẳng $(ABCD)$ là $AC$.
+Do đó góc giữa $SC$ và $(ABCD)$ là $\widehat{SCA}$.
+Trong tam giác vuông $SAD$ (vuông tại $A$):
+\[SA = \sqrt{SD^2 - AD^2} = \sqrt{15a^2 - 3a^2} = 2a\sqrt{3}.\]
+Trong hình chữ nhật $ABCD$:
+\[AC = \sqrt{AB^2 + AD^2} = \sqrt{a^2 + 3a^2} = 2a.\]
+Trong tam giác vuông $SAC$ (vuông tại $A$):
+\[\tan\widehat{SCA} = \frac{SA}{AC} = \frac{2a\sqrt{3}}{2a} = \sqrt{3} \Rightarrow \widehat{SCA} = 60^\circ.\]
+}
 \end{ex}
 
 %---------------- Câu 17 ----------------
@@ -205,8 +335,8 @@ Một camera truyền hình đặt ở mặt đất đang quay cảnh phóng m�
 lửa tại một điểm cách bệ phóng $800$ m. Gọi $\theta$ là góc nâng của camera so
 với phương ngang và $h$ là độ cao tên lửa (xem hình vẽ). Khi tên lửa ở độ
 cao $200$ m và đạt tốc độ $1{,}7$ km/s thì góc nâng camera $\theta$ đang có vận tốc
-góc \oktha{} rad/s. Khi $\theta=\dfrac{\pi}{4}$ và có vận tốc góc $\theta'=2{,}5$ rad/s thì vận
-tốc của tên lửa là \oktha{} km/s.}
+góc \oktha{$2$} rad/s. Khi $\theta=\dfrac{\pi}{4}$ và có vận tốc góc $\theta'=2{,}5$ rad/s thì vận
+tốc của tên lửa là \oktha{$4$} km/s.}
 {\begin{tikzpicture}[hinh,x=0.95cm,y=-0.95cm]
   \fill[black!15] (0,2.80) rectangle (3.58,2.98);
   \draw (0,2.80)--(3.58,2.80);
@@ -221,6 +351,17 @@ tốc của tên lửa là \oktha{} km/s.}
   \draw[<->] (0.36,2.90)--(3.20,2.90);
   \node[below,font=\footnotesize] at (1.78,2.98) {$800$ m};
 \end{tikzpicture}}
+\loigiai{
+Theo hình vẽ, ta có $\tan\theta = \dfrac{h}{800}$ (với $h$ tính bằng mét).
+Đạo hàm hai vế theo thời gian $t$:
+\[\frac{1}{\cos^2\theta}\cdot\theta' = \frac{h'}{800} \Leftrightarrow \left(1 + \tan^2\theta\right)\theta' = \frac{h'}{800}.\]
+\begin{itemize}
+\item Khi $h = 200$ m và $h' = 1{,}7\text{ km/s} = 1700\text{ m/s}$, ta có $\tan\theta = \dfrac{200}{800} = \dfrac{1}{4}$, suy ra:
+\[\theta' = \frac{h'}{800\left(1 + \tan^2\theta\right)} = \frac{1700}{800\left(1 + \dfrac{1}{16}\right)} = \frac{17}{8} \cdot \frac{16}{17} = 2\text{ (rad/s)}.\]
+\item Khi $\theta = \dfrac{\pi}{4}$ và $\theta' = 2{,}5\text{ rad/s}$, ta có $\tan\theta = 1$, suy ra:
+\[h' = 800\left(1 + 1^2\right) \cdot 2{,}5 = 4000\text{ m/s} = 4\text{ (km/s)}.\]
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 18 ----------------
@@ -228,7 +369,17 @@ tốc của tên lửa là \oktha{} km/s.}
 \yeucau{Điền một số nguyên dương thích hợp vào chỗ trống.}
 Cho phương trình $\log_2\left(x^2-(m+3)x\right)=2$, trong đó $m$ là tham số. Gọi $S$ là tập các giá trị của tham
 số $m$ để phương trình đã cho có hai nghiệm $x_1$, $x_2$ thỏa mãn $x_1^2+(m+3)x_2=29$. Tổng bình phương
-các phần tử của tập $S$ bằng \otraloi{}.
+các phần tử của tập $S$ bằng \otraloi{68}.
+\loigiai{
+Phương trình đã cho tương đương với:
+\[x^2 - (m + 3)x = 2^2 = 4 \Leftrightarrow x^2 - (m + 3)x - 4 = 0 \quad (*)\]
+(vì $x^2 - (m + 3)x = 4 > 0$ nên điều kiện xác định tự động thỏa mãn).
+Phương trình $(*)$ có $ac = -4 < 0$ nên luôn có hai nghiệm phân biệt $x_1, x_2$ với mọi $m \in \mathbb{R}$.
+Theo định lí Vi-ét, ta có $x_1 + x_2 = m + 3$.
+Vì $x_1$ là nghiệm của $(*)$ nên $x_1^2 = (m + 3)x_1 + 4$. Thay vào điều kiện bài toán:
+\[x_1^2 + (m + 3)x_2 = 29 \Leftrightarrow (m + 3)(x_1 + x_2) + 4 = 29 \Leftrightarrow (m + 3)^2 = 25 \Leftrightarrow \left[\begin{array}{l} m + 3 = 5 \\ m + 3 = -5 \end{array}\right. \Leftrightarrow \left[\begin{array}{l} m = 2 \\ m = -8. \end{array}\right.\]
+Vậy $S = \{2; -8\}$. Tổng bình phương các phần tử của $S$ bằng $2^2 + (-8)^2 = 4 + 64 = 68$.
+}
 \end{ex}
 
 %---------------- Câu 19 ----------------
@@ -238,8 +389,17 @@ nào đúng trong các mệnh đề sau?
 \choice
 {Nếu $a,b\subset(P)$ và $a\songsong(Q)$, $b\songsong(Q)$ thì $(P)\songsong(Q)$}
 {Nếu $(P)\songsong(Q)$ và $a\subset(P)$, $b\subset(Q)$ thì $a\songsong b$}
-{Nếu $(P)\songsong(Q)$ và $a\subset(P)$ thì $a\songsong(Q)$}
+{\True Nếu $(P)\songsong(Q)$ và $a\subset(P)$ thì $a\songsong(Q)$}
 {Nếu $a\songsong b$ và $a\subset(P)$, $b\subset(Q)$ thì $(P)\cap(Q)=\Delta$ và $\Delta\songsong a\songsong b$}
+\loigiai{
+Xét từng mệnh đề:
+\begin{itemize}
+\item Phương án A sai vì cần thêm điều kiện $a$ và $b$ cắt nhau trong $(P)$.
+\item Phương án B sai vì hai đường thẳng $a$ và $b$ có thể chéo nhau.
+\item Phương án C đúng vì hai mặt phẳng $(P)$ và $(Q)$ song song không có điểm chung, nên mọi đường thẳng $a \subset (P)$ đều không có điểm chung với $(Q)$, suy ra $a \songsong (Q)$.
+\item Phương án D sai vì hai mặt phẳng $(P)$ và $(Q)$ có thể song song với nhau (không cắt nhau).
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 20 ----------------
@@ -247,8 +407,15 @@ nào đúng trong các mệnh đề sau?
 Trong không gian, cho hai vectơ $\vec{a}$ và $\vec{b}$ thỏa mãn $\left|\vec{a}\right|=2$, $\left|\vec{b}\right|=1$, $\vec{a}\cdot\vec{b}=1$. Mỗi phát biểu sau
 là đúng hay sai?
 \choiceDS
-{$\left(\vec{a},\vec{b}\right)=60^\circ$}
+{\True $\left(\vec{a},\vec{b}\right)=60^\circ$}
 {$\left|2\vec{a}+\vec{b}\right|=21$}
+\loigiai{
+\begin{enumerate}[a)]
+\item \textbf{Đúng.} Ta có $\cos\left(\vec{a},\vec{b}\right) = \dfrac{\vec{a}\cdot\vec{b}}{\left|\vec{a}\right|\cdot\left|\vec{b}\right|} = \dfrac{1}{2\cdot 1} = \dfrac{1}{2}$, suy ra $\left(\vec{a},\vec{b}\right) = 60^\circ$.
+\item \textbf{Sai.} Ta có:
+\[\left|2\vec{a}+\vec{b}\right|^2 = 4\left|\vec{a}\right|^2 + 4\vec{a}\cdot\vec{b} + \left|\vec{b}\right|^2 = 4\cdot 4 + 4\cdot 1 + 1 = 21 \Rightarrow \left|2\vec{a}+\vec{b}\right| = \sqrt{21} \ne 21.\]
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 21 ----------------
@@ -257,7 +424,15 @@ là đúng hay sai?
 \yeucau{Kéo và thả các số thích hợp vào các chỗ trống.}
 Trong không gian $Oxyz$, cho mặt phẳng $(P)\colon x+2y-2z=0$ và mặt cầu $(S)\colon x^2+y^2+z^2-2x-4z-4=0$.
 Biết rằng mặt phẳng $(P)$ cắt mặt cầu $(S)$ theo một đường tròn $(C)$. Khoảng cách từ tâm mặt cầu đến
-mặt phẳng $(P)$ là \oktha{}. Bán kính của đường tròn $(C)$ là \oktha{}.
+mặt phẳng $(P)$ là \oktha{$1$}. Bán kính của đường tròn $(C)$ là \oktha{$2\sqrt{2}$}.
+\loigiai{
+Mặt cầu $(S)\colon x^2 + y^2 + z^2 - 2x - 4z - 4 = 0$ có tâm $I(1; 0; 2)$ và bán kính:
+\[R = \sqrt{1^2 + 0^2 + 2^2 - (-4)} = \sqrt{9} = 3.\]
+Khoảng cách từ tâm $I(1; 0; 2)$ đến mặt phẳng $(P)\colon x + 2y - 2z = 0$ là:
+\[d\left(I, (P)\right) = \frac{|1 + 2\cdot 0 - 2\cdot 2|}{\sqrt{1^2 + 2^2 + (-2)^2}} = \frac{3}{3} = 1.\]
+Bán kính của đường tròn giao tuyến $(C)$ là:
+\[r = \sqrt{R^2 - d^2} = \sqrt{3^2 - 1^2} = \sqrt{8} = 2\sqrt{2}.\]
+}
 \end{ex}
 
 %---------------- Câu 22 ----------------
@@ -266,8 +441,20 @@ Trong không gian $Oxyz$, cho hai điểm $A(0;3;0)$, $B(-2;1;0)$ và đường 
 Lấy điểm $M$ di động trên đường thẳng $d$. Mỗi phát biểu sau là đúng hay sai?
 \choiceDS
 {Hai điểm $A$ và $B$ đối xứng với nhau qua đường thẳng $d$}
-{Điểm $M$ cách đều hai điểm $A$ và $B$}
-{Giá trị nhỏ nhất của $2MA^4+3MB^4$ bằng $320$}
+{\True Điểm $M$ cách đều hai điểm $A$ và $B$}
+{\True Giá trị nhỏ nhất của $2MA^4+3MB^4$ bằng $320$}
+\loigiai{
+Trung điểm của đoạn thẳng $AB$ là $I(-1; 2; 0)$ và $\overrightarrow{AB} = (-2; -2; 0) = -2(1; 1; 0)$.
+Mặt phẳng trung trực $(\alpha)$ của $AB$ đi qua $I(-1; 2; 0)$ và có vectơ pháp tuyến $\vec{n} = (1; 1; 0)$ nên có phương trình $x + y - 1 = 0$.
+Điểm $M \in d$ có tọa độ $M(-1 - t; 2 + t; 3 + t)$ với $t \in \mathbb{R}$.
+\begin{enumerate}[a)]
+\item \textbf{Sai.} Thay tọa độ $I(-1; 2; 0)$ vào phương trình đường thẳng $d$, ta thấy $\dfrac{-1+1}{-1} = 0 \ne \dfrac{0-3}{1} = -3$, nên $I \notin d$. Do đó $A$ và $B$ không đối xứng nhau qua $d$.
+\item \textbf{Đúng.} Với mọi $M(-1 - t; 2 + t; 3 + t) \in d$, ta có $(-1 - t) + (2 + t) - 1 = 0$, suy ra $d \subset (\alpha)$. Vậy mọi điểm $M \in d$ đều cách đều $A$ và $B$ ($MA = MB$).
+\item \textbf{Đúng.} Vì $MA = MB$ nên $2MA^4 + 3MB^4 = 5MA^4$. Ta tính:
+\[MA^2 = (-1 - t)^2 + (t - 1)^2 + (t + 3)^2 = 3t^2 + 6t + 11 = 3(t + 1)^2 + 8 \ge 8.\]
+Dấu bằng xảy ra khi $t = -1$. Khi đó $\min(2MA^4 + 3MB^4) = 5 \cdot 8^2 = 320$.
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 23 ----------------
@@ -278,7 +465,7 @@ Một chiếc cốc hình trụ có chiều cao gấp hai lần bán kính đáy
 thấy nếu đặt nằm nghiêng vào cốc một miếng kim loại hình chữ nhật kích thước
 $4$ cm $\times$ $8$ cm thì thấy hai cạnh $4$ cm của hình chữ nhật khít với hai dây cung
 của đáy cốc và miệng cốc (tham khảo hình vẽ). Diện tích của đáy cốc bằng
-\otraloi{} $\pi$ cm$^2$.}
+\otraloi{10} $\pi$ cm$^2$.}
 {\begin{tikzpicture}[hinh,x=1.25cm,y=-1.25cm]
   \fill[blue!25] (2.68,3.70) ellipse (1.50 and 0.33);
   \draw (2.68,3.70) ellipse (1.50 and 0.33);
@@ -293,6 +480,15 @@ của đáy cốc và miệng cốc (tham khảo hình vẽ). Diện tích của
   \node[font=\scriptsize,rotate=65] at (2.69,2.215) {$8$ cm};
   \node[font=\scriptsize,rotate=33] at (2.11,3.79) {$4$ cm};
 \end{tikzpicture}}
+\loigiai{
+Gọi $R$ (cm) là bán kính đáy của chiếc cốc ($R > 2$). Theo đề bài, chiều cao của cốc là $h = 2R$.
+Hai cạnh có độ dài $4$ cm của hình chữ nhật là hai dây cung nằm trên hai đường tròn đáy và miệng cốc, đối xứng qua trục $OO'$.
+Khoảng cách từ tâm đáy $O$ đến dây cung dài $4$ cm là $d = \sqrt{R^2 - 2^2} = \sqrt{R^2 - 4}$.
+Chiếu vuông góc cạnh dài $8$ cm lên mặt phẳng đáy, độ dài hình chiếu chính bằng khoảng cách giữa hai dây cung đó là $2d = 2\sqrt{R^2 - 4}$.
+Áp dụng định lí Pythagore ta có:
+\[h^2 + (2d)^2 = 8^2 \Leftrightarrow (2R)^2 + 4(R^2 - 4) = 64 \Leftrightarrow 8R^2 = 80 \Leftrightarrow R^2 = 10.\]
+Vậy diện tích đáy cốc là $S = \pi R^2 = 10\pi\text{ cm}^2$. Số cần điền là $10$.
+}
 \end{ex}
 
 %---------------- Câu 24 ----------------
@@ -300,9 +496,19 @@ của đáy cốc và miệng cốc (tham khảo hình vẽ). Diện tích của
 Cho dãy số $(u_n)_{n\ge1}$ có các số hạng đều là những số âm. Với mỗi số nguyên dương $n$, đặt $S_n=
 u_1+u_2+\cdots+u_n$. Mỗi phát biểu sau là đúng hay sai?
 \choiceDS
-{Dãy số $(S_n)_{n\ge1}$ là một dãy số giảm}
+{\True Dãy số $(S_n)_{n\ge1}$ là một dãy số giảm}
 {Nếu $(u_n)_{n\ge1}$ là một cấp số nhân với công bội $q=2$ thì $S_n=u_1\left(1-2^n\right)$}
-{Nếu $S_n=4-2^{n+2}$ với mọi số nguyên dương $n$ thì $u_{n+1}^2-u_{n+2}\cdot u_n=0$}
+{\True Nếu $S_n=4-2^{n+2}$ với mọi số nguyên dương $n$ thì $u_{n+1}^2-u_{n+2}\cdot u_n=0$}
+\loigiai{
+\begin{enumerate}[a)]
+\item \textbf{Đúng.} Với mọi $n \ge 1$, ta có $S_{n+1} - S_n = u_{n+1} < 0$, nên dãy số $(S_n)_{n\ge 1}$ là dãy số giảm.
+\item \textbf{Sai.} Nếu $(u_n)$ là cấp số nhân công bội $q = 2$ thì
+\[S_n = u_1 \cdot \frac{1 - 2^n}{1 - 2} = u_1(2^n - 1) \ne u_1(1 - 2^n).\]
+\item \textbf{Đúng.} Ta có $u_1 = S_1 = 4 - 2^3 = -4$. Với mọi $n \ge 2$:
+\[u_n = S_n - S_{n-1} = \left(4 - 2^{n+2}\right) - \left(4 - 2^{n+1}\right) = -2^{n+1}.\]
+Công thức $u_n = -2^{n+1}$ cũng đúng với $n = 1$ (vì $-2^2 = -4 = u_1$). Khi đó $(u_n)$ là cấp số nhân với công bội $q = 2$, suy ra $u_{n+1}^2 = u_n \cdot u_{n+2} \Leftrightarrow u_{n+1}^2 - u_{n+2}\cdot u_n = 0$ với mọi $n \ge 1$.
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 25 ----------------
@@ -314,7 +520,16 @@ trí $M$. Khẳng định nào dưới đây là \textbf{sai}?
 {Điểm $M$ cách đều bốn điểm $A$, $B$, $C$, $D$}
 {Điểm $M$ thuộc mặt phẳng $(P)\colon x-y=0$}
 {Có duy nhất một điểm $M$ thỏa mãn bài toán}
-{Khoảng cách giữa hai điểm $M$ và $A$ bằng $3$}
+{\True Khoảng cách giữa hai điểm $M$ và $A$ bằng $3$}
+\loigiai{
+Vì bốn thiết bị nhận được tín hiệu âm thanh cùng một lúc nên $MA = MB = MC = MD$, tức $M(x; y; z)$ là tâm mặt cầu ngoại tiếp tứ diện $ABCD$.
+Từ hệ phương trình $MA^2 = MD^2$, $MB^2 = MD^2$, $MC^2 = MD^2$:
+\[\begin{cases} (x-3)^2 = (x-1)^2 \\ (y-3)^2 = (y-1)^2 \\ (z-3)^2 = (z-1)^2 \end{cases} \Leftrightarrow \begin{cases} x = 2 \\ y = 2 \\ z = 2. \end{cases}\]
+Vậy tồn tại duy nhất điểm $M(2; 2; 2)$. Điểm $M$ thuộc mặt phẳng $(P)\colon x - y = 0$ (vì $2 - 2 = 0$).
+Tuy nhiên, khoảng cách giữa $M$ và $A$ là:
+\[MA = \sqrt{(2-3)^2 + (2-1)^2 + (2-1)^2} = \sqrt{3} \ne 3.\]
+Vậy khẳng định sai là ``Khoảng cách giữa hai điểm $M$ và $A$ bằng $3$''.
+}
 \end{ex}
 
 %---------------- Câu 26 ----------------
@@ -323,10 +538,10 @@ trí $M$. Khẳng định nào dưới đây là \textbf{sai}?
 Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật. Cạnh bên $SB$
 vuông góc với mặt phẳng đáy. Xét tính đúng, sai của các khẳng định sau.
 \choiceDS
-{Tam giác $SCD$ vuông}
+{\True Tam giác $SCD$ vuông}
 {Tam giác $SAC$ vuông}
-{Tam giác $SAD$ vuông}
-{Tam giác $SBD$ vuông}}
+{\True Tam giác $SAD$ vuông}
+{\True Tam giác $SBD$ vuông}}
 {\begin{tikzpicture}[hinh,x=2.1cm,y=-2.1cm]
   \coordinate (S) at (6.84,0.68); \coordinate (B) at (6.84,1.78); \coordinate (C) at (8.05,1.82);
   \coordinate (A) at (6.50,2.20); \coordinate (D) at (7.68,2.20);
@@ -337,6 +552,15 @@ vuông góc với mặt phẳng đáy. Xét tính đúng, sai của các khẳng
   \node[above] at (S) {$S$}; \node[below=1pt,xshift=2pt] at (B) {$B$}; \node[below left] at (A) {$A$};
   \node[below] at (D) {$D$}; \node[right] at (C) {$C$};
 \end{tikzpicture}}
+\loigiai{
+Vì $SB \perp (ABCD)$ nên $SB \perp BA$, $SB \perp BC$, $SB \perp BD$, $SB \perp CD$, $SB \perp AD$.
+\begin{enumerate}[a)]
+\item \textbf{Đúng.} Ta có $CD \perp BC$ (đáy là hình chữ nhật) và $CD \perp SB$, suy ra $CD \perp (SBC) \Rightarrow CD \perp SC$. Vậy $\triangle SCD$ vuông tại $C$.
+\item \textbf{Sai.} Ta có $SA^2 = SB^2 + AB^2$, $SC^2 = SB^2 + BC^2$, $AC^2 = AB^2 + BC^2$. Do đó $SA^2 + SC^2 = 2SB^2 + AC^2 > AC^2$, và tương tự tổng bình phương hai cạnh bất kì luôn lớn hơn bình phương cạnh còn lại, nên $\triangle SAC$ là tam giác nhọn.
+\item \textbf{Đúng.} Ta có $AD \perp AB$ và $AD \perp SB$, suy ra $AD \perp (SAB) \Rightarrow AD \perp SA$. Vậy $\triangle SAD$ vuông tại $A$.
+\item \textbf{Đúng.} Vì $SB \perp (ABCD)$ nên $SB \perp BD$, suy ra $\triangle SBD$ vuông tại $B$.
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 27 ----------------
@@ -346,7 +570,7 @@ Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật, $AB=2$, $AD=3$
 Hai mặt bên $(SAB)$ và $(SAD)$ cùng vuông góc với mặt phẳng đáy, $SA=
 \sqrt{7}$. Mỗi phát biểu sau là đúng hay sai?
 \choiceDS
-{Cạnh bên $SA$ vuông góc với mặt đáy của hình
+{\True Cạnh bên $SA$ vuông góc với mặt đáy của hình
 chóp}
 {Độ dài đoạn thẳng $SC$ bằng $2\sqrt{3}$}}
 {\begin{tikzpicture}[hinh,x=2.1cm,y=-2.1cm]
@@ -358,6 +582,13 @@ chóp}
   \node[above] at (S) {$S$}; \node[below right=-1pt] at (A) {$A$}; \node[below left] at (B) {$B$};
   \node[below] at (C) {$C$}; \node[right] at (D) {$D$};
 \end{tikzpicture}}
+\loigiai{
+\begin{enumerate}[a)]
+\item \textbf{Đúng.} Hai mặt phẳng $(SAB)$ và $(SAD)$ cắt nhau theo giao tuyến $SA$ và cùng vuông góc với mặt phẳng đáy $(ABCD)$, nên $SA \perp (ABCD)$.
+\item \textbf{Sai.} Vì $SA \perp (ABCD)$ nên $SA \perp AC$. Áp dụng định lí Pythagore:
+\[SC = \sqrt{SA^2 + AC^2} = \sqrt{SA^2 + AB^2 + AD^2} = \sqrt{7 + 2^2 + 3^2} = \sqrt{20} = 2\sqrt{5} \ne 2\sqrt{3}.\]
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 28 ----------------
@@ -366,7 +597,7 @@ chóp}
 Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang vuông tại $A$ và $B$, $AB=
 BC=a\sqrt{3}$, $AD=2a\sqrt{3}$. Cạnh bên $SA$ vuông góc với đáy và $SA=a\sqrt{3}$.
 Khoảng cách giữa hai đường thẳng $CD$ và $SB$ là:
-\choice{$a$}{$a\sqrt{3}$}{$\dfrac{a\sqrt{3}}{3}$}{$\dfrac{a\sqrt{6}}{2}$}}
+\choice{\True $a$}{$a\sqrt{3}$}{$\dfrac{a\sqrt{3}}{3}$}{$\dfrac{a\sqrt{6}}{2}$}}
 {\begin{tikzpicture}[hinh,x=2.1cm,y=-2.1cm]
   \coordinate (S) at (7.05,5.57); \coordinate (A) at (7.05,6.40); \coordinate (D) at (8.05,6.43);
   \coordinate (B) at (6.78,6.82); \coordinate (C) at (7.40,6.82);
@@ -377,6 +608,14 @@ Khoảng cách giữa hai đường thẳng $CD$ và $SB$ là:
   \node[above] at (S) {$S$}; \node[below right=-1pt] at (A) {$A$}; \node[below left] at (B) {$B$};
   \node[below] at (C) {$C$}; \node[right] at (D) {$D$};
 \end{tikzpicture}}
+\loigiai{
+Chọn hệ trục tọa độ $Oxyz$ sao cho $A(0; 0; 0)$, $B(a\sqrt{3}; 0; 0)$, $C(a\sqrt{3}; a\sqrt{3}; 0)$, $D(0; 2a\sqrt{3}; 0)$ và $S(0; 0; a\sqrt{3})$.
+Ta có $\overrightarrow{CD} = (-a\sqrt{3}; a\sqrt{3}; 0)$ và $\overrightarrow{SB} = (a\sqrt{3}; 0; -a\sqrt{3})$.
+Vectơ chỉ phương gọn hơn của $CD$ và $SB$ lần lượt là $\vec{u}_1 = (-1; 1; 0)$ và $\vec{u}_2 = (1; 0; -1)$.
+Tích có hướng: $\left[\vec{u}_1, \vec{u}_2\right] = (-1; -1; -1)$.
+Ta có $\overrightarrow{CS} = (-a\sqrt{3}; -a\sqrt{3}; a\sqrt{3})$. Khoảng cách giữa hai đường thẳng chéo nhau $CD$ và $SB$ là:
+\[d(CD, SB) = \frac{\left|\overrightarrow{CS}\cdot\left[\vec{u}_1, \vec{u}_2\right]\right|}{\left|\left[\vec{u}_1, \vec{u}_2\right]\right|} = \frac{\left|a\sqrt{3} + a\sqrt{3} - a\sqrt{3}\right|}{\sqrt{(-1)^2+(-1)^2+(-1)^2}} = \frac{a\sqrt{3}}{\sqrt{3}} = a.\]
+}
 \end{ex}
 
 %---------------- Câu 29 ----------------
@@ -384,7 +623,19 @@ Khoảng cách giữa hai đường thẳng $CD$ và $SB$ là:
 \phuongankeotha{$3$}{$\sqrt{3}$}{$\dfrac{4}{5}$}{$2$}{$4$}{$\dfrac{6}{5}$}
 \yeucau{Kéo và thả các phương án thích hợp vào các chỗ trống.}
 Trong mặt phẳng $Oxy$, cho elip $(E)\colon\dfrac{x^2}{5}+\dfrac{y^2}{1}=1$ và parabol $(P)\colon y=2x^2-1$. Số điểm chung của $(E)$
-và $(P)$ là \oktha{}. Biết các điểm chung của $(E)$ và $(P)$ thuộc đường tròn có bán kính bằng \oktha{}.
+và $(P)$ là \oktha{$3$}. Biết các điểm chung của $(E)$ và $(P)$ thuộc đường tròn có bán kính bằng \oktha{$\dfrac{6}{5}$}.
+\loigiai{
+Từ $(P)\colon y = 2x^2 - 1 \Rightarrow x^2 = \dfrac{y + 1}{2}$ (với $y \ge -1$). Thế vào phương trình $(E)\colon \dfrac{x^2}{5} + y^2 = 1$:
+\[\frac{y + 1}{10} + y^2 = 1 \Leftrightarrow 10y^2 + y - 9 = 0 \Leftrightarrow \left[\begin{array}{l} y = -1 \\ y = \dfrac{9}{10}. \end{array}\right.\]
+\begin{itemize}
+\item Với $y = -1 \Rightarrow x^2 = 0 \Leftrightarrow x = 0$, ta được $1$ điểm chung là $A(0; -1)$.
+\item Với $y = \dfrac{9}{10} \Rightarrow x^2 = \dfrac{19}{20} \Leftrightarrow x = \pm\sqrt{\dfrac{19}{20}}$, ta được $2$ điểm chung là $B\left(\sqrt{\dfrac{19}{20}}; \dfrac{9}{10}\right)$ và $C\left(-\sqrt{\dfrac{19}{20}}; \dfrac{9}{10}\right)$.
+\end{itemize}
+Vậy $(E)$ và $(P)$ có $3$ điểm chung.
+Do tính đối xứng qua trục $Oy$, tâm đường tròn đi qua ba điểm $A, B, C$ có dạng $I(0; t)$. Ta có:
+\[IA^2 = IB^2 \Leftrightarrow (t + 1)^2 = \frac{19}{20} + \left(\frac{9}{10} - t\right)^2 \Leftrightarrow t^2 + 2t + 1 = \frac{19}{20} + \frac{81}{100} - \frac{9}{5}t + t^2 \Leftrightarrow \frac{19}{5}t = \frac{19}{25} \Leftrightarrow t = \frac{1}{5}.\]
+Vậy bán kính đường tròn là $R = IA = \left|\dfrac{1}{5} + 1\right| = \dfrac{6}{5}$.
+}
 \end{ex}
 
 %---------------- Câu 30 ----------------
@@ -398,14 +649,21 @@ Số học sinh & $10$ & $15$ & $12$ & $8$ & $7$\\\hline
 \end{tabular}
 \end{center}
 Phương sai của mẫu số liệu trên xấp xỉ bằng
-\choice{$1{,}72$}{$1{,}30$}{$1{,}69$}{$1{,}31$}
+\choice{$1{,}72$}{$1{,}30$}{\True $1{,}69$}{$1{,}31$}
+\loigiai{
+Cỡ mẫu là $n = 10 + 15 + 12 + 8 + 7 = 52$.
+Số trung bình của mẫu số liệu là:
+\[\overline{x} = \frac{0\cdot 10 + 1\cdot 15 + 2\cdot 12 + 3\cdot 8 + 4\cdot 7}{52} = \frac{91}{52} = 1{,}75.\]
+Phương sai của mẫu số liệu (theo công thức chương trình GDPT 2018) là:
+\[s^2 = \frac{1}{52}\left[10(0-1{,}75)^2 + 15(1-1{,}75)^2 + 12(2-1{,}75)^2 + 8(3-1{,}75)^2 + 7(4-1{,}75)^2\right] = \frac{87{,}75}{52} = 1{,}6875 \approx 1{,}69.\]
+}
 \end{ex}
 
 %---------------- Câu 31 ----------------
 \begin{ex}
 \yeucau{Điền một số tự nhiên thích hợp vào chỗ trống.}
 Cho mặt phẳng $(P)$ chứa đường thẳng $CD$. Đường thẳng $AB$ vuông góc với $(P)$ tại $B$, biết $BC\perp CD$,
-$\widehat{ACB}=60^\circ$ và $AD=16$, $CD=8$. Độ dài đoạn thẳng $AB$ bằng \otraloi{}.
+$\widehat{ACB}=60^\circ$ và $AD=16$, $CD=8$. Độ dài đoạn thẳng $AB$ bằng \otraloi{12}.
 \begin{hinhve}[x=2cm,y=-2cm]
   \draw[blue] (2.63,4.04)--(5.23,4.04)--(5.88,3.09)--(3.28,3.09)--cycle;
   \coordinate (A) at (3.63,2.32); \coordinate (B) at (3.63,3.52); \coordinate (C) at (4.72,3.52);
@@ -419,6 +677,13 @@ $\widehat{ACB}=60^\circ$ và $AD=16$, $CD=8$. Độ dài đoạn thẳng $AB$ b�
   \node[right,font=\footnotesize] at (C) {$C$}; \node[left=1pt,yshift=-3pt,font=\footnotesize] at (D) {$D$};
   \node[font=\footnotesize] at (2.97,3.89) {$P$};
 \end{hinhve}
+\loigiai{
+Vì $AB \perp (P)$ nên $AB \perp CD$. Kết hợp với $BC \perp CD$, ta suy ra $CD \perp (ABC) \Rightarrow CD \perp AC$.
+Xét tam giác vuông $ACD$ (vuông tại $C$):
+\[AC = \sqrt{AD^2 - CD^2} = \sqrt{16^2 - 8^2} = \sqrt{192} = 8\sqrt{3}.\]
+Xét tam giác vuông $ABC$ (vuông tại $B$):
+\[AB = AC \cdot \sin\widehat{ACB} = 8\sqrt{3} \cdot \sin 60^\circ = 8\sqrt{3} \cdot \frac{\sqrt{3}}{2} = 12.\]
+}
 \end{ex}
 
 %---------------- Câu 32 ----------------
@@ -427,8 +692,20 @@ Cho $m$, $n$ là các số nguyên dương không vượt quá $100$ thỏa mãn
 đúng hay sai?
 \choiceDS
 {$m$ chia $7$ dư $4$}
-{$n$ chia $5$ dư $2$}
-{Có $14$ cặp $(m,n)$ thỏa mãn bài toán}
+{\True $n$ chia $5$ dư $2$}
+{\True Có $14$ cặp $(m,n)$ thỏa mãn bài toán}
+\loigiai{
+Từ phương trình $5m - 7n = 1$, ta nhận thấy một nghiệm nguyên dương nhỏ nhất là $(m_0; n_0) = (3; 2)$.
+Suy ra $5(m - 3) = 7(n - 2)$. Do $\gcd(5, 7) = 1$, nghiệm tổng quát có dạng:
+\[\begin{cases} m = 7k + 3 \\ n = 5k + 2 \end{cases} \quad (k \in \mathbb{Z}).\]
+\begin{enumerate}[a)]
+\item \textbf{Sai.} Vì $m = 7k + 3$ nên $m$ chia $7$ dư $3$ (không phải dư $4$).
+\item \textbf{Đúng.} Vì $n = 5k + 2$ nên $n$ chia $5$ dư $2$.
+\item \textbf{Đúng.} Với điều kiện $1 \le m, n \le 100$:
+\[\begin{cases} 1 \le 7k + 3 \le 100 \\ 1 \le 5k + 2 \le 100 \end{cases} \Leftrightarrow \begin{cases} -\dfrac{2}{7} \le k \le \dfrac{97}{7} \approx 13{,}86 \\ -\dfrac{1}{5} \le k \le \dfrac{98}{5} = 19{,}6 \end{cases} \Leftrightarrow 0 \le k \le 13 \quad (k \in \mathbb{Z}).\]
+Do đó $k \in \{0; 1; 2; \ldots; 13\}$, có tất cả $14$ cặp $(m, n)$ thỏa mãn bài toán.
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 33 ----------------
@@ -436,8 +713,15 @@ Cho $m$, $n$ là các số nguyên dương không vượt quá $100$ thỏa mãn
 Gieo ngẫu nhiên một con xúc xắc cân đối đồng chất liên tiếp hai lần. Mỗi phát biểu sau là đúng hay
 sai?
 \choiceDS
-{Xác suất để hai lần gieo đều xuất hiện mặt sáu chấm là $\dfrac{1}{36}$}
+{\True Xác suất để hai lần gieo đều xuất hiện mặt sáu chấm là $\dfrac{1}{36}$}
 {Xác suất để số chấm trong hai lần gieo là khác nhau bằng $\dfrac{1}{2}$}
+\loigiai{
+Không gian mẫu có số phần tử là $n(\Omega) = 6 \cdot 6 = 36$.
+\begin{enumerate}[a)]
+\item \textbf{Đúng.} Chỉ có $1$ kết quả thuận lợi là $(6; 6)$, nên xác suất bằng $\dfrac{1}{36}$.
+\item \textbf{Sai.} Có $6$ kết quả có số chấm giống nhau là $(1;1), (2;2), \ldots, (6;6)$, nên số kết quả có số chấm khác nhau là $36 - 6 = 30$. Xác suất bằng $\dfrac{30}{36} = \dfrac{5}{6} \ne \dfrac{1}{2}$.
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 34 ----------------
@@ -450,7 +734,13 @@ Số hợp chất & $32$ & $45$ & $15$ & $15$ & $18$\\\hline
 \end{tabular}
 \end{center}
 Trung vị của mẫu số liệu trên (làm tròn đến chữ số hàng phần trăm) bằng
-\choice{$1{,}37$}{$1{,}35$}{$1{,}39$}{$1{,}34$}
+\choice{$1{,}37$}{\True $1{,}35$}{$1{,}39$}{$1{,}34$}
+\loigiai{
+Cỡ mẫu là $n = 125$, nên vị trí trung vị ứng với $\dfrac{n}{2} = 62{,}5$.
+Tần số tích lũy của nhóm đầu $[1{,}20; 1{,}30)$ là $32 < 62{,}5$; tần số tích lũy đến hết nhóm thứ hai $[1{,}30; 1{,}38)$ là $32 + 45 = 77 \ge 62{,}5$.
+Do đó nhóm chứa trung vị là $[1{,}30; 1{,}38)$. Áp dụng công thức tính trung vị của mẫu số liệu ghép nhóm:
+\[M_e = 1{,}30 + \frac{\dfrac{125}{2} - 32}{45} \cdot (1{,}38 - 1{,}30) = 1{,}30 + \frac{30{,}5}{45} \cdot 0{,}08 \approx 1{,}3542 \approx 1{,}35.\]
+}
 \end{ex}
 
 %---------------- Câu 35 ----------------
@@ -458,7 +748,15 @@ Trung vị của mẫu số liệu trên (làm tròn đến chữ số hàng ph�
 \phuongankeotha{$\dfrac{3}{4}$}{$\dfrac{9}{10}$}{$\dfrac{3}{5}$}{$\dfrac{1}{4}$}{$\dfrac{3}{10}$}
 \yeucau{Kéo và thả các số thích hợp vào các chỗ trống.}
 Cho hai biến cố $A$, $B$ có $P(A)=0{,}5$; $P(B)=0{,}4$ và $P\left(\overline{A}\cap B\right)=0{,}1$.\\
-Khi đó, $P\left(\overline{B}\right)=$ \oktha{} và $P(A\mid B)=$ \oktha{}.
+Khi đó, $P\left(\overline{B}\right)=$ \oktha{$\dfrac{3}{5}$} và $P(A\mid B)=$ \oktha{$\dfrac{3}{4}$}.
+\loigiai{
+Ta có:
+\[P\left(\overline{B}\right) = 1 - P(B) = 1 - 0{,}4 = 0{,}6 = \frac{3}{5}.\]
+Do $B = (A \cap B) \cup \left(\overline{A} \cap B\right)$ là hợp của hai biến cố xung khắc nên:
+\[P(A \cap B) = P(B) - P\left(\overline{A} \cap B\right) = 0{,}4 - 0{,}1 = 0{,}3.\]
+Suy ra xác suất có điều kiện:
+\[P(A \mid B) = \frac{P(A \cap B)}{P(B)} = \frac{0{,}3}{0{,}4} = \frac{3}{4}.\]
+}
 \end{ex}
 
 %---------------- Câu 36 ----------------
@@ -466,7 +764,16 @@ Khi đó, $P\left(\overline{B}\right)=$ \oktha{} và $P(A\mid B)=$ \oktha{}.
 Phương vào cửa hàng bánh pizza để mua bánh. Bánh của cửa hàng có các kích thước: nhỏ, vừa, lớn
 và mỗi loại kích thước có đủ các loại nhân: hải sản, thịt bò, xúc xích, thịt gà. Số cách để Phương chọn
 mua hai chiếc bánh là:
-\choice{$66$}{$78$}{$132$}{$144$}
+\choice{$66$}{\True $78$}{$132$}{$144$}
+\loigiai{
+Cửa hàng có $3$ kích thước và $4$ loại nhân, nên có tất cả $3 \cdot 4 = 12$ loại bánh pizza khác nhau.
+Khi Phương chọn mua hai chiếc bánh (không phân biệt thứ tự mua, có thể mua $2$ chiếc cùng loại hoặc khác loại):
+\begin{itemize}
+\item Trường hợp 1: Hai chiếc bánh cùng loại: có $12$ cách chọn.
+\item Trường hợp 2: Hai chiếc bánh khác loại: có $C_{12}^2 = 66$ cách chọn.
+\end{itemize}
+Vậy tổng số cách chọn mua hai chiếc bánh là $12 + 66 = 78$ cách.
+}
 \end{ex}
 
 %---------------- Câu 37 ----------------
@@ -487,11 +794,20 @@ sau.}
   \node at (7.46,5.63) {$5$}; \node at (6.90,5.87) {$6$};
 \end{tikzpicture}}
 \choiceDS
-{Xác suất để học sinh đã chọn không quan tâm đến cả ba nghề đã khảo sát là
+{\True Xác suất để học sinh đã chọn không quan tâm đến cả ba nghề đã khảo sát là
 $\dfrac{3}{20}$}
-{Xác suất để học sinh đã chọn có quan tâm đến cả ba nghề là $\dfrac{1}{40}$}
-{Xác suất để học sinh đã chọn có quan tâm đến nghề Điều dưỡng là $\dfrac{17}{40}$}
+{\True Xác suất để học sinh đã chọn có quan tâm đến cả ba nghề là $\dfrac{1}{40}$}
+{\True Xác suất để học sinh đã chọn có quan tâm đến nghề Điều dưỡng là $\dfrac{17}{40}$}
 {Xác suất để học sinh đã chọn chỉ quan tâm đến nghề Nha khoa là $\dfrac{2}{5}$}
+\loigiai{
+Quan sát biểu đồ Ven với tổng số học sinh là $40$ (kiểm tra: $8 + 3 + 11 + 1 + 4 + 2 + 5 + 6 = 40$):
+\begin{enumerate}[a)]
+\item \textbf{Đúng.} Số học sinh không quan tâm đến cả ba nghề (nằm ngoài cả ba hình tròn) là $6$, nên xác suất là $\dfrac{6}{40} = \dfrac{3}{20}$.
+\item \textbf{Đúng.} Số học sinh quan tâm đến cả ba nghề (phần giao của cả ba hình tròn) là $1$, nên xác suất là $\dfrac{1}{40}$.
+\item \textbf{Đúng.} Số học sinh quan tâm đến nghề Điều dưỡng (Đ) là $11 + 3 + 1 + 2 = 17$, nên xác suất là $\dfrac{17}{40}$.
+\item \textbf{Sai.} Số học sinh chỉ quan tâm đến nghề Nha khoa (N) là $8$, nên xác suất là $\dfrac{8}{40} = \dfrac{1}{5} \ne \dfrac{2}{5}$.
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 38 ----------------
@@ -499,7 +815,17 @@ $\dfrac{3}{20}$}
 \yeucau{Điền một số nguyên dương thích hợp vào chỗ trống.}
 Cho các biến cố $A$, $B$, $C$ có $P(B\mid A)=0{,}8$; $P\left(B\mid\overline{A}\right)=0{,}3$; $P(C\mid B)=0{,}4$; $P\left(C\mid\overline{B}\right)=0{,}1$ và
 $P(B\cup C)=0{,}47$. Biết rằng $P(A)=\dfrac{a}{b}$, trong đó $\dfrac{a}{b}$ là phân số tối giản với $a$, $b$ là các số nguyên dương.
-Khi đó $a+b=$ \otraloi{}.
+Khi đó $a+b=$ \otraloi{11}.
+\loigiai{
+Ta có công thức $P(B \cup C) = P(B) + P\left(\overline{B} \cap C\right) = P(B) + P\left(\overline{B}\right) \cdot P\left(C \mid \overline{B}\right)$.
+Thay các giả thiết $P(B \cup C) = 0{,}47$ và $P\left(C \mid \overline{B}\right) = 0{,}1$:
+\[0{,}47 = P(B) + \left(1 - P(B)\right)\cdot 0{,}1 = 0{,}9\,P(B) + 0{,}1 \Rightarrow P(B) = \frac{0{,}37}{0{,}9} = \frac{37}{90}.\]
+Áp dụng công thức xác suất toàn phần cho biến cố $B$:
+\[P(B) = P(A)\cdot P(B \mid A) + \left(1 - P(A)\right)\cdot P\left(B \mid \overline{A}\right) = 0{,}8\,P(A) + 0{,}3\left(1 - P(A)\right) = 0{,}5\,P(A) + 0{,}3.\]
+Suy ra:
+\[0{,}5\,P(A) = \frac{37}{90} - \frac{3}{10} = \frac{10}{90} = \frac{1}{9} \Rightarrow P(A) = \frac{2}{9}.\]
+Vì $\dfrac{2}{9}$ là phân số tối giản nên $a = 2$, $b = 9$, suy ra $a + b = 11$.
+}
 \end{ex}
 
 %---------------- Câu 39 ----------------
@@ -507,7 +833,16 @@ Khi đó $a+b=$ \otraloi{}.
 \yeucau{Điền một số tự nhiên thích hợp vào chỗ trống.}
 Cho $2026$ số nguyên $x$, $x_1$, $x_2$, \ldots, $x_{2025}$ thỏa mãn điều kiện
 \[x=(1+x_1)(1+x_2)\ldots(1+x_{2025})=(1-x_1)(1-x_2)\ldots(1-x_{2025}).\]
-Tích của $2026$ số nguyên $x$, $x_1$, $x_2$, \ldots, $x_{2025}$ bằng \otraloi{}.
+Tích của $2026$ số nguyên $x$, $x_1$, $x_2$, \ldots, $x_{2025}$ bằng \otraloi{0}.
+\loigiai{
+Nhân hai biểu thức của $x$ vế theo vế, ta được:
+\[x^2 = \left(1 - x_1^2\right)\left(1 - x_2^2\right)\cdots\left(1 - x_{2025}^2\right).\]
+Giả sử tích của $2026$ số nguyên $x \cdot x_1 \cdot x_2 \cdots x_{2025} \ne 0$, tức $x \ne 0$ và $x_i \ne 0$ với mọi $i \in \{1; 2; \ldots; 2025\}$.
+Vì $x \ne 0$ nên $1 + x_i \ne 0$ và $1 - x_i \ne 0$, suy ra $x_i \ne \pm 1$ với mọi $i$.
+Do $x_i \in \mathbb{Z}$ và $x_i \notin \{-1; 0; 1\}$ nên $|x_i| \ge 2 \Rightarrow 1 - x_i^2 \le -3 < 0$ với mọi $i = 1, 2, \ldots, 2025$.
+Khi đó vế phải là tích của $2025$ số âm (số lẻ thừa số âm) nên nhỏ hơn $0$, mâu thuẫn với vế trái $x^2 > 0$.
+Vậy bắt buộc phải có ít nhất một số trong $2026$ số đã cho bằng $0$ (chẳng hạn $x_1 = \cdots = x_{2025} = 0$, $x = 1$). Do đó tích của $2026$ số nguyên đó bằng $0$.
+}
 \end{ex}
 
 %---------------- Câu 40 ----------------
@@ -520,6 +855,16 @@ nhiễm bệnh A được xét nghiệm thì kết quả xét nghiệm là dươ
 nghiệm này cũng cho kết quả ``\textit{dương tính giả}'' đối với $1\%$ người không nhiễm bệnh A được xét nghiệm
 (tức là, nếu một người không nhiễm bệnh A được xét nghiệm, thì với xác suất $0{,}01$, kết quả xét nghiệm
 sẽ là dương tính). Chọn ngẫu nhiên một người dân để xét nghiệm.\\
-Xác suất để kết quả xét nghiệm là dương tính bằng \oktha{}.\\
-Nếu kết quả xét nghiệm là dương tính thì xác suất người đó thực sự nhiễm bệnh A bằng \oktha{}.
+Xác suất để kết quả xét nghiệm là dương tính bằng \oktha{$\dfrac{18}{625}$}.\\
+Nếu kết quả xét nghiệm là dương tính thì xác suất người đó thực sự nhiễm bệnh A bằng \oktha{$\dfrac{95}{144}$}.
+\loigiai{
+Gọi $A$ là biến cố ``người được chọn mắc bệnh A'' và $D$ là biến cố ``kết quả xét nghiệm dương tính''.
+Theo giả thiết: $P(A) = 0{,}02$, $P\left(\overline{A}\right) = 0{,}98$, $P(D \mid A) = 0{,}95$, $P\left(D \mid \overline{A}\right) = 0{,}01$.
+\begin{itemize}
+\item Theo công thức xác suất toàn phần, xác suất để kết quả xét nghiệm là dương tính là:
+\[P(D) = P(A)\cdot P(D \mid A) + P\left(\overline{A}\right)\cdot P\left(D \mid \overline{A}\right) = 0{,}02 \cdot 0{,}95 + 0{,}98 \cdot 0{,}01 = 0{,}019 + 0{,}0098 = 0{,}0288 = \frac{18}{625}.\]
+\item Theo công thức Bayes, nếu kết quả xét nghiệm dương tính thì xác suất người đó thực sự mắc bệnh A là:
+\[P(A \mid D) = \frac{P(A)\cdot P(D \mid A)}{P(D)} = \frac{0{,}019}{0{,}0288} = \frac{190}{288} = \frac{95}{144}.\]
+\end{itemize}
+}
 \end{ex}

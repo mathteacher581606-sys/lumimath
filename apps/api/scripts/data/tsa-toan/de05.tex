@@ -14,10 +14,19 @@ Số lượng & $6$ & $12$ & $13$ & $10$ & $3$\\\hline
 \end{tabular}
 \end{center}
 \begin{itemize}
-\item Cỡ mẫu $n$ bằng \oktha{}.
-\item Trung vị của mẫu số liệu (làm tròn đến hàng phần mười) là \oktha{}.
-\item $75\%$ số học sinh được phỏng vấn ngủ không quá \oktha{} giờ.
+\item Cỡ mẫu $n$ bằng \oktha{$44$}.
+\item Trung vị của mẫu số liệu (làm tròn đến hàng phần mười) là \oktha{$6{,}3$}.
+\item $75\%$ số học sinh được phỏng vấn ngủ không quá \oktha{$7{,}2$} giờ.
 \end{itemize}
+\loigiai{
+\begin{itemize}
+\item Cỡ mẫu là $n=6+12+13+10+3=44$.
+\item Ta có $\dfrac{n}{2}=22$. Tần số tích lũy các nhóm lần lượt là $6; 18; 31; 41; 44$, suy ra nhóm chứa trung vị là $[6;7)$. Do đó:
+\[M_e = 6 + \dfrac{22-18}{13}\cdot (7-6) = 6 + \dfrac{4}{13} \approx 6{,}3.\]
+\item $75\%$ số học sinh ngủ không quá tứ phân vị thứ ba $Q_3$ giờ. Ta có $\dfrac{3n}{4}=33$, suy ra nhóm chứa $Q_3$ là $[7;8)$. Do đó:
+\[Q_3 = 7 + \dfrac{33-31}{10}\cdot (8-7) = 7{,}2\text{ (giờ)}.\]
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 2 ----------------
@@ -26,6 +35,18 @@ Số lượng & $6$ & $12$ & $13$ & $10$ & $3$\\\hline
 Có $5$ học sinh nam và $10$ học sinh nữ, trong các học sinh nữ có Vy và Quyên, Lan. Gọi số cách xếp
 những học sinh này thành một hàng ngang để mỗi bạn nam đều đứng giữa hai bạn nữ đồng thời Vy,
 Quyên, Lan luôn đứng cạnh nhau là $a$, hỏi $\dfrac{a}{6\cdot8!}$ bằng bao nhiêu?
+\shortans{2520}
+\loigiai{
+Để Vy, Quyên, Lan luôn đứng cạnh nhau, ta coi $3$ bạn này là một khối $X$. Số cách sắp xếp nội bộ $3$ bạn trong khối $X$ là $3!=6$ cách.
+
+Khi đó, khối $X$ cùng $7$ học sinh nữ còn lại tạo thành $8$ phần tử nữ. Số cách xếp $8$ phần tử nữ này thành một hàng ngang là $8!$ cách.
+
+Để mỗi bạn nam đều đứng giữa hai bạn nữ (tức không có hai bạn nam nào đứng cạnh nhau và không có bạn nam nào đứng ở hai đầu hàng) đồng thời không xen vào giữa Vy, Quyên, Lan, ta phải xếp $5$ bạn nam vào $7$ khoảng trống nằm giữa $8$ phần tử nữ kể trên (mỗi khoảng trống tối đa $1$ bạn nam). Số cách xếp là $\mathrm{A}_7^5$ cách.
+
+Theo quy tắc nhân, tổng số cách xếp thỏa mãn là $a = 3!\cdot 8!\cdot \mathrm{A}_7^5 = 6\cdot 8!\cdot 2520$.
+
+Vậy $\dfrac{a}{6\cdot 8!} = \mathrm{A}_7^5 = 2520$.
+}
 \end{ex}
 
 %---------------- Câu 3 ----------------
@@ -33,23 +54,51 @@ Quyên, Lan luôn đứng cạnh nhau là $a$, hỏi $\dfrac{a}{6\cdot8!}$ bằn
 \phuongankeotha{$-\dfrac{3}{5}$}{$\dfrac{3}{5}$}{$-\dfrac{4}{5}$}{$\dfrac{4}{5}$}{âm}{dương}
 Cho góc $\alpha$ thỏa mãn $\tan\alpha=-\dfrac{4}{3}$ và $\dfrac{2023\pi}{2}<\alpha<\dfrac{2025\pi}{2}$.
 \begin{itemize}
-\item Giá trị của $\cos\alpha$ mang dấu \oktha{}
-\item Giá trị $\sin\alpha$ bằng \oktha{}
+\item Giá trị của $\cos\alpha$ mang dấu \oktha{dương}
+\item Giá trị $\sin\alpha$ bằng \oktha{$-\dfrac{4}{5}$}
 \end{itemize}
+\loigiai{
+Ta có $\dfrac{2023\pi}{2} = 506\cdot 2\pi - \dfrac{\pi}{2}$ và $\dfrac{2025\pi}{2} = 506\cdot 2\pi + \dfrac{\pi}{2}$.
+
+Do đó điểm biểu diễn góc $\alpha$ trên đường tròn lượng giác nằm ở góc phần tư thứ IV hoặc thứ I, suy ra $\cos\alpha > 0$ (mang dấu dương).
+
+Vì $\tan\alpha = -\dfrac{4}{3} < 0$ và $\cos\alpha > 0$ nên $\sin\alpha < 0$. Ta có:
+\[\dfrac{1}{\cos^2\alpha} = 1 + \tan^2\alpha = 1 + \dfrac{16}{9} = \dfrac{25}{9} \Rightarrow \cos\alpha = \dfrac{3}{5}.\]
+Suy ra $\sin\alpha = \tan\alpha \cdot \cos\alpha = \left(-\dfrac{4}{3}\right)\cdot\dfrac{3}{5} = -\dfrac{4}{5}$.
+}
 \end{ex}
 
 %---------------- Câu 4 ----------------
 \begin{ex}
 \phuongankeotha{$2$}{$1$}{$\dfrac{3\pi}{4}$}{$\dfrac{7\pi}{8}$}{$\dfrac{21\pi}{8}$}{$\dfrac{11\pi}{4}$}
-Phương trình $\cos^2x-\sin 2x=\sqrt{2}+\sin^2x$ trên $(0;2\pi)$ có \oktha{} nghiệm và tổng các nghiệm là
-\oktha{}.
+Phương trình $\cos^2x-\sin 2x=\sqrt{2}+\sin^2x$ trên $(0;2\pi)$ có \oktha{$2$} nghiệm và tổng các nghiệm là
+\oktha{$\dfrac{11\pi}{4}$}.
+\loigiai{
+Phương trình đã cho tương đương với:
+\[\cos^2 x - \sin^2 x - \sin 2x = \sqrt{2} \Leftrightarrow \cos 2x - \sin 2x = \sqrt{2} \Leftrightarrow \sqrt{2}\cos\left(2x + \dfrac{\pi}{4}\right) = \sqrt{2}.\]
+\[\Leftrightarrow \cos\left(2x + \dfrac{\pi}{4}\right) = 1 \Leftrightarrow 2x + \dfrac{\pi}{4} = k2\pi \Leftrightarrow x = -\dfrac{\pi}{8} + k\pi \quad (k\in\mathbb{Z}).\]
+Vì $x \in (0; 2\pi)$ nên $0 < -\dfrac{\pi}{8} + k\pi < 2\pi \Leftrightarrow \dfrac{1}{8} < k < \dfrac{17}{8}$. Do $k\in\mathbb{Z}$ nên $k \in \{1; 2\}$.
+
+Vậy phương trình có $2$ nghiệm trên $(0; 2\pi)$ là $x_1 = \dfrac{7\pi}{8}$ và $x_2 = \dfrac{15\pi}{8}$. Tổng các nghiệm là $\dfrac{7\pi}{8} + \dfrac{15\pi}{8} = \dfrac{11\pi}{4}$.
+}
 \end{ex}
 
 %---------------- Câu 5 ----------------
 \begin{ex}
 Cho dãy $(u_n)$ thỏa mãn $\heva{&u_1=2\\&u_n=2u_{n-1}+n+1}$, $n\in\mathbb{N}$, $n\ge2$. Số hạng tổng quát của dãy có dạng
 $u_n=a\cdot b^n+cn-3$. Khi đó $a^3+b^3+c^2$ bằng
-\choice{$36$}{$224$}{$33$}{$54$}
+\choice{\True $36$}{$224$}{$33$}{$54$}
+\loigiai{
+Ta viết lại hệ thức truy hồi $u_n = 2u_{n-1} + n + 1$ dưới dạng:
+\[u_n + n + 3 = 2\left[u_{n-1} + (n-1) + 3\right], \quad \forall n \ge 2.\]
+Đặt $v_n = u_n + n + 3$, khi đó $(v_n)$ là cấp số nhân với công bội $q = 2$ và số hạng đầu $v_1 = u_1 + 1 + 3 = 6$.
+
+Suy ra $v_n = v_1 \cdot 2^{n-1} = 6 \cdot 2^{n-1} = 3 \cdot 2^n$, do đó:
+\[u_n = 3 \cdot 2^n - n - 3.\]
+Đối chiếu với $u_n = a\cdot b^n + cn - 3$, ta được $a = 3$, $b = 2$, $c = -1$.
+
+Vậy $a^3 + b^3 + c^2 = 3^3 + 2^3 + (-1)^2 = 27 + 8 + 1 = 36$.
+}
 \end{ex}
 
 %---------------- Câu 6 ----------------
@@ -57,12 +106,26 @@ $u_n=a\cdot b^n+cn-3$. Khi đó $a^3+b^3+c^2$ bằng
 \begin{ex}
 Cho dãy số $(u_n)$ biết rằng $u_1=1$, $u_{2n+1}=u_{2n}+1$; $u_{2n}=u_{2n-1}+3$. Hỏi số hạng thứ $2\,021$ của dãy có
 $2$ chữ số tận cùng bằng bao nhiêu?
+\shortans{41}
+\loigiai{
+Từ giả thiết ta có:
+\[u_{2n+1} = u_{2n} + 1 = (u_{2n-1} + 3) + 1 = u_{2n-1} + 4, \quad \forall n \ge 1.\]
+Do đó dãy các số hạng chỉ số lẻ $u_1, u_3, u_5, \ldots, u_{2n+1}$ lập thành một cấp số cộng với số hạng đầu $u_1 = 1$ và công sai $d = 4$.
+
+Với $2n + 1 = 2021 \Rightarrow n = 1010$, ta có:
+\[u_{2021} = u_1 + 1010\cdot 4 = 1 + 4040 = 4041.\]
+Vậy $2$ chữ số tận cùng của $u_{2021}$ là $41$.
+}
 \end{ex}
 
 %---------------- Câu 7 ----------------
 \begin{ex}
 Giá trị của $\lim\dfrac{\sqrt{n^2+2n}-n}{2n+1}$ bằng
-\choice{$0$}{$2$}{$3$}{$1$}
+\choice{\True $0$}{$2$}{$3$}{$1$}
+\loigiai{
+Ta có:
+\[\lim \dfrac{\sqrt{n^2+2n}-n}{2n+1} = \lim \dfrac{2n}{(2n+1)\left(\sqrt{n^2+2n}+n\right)} = \lim \dfrac{\dfrac{2}{n}}{\left(2+\dfrac{1}{n}\right)\left(\sqrt{1+\dfrac{2}{n}}+1\right)} = \dfrac{0}{2\cdot 2} = 0.\]
+}
 \end{ex}
 
 %---------------- Câu 8 ----------------
@@ -81,7 +144,15 @@ sau đó lấy đường tròn nội tiếp tam giác $A_1B_1C_1$. Cứ tiếp t
   \node[above] at (A2) {$A_2$}; \node at ($(B2)+(210:0.33)$) {$B_2$}; \node at ($(C2)+(330:0.33)$) {$C_2$};
 \end{hinhve}
 Diện tích của tam giác $A_9B_9C_9$ là
-\choice{$0{,}285$ m$^2$}{$1{,}14$ m$^2$}{$0{,}071$ m$^2$}{$145{,}92$ m$^2$}
+\choice{$0{,}285$ m$^2$}{$1{,}14$ m$^2$}{\True $0{,}071$ m$^2$}{$145{,}92$ m$^2$}
+\loigiai{
+Với tam giác đều $A_kB_kC_k$ nội tiếp đường tròn bán kính $R_k$, bán kính đường tròn nội tiếp tam giác đó là $R_{k+1} = \dfrac{R_k}{2}$.
+
+Do đó dãy bán kính $(R_k)$ là cấp số nhân với $R_1 = 60\text{ m}$ và công bội $q = \dfrac{1}{2}$, suy ra:
+\[R_9 = R_1 \cdot \left(\dfrac{1}{2}\right)^8 = \dfrac{60}{256} = \dfrac{15}{64}\text{ (m)}.\]
+Cạnh của tam giác đều $A_9B_9C_9$ là $a_9 = R_9\sqrt{3}$, nên diện tích của tam giác $A_9B_9C_9$ là:
+\[S_9 = \dfrac{a_9^2\sqrt{3}}{4} = \dfrac{3\sqrt{3}}{4} R_9^2 = \dfrac{3\sqrt{3}}{4} \cdot \left(\dfrac{15}{64}\right)^2 \approx 0{,}071\text{ m}^2.\]
+}
 \end{ex}
 
 %---------------- Câu 9 ----------------
@@ -89,7 +160,12 @@ Diện tích của tam giác $A_9B_9C_9$ là
 Cho hàm số
 \[f(x)=\begin{cases}\dfrac{-x^2-x+2}{x^2-4} & \text{khi } x\ne-2\\[2mm] a & \text{khi } x=-2\end{cases}\]
 Hàm số liên tục tại $x=-2$ khi
-\choice{$a=\dfrac{1}{4}$}{$a=\dfrac{3}{4}$}{$a=-\dfrac{3}{4}$}{$a=-\dfrac{1}{4}$}
+\choice{$a=\dfrac{1}{4}$}{$a=\dfrac{3}{4}$}{\True $a=-\dfrac{3}{4}$}{$a=-\dfrac{1}{4}$}
+\loigiai{
+Ta có:
+\[\lim_{x\to -2} f(x) = \lim_{x\to -2} \dfrac{-x^2-x+2}{x^2-4} = \lim_{x\to -2} \dfrac{-(x+2)(x-1)}{(x+2)(x-2)} = \lim_{x\to -2} \dfrac{1-x}{x-2} = \dfrac{1-(-2)}{-2-2} = -\dfrac{3}{4}.\]
+Hàm số liên tục tại $x = -2$ khi và chỉ khi $\lim_{x\to -2} f(x) = f(-2) \Leftrightarrow a = -\dfrac{3}{4}$.
+}
 \end{ex}
 
 %---------------- Câu 10 ----------------
@@ -112,6 +188,20 @@ và đường thẳng $AB$ (Làm tròn đến hàng phần trăm).}
   \node[below,font=\scriptsize] at (1,0) {$1$};
   \node[font=\scriptsize] at (-1.0,3.9) {$y=x^2$};
 \end{tikzpicture}}
+\shortans{1,33}
+\loigiai{
+Gọi $A(x_1; x_1^2)$ và $B(x_2; x_2^2)$ thuộc parabol $(P)$ với $x_1 < x_2$.
+
+Phương trình đường thẳng $AB$ là $y = (x_1+x_2)x - x_1x_2$. Diện tích hình phẳng giới hạn bởi $(P)$ và đường thẳng $AB$ là:
+\[S = \int_{x_1}^{x_2} \left[(x_1+x_2)x - x_1x_2 - x^2\right]\mathrm{d}x = \dfrac{(x_2-x_1)^3}{6}.\]
+Mặt khác, từ giả thiết $AB = 2$, ta có:
+\[AB^2 = (x_2-x_1)^2 + (x_2^2 - x_1^2)^2 = (x_2-x_1)^2\left[1 + (x_1+x_2)^2\right] = 4.\]
+Vì $1 + (x_1+x_2)^2 \ge 1$ nên $(x_2-x_1)^2 \le 4 \Rightarrow 0 < x_2 - x_1 \le 2$.
+
+Suy ra $S = \dfrac{(x_2-x_1)^3}{6} \le \dfrac{2^3}{6} = \dfrac{4}{3} \approx 1{,}33$. Đẳng thức xảy ra khi $x_1 + x_2 = 0$ và $x_2 - x_1 = 2$, tức $x_1 = -1$, $x_2 = 1$.
+
+Vậy giá trị lớn nhất của diện tích hình phẳng là $1{,}33$.
+}
 \end{ex}
 
 %---------------- Câu 11 ----------------
@@ -121,21 +211,42 @@ thẳng cắt các đường thẳng $AD$, $BD'$ lần lượt tại $P$, $Q$. �
 diễn $\overrightarrow{PQ}$ theo các vectơ $\vec{a}$, $\vec{b}$, $\vec{c}$.
 \choice
 {$\overrightarrow{PQ}=-\dfrac{4}{3}\vec{a}+\dfrac{2}{3}\vec{b}+\dfrac{1}{3}\vec{c}$}
-{$\overrightarrow{PQ}=\dfrac{2}{3}\vec{a}+\dfrac{4}{3}\vec{b}+\dfrac{1}{3}\vec{c}$}
+{\True $\overrightarrow{PQ}=\dfrac{2}{3}\vec{a}+\dfrac{4}{3}\vec{b}+\dfrac{1}{3}\vec{c}$}
 {$\overrightarrow{PQ}=\dfrac{4}{3}\vec{a}+\dfrac{1}{3}\vec{b}-\dfrac{2}{3}\vec{c}$}
 {$\overrightarrow{PQ}=\dfrac{4}{3}\vec{a}+\dfrac{2}{3}\vec{b}+\dfrac{1}{3}\vec{c}$}
+\loigiai{
+Chọn hệ trục tọa độ $Oxyz$ sao cho $A(0;0;0)$, $B(1;0;0)$, $D(0;1;0)$, $A'(0;0;1)$. Khi đó $\vec{a}=(1;0;0)$, $\vec{b}=(0;1;0)$, $\vec{c}=(0;0;1)$.
+
+Ta có $C(1;1;0)$, $C'(1;1;1)$, trung điểm $M$ của $CC'$ là $M\left(1;1;\dfrac{1}{2}\right)$ và $D'(0;1;1)$.
+
+Vì $P \in AD$ nên $P(0;p;0)$. Vì $Q \in BD'$ với $\overrightarrow{BD'}=(-1;1;1)$ nên $Q(1-t; t; t)$.
+
+Ta có $\overrightarrow{MP} = \left(-1; p-1; -\dfrac{1}{2}\right)$ và $\overrightarrow{MQ} = \left(-t; t-1; t-\dfrac{1}{2}\right)$.
+
+Ba điểm $M, P, Q$ thẳng hàng nên tồn tại $k \in \mathbb{R}$ sao cho $\overrightarrow{MP} = k\overrightarrow{MQ}$:
+\[\heva{&-1 = -kt \\ &p - 1 = k(t-1) \\ &-\dfrac{1}{2} = k\left(t-\dfrac{1}{2}\right)} \Leftrightarrow \heva{&kt = 1 \\ &p - 1 = kt - k \\ &kt - \dfrac{k}{2} = -\dfrac{1}{2}} \Leftrightarrow \heva{&k = 3 \\ &t = \dfrac{1}{3} \\ &p = -1.}\]
+Suy ra $P(0;-1;0)$ và $Q\left(\dfrac{2}{3};\dfrac{1}{3};\dfrac{1}{3}\right)$, nên $\overrightarrow{PQ} = \left(\dfrac{2}{3};\dfrac{4}{3};\dfrac{1}{3}\right) = \dfrac{2}{3}\vec{a} + \dfrac{4}{3}\vec{b} + \dfrac{1}{3}\vec{c}$.
+}
 \end{ex}
 
 %---------------- Câu 12 ----------------
 \begin{ex}
 Cho $a>0$ và $a\ne1$ , khi đó $\log_{\sqrt[3]{a}}a$ bằng
-\choice{$\dfrac{-1}{3}$}{$3$}{$-3$}{$\dfrac{1}{3}$}
+\choice{$\dfrac{-1}{3}$}{\True $3$}{$-3$}{$\dfrac{1}{3}$}
+\loigiai{
+Với $a>0$, $a\ne 1$, ta có $\log_{\sqrt[3]{a}} a = \log_{a^{\frac{1}{3}}} a = 3\log_a a = 3$.
+}
 \end{ex}
 
 %---------------- Câu 13 ----------------
 \begin{ex}
 Tập nghiệm của bất phương trình $2^{x+1}\cdot3^x\le72$ là
-\choice{$(2;+\infty)$}{$(-\infty;2)$}{$(-\infty;2]$}{$[2;+\infty)$}
+\choice{$(2;+\infty)$}{$(-\infty;2)$}{\True $(-\infty;2]$}{$[2;+\infty)$}
+\loigiai{
+Ta có $2^{x+1}\cdot 3^x \le 72 \Leftrightarrow 2\cdot 6^x \le 72 \Leftrightarrow 6^x \le 36 \Leftrightarrow 6^x \le 6^2 \Leftrightarrow x \le 2$.
+
+Vậy tập nghiệm của bất phương trình là $(-\infty; 2]$.
+}
 \end{ex}
 
 %---------------- Câu 14 ----------------
@@ -145,7 +256,18 @@ suất $8\%$ một năm. Biết rằng lãi suất được chia đều cho $12$
 gian ông Bình trả nợ. Theo quy định của cửa hàng, mỗi tháng ông Bình phải trả một số tiền cố định
 là $2$ triệu đồng (bao gồm cả tiền nợ gốc và tiền lãi). Hỏi ông Bình trả hết nợ ít nhất là trong bao nhiêu
 tháng?
-\choice{$31$}{$32$}{$33$}{$34$}
+\choice{$31$}{$32$}{$33$}{\True $34$}
+\loigiai{
+Gọi $A = 60$ (triệu đồng) là số tiền vay ban đầu, $r = \dfrac{8\%}{12} = \dfrac{1}{150}$ là lãi suất mỗi tháng và $m = 2$ (triệu đồng) là số tiền trả đều hàng tháng.
+
+Số tiền nợ còn lại sau $n$ tháng là:
+\[T_n = A(1+r)^n - m\cdot\dfrac{(1+r)^n - 1}{r}.\]
+Để ông Bình trả hết nợ sau $n$ tháng thì $T_n \le 0$:
+\[A(1+r)^n \le \dfrac{m}{r}\left[(1+r)^n - 1\right] \Leftrightarrow (1+r)^n \ge \dfrac{m}{m - Ar} = \dfrac{2}{2 - 60\cdot\dfrac{1}{150}} = \dfrac{2}{1{,}6} = 1{,}25.\]
+Suy ra $n \ge \log_{1+\frac{1}{150}}(1{,}25) \approx 33{,}58$.
+
+Vậy ông Bình cần ít nhất $34$ tháng để trả hết nợ.
+}
 \end{ex}
 
 %---------------- Câu 15 ----------------
@@ -155,25 +277,55 @@ rằng năng lực các bạn như nhau. Nhà trường lấy ngẫu nhiên mỗ
 văn nghệ chào mừng ngày 20/11. Gọi biến cố $M$ là ``Lấy được hai học sinh lớp 12A cùng giới'', biến cố
 $N$ là ``Lấy được hai học sinh lớp 12B khác giới''.
 \choiceDS
-{$M$ và $N$ là hai biến cố độc lập}
-{Số phần tử của không gian mẫu là $n(\Omega)=\mathrm{C}_{35}^2\cdot\mathrm{C}_{30}^2$}
+{\True $M$ và $N$ là hai biến cố độc lập}
+{\True Số phần tử của không gian mẫu là $n(\Omega)=\mathrm{C}_{35}^2\cdot\mathrm{C}_{30}^2$}
 {Xác suất của biến cố $M$ là $\mathrm{P}(M)=\dfrac{72}{145}$, xác suất của biến cố $N$ là
 $\mathrm{P}(N)=\dfrac{59}{119}$}
 {Xác suất của biến cố $E$ ``Đội văn nghệ có $3$ học sinh nam và $1$ học sinh nữ
 hoặc có $3$ học sinh nữ và $1$ học sinh nam'' là $\mathrm{P}(E)=\dfrac{\mathrm{C}_{27}^1\cdot\mathrm{C}_{38}^3+\mathrm{C}_{27}^3\cdot\mathrm{C}_{38}^3}{\mathrm{C}_{65}^4}$}
+\loigiai{
+\begin{enumerate}[a)]
+\item \textbf{Đúng.} Việc chọn học sinh ở lớp 12A và lớp 12B là hai hành động tách biệt, kết quả của lớp này không ảnh hưởng đến xác suất của lớp kia nên $M$ và $N$ là hai biến cố độc lập.
+\item \textbf{Đúng.} Lớp 12A có $35$ học sinh, lớp 12B có $30$ học sinh. Chọn mỗi lớp $2$ học sinh nên số phần tử của không gian mẫu là $n(\Omega) = \mathrm{C}_{35}^2 \cdot \mathrm{C}_{30}^2$.
+\item \textbf{Sai.} Ta có:
+\[\mathrm{P}(M) = \dfrac{\mathrm{C}_{15}^2 + \mathrm{C}_{20}^2}{\mathrm{C}_{35}^2} = \dfrac{105 + 190}{595} = \dfrac{295}{595} = \dfrac{59}{119},\]
+\[\mathrm{P}(N) = \dfrac{\mathrm{C}_{12}^1\cdot \mathrm{C}_{18}^1}{\mathrm{C}_{30}^2} = \dfrac{216}{435} = \dfrac{72}{145}.\]
+Đề bài đã ghi ngược hai giá trị $\mathrm{P}(M)$ và $\mathrm{P}(N)$.
+\item \textbf{Sai.} Do ta chọn $2$ học sinh mỗi lớp chứ không chọn gộp từ $65$ học sinh, đồng thời biến cố $E$ xảy ra khi $(M\cap N)\cup(\overline{M}\cap\overline{N})$, nên:
+\[\mathrm{P}(E) = \mathrm{P}(M)\mathrm{P}(N) + \mathrm{P}(\overline{M})\mathrm{P}(\overline{N}) = \dfrac{59}{119}\cdot\dfrac{72}{145} + \dfrac{60}{119}\cdot\dfrac{73}{145} = \dfrac{8628}{17255}.\]
+Biểu thức trong mệnh đề d) có giá trị lớn hơn $1$ và không đúng bản chất phép thử.
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 16 ----------------
 \begin{ex}
 Gọi $G$ là trọng tâm tứ diện $ABCD$. Gọi $A'$ là trọng tâm của tam giác $BCD$. Tính tỉ số $\dfrac{GA}{GA'}$.
-\choice{$2$}{$3$}{$\dfrac{1}{2}$}{$\dfrac{1}{3}$}
+\choice{$2$}{\True $3$}{$\dfrac{1}{2}$}{$\dfrac{1}{3}$}
+\loigiai{
+Vì $G$ là trọng tâm tứ diện $ABCD$ và $A'$ là trọng tâm tam giác $BCD$ nên:
+\[\overrightarrow{GA} + \overrightarrow{GB} + \overrightarrow{GC} + \overrightarrow{GD} = \vec{0} \Leftrightarrow \overrightarrow{GA} + 3\overrightarrow{GA'} = \vec{0} \Leftrightarrow \overrightarrow{GA} = -3\overrightarrow{GA'}.\]
+Suy ra $GA = 3GA'$, do đó $\dfrac{GA}{GA'} = 3$.
+}
 \end{ex}
 
 %---------------- Câu 17 ----------------
 \begin{ex}
 Cho lăng trụ đứng $ABCD.A'B'C'D'$ có đáy là hình thoi cạnh $a$, góc $BAD=60^\circ$, $AA'=a\sqrt{2}$. $M$ là
 trung điểm của $AA'$. Gọi $\varphi$ là góc giữa hai mặt phẳng $(B'MD)$ và $(ABCD)$. Khi đó $\cos\varphi$ bằng
-\choice{$\dfrac{\sqrt{3}}{3}$}{$\dfrac{\sqrt{5}}{3}$}{$\dfrac{\sqrt{3}}{4}$}{$\dfrac{\sqrt{2}}{3}$}
+\choice{\True $\dfrac{\sqrt{3}}{3}$}{$\dfrac{\sqrt{5}}{3}$}{$\dfrac{\sqrt{3}}{4}$}{$\dfrac{\sqrt{2}}{3}$}
+\loigiai{
+Không mất tính tổng quát, đặt $a = 1$. Chọn hệ trục tọa độ $Oxyz$ với $A(0;0;0)$, $B(1;0;0)$, $D\left(\dfrac{1}{2};\dfrac{\sqrt{3}}{2};0\right)$ (vì $\widehat{BAD}=60^\circ$), $A'(0;0;\sqrt{2})$.
+
+Khi đó $B'(1;0;\sqrt{2})$ và trung điểm $M$ của $AA'$ có tọa độ $M\left(0;0;\dfrac{\sqrt{2}}{2}\right)$.
+
+Ta có $\overrightarrow{MB'} = \left(1;0;\dfrac{\sqrt{2}}{2}\right)$ và $\overrightarrow{MD} = \left(\dfrac{1}{2};\dfrac{\sqrt{3}}{2};-\dfrac{\sqrt{2}}{2}\right)$.
+
+Vectơ pháp tuyến của mặt phẳng $(B'MD)$ là:
+\[\vec{n} = \left[\overrightarrow{MB'},\overrightarrow{MD}\right] = \left(-\dfrac{\sqrt{6}}{4};\dfrac{3\sqrt{2}}{4};\dfrac{\sqrt{3}}{2}\right) = \dfrac{\sqrt{3}}{4}\left(-\sqrt{2};\sqrt{6};2\right).\]
+Mặt phẳng $(ABCD)$ có vectơ pháp tuyến $\vec{k} = (0;0;1)$. Vậy:
+\[\cos\varphi = \dfrac{\left|\left(-\sqrt{2};\sqrt{6};2\right)\cdot(0;0;1)\right|}{\sqrt{2+6+4}\cdot 1} = \dfrac{2}{2\sqrt{3}} = \dfrac{\sqrt{3}}{3}.\]
+}
 \end{ex}
 
 %---------------- Câu 18 ----------------
@@ -182,6 +334,18 @@ trung điểm của $AA'$. Gọi $\varphi$ là góc giữa hai mặt phẳng $(B
 Cho $x$, $y$ là các số thực dương thay đổi. Xét hình chóp $S.ABC$ có $SA=x$, $BC=y$, các cạnh còn
 lại đều bằng $1$. Tìm giá trị lớn nhất của thể tích khối chóp $S.ABC$ (kết quả làm tròn đến hàng phần
 trăm)
+\shortans{0,13}
+\loigiai{
+Gọi $M$ là trung điểm của $BC$. Vì $AB = AC = 1$ và $SB = SC = 1$ nên $AM \perp BC$ và $SM \perp BC$, suy ra $BC \perp (SAM)$.
+
+Ta có $AM = SM = \sqrt{1 - \dfrac{y^2}{4}}$. Trong tam giác cân $SAM$ tại $M$ với $SA = x$, đường cao kẻ từ $M$ xuống $SA$ là:
+\[h_M = \sqrt{AM^2 - \dfrac{x^2}{4}} = \sqrt{1 - \dfrac{x^2+y^2}{4}}.\]
+Thể tích khối chóp $S.ABC$ là:
+\[V = \dfrac{1}{3}\cdot BC\cdot S_{\triangle SAM} = \dfrac{1}{3}\cdot y \cdot \dfrac{1}{2}x\sqrt{1 - \dfrac{x^2+y^2}{4}} = \dfrac{1}{12}\sqrt{x^2\cdot y^2\cdot (4 - x^2 - y^2)}.\]
+Áp dụng bất đẳng thức AM--GM cho $3$ số dương $x^2$, $y^2$ và $4 - x^2 - y^2$, ta được:
+\[x^2\cdot y^2\cdot (4 - x^2 - y^2) \le \left(\dfrac{x^2 + y^2 + 4 - x^2 - y^2}{3}\right)^3 = \dfrac{64}{27}.\]
+Suy ra $V \le \dfrac{1}{12}\sqrt{\dfrac{64}{27}} = \dfrac{2\sqrt{3}}{27} \approx 0{,}13$. Đẳng thức xảy ra khi $x = y = \dfrac{2}{\sqrt{3}}$.
+}
 \end{ex}
 
 %---------------- Câu 19 ----------------
@@ -189,11 +353,25 @@ trăm)
 Cho khối lăng trụ đứng $ABC\cdot A'B'C'$, đáy là tam giác vuông cân, $AB=AC$; $BC=a\sqrt{2}$ và $AA'=a$
 . Gọi $E$ là trung điểm cạnh $AB$ và $F$ là hình chiếu vuông góc của $E$ lên $BC$. Khi đó:
 \choiceDS
-{Các mặt bên của hình lăng trụ là hình chữ nhật}
+{\True Các mặt bên của hình lăng trụ là hình chữ nhật}
 {Thể tích khối lăng trụ là $a^3$}
-{Góc giữa $(C'EF)$ và đáy có tang bằng $\dfrac{2\sqrt{2}}{3}$}
-{Mặt phẳng $(C'EF)$ chia khối lăng trụ đã cho thành hai khối đa diện. Thể tích
+{\True Góc giữa $(C'EF)$ và đáy có tang bằng $\dfrac{2\sqrt{2}}{3}$}
+{\True Mặt phẳng $(C'EF)$ chia khối lăng trụ đã cho thành hai khối đa diện. Thể tích
 của khối đa diện chứa đỉnh $A$ là $\dfrac{25a^3}{144}$}
+\loigiai{
+Đáy $ABC$ vuông cân tại $A$ có $BC = a\sqrt{2}$ nên $AB = AC = a$. Đặt $a = 1$ và gắn hệ trục tọa độ $Oxyz$ với $A(0;0;0)$, $B(1;0;0)$, $C(0;1;0)$, $A'(0;0;1)$, $B'(1;0;1)$, $C'(0;1;1)$.
+
+Khi đó $E\left(\dfrac{1}{2};0;0\right)$ và hình chiếu vuông góc của $E$ lên $BC$ (phương trình $x+y=1$) là $F\left(\dfrac{3}{4};\dfrac{1}{4};0\right)$.
+\begin{enumerate}[a)]
+\item \textbf{Đúng.} Do $ABC.A'B'C'$ là hình lăng trụ đứng nên các cạnh bên vuông góc với đáy, suy ra các mặt bên đều là hình chữ nhật.
+\item \textbf{Sai.} Thể tích khối lăng trụ là $V = AA'\cdot S_{\triangle ABC} = a\cdot\dfrac{1}{2}a^2 = \dfrac{a^3}{2}$.
+\item \textbf{Đúng.} Ta có $\overrightarrow{EF} = \left(\dfrac{1}{4};\dfrac{1}{4};0\right)$, $\overrightarrow{EC'} = \left(-\dfrac{1}{2};1;1\right)$. Vectơ pháp tuyến của $(C'EF)$ là $\vec{n} = (2;-2;3)$, suy ra mặt phẳng $(C'EF)\colon 2x - 2y + 3z - 1 = 0$.
+
+Góc $\varphi$ giữa $(C'EF)$ và đáy $(Oxy)$ có $\cos\varphi = \dfrac{3}{\sqrt{4+4+9}} = \dfrac{3}{\sqrt{17}} \Rightarrow \tan\varphi = \dfrac{\sqrt{17-9}}{3} = \dfrac{2\sqrt{2}}{3}$.
+\item \textbf{Đúng.} Giao điểm của $(C'EF)$ với cạnh $AA'$ là $P\left(0;0;\dfrac{1}{3}\right)$. Khối đa diện chứa đỉnh $A$ có đáy là tứ giác $AEFC$ và mặt trên là $z = \dfrac{1 - 2x + 2y}{3}$ (tứ giác $PEFC'$). Chia tứ giác $AEFC$ theo $y \in \left[0;\dfrac{1}{4}\right]$ ($0 \le x \le y+\dfrac{1}{2}$) và $y \in \left[\dfrac{1}{4};1\right]$ ($0 \le x \le 1-y$), ta tính được:
+\[V_A = \int_0^{\frac{1}{4}}\!\!\int_0^{y+\frac{1}{2}} \dfrac{1-2x+2y}{3}\,\mathrm{d}x\,\mathrm{d}y + \int_{\frac{1}{4}}^{1}\!\!\int_0^{1-y} \dfrac{1-2x+2y}{3}\,\mathrm{d}x\,\mathrm{d}y = \dfrac{25}{144}a^3.\]
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 20 ----------------
@@ -202,7 +380,24 @@ Cho hình chóp $S.ABCD$ đáy là hình thang vuông tại $A$ và $B$, $AD=2BC
 vuông góc với mặt phẳng đáy. Gọi $M$, $N$ lần lượt là hình chiếu của $A$ trên $SB$, $SD$. Mặt phẳng
 $(AMN)$ tạo với mặt phẳng đáy góc $\alpha$ cố định. Tính $\tan\alpha$ biết giá trị lớn nhất của thể tích khối chóp
 $S.ABCD$ bằng $25$.
-\choice{$\sqrt{2}$}{$\dfrac{\sqrt{2}}{2}$}{$\sqrt{3}$}{$5$}
+\choice{$\sqrt{2}$}{$\dfrac{\sqrt{2}}{2}$}{$\sqrt{3}$}{\True $5$}
+\loigiai{
+Đặt $AB = x$, $AD = y$ ($x, y > 0$, $x^2 + y^2 = 100$) và $SA = h > 0$.
+
+Chọn hệ trục tọa độ $Oxyz$ với $A(0;0;0)$, $B(x;0;0)$, $D(0;y;0)$, $S(0;0;h)$.
+
+Do $M$, $N$ lần lượt là hình chiếu vuông góc của $A$ trên $SB$, $SD$, ta có:
+\[M\left(\dfrac{xh^2}{x^2+h^2};0;\dfrac{x^2h}{x^2+h^2}\right), \quad N\left(0;\dfrac{yh^2}{y^2+h^2};\dfrac{y^2h}{y^2+h^2}\right).\]
+Vectơ pháp tuyến của mặt phẳng $(AMN)$ là $\vec{n} = \left[\overrightarrow{AM},\overrightarrow{AN}\right]$ cùng phương với $\vec{u} = (-x; -y; h)$.
+
+Do đó góc $\alpha$ giữa $(AMN)$ và đáy $(Oxy)$ thỏa mãn:
+\[\tan\alpha = \dfrac{\sqrt{x^2+y^2}}{h} = \dfrac{10}{h} \Rightarrow h = \dfrac{10}{\tan\alpha}.\]
+Diện tích hình thang vuông $ABCD$ (có $BC = \dfrac{y}{2}$) là $S_{ABCD} = \dfrac{AD+BC}{2}\cdot AB = \dfrac{3}{4}xy$.
+
+Thể tích khối chóp $S.ABCD$ là:
+\[V = \dfrac{1}{3}h\cdot S_{ABCD} = \dfrac{1}{4}hxy = \dfrac{5}{2\tan\alpha}\cdot xy \le \dfrac{5}{2\tan\alpha}\cdot\dfrac{x^2+y^2}{2} = \dfrac{125}{\tan\alpha}.\]
+Theo giả thiết $V_{\max} = 25 \Rightarrow \dfrac{125}{\tan\alpha} = 25 \Rightarrow \tan\alpha = 5$.
+}
 \end{ex}
 
 %---------------- Câu 21 ----------------
@@ -216,7 +411,12 @@ Cho hàm số $y=f(x)$ có bảng biến thiên như hình vẽ bên.
 \end{tikzpicture}
 \end{center}
 Hàm số $y=f(x)$ đồng biến trên khoảng nào sau đây?
-\choice{$(-\infty;0)$}{$(2;+\infty)$}{$(-1;0)$}{$\left(0;\dfrac{1}{2}\right)$}
+\choice{$(-\infty;0)$}{$(2;+\infty)$}{$(-1;0)$}{\True $\left(0;\dfrac{1}{2}\right)$}
+\loigiai{
+Từ bảng biến thiên, hàm số $y=f(x)$ đồng biến trên các khoảng $(-\infty;-1)$ và $(0;1)$.
+
+Vì $\left(0;\dfrac{1}{2}\right) \subset (0;1)$ nên hàm số đồng biến trên khoảng $\left(0;\dfrac{1}{2}\right)$.
+}
 \end{ex}
 
 %---------------- Câu 22 ----------------
@@ -236,19 +436,62 @@ Khi đó hãy tính giá trị lớn nhất của $4a-1$}
   \node[below right=-1pt,font=\scriptsize] at (2,0) {$2$};
   \draw (-0.05,2)--(0.05,2); \node[below left=-1pt,font=\scriptsize] at (0,2) {$2$};
 \end{tikzpicture}}
+\shortans{1}
+\loigiai{
+Từ đồ thị hàm số $y=f'(x)$, ta thấy $f'(t) \ge 0$ khi và chỉ khi $t \le 1$ hoặc $t \ge 2$.
+
+Xét hàm số $g(x) = f(x-x^2)$, ta có $g'(x) = (1-2x)f'(x-x^2)$.
+
+Vì $x - x^2 = \dfrac{1}{4} - \left(x-\dfrac{1}{2}\right)^2 \le \dfrac{1}{4} < 1$ với mọi $x\in\mathbb{R}$, nên $f'(x-x^2) > 0$ với mọi $x\in\mathbb{R}$.
+
+Do đó $g'(x) \ge 0 \Leftrightarrow 1 - 2x \ge 0 \Leftrightarrow x \le \dfrac{1}{2}$.
+
+Hàm số $g(x)$ đồng biến trên $\left(-\infty;\dfrac{1}{2}\right)$, suy ra $a \le \dfrac{1}{2}$, nên giá trị lớn nhất của $4a-1$ là $4\cdot\dfrac{1}{2} - 1 = 1$.
+}
 \end{ex}
 
 %---------------- Câu 23 ----------------
 % Ghi chú: trong PDF nguồn câu này không có phương án hay ô trả lời.
 \begin{ex}
 Có bao nhiêu cặp số nguyên dương $(x;y)$ thỏa mãn $x\le2024$ và $3^{y-1}-3x+7=\log_2\left(\dfrac{x-2}{3^{y-2}}+1\right)$
+\shortans{7}
+\loigiai{
+Đặt $t = 3^{y-1} - 3x + 7$. Vì $x, y$ là các số nguyên dương nên $3^{y-1} \in \mathbb{Z}$, suy ra $t \in \mathbb{Z}$.
+
+Từ phương trình đã cho, ta có $3(x-2) = 3^{y-1} + 1 - t$ và:
+\[\log_2\left(\dfrac{x-2}{3^{y-2}} + 1\right) = t \Leftrightarrow \dfrac{3(x-2)}{3^{y-1}} + 1 = 2^t \Leftrightarrow \dfrac{3^{y-1} + 1 - t}{3^{y-1}} + 1 = 2^t\]
+\[\Leftrightarrow 2 + \dfrac{1-t}{3^{y-1}} = 2^t \Leftrightarrow (2^t - 2)\cdot 3^{y-1} = 1 - t.\]
+\begin{itemize}
+\item Nếu $t \ge 2$: vế trái dương, vế phải âm (vô nghiệm).
+\item Nếu $t \le 0$: vế trái âm, vế phải dương (vô nghiệm).
+\item Nếu $t = 1$: hai vế đều bằng $0$, thỏa mãn với mọi $y \ge 1$.
+\end{itemize}
+Khi $t = 1$, ta có $3(x-2) = 3^{y-1} \Leftrightarrow x = 3^{y-2} + 2$.
+
+Để $x$ là số nguyên dương và $x \le 2024$, ta cần $y \ge 2$ và $3^{y-2} \le 2022$.
+
+Vì $3^6 = 729 \le 2022 < 2187 = 3^7$, nên $y - 2 \in \{0; 1; 2; 3; 4; 5; 6\}$, tức $y \in \{2; 3; 4; 5; 6; 7; 8\}$.
+
+Vậy có $7$ cặp số nguyên dương $(x;y)$ thỏa mãn yêu cầu bài toán.
+}
 \end{ex}
 
 %---------------- Câu 24 ----------------
 \begin{ex}
 Gọi $m$, $M$ lần lượt là giá trị nhỏ nhất và giá trị lớn nhất của hàm số $f(x)=\dfrac{1}{2}x-\sqrt{x+1}$ trên đoạn
 $[0;3]$. Tính tổng $S=2m+3M$
-\choice{$S=-\dfrac{7}{2}$}{$S=-\dfrac{3}{2}$}{$-3$}{$4$}
+\choice{\True $S=-\dfrac{7}{2}$}{$S=-\dfrac{3}{2}$}{$-3$}{$4$}
+\loigiai{
+Trên đoạn $[0;3]$, ta có $f'(x) = \dfrac{1}{2} - \dfrac{1}{2\sqrt{x+1}}$.
+
+Giải phương trình $f'(x) = 0 \Leftrightarrow \sqrt{x+1} = 1 \Leftrightarrow x = 0$.
+
+Với mọi $x \in (0;3]$, ta có $\sqrt{x+1} > 1 \Rightarrow f'(x) > 0$, nên hàm số đồng biến trên $[0;3]$.
+
+Do đó $m = f(0) = -1$ và $M = f(3) = \dfrac{3}{2} - 2 = -\dfrac{1}{2}$.
+
+Vậy $S = 2m + 3M = 2(-1) + 3\left(-\dfrac{1}{2}\right) = -\dfrac{7}{2}$.
+}
 \end{ex}
 
 %---------------- Câu 25 ----------------
@@ -257,7 +500,7 @@ $[0;3]$. Tính tổng $S=2m+3M$
 Cho hàm số $f(x)$ liên tục trên đoạn $[-2;4]$ và có đồ thị như hình
 vẽ bên. Có bao nhiêu giá trị $m$ nguyên để phương trình $f(3-x)=
 f(m)$ có hai nghiệm thuộc đoạn $[-1;5]$.
-\choice{$2$}{$3$}{$5$}{$0$}}
+\choice{\True $2$}{$3$}{$5$}{$0$}}
 {\begin{tikzpicture}[hinh,scale=0.62]
   \draw[truc] (-3,0)--(5,0) node[right,font=\footnotesize] {$x$};
   \draw[truc] (0,-4.2)--(0,5.2) node[left,font=\footnotesize] {$y$};
@@ -274,20 +517,59 @@ f(m)$ có hai nghiệm thuộc đoạn $[-1;5]$.
   \node[above left=-1pt,font=\scriptsize] at (0,2) {$2$};
   \node[below left=-1pt,font=\scriptsize] at (0,-3) {$-3$};
 \end{tikzpicture}}
+\loigiai{
+Đặt $t = 3 - x$. Với $x \in [-1; 5]$ thì $t \in [-2; 4]$ (ứng với mỗi giá trị $t \in [-2;4]$ có duy nhất một giá trị $x = 3-t \in [-1;5]$).
+
+Do đó phương trình $f(3-x) = f(m)$ có đúng $2$ nghiệm $x \in [-1;5]$ khi và chỉ khi phương trình $f(t) = f(m)$ có đúng $2$ nghiệm $t \in [-2;4]$.
+
+Dựa vào đồ thị hàm số $y = f(t)$ trên $[-2;4]$, đường thẳng $y = f(m)$ cắt đồ thị tại đúng $2$ điểm khi và chỉ khi:
+\[f(m) \in (2; 4) \quad \text{hoặc} \quad f(m) = -3.\]
+Do $m$ nguyên và $m \in [-2;4]$, ta kiểm tra từng giá trị:
+\begin{itemize}
+\item $m = -2 \Rightarrow f(-2) = -3$ (thỏa mãn).
+\item $m = -1 \Rightarrow f(-1) = 2$ (loại, có $3$ nghiệm).
+\item $m = 0 \Rightarrow f(0) = 4$ (loại, có $1$ nghiệm).
+\item $m = 1 \Rightarrow f(1) \in (-3;2)$ (loại, có $3$ nghiệm).
+\item $m = 2 \Rightarrow f(2) = -3$ (thỏa mãn).
+\item $m = 3 \Rightarrow f(3) \in (-3;2)$ (loại, có $3$ nghiệm).
+\item $m = 4 \Rightarrow f(4) = 2$ (loại, có $3$ nghiệm).
+\end{itemize}
+Vậy có $2$ giá trị nguyên của $m$ là $m \in \{-2; 2\}$.
+}
 \end{ex}
 
 %---------------- Câu 26 ----------------
 \begin{ex}
 Cho hàm số $y=x^3-3mx^2+4m^2-2$ có đồ thị $(C)$ và điểm $C(1;4)$. Tính tổng các giá trị nguyên
 dương của $m$ để $(C)$ có hai điểm cực trị $A$, $B$ sao cho tam giác $ABC$ có diện tích bằng $4$.
-\choice{$6$}{$5$}{$3$}{$4$}
+\choice{$6$}{$5$}{\True $3$}{$4$}
+\loigiai{
+Ta có $y' = 3x^2 - 6mx = 3x(x - 2m)$. Với $m$ nguyên dương ($m > 0$), phương trình $y'=0$ có hai nghiệm phân biệt $x = 0$ và $x = 2m$.
+
+Hai điểm cực trị là $A(0; 4m^2 - 2)$ và $B(2m; -4m^3 + 4m^2 - 2)$.
+
+Ta có $\overrightarrow{AB} = (2m; -4m^3)$ và $\overrightarrow{AC} = (1; 6 - 4m^2)$. Diện tích tam giác $ABC$ là:
+\[S_{\triangle ABC} = \dfrac{1}{2}\left|2m(6 - 4m^2) - 1\cdot(-4m^3)\right| = \dfrac{1}{2}\left|-4m^3 + 12m\right| = 2\left|m^3 - 3m\right|.\]
+Theo giả thiết $S_{\triangle ABC} = 4 \Leftrightarrow \left|m^3 - 3m\right| = 2 \Leftrightarrow \hoac{&m^3 - 3m - 2 = 0 \\ &m^3 - 3m + 2 = 0} \Leftrightarrow \hoac{&(m+1)^2(m-2) = 0 \\ &(m-1)^2(m+2) = 0.}$
+
+Vì $m$ nguyên dương nên $m \in \{1; 2\}$. Tổng các giá trị của $m$ là $1 + 2 = 3$.
+}
 \end{ex}
 
 %---------------- Câu 27 ----------------
 \begin{ex}
 Gọi $S$ là tập hợp các giá trị nguyên $m$ để đồ thị hàm số $y=\dfrac{\sqrt{x+2}}{\sqrt{x^2-6x+2m}}$ có hai đường tiệm cận
 đứng. Số phần tử của $S$ là
-\choice{Vô số}{$12$}{$14$}{$13$}
+\choice{Vô số}{\True $12$}{$14$}{$13$}
+\loigiai{
+Điều kiện xác định: $x \ge -2$ và $g(x) = x^2 - 6x + 2m > 0$.
+
+Để đồ thị hàm số có đúng $2$ đường tiệm cận đứng, phương trình $g(x) = 0$ phải có hai nghiệm phân biệt $x_1 < x_2$ và cả hai đều lớn hơn $-2$ (lưu ý nếu $x_1 = -2$ thì $g(x) = (x+2)(x-8)$, khi đó hàm số rút gọn thành $y = \dfrac{1}{\sqrt{x-8}}$ với $x > 8$, chỉ có $1$ tiệm cận đứng).
+
+Điều kiện để $g(x) = 0$ có hai nghiệm phân biệt thỏa mãn $-2 < x_1 < x_2$ là:
+\[\heva{&\Delta' = 9 - 2m > 0 \\ &g(-2) = 4 + 12 + 2m > 0 \\ &\dfrac{x_1+x_2}{2} = 3 > -2} \Leftrightarrow \heva{&m < \dfrac{9}{2} \\ &m > -8} \Leftrightarrow -8 < m < 4{,}5.\]
+Vì $m \in \mathbb{Z}$ nên $m \in \{-7; -6; \ldots; 4\}$. Vậy số phần tử của $S$ là $4 - (-7) + 1 = 12$.
+}
 \end{ex}
 
 %---------------- Câu 28 ----------------
@@ -306,7 +588,20 @@ Cho hàm số bậc ba $y=f(x)$ có đồ thị như hình vẽ bên.
 \end{hinhve}
 Có tất cả bao nhiêu giá trị nguyên của tham số $m$ để phương trình $f\left(x^3-3x^2+m\right)=-3$ có nghiệm
 thuộc đoạn $[-1;2]$.
-\choice{$7$}{$8$}{$10$}{$5$}
+\choice{$7$}{\True $8$}{$10$}{$5$}
+\loigiai{
+Từ đồ thị hàm số bậc ba $y=f(x)$, ta thấy phương trình $f(u) = -3$ có hai nghiệm là $u = -1$ và $u = 2$.
+
+Do đó phương trình $f(x^3 - 3x^2 + m) = -3$ tương đương với:
+\[\hoac{&x^3 - 3x^2 + m = -1 \\ &x^3 - 3x^2 + m = 2} \Leftrightarrow \hoac{&m = -1 - g(x) \\ &m = 2 - g(x)}\]
+với $g(x) = x^3 - 3x^2$ xét trên đoạn $[-1; 2]$.
+
+Ta có $g'(x) = 3x^2 - 6x = 0 \Leftrightarrow x = 0$ hoặc $x = 2$. Tính giá trị: $g(-1) = -4$, $g(0) = 0$, $g(2) = -4$, suy ra $\min_{[-1;2]} g(x) = -4$ và $\max_{[-1;2]} g(x) = 0$.
+
+Để phương trình có nghiệm thuộc $[-1;2]$ thì:
+\[m \in [-1; 3] \cup [2; 6] = [-1; 6].\]
+Vì $m \in \mathbb{Z}$ nên $m \in \{-1; 0; 1; 2; 3; 4; 5; 6\}$. Vậy có tất cả $8$ giá trị nguyên của $m$.
+}
 \end{ex}
 
 %---------------- Câu 29 ----------------
@@ -329,21 +624,46 @@ Chiều cao của hai loài hoa được một người thống kê theo biểu 
 \end{hinhve}
 Gọi tứ phân vị thứ nhất của chiều cao của loài $A$ và loài $B$ lần lượt là $Q_{1A}$ và $Q_{1B}$ (làm tròn đến số
 thập phân thứ nhất). Khi đó $Q_{1A}+Q_{1B}$ có kết quả nào trong các kết quả sau
-\choice{$176{,}7$}{$143{,}8$}{$347{,}9$}{$321{,}5$}
+\choice{$176{,}7$}{$143{,}8$}{\True $347{,}9$}{$321{,}5$}
+\loigiai{
+Do các nhóm trong biểu đồ ghi rời nhau $[100;199)$, $[200;299)$, $[300;399)$, $[400;499)$, ta hiệu chỉnh thành các nhóm liên tiếp $[99{,}5; 199{,}5)$, $[199{,}5; 299{,}5)$, $[299{,}5; 399{,}5)$, $[399{,}5; 499{,}5)$ có độ dài mỗi nhóm là $100$.
+\begin{itemize}
+\item Loài $A$ có cỡ mẫu $n_A = 20 + 18 + 14 + 10 = 62$, $\dfrac{n_A}{4} = 15{,}5 < 20$ nên $Q_{1A}$ thuộc nhóm $[99{,}5; 199{,}5)$:
+\[Q_{1A} = 99{,}5 + \dfrac{15{,}5 - 0}{20}\cdot 100 = 177{,}0.\]
+\item Loài $B$ có cỡ mẫu $n_B = 35 + 30 + 20 + 15 = 100$, $\dfrac{n_B}{4} = 25 < 35$ nên $Q_{1B}$ thuộc nhóm $[99{,}5; 199{,}5)$:
+\[Q_{1B} = 99{,}5 + \dfrac{25 - 0}{35}\cdot 100 \approx 170{,}9.\]
+\end{itemize}
+Vậy $Q_{1A} + Q_{1B} = 177{,}0 + 170{,}9 = 347{,}9$.
+}
 \end{ex}
 
 %---------------- Câu 30 ----------------
 \begin{ex}
 Cho hàm số $f(x)=mx+2+\dfrac{m^2-m-3}{x-1}$ (với $m$ là tham số). Khi hàm số $f(x)$ đạt cực đại tại $x=0$
 thì $f(5)$ bằng?
-\choice{$-\dfrac{3}{2}$}{$\dfrac{7}{2}$}{$\dfrac{25}{2}$}{$\dfrac{71}{4}$}
+\choice{$-\dfrac{3}{2}$}{$\dfrac{7}{2}$}{$\dfrac{25}{2}$}{\True $\dfrac{71}{4}$}
+\loigiai{
+Với $x \ne 1$, ta có $f'(x) = m - \dfrac{m^2-m-3}{(x-1)^2}$ và $f''(x) = \dfrac{2(m^2-m-3)}{(x-1)^3}$.
+
+Hàm số đạt cực đại tại $x = 0$ khi và chỉ khi:
+\[\heva{&f'(0) = 0 \\ &f''(0) < 0} \Leftrightarrow \heva{&m - (m^2-m-3) = 0 \\ &-2(m^2-m-3) < 0} \Leftrightarrow \heva{&m^2 - 2m - 3 = 0 \\ &m^2 - m - 3 > 0.}\]
+Giải phương trình $m^2 - 2m - 3 = 0 \Leftrightarrow m = -1$ hoặc $m = 3$.
+\begin{itemize}
+\item Với $m = -1$: $m^2 - m - 3 = -1 < 0$ (loại, vì là điểm cực tiểu).
+\item Với $m = 3$: $m^2 - m - 3 = 3 > 0$ (thỏa mãn).
+\end{itemize}
+Khi $m = 3$, ta có $f(x) = 3x + 2 + \dfrac{3}{x-1}$, suy ra $f(5) = 15 + 2 + \dfrac{3}{4} = \dfrac{71}{4}$.
+}
 \end{ex}
 
 %---------------- Câu 31 ----------------
 \begin{ex}
 Trong không gian $Oxyz$, cho hai vectơ $\vec{a}=(1;1;-2)$ và $\vec{b}=(-2;1;4)$. Tọa độ của vectơ $\vec{u}=\vec{a}-2\vec{b}$
 là
-\choice{$(5;-1;-10)$}{$(5;1;10)$}{$(5;-1;10)$}{$(5;1;-10)$}
+\choice{\True $(5;-1;-10)$}{$(5;1;10)$}{$(5;-1;10)$}{$(5;1;-10)$}
+\loigiai{
+Ta có $2\vec{b} = (-4; 2; 8)$, suy ra $\vec{u} = \vec{a} - 2\vec{b} = \left(1-(-4); 1-2; -2-8\right) = (5; -1; -10)$.
+}
 \end{ex}
 
 %---------------- Câu 32 ----------------
@@ -379,6 +699,18 @@ $T=2a+5b+6c$ bằng bao nhiêu?}
   \node[right=2pt,yshift=-3pt] at (S) {$S$}; \node[below] at (O) {$O$}; \node[above left] at (A) {$A$};
   \node[below] at (B) {$B$}; \node[above right] at (C) {$C$};
 \end{tikzpicture}}
+\shortans{$-5$}
+\loigiai{
+Ta có $\overrightarrow{SA} = (0; -6; -20)$, $\overrightarrow{SB} = (3\sqrt{3}; 3; -20)$, $\overrightarrow{SC} = (-3\sqrt{3}; 3; -20)$.
+
+Dễ thấy $SA = SB = SC = \sqrt{436}$. Vì ba lực $\overrightarrow{F_1}$, $\overrightarrow{F_2}$, $\overrightarrow{F_3}$ có độ lớn bằng nhau và lần lượt cùng hướng với $\overrightarrow{SA}$, $\overrightarrow{SB}$, $\overrightarrow{SC}$, nên tồn tại hằng số $k > 0$ sao cho:
+\[\overrightarrow{F_1} = k\overrightarrow{SA}, \quad \overrightarrow{F_2} = k\overrightarrow{SB}, \quad \overrightarrow{F_3} = k\overrightarrow{SC}.\]
+Hợp lực của ba lực cân bằng với trọng lực $\vec{P} = (0; 0; -2)$:
+\[\overrightarrow{F_1} + \overrightarrow{F_2} + \overrightarrow{F_3} = \vec{P} \Leftrightarrow k(0; 0; -60) = (0; 0; -2) \Leftrightarrow k = \dfrac{1}{30}.\]
+Suy ra $\overrightarrow{F_1} = \dfrac{1}{30}(0; -6; -20) = \left(0; -\dfrac{1}{5}; -\dfrac{2}{3}\right)$.
+
+Vậy $a = 0$, $b = -\dfrac{1}{5}$, $c = -\dfrac{2}{3}$ và $T = 2a + 5b + 6c = 0 + 5\left(-\dfrac{1}{5}\right) + 6\left(-\dfrac{2}{3}\right) = -5$.
+}
 \end{ex}
 
 %---------------- Câu 33 ----------------
@@ -386,10 +718,22 @@ $T=2a+5b+6c$ bằng bao nhiêu?}
 Trong không gian $Oxyz$, cho tam giác $ABC$ nội tiếp đường tròn tâm $I(a;b;c)$ và có $A(1;2;-1)$,
 $B(-2;0;1)$, $C(0;1;2)$. Điểm $M$ bất kì thuộc mặt phẳng $(Oxy)$. Khi đó:
 \choiceDS
-{Ba điểm $O$, $A$, $B$ lập thành một tam giác}
+{\True Ba điểm $O$, $A$, $B$ lập thành một tam giác}
 {Diện tích tam giác $ABC$ bằng $\sqrt{66}$}
 {$2a+b-c=-1$}
 {Biểu thức $P=MA^2-4MB^2+2MC^2$ đạt giá trị lớn nhất khi $M(-9;0;0)$}
+\loigiai{
+\begin{enumerate}[a)]
+\item \textbf{Đúng.} Ta có $\overrightarrow{OA} = (1;2;-1)$, $\overrightarrow{OB} = (-2;0;1)$, $\left[\overrightarrow{OA},\overrightarrow{OB}\right] = (2;1;4) \ne \vec{0}$ nên $O, A, B$ không thẳng hàng, lập thành một tam giác.
+\item \textbf{Sai.} Ta có $\overrightarrow{AB} = (-3;-2;2)$, $\overrightarrow{AC} = (-1;-1;3)$, suy ra $\left[\overrightarrow{AB},\overrightarrow{AC}\right] = (-4;7;1)$. Diện tích tam giác $ABC$ là $S_{\triangle ABC} = \dfrac{1}{2}\sqrt{16+49+1} = \dfrac{\sqrt{66}}{2} \ne \sqrt{66}$.
+\item \textbf{Sai.} Tâm $I(a;b;c)$ đường tròn ngoại tiếp tam giác $ABC$ thỏa mãn $IA^2 = IB^2$, $IA^2 = IC^2$ và $I \in (ABC)$ (có vectơ pháp tuyến $(-4;7;1)$):
+\[\heva{&(a-1)^2+(b-2)^2+(c+1)^2 = (a+2)^2+b^2+(c-1)^2 \\ &(a-1)^2+(b-2)^2+(c+1)^2 = a^2+(b-1)^2+(c-2)^2 \\ &-4(a-1)+7(b-2)+(c+1) = 0} \Leftrightarrow \heva{&6a+4b-4c = 1 \\ &2a+2b-6c = 1 \\ &-4a+7b+c = 9} \Leftrightarrow \heva{&a = -\dfrac{1}{2} \\ &b = 1 \\ &c = 0.}\]
+Suy ra $2a + b - c = 2\left(-\dfrac{1}{2}\right) + 1 - 0 = 0 \ne -1$.
+\item \textbf{Sai.} Gọi $K$ thỏa mãn $\overrightarrow{KA} - 4\overrightarrow{KB} + 2\overrightarrow{KC} = \vec{0} \Rightarrow K = 4B - A - 2C = (-9; -4; 1)$.
+
+Khi đó $P = -MK^2 + (KA^2 - 4KB^2 + 2KC^2)$ đạt giá trị lớn nhất khi và chỉ khi $MK$ nhỏ nhất, tức $M$ là hình chiếu vuông góc của $K$ lên $(Oxy)$. Suy ra $M(-9; -4; 0) \ne (-9;0;0)$.
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 34 ----------------
@@ -398,10 +742,22 @@ Trong không gian $Oxyz$, cho tam giác $ABC$ biết $A(3;0;0)$, $B(-3;0;0)$, $C
 nằm trên mặt phẳng $(Oxy)$ sao cho $MA+MB=2\sqrt{34}$. Gọi $H(a;b;c)$ là trực tâm của tam giác $ABC$.
 Khi đó
 \choiceDS
-{Vectơ $\vec{i}=(1;0;0)$ cùng phương với vectơ $\overrightarrow{AB}$}
+{\True Vectơ $\vec{i}=(1;0;0)$ cùng phương với vectơ $\overrightarrow{AB}$}
 {$S_{ABC}=2\sqrt{26}$}
-{$a+52(b+c)=108$}
+{\True $a+52(b+c)=108$}
 {Giá trị nhỏ nhất của $MC$ bằng $\sqrt{2}$}
+\loigiai{
+\begin{enumerate}[a)]
+\item \textbf{Đúng.} Ta có $\overrightarrow{AB} = (-6; 0; 0) = -6\vec{i}$ nên $\vec{i}$ cùng phương với $\overrightarrow{AB}$.
+\item \textbf{Sai.} Ta có $AB = 6$, trung điểm $O(0;0;0)$ của $AB$ có $\overrightarrow{OC} = (0;5;1) \perp \overrightarrow{AB}$ và $OC = \sqrt{26}$. Do đó $S_{\triangle ABC} = \dfrac{1}{2}AB\cdot OC = 3\sqrt{26} \ne 2\sqrt{26}$.
+\item \textbf{Đúng.} Vì $\triangle ABC$ cân tại $C$ nên trực tâm $H$ thuộc đường cao $CO$, suy ra $H(0; 5t; t)$. Điều kiện $\overrightarrow{AH} \perp \overrightarrow{BC}$ với $\overrightarrow{AH} = (-3; 5t; t)$ và $\overrightarrow{BC} = (3; 5; 1)$ cho:
+\[-9 + 25t + t = 0 \Leftrightarrow t = \dfrac{9}{26} \Rightarrow H\left(0; \dfrac{45}{26}; \dfrac{9}{26}\right).\]
+Suy ra $a + 52(b+c) = 0 + 52\cdot\dfrac{54}{26} = 108$.
+\item \textbf{Sai.} Tập hợp các điểm $M(x;y;0)$ thỏa mãn $MA + MB = 2\sqrt{34}$ (với hai tiêu điểm $A(3;0;0)$, $B(-3;0;0)$, $c=3$) là đường elip $\dfrac{x^2}{34} + \dfrac{y^2}{25} = 1$ trong mặt phẳng $(Oxy)$.
+
+Hình chiếu vuông góc của $C(0;5;1)$ lên $(Oxy)$ là $C'(0;5;0)$ thỏa mãn $\dfrac{0^2}{34} + \dfrac{5^2}{25} = 1$, tức $C'$ nằm trên elip. Do đó $MC_{\min} = CC' = 1 \ne \sqrt{2}$.
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 35 ----------------
@@ -423,6 +779,20 @@ như hình vẽ bên dưới.
   \node at (4.69,7.97) {$-1$};
 \end{hinhve}
 Có bao nhiêu số nguyên $m\in(0;10)$ để hàm số $y=f\left(m-\dfrac{x}{2}\right)+x$ nghịch biến trên khoảng $(-1;3)$?
+\shortans{6}
+\loigiai{
+Ta có $y' = -\dfrac{1}{2}f'\left(m - \dfrac{x}{2}\right) + 1$. Hàm số nghịch biến trên $(-1;3)$ khi và chỉ khi:
+\[y' \le 0, \ \forall x \in (-1;3) \Leftrightarrow f'\left(m - \dfrac{x}{2}\right) \ge 2, \ \forall x \in (-1;3).\]
+Đặt $u = m - \dfrac{x}{2}$. Khi $x \in (-1;3)$ thì $u \in \left(m-\dfrac{3}{2}; m+\dfrac{1}{2}\right)$.
+
+Dựa vào bảng biến thiên của $f'(u)$, ta có $f'(u) \ge 2$ khi $u \ge 2$ hoặc $u \le u_0$ (với một giá trị $u_0 < 0$ sao cho $f'(u_0) = 2$).
+
+Do $m$ là số nguyên dương ($m \in (0;10)$) nên $m + \dfrac{1}{2} \ge \dfrac{3}{2} > 0 > u_0$, vì vậy khoảng $\left(m-\dfrac{3}{2}; m+\dfrac{1}{2}\right)$ không thể nằm trong $(-\infty; u_0]$.
+
+Suy ra ta phải có $\left(m-\dfrac{3}{2}; m+\dfrac{1}{2}\right) \subset [2; +\infty) \Leftrightarrow m - \dfrac{3}{2} \ge 2 \Leftrightarrow m \ge 3{,}5$.
+
+Kết hợp $m \in \mathbb{Z}$ và $m \in (0;10)$, ta được $m \in \{4; 5; 6; 7; 8; 9\}$. Vậy có $6$ giá trị nguyên của $m$.
+}
 \end{ex}
 
 %---------------- Câu 36 ----------------
@@ -431,6 +801,16 @@ Có bao nhiêu số nguyên $m\in(0;10)$ để hàm số $y=f\left(m-\dfrac{x}{2
 Một sợi dây kim loại dài $60$\,(đvđd) được cắt thành hai đoạn. Đoạn dây thứ nhất uốn thành hình vuông
 cạnh $a$, đoạn dây thứ hai uốn thành đường tròn bán kính $r$. Để tổng diện tích của hình vuông và hình
 tròn nhỏ nhất thì tỉ số $\dfrac{a}{r}$ bằng bao nhiêu?
+\shortans{2}
+\loigiai{
+Tổng độ dài hai đoạn dây là $4a + 2\pi r = 60 \Leftrightarrow a = 15 - \dfrac{\pi}{2}r$ (với $0 < r < \dfrac{30}{\pi}$).
+
+Tổng diện tích của hình vuông và hình tròn là:
+\[S(r) = a^2 + \pi r^2 = \left(15 - \dfrac{\pi}{2}r\right)^2 + \pi r^2.\]
+Đạo hàm theo $r$:
+\[S'(r) = 2\left(15 - \dfrac{\pi}{2}r\right)\left(-\dfrac{\pi}{2}\right) + 2\pi r = -\pi a + 2\pi r = \pi(2r - a).\]
+Do $S''(r) = \dfrac{\pi^2}{2} + 2\pi > 0$ nên $S(r)$ đạt giá trị nhỏ nhất khi $S'(r) = 0 \Leftrightarrow a = 2r \Leftrightarrow \dfrac{a}{r} = 2$.
+}
 \end{ex}
 
 %---------------- Câu 37 ----------------
@@ -454,7 +834,15 @@ lần lượt là $2$ dm và $4$ dm. Dung tích của chậu là bao nhiêu (là
   \node[below left=0pt] at (-0.3,0) {$O$};
   \node at (2.0,2.55) {$y=\sqrt{x+1}$};
 \end{hinhve}
-\choice{$25{,}13$ lít}{$23{,}56$ lít}{$14{,}66$ lít}{$7{,}5$ lít}
+\choice{$25{,}13$ lít}{\True $23{,}56$ lít}{$14{,}66$ lít}{$7{,}5$ lít}
+\loigiai{
+Đáy chậu có bán kính $r_1 = 1\text{ dm} \Rightarrow \sqrt{x_1+1} = 1 \Rightarrow x_1 = 0$.
+
+Miệng chậu có bán kính $r_2 = 2\text{ dm} \Rightarrow \sqrt{x_2+1} = 2 \Rightarrow x_2 = 3$.
+
+Dung tích của chậu là thể tích khối tròn xoay khi quay hình phẳng giới hạn bởi $y = \sqrt{x+1}$, $y = 0$, $x = 0$, $x = 3$ quanh trục $Ox$:
+\[V = \pi \int_0^3 \left(\sqrt{x+1}\right)^2 \mathrm{d}x = \pi \left.\left(\dfrac{x^2}{2} + x\right)\right|_0^3 = \dfrac{15\pi}{2} \approx 23{,}56\text{ (dm}^3\text{)} = 23{,}56\text{ lít}.\]
+}
 \end{ex}
 
 %---------------- Câu 38 ----------------
@@ -472,11 +860,21 @@ thời gian $t$ (đơn vị: giây) có đồ thị như hình vẽ.
 \end{hinhve}
 \choiceDS
 {Tại thời điểm $t=19$ giây, vận tốc của chất điểm bằng $16$\,m/s}
-{Quãng đường chất điểm đi được trong khoảng thời gian từ $0$ giây đến $4$ giây
+{\True Quãng đường chất điểm đi được trong khoảng thời gian từ $0$ giây đến $4$ giây
 bằng $24$\,m}
-{Trong khoảng thời gian từ $13$ giây đến $19$ giây, đồ thị của $v(t)$ là một phần của
+{\True Trong khoảng thời gian từ $13$ giây đến $19$ giây, đồ thị của $v(t)$ là một phần của
 đường parabol. Khi đó $v(t)=-t^2+30t-209$ (m/s)}
-{Quãng đường chất điểm đi được từ lúc xuất phát đến khi dừng lại bằng $204$\,m}
+{\True Quãng đường chất điểm đi được từ lúc xuất phát đến khi dừng lại bằng $204$\,m}
+\loigiai{
+\begin{enumerate}[a)]
+\item \textbf{Sai.} Từ đồ thị, tại $t = 19$ giây đồ thị cắt trục hoành nên $v(19) = 0\text{ m/s}$ (giá trị $16\text{ m/s}$ đạt được tại $t = 15$ giây).
+\item \textbf{Đúng.} Trong $4$ giây đầu, đồ thị là đoạn thẳng đi qua $(0;0)$ và $(4;12)$, nên quãng đường đi được bằng diện tích tam giác: $S_1 = \dfrac{1}{2}\cdot 4\cdot 12 = 24\text{ m}$.
+\item \textbf{Đúng.} Parabol có đỉnh $(15; 16)$ nên có dạng $v(t) = a(t-15)^2 + 16$. Đồ thị đi qua $(13;12)$ nên $4a + 16 = 12 \Rightarrow a = -1$. Do đó $v(t) = -(t-15)^2 + 16 = -t^2 + 30t - 209$ (kiểm tra $v(19) = 0$, thỏa mãn).
+\item \textbf{Đúng.} Quãng đường trong khoảng $[4;13]$ là $S_2 = (13-4)\cdot 12 = 108\text{ m}$. Quãng đường trong khoảng $[13;19]$ là:
+\[S_3 = \int_{13}^{19} (-t^2 + 30t - 209)\,\mathrm{d}t = \left.\left(-\dfrac{t^3}{3} + 15t^2 - 209t\right)\right|_{13}^{19} = 72\text{ m}.\]
+Tổng quãng đường đi được là $S = 24 + 108 + 72 = 204\text{ m}$.
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 39 ----------------
@@ -484,12 +882,24 @@ bằng $24$\,m}
 Cho hàm số $f(x)=\dfrac{1}{3}x^3-x^2$. Biết $F(x)$ là một họ nguyên hàm của $f(x)$ trên $K$.
 \choiceDS
 {$F(x)=\dfrac{x^4}{12}-x^3+C$}
-{$\displaystyle\int\limits_1^2 f(x)\mathrm{d}x=-\dfrac{13}{12}$}
-{Diện tích hình phẳng được giới hạn bởi các đồ thị $f(x)=\dfrac{1}{3}x^3-x^2$;
+{\True $\displaystyle\int\limits_1^2 f(x)\mathrm{d}x=-\dfrac{13}{12}$}
+{\True Diện tích hình phẳng được giới hạn bởi các đồ thị $f(x)=\dfrac{1}{3}x^3-x^2$;
 $g(x)=-2x^2$; $x=-1$, $x=0$ bằng $\dfrac{1}{4}$}
 {Thể tích khối tròn xoay khi quay hình phẳng $(H)$ xác định bởi các đường
 $f(x)=\dfrac{1}{3}x^3-x^2$, $h(x)=0$, $x=0$, $x=3$ quanh trục $Ox$ là $V=\dfrac{a\pi}{b}$, $\dfrac{a}{b}$ là phân
 số tối giản và $a-2b=10$}
+\loigiai{
+\begin{enumerate}[a)]
+\item \textbf{Sai.} Họ nguyên hàm của $f(x) = \dfrac{1}{3}x^3 - x^2$ là $F(x) = \dfrac{x^4}{12} - \dfrac{x^3}{3} + C$.
+\item \textbf{Đúng.} Ta có:
+\[\int_1^2 \left(\dfrac{1}{3}x^3 - x^2\right)\mathrm{d}x = \left.\left(\dfrac{x^4}{12} - \dfrac{x^3}{3}\right)\right|_1^2 = \left(\dfrac{16}{12} - \dfrac{8}{3}\right) - \left(\dfrac{1}{12} - \dfrac{1}{3}\right) = -\dfrac{4}{3} + \dfrac{1}{4} = -\dfrac{13}{12}.\]
+\item \textbf{Đúng.} Trên $[-1;0]$, ta có $f(x) - g(x) = \dfrac{1}{3}x^3 + x^2 = x^2\left(\dfrac{x}{3}+1\right) \ge 0$, do đó:
+\[S = \int_{-1}^0 \left(\dfrac{1}{3}x^3 + x^2\right)\mathrm{d}x = \left.\left(\dfrac{x^4}{12} + \dfrac{x^3}{3}\right)\right|_{-1}^0 = 0 - \left(\dfrac{1}{12} - \dfrac{1}{3}\right) = \dfrac{1}{4}.\]
+\item \textbf{Sai.} Thể tích khối tròn xoay là:
+\[V = \pi \int_0^3 \left(\dfrac{1}{3}x^3 - x^2\right)^2\mathrm{d}x = \pi \int_0^3 \left(\dfrac{x^6}{9} - \dfrac{2}{3}x^5 + x^4\right)\mathrm{d}x = \pi\left.\left(\dfrac{x^7}{63} - \dfrac{x^6}{9} + \dfrac{x^5}{5}\right)\right|_0^3 = \dfrac{81\pi}{35}.\]
+Suy ra $a = 81$, $b = 35$, nên $a - 2b = 81 - 70 = 11 \ne 10$.
+\end{enumerate}
+}
 \end{ex}
 
 %---------------- Câu 40 ----------------
@@ -523,4 +933,27 @@ phần tô đậm bằng bao nhiêu dm$^2$ (làm tròn kết quả đến hàng 
   \node[above right] at (-\xm,2) {$M$}; \node[above left] at (\xm,2) {$Q$};
   \node[below right] at (-\xm,-2) {$N$}; \node[below left] at (\xm,-2) {$P$};
 \end{hinhve}
+\shortans{52}
+\loigiai{
+Hình chữ nhật $ABCD$ nội tiếp đường tròn tâm $O$ bán kính $R = 5$ và có $AB = 8$ nên $AD = \sqrt{(2R)^2 - AB^2} = \sqrt{100 - 64} = 6$.
+
+Trong hệ trục $Oxy$ như hình vẽ, ta có $A(3;4)$, $B(3;-4)$, $C(-3;-4)$, $D(-3;4)$.
+
+Parabol phía trên có đỉnh $O(0;0)$ và đi qua $A(3;4)$ nên có phương trình $y = \dfrac{4}{9}x^2$. Parabol phía dưới có phương trình $y = -\dfrac{4}{9}x^2$.
+
+Hình chữ nhật $MNPQ$ có $MN = 4$ và $M, Q$ thuộc parabol $y = \dfrac{4}{9}x^2$ nên tung độ của $M, Q$ là $y = 2$, suy ra hoành độ thỏa mãn $\dfrac{4}{9}x^2 = 2 \Leftrightarrow x = \pm\dfrac{3}{\sqrt{2}}$.
+
+Diện tích phần tô đậm gồm $3$ phần:
+\begin{itemize}
+\item Bốn phần hình viên phân nằm giữa đường tròn và hình chữ nhật $ABCD$:
+\[S_1 = \pi R^2 - S_{ABCD} = 25\pi - 6\cdot 8 = 25\pi - 48.\]
+\item Hai phần tô đậm nằm trong hình chữ nhật $MNPQ$ (giới hạn bởi $y = \pm 2$ và $y = \pm\dfrac{4}{9}x^2$ với $|x| \le \dfrac{3}{\sqrt{2}}$):
+\[S_2 = 4\int_0^{\frac{3}{\sqrt{2}}} \left(2 - \dfrac{4}{9}x^2\right)\mathrm{d}x = 4\left.\left(2x - \dfrac{4}{27}x^3\right)\right|_0^{\frac{3}{\sqrt{2}}} = 8\sqrt{2}.\]
+\item Hai phần tô đậm nằm trong $ABCD$ và ngoài $MNPQ$ (giới hạn bởi hai parabol với $\dfrac{3}{\sqrt{2}} \le |x| \le 3$):
+\[S_3 = 4\int_{\frac{3}{\sqrt{2}}}^3 \dfrac{4}{9}x^2\,\mathrm{d}x = \left.\dfrac{16}{27}x^3\right|_{\frac{3}{\sqrt{2}}}^3 = 16 - 4\sqrt{2}.\]
+\end{itemize}
+Tổng diện tích phần tô đậm là:
+\[S = S_1 + S_2 + S_3 = 25\pi - 32 + 4\sqrt{2} \approx 52{,}20 \approx 52\text{ dm}^2.\]
+\textit{Lưu ý:} Trong hình vẽ minh họa, bốn miền ngoài hình chữ nhật $ABCD$ được vẽ xấp xỉ bởi bốn tam giác (nếu tính theo hình tam giác đó thì diện tích xấp xỉ $44\text{ dm}^2$); theo đúng giả thiết đề bài là hình tròn bán kính $5$ dm nên đáp số chuẩn là $52$.
+}
 \end{ex}

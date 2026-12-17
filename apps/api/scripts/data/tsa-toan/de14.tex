@@ -25,13 +25,39 @@ nhau không có màu trùng nhau?}
 \end{tikzpicture}
 % [/HV]
 }
+\shortans{84}
+\loigiai{
+Chọn màu cho ô $1$ có $4$ cách. Xét hai trường hợp cho ô đối diện là ô $3$:
+\begin{itemize}
+\item Trường hợp 1: Ô $3$ tô cùng màu với ô $1$ (có $1$ cách). Khi đó ô $2$ và ô $4$ chỉ cần khác màu ô $1$ nên mỗi ô có $3$ cách chọn màu.\\
+Số cách tô trong trường hợp này là $4\cdot 1\cdot 3\cdot 3=36$.
+\item Trường hợp 2: Ô $3$ tô khác màu với ô $1$ (có $3$ cách). Khi đó ô $2$ và ô $4$ đều phải khác màu cả ô $1$ và ô $3$ nên mỗi ô có $2$ cách chọn màu.\\
+Số cách tô trong trường hợp này là $4\cdot 3\cdot 2\cdot 2=48$.
+\end{itemize}
+Theo quy tắc cộng, tổng số cách tô là $36+48=84$.
+}
 \end{ex}
 
 %---------------- Câu 2 ----------------
 \begin{ex}
 Cho tập $X=\{-4;-3;-2;-1;1;2;3;4\}$. Chọn $2$ số phân biệt từ tập $X$. Tính xác suất để tổng $2$ số
 được chọn là một số dương.
-\choice{$\dfrac{5}{7}$}{$\dfrac{2}{7}$}{$\dfrac{1}{7}$}{$\dfrac{3}{7}$}
+\choice{$\dfrac{5}{7}$}{$\dfrac{2}{7}$}{$\dfrac{1}{7}$}{\True $\dfrac{3}{7}$}
+\loigiai{
+Số cách chọn $2$ số phân biệt từ tập $X$ ($8$ phần tử) là $n(\Omega)=\mathrm{C}_8^2=28$.\\
+Xét các cặp $2$ số có tổng dương:
+\begin{itemize}
+\item Cả $2$ số đều dương (chọn từ $\{1;2;3;4\}$): có $\mathrm{C}_4^2=6$ cặp.
+\item Một số dương và một số âm sao cho số dương lớn hơn giá trị tuyệt đối của số âm:
+  \begin{itemize}
+  \item Chọn số $-1$ ghép với $\{2;3;4\}$: $3$ cặp.
+  \item Chọn số $-2$ ghép với $\{3;4\}$: $2$ cặp.
+  \item Chọn số $-3$ ghép với $\{4\}$: $1$ cặp.
+  \end{itemize}
+\end{itemize}
+Tổng số cặp thuận lợi là $6+3+2+1=12$.\\
+Vậy xác suất cần tìm là $\dfrac{12}{28}=\dfrac{3}{7}$.
+}
 \end{ex}
 
 %---------------- Câu 3 ----------------
@@ -39,13 +65,26 @@ Cho tập $X=\{-4;-3;-2;-1;1;2;3;4\}$. Chọn $2$ số phân biệt từ tập $
 Phòng thí nghiệm $A$ được giao làm hai thí nghiệm độc lập. Xác suất thành công trong từng thí nghiệm
 là $0{,}8$. Phòng thành công ít nhất một thí nghiệm được coi là hoàn thành nhiệm vụ. Tính xác suất để
 phòng thí nghiệm $A$ hoàn thành nhiệm vụ.
+\shortans{0,96}
+\loigiai{
+Xác suất thất bại của mỗi thí nghiệm là $1-0{,}8=0{,}2$.\\
+Do hai thí nghiệm độc lập, xác suất để cả hai thí nghiệm đều thất bại là $0{,}2\cdot 0{,}2=0{,}04$.\\
+Vậy xác suất để phòng thí nghiệm $A$ hoàn thành nhiệm vụ (thành công ít nhất một thí nghiệm) là:
+\[1-0{,}04=0{,}96.\]
+}
 \end{ex}
 
 %---------------- Câu 4 ----------------
 \begin{ex}
 Bạn An, Bình và $5$ bạn khác xếp thành một hàng ngang. Tính xác suất của biến cố $A$: ``có ít nhất $1$
 trong $2$ bạn An, Bình đứng ở một trong hai đầu hàng''.
-\choice{$\dfrac{2}{7}$}{$\dfrac{1}{21}$}{$\dfrac{4}{7}$}{$\dfrac{11}{21}$}
+\choice{$\dfrac{2}{7}$}{$\dfrac{1}{21}$}{$\dfrac{4}{7}$}{\True $\dfrac{11}{21}$}
+\loigiai{
+Tổng số bạn là $7$, nên số cách xếp hàng là $n(\Omega)=7!$.\\
+Biến cố đối $\overline{A}$: ``cả An và Bình đều không đứng ở hai đầu hàng''. Khi đó An và Bình đứng vào $2$ trong $5$ vị trí ở giữa (có $\mathrm{A}_5^2$ cách), $5$ bạn còn lại xếp vào $5$ vị trí còn lại (có $5!$ cách).\\
+Suy ra $n(\overline{A})=\mathrm{A}_5^2\cdot 5!=20\cdot 5!$.\\
+Do đó $\mathrm{P}(A)=1-\dfrac{20\cdot 5!}{7!}=1-\dfrac{20}{42}=1-\dfrac{10}{21}=\dfrac{11}{21}$.
+}
 \end{ex}
 
 %---------------- Câu 5 ----------------
@@ -55,10 +94,21 @@ $95\%$ và độ đặc hiệu (xác suất người không mắc bệnh có k�
 trong cộng đồng là $0{,}5\%$. Chọn ngẫu nhiên một người trong cộng đồng để thực hiện xét nghiệm. Gọi
 biến cố $A$: ``người được xét nghiệm mắc bệnh''; biến cố $B$: ``kết quả xét nghiệm dương tính''.
 \choiceDS
-{$\mathrm{P}(A)=0{,}005$}
-{$\mathrm{P}\left(B\mid\overline{A}\right)=0{,}01$}
+{\True $\mathrm{P}(A)=0{,}005$}
+{\True $\mathrm{P}\left(B\mid\overline{A}\right)=0{,}01$}
 {$\mathrm{P}(B)=0{,}02$}
 {Nếu xảy ra kết quả dương tính thì xác suất mắc bệnh lớn hơn $0{,}5$}
+\loigiai{
+Theo đề bài, tỉ lệ mắc bệnh là $0{,}5\%$, độ nhạy là $95\%$ và độ đặc hiệu là $99\%$.
+\begin{itemize}
+\item a) \textbf{Đúng.} $\mathrm{P}(A)=0{,}5\%=0{,}005$.
+\item b) \textbf{Đúng.} Vì độ đặc hiệu $\mathrm{P}(\overline{B}\mid\overline{A})=0{,}99$ nên $\mathrm{P}(B\mid\overline{A})=1-0{,}99=0{,}01$.
+\item c) \textbf{Sai.} Theo công thức xác suất toàn phần:
+\[\mathrm{P}(B)=\mathrm{P}(A)\cdot\mathrm{P}(B\mid A)+\mathrm{P}(\overline{A})\cdot\mathrm{P}(B\mid\overline{A})=0{,}005\cdot 0{,}95+0{,}995\cdot 0{,}01=0{,}0147\ne 0{,}02.\]
+\item d) \textbf{Sai.} Theo công thức Bayes, xác suất mắc bệnh khi có kết quả dương tính là:
+\[\mathrm{P}(A\mid B)=\dfrac{\mathrm{P}(A)\cdot\mathrm{P}(B\mid A)}{\mathrm{P}(B)}=\dfrac{0{,}005\cdot 0{,}95}{0{,}0147}=\dfrac{95}{294}\approx 0{,}323<0{,}5.\]
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 6 ----------------
@@ -67,12 +117,26 @@ Một nhà máy có hai phân xưởng cùng sản xuất một loại sản ph�
 $60\%$ và phân xưởng thứ hai sản xuất $40\%$ tổng số sản phẩm của cả nhà máy. Tỉ lệ phế phẩm của từng
 phân xưởng lần lượt là $16\%$ và $20\%$. Lấy ngẫu nhiên một sản phẩm trong kho hàng của nhà máy. Tính
 xác suất để lấy được phế phẩm. (Làm tròn đến hàng phần trăm.)
+\shortans{0,18}
+\loigiai{
+Gọi $A_1,A_2$ lần lượt là biến cố sản phẩm do phân xưởng $1$, phân xưởng $2$ sản xuất và $B$ là biến cố lấy được phế phẩm.\\
+Ta có $\mathrm{P}(A_1)=0{,}6$, $\mathrm{P}(A_2)=0{,}4$, $\mathrm{P}(B\mid A_1)=0{,}16$, $\mathrm{P}(B\mid A_2)=0{,}20$.\\
+Theo công thức xác suất toàn phần:
+\[\mathrm{P}(B)=0{,}6\cdot 0{,}16+0{,}4\cdot 0{,}20=0{,}096+0{,}08=0{,}176\approx 0{,}18.\]
+}
 \end{ex}
 
 %---------------- Câu 7 ----------------
 \begin{ex}
 Trong khai triển của đa thức $(x+y+z)^6$ có bao nhiêu hạng tử khác nhau mà số mũ của các biến không
 đồng thời là số chẵn (tức có ít nhất một biến với số mũ lẻ)?
+\shortans{18}
+\loigiai{
+Mỗi hạng tử khác nhau trong khai triển $(x+y+z)^6$ có dạng $c\cdot x^a y^b z^c$ với $a,b,c\in\mathbb{N}$ và $a+b+c=6$.\\
+Tổng số hạng tử khác nhau là số nghiệm tự nhiên của $a+b+c=6$, bằng $\mathrm{C}_{6+3-1}^2=\mathrm{C}_8^2=28$.\\
+Số hạng tử mà cả ba số mũ đều chẵn: đặt $a=2a'$, $b=2b'$, $c=2c'$ với $a'+b'+c'=3$ ($a',b',c'\in\mathbb{N}$). Số nghiệm là $\mathrm{C}_{3+3-1}^2=\mathrm{C}_5^2=10$.\\
+Vậy số hạng tử có ít nhất một biến mang số mũ lẻ là $28-10=18$.
+}
 \end{ex}
 
 %---------------- Câu 8 ----------------
@@ -86,7 +150,17 @@ Số học sinh & $3$ & $12$ & $15$ & $24$ & $2$\\\hline
 \end{tabular}
 \end{center}
 Khoảng tứ phân vị của mẫu số liệu ghép nhóm là
-\choice{$4{,}63$}{$10{,}75$}{$4{,}38$}{$4{,}75$}
+\choice{$4{,}63$}{$10{,}75$}{$4{,}38$}{\True $4{,}75$}
+\loigiai{
+Cỡ mẫu $n=3+12+15+24+2=56$.
+\begin{itemize}
+\item Tứ phân vị thứ nhất $Q_1$: Ta có $\dfrac{n}{4}=14$. Nhóm chứa $Q_1$ là $[12{,}5;15{,}5)$ (tần số tích lũy trước đó là $3$, tần số nhóm là $12$):
+\[Q_1=12{,}5+\dfrac{14-3}{12}\cdot 3=12{,}5+2{,}75=15{,}25.\]
+\item Tứ phân vị thứ ba $Q_3$: Ta có $\dfrac{3n}{4}=42$. Tần số tích lũy đến hết nhóm $[15{,}5;18{,}5)$ là $3+12+15=30$, nên nhóm chứa $Q_3$ là $[18{,}5;21{,}5)$ (tần số $24$):
+\[Q_3=18{,}5+\dfrac{42-30}{24}\cdot 3=18{,}5+1{,}5=20.\]
+\end{itemize}
+Khoảng tứ phân vị là $\Delta_Q=Q_3-Q_1=20-15{,}25=4{,}75$.
+}
 \end{ex}
 
 %---------------- Câu 9 ----------------
@@ -102,9 +176,20 @@ Số người & $4$ & $5$ & $23$ & $6$ & $2$\\\hline
 \end{center}
 \choiceDS
 {Mốt của mẫu số liệu nằm trong nhóm $[80;90)$}
-{Trung vị của mẫu số liệu thuộc nhóm $[70;80)$}
+{\True Trung vị của mẫu số liệu thuộc nhóm $[70;80)$}
 {Mốt của mẫu số liệu nhỏ hơn $75$}
-{Tứ phân vị thứ nhất của mẫu số liệu ghép nhóm là $70{,}4$ (làm tròn đến hàng phần mười)}
+{\True Tứ phân vị thứ nhất của mẫu số liệu ghép nhóm là $70{,}4$ (làm tròn đến hàng phần mười)}
+\loigiai{
+Cỡ mẫu $n=4+5+23+6+2=40$.
+\begin{itemize}
+\item a) \textbf{Sai.} Nhóm có tần số lớn nhất là $[70;80)$ (tần số $23$) nên mốt nằm trong nhóm $[70;80)$, không phải $[80;90)$.
+\item b) \textbf{Đúng.} Ta có $\dfrac{n}{2}=20$. Tần số tích lũy các nhóm lần lượt là $4$; $9$; $32$; $38$; $40$. Vì $9<20\le 32$ nên trung vị thuộc nhóm $[70;80)$.
+\item c) \textbf{Sai.} Mốt của mẫu số liệu ghép nhóm là:
+\[M_o=70+\dfrac{23-5}{(23-5)+(23-6)}\cdot 10=70+\dfrac{180}{35}\approx 75{,}14>75.\]
+\item d) \textbf{Đúng.} Ta có $\dfrac{n}{4}=10$. Vì $9<10\le 32$ nên $Q_1$ thuộc nhóm $[70;80)$:
+\[Q_1=70+\dfrac{10-9}{23}\cdot 10=70+\dfrac{10}{23}\approx 70{,}43\approx 70{,}4.\]
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 10 ----------------
@@ -112,15 +197,30 @@ Số người & $4$ & $5$ & $23$ & $6$ & $2$\\\hline
 Cho hàm số $f(x)=x^3-3x+1$.
 \choiceDS
 {Đạo hàm của hàm số đã cho là $f'(x)=3x^2-2$}
-{Phương trình $f'(x)=0$ có tập nghiệm là $S=\{-1;1\}$}
-{Ta có $f(1)=-1$, $f(-1)=3$}
+{\True Phương trình $f'(x)=0$ có tập nghiệm là $S=\{-1;1\}$}
+{\True Ta có $f(1)=-1$, $f(-1)=3$}
 {Gọi $f_{\mathrm{CĐ}}$, $f_{\mathrm{CT}}$ lần lượt là giá trị cực đại và giá trị cực tiểu của hàm số đã cho. Khi đó $f_{\mathrm{CĐ}}-f_{\mathrm{CT}}=3$}
+\loigiai{
+Xét hàm số $f(x)=x^3-3x+1$:
+\begin{itemize}
+\item a) \textbf{Sai.} Đạo hàm là $f'(x)=3x^2-3$.
+\item b) \textbf{Đúng.} $f'(x)=0\Leftrightarrow 3x^2-3=0\Leftrightarrow x\in\{-1;1\}$.
+\item c) \textbf{Đúng.} $f(1)=1-3+1=-1$ và $f(-1)=-1+3+1=3$.
+\item d) \textbf{Sai.} Hàm số đạt cực đại tại $x=-1$ với $f_{\mathrm{CĐ}}=3$ và đạt cực tiểu tại $x=1$ với $f_{\mathrm{CT}}=-1$. Do đó $f_{\mathrm{CĐ}}-f_{\mathrm{CT}}=3-(-1)=4\ne 3$.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 11 ----------------
 \begin{ex}
 Số giao điểm của đồ thị hai hàm số $y=x^2-3x-1$ và $y=x^3-1$ là
-\choice{$1$}{$0$}{$3$}{$2$}
+\choice{\True $1$}{$0$}{$3$}{$2$}
+\loigiai{
+Phương trình hoành độ giao điểm của hai đồ thị là:
+\[x^3-1=x^2-3x-1\Leftrightarrow x^3-x^2+3x=0\Leftrightarrow x(x^2-x+3)=0\Leftrightarrow x=0\]
+(do $x^2-x+3=\left(x-\dfrac{1}{2}\right)^2+\dfrac{11}{4}>0$ với mọi $x\in\mathbb{R}$).\\
+Vậy hai đồ thị có đúng $1$ giao điểm.
+}
 \end{ex}
 
 %---------------- Câu 12 ----------------
@@ -173,13 +273,36 @@ là mét).}
 \end{tikzpicture}
 % [/HV]
 }
+\shortans{170}
+\loigiai{
+Điểm $M\left(x;\dfrac{x}{x-1}\right)$ với $1<x<100$. Đặt $t=x-1$ ($0<t<99$), khi đó $x=t+1$ và $y=1+\dfrac{1}{t}$.\\
+Bình phương độ dài $OM$ (theo đơn vị hệ trục) là:
+\[OM^2=(t+1)^2+\left(1+\dfrac{1}{t}\right)^2=t^2+\dfrac{1}{t^2}+2\left(t+\dfrac{1}{t}\right)+2.\]
+Đặt $u=t+\dfrac{1}{t}$. Theo bất đẳng thức Cô-si, $u\ge 2$ (dấu ``$=$'' xảy ra khi $t=1\Leftrightarrow x=2\in(1;100)$).\\
+Ta có $t^2+\dfrac{1}{t^2}=u^2-2$, nên:
+\[OM^2=(u^2-2)+2u+2=u^2+2u\ge 2^2+2\cdot 2=8\Rightarrow OM\ge 2\sqrt{2}\text{ (đơn vị)}.\]
+Vì mỗi đơn vị trên trục ứng với $10$ m nên $\mathcal{A}=10\cdot 2\sqrt{2}=20\sqrt{2}$ (m).\\
+Suy ra $6\mathcal{A}=120\sqrt{2}\approx 169{,}71\approx 170$ (m).
+}
 \end{ex}
 
 %---------------- Câu 13 ----------------
 \begin{ex}
 Cho hàm số $y=f(x)$ có đúng ba điểm cực trị là $-5$; $-2$; $3$ và có đạo hàm liên tục trên $\mathbb{R}$. Khi đó hàm
 số $y=f(x^2+2x)$ có bao nhiêu điểm cực trị?
-\choice{$3$}{$1$}{$7$}{$9$}
+\choice{\True $3$}{$1$}{$7$}{$9$}
+\loigiai{
+Đặt $g(x)=f(x^2+2x)$, ta có $g'(x)=(2x+2)f'(x^2+2x)$.\\
+Vì $f(x)$ có đúng $3$ điểm cực trị là $-5$; $-2$; $3$ nên $f'(u)$ đổi dấu đúng tại $3$ điểm $u=-5$, $u=-2$, $u=3$.\\
+Giải $g'(x)=0$:
+\begin{itemize}
+\item $2x+2=0\Leftrightarrow x=-1$ (nghiệm đơn).
+\item $x^2+2x=-5\Leftrightarrow (x+1)^2=-4$ (vô nghiệm).
+\item $x^2+2x=-2\Leftrightarrow (x+1)^2=-1$ (vô nghiệm).
+\item $x^2+2x=3\Leftrightarrow x^2+2x-3=0\Leftrightarrow x=1$ hoặc $x=-3$ (hai nghiệm đơn, khác $-1$).
+\end{itemize}
+Như vậy $g'(x)$ đổi dấu đúng $3$ lần tại $x\in\{-3;-1;1\}$, nên hàm số $y=f(x^2+2x)$ có $3$ điểm cực trị.
+}
 \end{ex}
 
 %---------------- Câu 14 ----------------
@@ -188,29 +311,64 @@ Một vật chuyển động theo quy luật $s=\dfrac{1}{3}t^3-t^2+9t$, với $
 bắt đầu chuyển động và $s$ (mét) là quãng đường vật đi được trong thời gian đó. Quãng đường vật đi
 được tính từ lúc bắt đầu chuyển động đến lúc vật đạt vận tốc nhỏ nhất bằng (làm tròn kết quả đến
 hàng phần trăm)?
+\shortans{8,33}
+\loigiai{
+Vận tốc của vật tại thời điểm $t$ là $v(t)=s'(t)=t^2-2t+9=(t-1)^2+8\ge 8$ với mọi $t\ge 0$.\\
+Vận tốc đạt giá trị nhỏ nhất bằng $8$ m/s tại thời điểm $t=1$ giây.\\
+Quãng đường vật đi được tính từ lúc bắt đầu chuyển động đến thời điểm $t=1$ giây là:
+\[s(1)=\dfrac{1}{3}\cdot 1^3-1^2+9\cdot 1=\dfrac{25}{3}\approx 8{,}33\text{ (m)}.\]
+}
 \end{ex}
 
 %---------------- Câu 15 ----------------
 \begin{ex}
 \phuongankeotha{$-36$}{$-15$}{$-20$}{$-10$}
 Gọi $S$ là tập tất cả các giá trị nguyên của $m$ để hàm số $y=\log_{2025}(mx+4m+10)$ xác định trên
-$(-\infty;-2)$. Tổng tất cả các giá trị của $m$ bằng \oktha{}.
+$(-\infty;-2)$. Tổng tất cả các giá trị của $m$ bằng \oktha{$-15$}.
+\loigiai{
+Hàm số $y=\log_{2025}(mx+4m+10)$ xác định trên $(-\infty;-2)$ khi và chỉ khi:
+\[mx+4m+10>0,\quad \forall x\in(-\infty;-2).\]
+Xét các trường hợp của $m$:
+\begin{itemize}
+\item Nếu $m>0$: khi $x\to-\infty$ thì $mx+4m+10\to-\infty$, không thỏa mãn.
+\item Nếu $m=0$: bất phương trình trở thành $10>0$, luôn đúng với mọi $x\in(-\infty;-2)$ (nhận $m=0$).
+\item Nếu $m<0$: $mx+4m+10>0\Leftrightarrow x<-\dfrac{4m+10}{m}$. Yêu cầu bài toán tương đương:
+\[-\dfrac{4m+10}{m}\ge -2\Leftrightarrow -(4m+10)\le -2m\text{ (vì }m<0\text{)}\Leftrightarrow 2m\ge -10\Leftrightarrow m\ge -5.\]
+\end{itemize}
+Kết hợp lại, các giá trị nguyên của $m$ là $m\in\{-5;-4;-3;-2;-1;0\}$.\\
+Tổng tất cả các giá trị nguyên của $m$ là $(-5)+(-4)+(-3)+(-2)+(-1)+0=-15$.
+}
 \end{ex}
 
 %---------------- Câu 16 ----------------
 \begin{ex}
 Cho hai số thực $a,b$ thỏa mãn $2^{a+b+1}\cdot 3^{a^2-b^2+2}=18$ và $a+b\ne0$. Giá trị của $a-b$ bằng
-\choice{$1$}{$-\log_2 3$}{$-\log_3 2$}{$\log_3 2$}
+\choice{$1$}{$-\log_2 3$}{\True $-\log_3 2$}{$\log_3 2$}
+\loigiai{
+Ta có:
+\[2^{a+b+1}\cdot 3^{a^2-b^2+2}=18=2^1\cdot 3^2\Leftrightarrow 2^{a+b}\cdot 3^{(a+b)(a-b)}=1\Leftrightarrow \left(2\cdot 3^{a-b}\right)^{a+b}=1.\]
+Vì $a+b\ne 0$ nên $2\cdot 3^{a-b}=1\Leftrightarrow 3^{a-b}=\dfrac{1}{2}\Leftrightarrow a-b=\log_3\dfrac{1}{2}=-\log_3 2$.
+}
 \end{ex}
 
 %---------------- Câu 17 ----------------
 \begin{ex}
 Cho hàm số $y=\log_3 x$
 \choiceDS
-{Tập xác định của hàm số là $\mathscr{D}=(0;+\infty)$}
-{Phương trình $\log_3 x=0$ có nghiệm $x=1$}
+{\True Tập xác định của hàm số là $\mathscr{D}=(0;+\infty)$}
+{\True Phương trình $\log_3 x=0$ có nghiệm $x=1$}
 {Bất phương trình $\log_3 x<2$ có tập nghiệm là $(0;8)$}
 {Có đúng $80$ điểm $M(x_0;y_0)$ có tọa độ nguyên thuộc đồ thị hàm số $y=\log_3 x$ và nằm dưới đường thẳng $y=4$}
+\loigiai{
+Xét hàm số $y=\log_3 x$:
+\begin{itemize}
+\item a) \textbf{Đúng.} Điều kiện $x>0$, nên tập xác định là $\mathscr{D}=(0;+\infty)$.
+\item b) \textbf{Đúng.} $\log_3 x=0\Leftrightarrow x=3^0=1$.
+\item c) \textbf{Sai.} $\log_3 x<2\Leftrightarrow 0<x<3^2=9$, tập nghiệm là $(0;9)$, không phải $(0;8)$.
+\item d) \textbf{Sai.} Điểm $M(x_0;y_0)$ có tọa độ nguyên thuộc đồ thị $y=\log_3 x$ và nằm dưới đường thẳng $y=4$ thỏa mãn $y_0\in\mathbb{Z}$, $y_0<4$ và $x_0=3^{y_0}\in\mathbb{Z}$. Điều này buộc $y_0\ge 0$, nên $y_0\in\{0;1;2;3\}$.\\
+Vậy chỉ có đúng $4$ điểm nguyên là $(1;0)$, $(3;1)$, $(9;2)$, $(27;3)$ (không phải $80$ điểm).
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 18 ----------------
@@ -219,12 +377,27 @@ Một người gửi $300$ triệu đồng vào một ngân hàng với lãi su�
 khỏi ngân hàng thì cứ sau mỗi năm số tiền lãi sẽ được nhập vào gốc để tính lãi cho năm tiếp theo. Hỏi
 sau ít nhất bao nhiêu năm, người đó nhận được số tiền nhiều hơn $600$ triệu đồng bao gồm cả gốc và
 lãi? Giả định trong suốt thời gian gửi, lãi suất không đổi và người đó không rút tiền ra.
+\shortans{11}
+\loigiai{
+Sau $n$ năm gửi tiết kiệm theo lãi kép, số tiền nhận được là $T_n=300\cdot(1+0{,}07)^n=300\cdot 1{,}07^n$ (triệu đồng).\\
+Để nhận được nhiều hơn $600$ triệu đồng thì:
+\[300\cdot 1{,}07^n>600\Leftrightarrow 1{,}07^n>2\Leftrightarrow n>\log_{1{,}07}2\approx 10{,}24.\]
+Vì $n$ là số nguyên dương nên cần ít nhất $11$ năm.
+}
 \end{ex}
 
 %---------------- Câu 19 ----------------
 \begin{ex}
 Cho cấp số cộng có các số hạng lần lượt là $-7$; $a$; $11$; $b$. Khi đó, giá trị của biểu thức $a+b$ bằng
-\choice{$28$}{$22$}{$18$}{$21$}
+\choice{$28$}{\True $22$}{$18$}{$21$}
+\loigiai{
+Vì $-7;a;11;b$ là bốn số hạng liên tiếp của một cấp số cộng nên:
+\begin{itemize}
+\item $a=\dfrac{-7+11}{2}=2$; công sai $d=a-(-7)=9$.
+\item $b=11+d=11+9=20$.
+\end{itemize}
+Vậy $a+b=2+20=22$.
+}
 \end{ex}
 
 %---------------- Câu 20 ----------------
@@ -233,10 +406,10 @@ Cho cấp số cộng có các số hạng lần lượt là $-7$; $a$; $11$; $b
 Vận tốc $v(t)$ (tính bằng cm/giây) của con lắc đơn theo thời gian
 $t$ được cho bởi công thức $v(t)=2\sin\left(2t+\dfrac{\pi}{6}\right)$.
 \choiceDS
-{Tại thời điểm $t=0$, vận tốc của con lắc đơn là $v(0)=1$}
+{\True Tại thời điểm $t=0$, vận tốc của con lắc đơn là $v(0)=1$}
 {Đạo hàm của $v(t)$ là $v'(t)=-4\cos\left(2t+\dfrac{\pi}{6}\right)$}
-{Phương trình $v'(t)=0$ có nghiệm duy nhất trên đoạn $\left[0;\dfrac{\pi}{2}\right]$ là $\dfrac{\pi}{6}$}
-{Trong khoảng từ $0$ đến $10$ giây, con lắc đơn có $4$ lần đạt vận tốc lớn nhất}}
+{\True Phương trình $v'(t)=0$ có nghiệm duy nhất trên đoạn $\left[0;\dfrac{\pi}{2}\right]$ là $\dfrac{\pi}{6}$}
+{\True Trong khoảng từ $0$ đến $10$ giây, con lắc đơn có $4$ lần đạt vận tốc lớn nhất}}
 {% [HV 14-20] hình vẽ lại theo toạ độ của PDF gốc
 \begin{tikzpicture}[hinh,line cap=butt]
 \draw[line width=0.6pt,draw={rgb,1:red,0;green,0;blue,1}] (1.35,0.67) -- (2.7,5.17);
@@ -260,6 +433,18 @@ $t$ được cho bởi công thức $v(t)=2\sin\left(2t+\dfrac{\pi}{6}\right)$.
 \end{tikzpicture}
 % [/HV]
 }
+\loigiai{
+Xét $v(t)=2\sin\left(2t+\dfrac{\pi}{6}\right)$:
+\begin{itemize}
+\item a) \textbf{Đúng.} $v(0)=2\sin\dfrac{\pi}{6}=2\cdot\dfrac{1}{2}=1$.
+\item b) \textbf{Sai.} $v'(t)=2\cdot 2\cos\left(2t+\dfrac{\pi}{6}\right)=4\cos\left(2t+\dfrac{\pi}{6}\right)$.
+\item c) \textbf{Đúng.} $v'(t)=0\Leftrightarrow \cos\left(2t+\dfrac{\pi}{6}\right)=0\Leftrightarrow 2t+\dfrac{\pi}{6}=\dfrac{\pi}{2}+k\pi\Leftrightarrow t=\dfrac{\pi}{6}+\dfrac{k\pi}{2}$ ($k\in\mathbb{Z}$).\\
+Trên đoạn $\left[0;\dfrac{\pi}{2}\right]$, chỉ có $k=0$ thỏa mãn, cho nghiệm duy nhất $t=\dfrac{\pi}{6}$.
+\item d) \textbf{Đúng.} Con lắc đạt vận tốc lớn nhất ($v(t)=2$) khi $\sin\left(2t+\dfrac{\pi}{6}\right)=1\Leftrightarrow 2t+\dfrac{\pi}{6}=\dfrac{\pi}{2}+k2\pi\Leftrightarrow t=\dfrac{\pi}{6}+k\pi$ ($k\in\mathbb{Z}$).\\
+Với $t\in(0;10)$: $0<\dfrac{\pi}{6}+k\pi<10\Leftrightarrow -\dfrac{1}{6}<k<\dfrac{10}{\pi}-\dfrac{1}{6}\approx 3{,}016\Rightarrow k\in\{0;1;2;3\}$.\\
+Vậy có $4$ lần con lắc đạt vận tốc lớn nhất.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 21 ----------------
@@ -269,37 +454,71 @@ Năm thứ nhất tiền lương hàng tháng của anh là $10$ triệu. Kể t
 của mỗi năm sẽ tăng thêm $1$ triệu so với tiền lương hàng tháng của năm trước đó (tiền lương hàng
 tháng năm thứ hai là $11$ triệu, tiền lương hàng tháng năm thứ ba là $12$ triệu). Tổng số tiền lương của
 anh Dũng được lĩnh trong $10$ năm đầu tiên đi làm là bao nhiêu? (theo đơn vị triệu đồng).
+\shortans{1740}
+\loigiai{
+Tiền lương hàng tháng trong $10$ năm lần lượt là $10;11;12;\ldots;19$ (triệu đồng), tạo thành cấp số cộng có $u_1=10$, công sai $d=1$, $u_{10}=19$.\\
+Mỗi năm có $12$ tháng nên tổng số tiền lương anh Dũng lĩnh trong $10$ năm đầu là:
+\[S=12\cdot\dfrac{10(10+19)}{2}=12\cdot 145=1\,740\text{ (triệu đồng)}.\]
+}
 \end{ex}
 
 %---------------- Câu 22 ----------------
 \begin{ex}
 Cho dãy số $(u_n)$ có số hạng tổng quát $u_n=1-\dfrac{1}{n}$.
 \choiceDS
-{Ta có $u_3=\dfrac{2}{3}$}
+{\True Ta có $u_3=\dfrac{2}{3}$}
 {$u_7-u_8=\dfrac{1}{56}$}
 {$u_{n+1}-u_n=-\dfrac{1}{n(n+1)}$}
-{Dãy số $(u_n)$ là dãy số tăng}
+{\True Dãy số $(u_n)$ là dãy số tăng}
+\loigiai{
+Với $u_n=1-\dfrac{1}{n}$ ($n\in\mathbb{N}^*$):
+\begin{itemize}
+\item a) \textbf{Đúng.} $u_3=1-\dfrac{1}{3}=\dfrac{2}{3}$.
+\item b) \textbf{Sai.} $u_7-u_8=\left(1-\dfrac{1}{7}\right)-\left(1-\dfrac{1}{8}\right)=\dfrac{1}{8}-\dfrac{1}{7}=-\dfrac{1}{56}\ne\dfrac{1}{56}$.
+\item c) \textbf{Sai.} $u_{n+1}-u_n=\left(1-\dfrac{1}{n+1}\right)-\left(1-\dfrac{1}{n}\right)=\dfrac{1}{n}-\dfrac{1}{n+1}=\dfrac{1}{n(n+1)}$.
+\item d) \textbf{Đúng.} Vì $u_{n+1}-u_n=\dfrac{1}{n(n+1)}>0$ với mọi $n\in\mathbb{N}^*$ nên $(u_n)$ là dãy số tăng.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 23 ----------------
 \begin{ex}
 Biết rằng $\displaystyle\lim_{x\to5}\dfrac{x^2-13x+40}{35-7x}=\dfrac{a}{b}$ với $\dfrac{a}{b}$ là phân số tối giản. Tính $a+b$.
+\shortans{10}
+\loigiai{
+Ta có:
+\[\lim_{x\to 5}\dfrac{x^2-13x+40}{35-7x}=\lim_{x\to 5}\dfrac{(x-5)(x-8)}{-7(x-5)}=\lim_{x\to 5}\dfrac{x-8}{-7}=\dfrac{-3}{-7}=\dfrac{3}{7}.\]
+Vì $\dfrac{a}{b}=\dfrac{3}{7}$ là phân số tối giản (với mẫu dương) nên $a=3$, $b=7$. Suy ra $a+b=10$.
+}
 \end{ex}
 
 %---------------- Câu 24 ----------------
 \begin{ex}
 Cho hàm số $f(x)=x^2+2$ và $\displaystyle\int g(x)\,\mathrm{d}x=\sin x+C$. Xét tính đúng sai của các phát biểu sau:
 \choiceDS
-{$\displaystyle\int f(x)\,\mathrm{d}x=\dfrac{x^3}{3}+2x+C$}
-{$\displaystyle\int\left[f(x)+g(x)\right]\mathrm{d}x=\dfrac{x^3}{3}+2x+\sin x+C$}
+{\True $\displaystyle\int f(x)\,\mathrm{d}x=\dfrac{x^3}{3}+2x+C$}
+{\True $\displaystyle\int\left[f(x)+g(x)\right]\mathrm{d}x=\dfrac{x^3}{3}+2x+\sin x+C$}
 {$g(x)=-\cos x$}
 {Tích phân $\displaystyle\int\limits_{-2}^{3}(x^2+2)\,\mathrm{d}x$ bằng $\dfrac{63}{5}$}
+\loigiai{
+Với $f(x)=x^2+2$ và $\displaystyle\int g(x)\,\mathrm{d}x=\sin x+C$:
+\begin{itemize}
+\item a) \textbf{Đúng.} $\displaystyle\int (x^2+2)\,\mathrm{d}x=\dfrac{x^3}{3}+2x+C$.
+\item b) \textbf{Đúng.} $\displaystyle\int\left[f(x)+g(x)\right]\mathrm{d}x=\int f(x)\,\mathrm{d}x+\int g(x)\,\mathrm{d}x=\dfrac{x^3}{3}+2x+\sin x+C$.
+\item c) \textbf{Sai.} $g(x)=(\sin x+C)'=\cos x\ne -\cos x$.
+\item d) \textbf{Sai.} $\displaystyle\int\limits_{-2}^{3}(x^2+2)\,\mathrm{d}x=\left.\left(\dfrac{x^3}{3}+2x\right)\right|_{-2}^{3}=(9+6)-\left(-\dfrac{8}{3}-4\right)=15+\dfrac{20}{3}=\dfrac{65}{3}\ne\dfrac{63}{5}$.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 25 ----------------
 \begin{ex}
 Cho số thực $a$ và hàm số $f(x)=\begin{cases}2x & \text{khi } x\le0\\ a(x-x^2) & \text{khi } x>0\end{cases}$. Tích phân $\displaystyle\int\limits_{-1}^{1}f(x)\mathrm{d}x$ bằng
-\choice{$\dfrac{a}{6}+1$}{$\dfrac{a}{6}-1$}{$\dfrac{2a}{3}-1$}{$\dfrac{2a}{3}+1$}
+\choice{$\dfrac{a}{6}+1$}{\True $\dfrac{a}{6}-1$}{$\dfrac{2a}{3}-1$}{$\dfrac{2a}{3}+1$}
+\loigiai{
+Tách cận tích phân tại $x=0$:
+\[\int\limits_{-1}^{1}f(x)\,\mathrm{d}x=\int\limits_{-1}^{0}2x\,\mathrm{d}x+\int\limits_{0}^{1}a(x-x^2)\,\mathrm{d}x=\left.x^2\right|_{-1}^{0}+a\left.\left(\dfrac{x^2}{2}-\dfrac{x^3}{3}\right)\right|_{0}^{1}=(0-1)+a\left(\dfrac{1}{2}-\dfrac{1}{3}\right)=\dfrac{a}{6}-1.\]
+}
 \end{ex}
 
 %---------------- Câu 26 ----------------
@@ -308,8 +527,8 @@ Cho số thực $a$ và hàm số $f(x)=\begin{cases}2x & \text{khi } x\le0\\ a(
 Cho hình chóp $S.ABCD$ có $SA\perp(ABCD)$ và đáy $ABCD$ là hình vuông
 tâm $O$.
 \choiceDS
-{Hình chiếu của điểm $S$ lên mặt phẳng $(ABCD)$ là điểm $A$}
-{$(SAD)\perp(ABC)$}
+{\True Hình chiếu của điểm $S$ lên mặt phẳng $(ABCD)$ là điểm $A$}
+{\True $(SAD)\perp(ABC)$}
 {$\mathrm{d}(S,(BCD))=SB$}
 {$V_{S.ABD}=V_{S.ABCD}$}}
 {% [HV 14-26] hình vẽ lại theo toạ độ của PDF gốc
@@ -335,12 +554,28 @@ tâm $O$.
 \end{tikzpicture}
 % [/HV]
 }
+\loigiai{
+\begin{itemize}
+\item a) \textbf{Đúng.} Vì $SA\perp(ABCD)$ tại $A$ nên hình chiếu vuông góc của $S$ lên $(ABCD)$ là $A$.
+\item b) \textbf{Đúng.} Mặt phẳng $(ABC)$ trùng với mặt phẳng $(ABCD)$. Vì $SA\perp(ABCD)$ và $SA\subset(SAD)$ nên $(SAD)\perp(ABC)$.
+\item c) \textbf{Sai.} Mặt phẳng $(BCD)$ trùng với $(ABCD)$, nên $\mathrm{d}(S,(BCD))=SA\ne SB$.
+\item d) \textbf{Sai.} Hai hình chóp $S.ABD$ và $S.ABCD$ có chung chiều cao $SA$, mà $S_{\triangle ABD}=\dfrac{1}{2}S_{ABCD}$ nên $V_{S.ABD}=\dfrac{1}{2}V_{S.ABCD}$.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 27 ----------------
 \begin{ex}
 Cho hình lăng trụ đứng $ABC.A'B'C'$ có đáy là tam giác vuông cân tại $B$, $AB=a\sqrt{2}$, $AA'=a\sqrt{3}$.
 Tính góc tạo bởi $A'C$ và mặt đáy, kết quả làm tròn tới độ.
+\shortans{41}
+\loigiai{
+Vì $ABC.A'B'C'$ là lăng trụ đứng nên $AA'\perp(ABC)$, do đó hình chiếu vuông góc của $A'C$ trên mặt đáy $(ABC)$ là $AC$.\\
+Suy ra góc giữa $A'C$ và mặt đáy $(ABC)$ là $\widehat{A'CA}$.\\
+Tam giác $ABC$ vuông cân tại $B$ với $AB=a\sqrt{2}$ nên $AC=AB\sqrt{2}=2a$.\\
+Trong tam giác $A'AC$ vuông tại $A$, ta có:
+\[\tan\widehat{A'CA}=\dfrac{AA'}{AC}=\dfrac{a\sqrt{3}}{2a}=\dfrac{\sqrt{3}}{2}\Rightarrow \widehat{A'CA}\approx 40{,}89^\circ\approx 41^\circ.\]
+}
 \end{ex}
 
 %---------------- Câu 28 ----------------
@@ -372,6 +607,14 @@ chân của giá đỡ dài $129$ cm. (Kết quả làm tròn đến hàng đơn
 \end{tikzpicture}
 % [/HV]
 }
+\shortans{112}
+\loigiai{
+Mô hình hóa giá đỡ là hình chóp tam giác đều $S.ABC$ có cạnh đáy $AB=BC=CA=110$ cm và cạnh bên $SA=SB=SC=129$ cm.\\
+Gọi $O$ là trọng tâm (cũng là tâm đường tròn ngoại tiếp) của tam giác đều $ABC$, khi đó $SO\perp(ABC)$ chính là chiều cao của giá đỡ.\\
+Bán kính đường tròn ngoại tiếp tam giác đều $ABC$ là $OA=\dfrac{110}{\sqrt{3}}$ cm.\\
+Áp dụng định lí Pythagore trong tam giác $SOA$ vuông tại $O$:
+\[SO=\sqrt{SA^2-OA^2}=\sqrt{129^2-\dfrac{110^2}{3}}=\sqrt{16\,641-\dfrac{12\,100}{3}}=\sqrt{\dfrac{37\,823}{3}}\approx 112{,}28\approx 112\text{ (cm)}.\]
+}
 \end{ex}
 
 %---------------- Câu 29 ----------------
@@ -401,6 +644,17 @@ vị)}?}
 \end{tikzpicture}
 % [/HV]
 }
+\shortans{749}
+\loigiai{
+Khối vật thể gồm phần dưới là hình hộp chữ nhật có đáy là hình vuông cạnh $8$ cm, chiều cao $6$ cm và phần trên là hình chóp tứ giác đều có đáy là hình vuông cạnh $8$ cm, cạnh bên dài $18$ cm.\\
+Thể tích phần hình hộp chữ nhật là:
+\[V_1=8\cdot 8\cdot 6=384\text{ (cm}^3\text{)}.\]
+Với phần hình chóp tứ giác đều, nửa đường chéo đáy bằng $\dfrac{8\sqrt{2}}{2}=4\sqrt{2}$ cm, nên chiều cao của hình chóp là:
+\[h=\sqrt{18^2-\left(4\sqrt{2}\right)^2}=\sqrt{324-32}=\sqrt{292}=2\sqrt{73}\text{ (cm)}.\]
+Thể tích phần hình chóp là:
+\[V_2=\dfrac{1}{3}\cdot 8^2\cdot 2\sqrt{73}=\dfrac{128\sqrt{73}}{3}\approx 364{,}54\text{ (cm}^3\text{)}.\]
+Tổng thể tích khối vật thể là $V=V_1+V_2\approx 384+364{,}54=748{,}54\approx 749\text{ cm}^3$.
+}
 \end{ex}
 
 %---------------- Câu 30 ----------------
@@ -408,35 +662,73 @@ vị)}?}
 Cho lăng trụ $ABC.A'B'C'$. Gọi $M$, $N$, $P$ là các điểm lần lượt thuộc $A'B'$, $AB$, $CC'$ đồng thời thỏa
 mãn $\dfrac{MA'}{MB'}=\dfrac{NB}{NA}=\dfrac{PC'}{PC}=\dfrac{1}{2}$. Gọi $Q$ là giao điểm của đường thẳng $B'C'$ với mặt phẳng $(MNP)$.
 Tính tỉ số $\dfrac{C'Q}{C'B'}$.
+\shortans{0,2}
+\loigiai{
+Trong mặt phẳng $(ABB'A')$, gọi $L=MN\cap BB'$.\\
+Vì $MA'\parallel NB$ và $MB'\parallel NB$ (cùng thuộc hai đường thẳng song song $A'B'$ và $AB$), áp dụng định lí Thalès cho $NB\parallel MB'$ với $NB=\dfrac{1}{3}AB$ và $MB'=\dfrac{2}{3}A'B'$:
+\[\dfrac{LB}{LB'}=\dfrac{NB}{MB'}=\dfrac{1}{2}.\]
+Do $B$ nằm giữa $B'$ và $L$ nên $LB=BB'$, suy ra $LB'=2BB'$.\\
+Trong mặt phẳng $(BCC'B')$, đường thẳng $LP$ nằm trong $(MNP)$ nên giao điểm của $B'C'$ với $(MNP)$ chính là $Q=LP\cap B'C'$.\\
+Vì $PC'\parallel LB'$ (cùng nằm trên hai cạnh bên $CC'\parallel BB'$) và $PC'=\dfrac{1}{3}CC'=\dfrac{1}{3}BB'$, theo định lí Thalès trong tam giác $QB'L$:
+\[\dfrac{QC'}{QB'}=\dfrac{PC'}{LB'}=\dfrac{\frac{1}{3}BB'}{2BB'}=\dfrac{1}{6}.\]
+Vì $C'$ nằm giữa $Q$ và $B'$ nên $QB'=QC'+C'B'$, suy ra:
+\[\dfrac{QC'}{QC'+C'B'}=\dfrac{1}{6}\Leftrightarrow 6QC'=QC'+C'B'\Leftrightarrow 5QC'=C'B'\Leftrightarrow \dfrac{C'Q}{C'B'}=\dfrac{1}{5}=0{,}2.\]
+}
 \end{ex}
 
 %---------------- Câu 31 ----------------
 \begin{ex}
 Trong không gian $Oxyz$, cho tam giác $ABC$, biết $A(-1;0;3)$, $B(4;2;0)$, $C(3;1;-3)$.
 \choiceDS
-{$D(-2;-1;0)$ là một đỉnh của hình bình hành $ABCD$}
+{\True $D(-2;-1;0)$ là một đỉnh của hình bình hành $ABCD$}
 {$M(a;b;c)$ thỏa mãn $\overrightarrow{AM}=3\overrightarrow{CB}$. Khi đó $a+b+c=-13$}
-{$H(m;n;p)\in Ox$ sao cho $BH$ vuông góc với $AC$. Khi đó $4m^2+n^2+p^2=81$}
-{$G(2;1;0)$ là trọng tâm tam giác $ABC$}
+{\True $H(m;n;p)\in Ox$ sao cho $BH$ vuông góc với $AC$. Khi đó $4m^2+n^2+p^2=81$}
+{\True $G(2;1;0)$ là trọng tâm tam giác $ABC$}
+\loigiai{
+Với $A(-1;0;3)$, $B(4;2;0)$, $C(3;1;-3)$:
+\begin{itemize}
+\item a) \textbf{Đúng.} $ABCD$ là hình bình hành khi $\overrightarrow{AD}=\overrightarrow{BC}=(-1;-1;-3)\Rightarrow D=(-1-1;0-1;3-3)=(-2;-1;0)$.
+\item b) \textbf{Sai.} Ta có $\overrightarrow{CB}=(1;1;3)$, nên $\overrightarrow{AM}=3\overrightarrow{CB}=(3;3;9)\Rightarrow M(2;3;12)$. Khi đó $a+b+c=2+3+12=17\ne -13$.
+\item c) \textbf{Đúng.} Vì $H(m;n;p)\in Ox$ nên $n=p=0$, $H(m;0;0)$. Ta có $\overrightarrow{BH}=(m-4;-2;0)$ và $\overrightarrow{AC}=(4;1;-6)$.\\
+$BH\perp AC\Leftrightarrow \overrightarrow{BH}\cdot\overrightarrow{AC}=0\Leftrightarrow 4(m-4)-2=0\Leftrightarrow m=\dfrac{9}{2}$.\\
+Suy ra $4m^2+n^2+p^2=4\cdot\dfrac{81}{4}+0+0=81$.
+\item d) \textbf{Đúng.} Trọng tâm $G$ của $\triangle ABC$ có tọa độ $\left(\dfrac{-1+4+3}{3};\dfrac{0+2+1}{3};\dfrac{3+0-3}{3}\right)=(2;1;0)$.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 32 ----------------
 \begin{ex}
 Trong không gian $Oxyz$, cho ba điểm $A(1;0;0)$, $B(0;0;2)$, $C(0;0;3)$. Phương trình mặt phẳng $(ABC)$
 là
-\choice{$\dfrac{x}{1}+\dfrac{y}{2}+\dfrac{z}{3}=0$}{$\dfrac{x}{1}+\dfrac{y}{2}+\dfrac{z}{3}=1$}{$\dfrac{x}{1}+\dfrac{y}{3}+\dfrac{z}{2}=0$}{$y=0$}
+\choice{$\dfrac{x}{1}+\dfrac{y}{2}+\dfrac{z}{3}=0$}{$\dfrac{x}{1}+\dfrac{y}{2}+\dfrac{z}{3}=1$}{$\dfrac{x}{1}+\dfrac{y}{3}+\dfrac{z}{2}=0$}{\True $y=0$}
+\loigiai{
+Nhận xét cả ba điểm $A(1;0;0)$, $B(0;0;2)$, $C(0;0;3)$ đều có tung độ bằng $0$ và không thẳng hàng (vì $\overrightarrow{AB}=(-1;0;2)$ không cùng phương $\overrightarrow{AC}=(-1;0;3)$).\\
+Do đó mặt phẳng $(ABC)$ chính là mặt phẳng $(Oxz)$ có phương trình $y=0$.
+}
 \end{ex}
 
 %---------------- Câu 33 ----------------
 \begin{ex}
 Đường thẳng đi qua $A(3;2;-2)$ và $B(-1;4;1)$ có chứa điểm $M(a;b;4)$. Giá trị $a+b$ bằng bao nhiêu?
+\shortans{1}
+\loigiai{
+Đường thẳng $AB$ đi qua $A(3;2;-2)$ và có vectơ chỉ phương $\overrightarrow{AB}=(-4;2;3)$, nên có phương trình tham số:
+\[\begin{cases} x=3-4t\\ y=2+2t\\ z=-2+3t \end{cases}\quad (t\in\mathbb{R}).\]
+Vì $M(a;b;4)\in AB$ nên $-2+3t=4\Leftrightarrow t=2$.\\
+Thay $t=2$ ta được $a=3-4\cdot 2=-5$ và $b=2+2\cdot 2=6$. Vậy $a+b=-5+6=1$.
+}
 \end{ex}
 
 %---------------- Câu 34 ----------------
 \begin{ex}
 Trong không gian $Oxyz$, phương trình đường thẳng $d$ đi qua điểm $M(2;1;-1)$ và có một vectơ chỉ
 phương $\overrightarrow{u}=(1;-2;3)$ là
-\choice{$\dfrac{x-1}{2}=\dfrac{y+2}{1}=\dfrac{z-3}{-1}$}{$\dfrac{x-2}{1}=\dfrac{y-1}{-2}=\dfrac{z+1}{3}$}{$\dfrac{x+1}{2}=\dfrac{y-2}{1}=\dfrac{z+3}{-1}$}{$\dfrac{x+2}{1}=\dfrac{y+1}{-2}=\dfrac{z-1}{3}$}
+\choice{$\dfrac{x-1}{2}=\dfrac{y+2}{1}=\dfrac{z-3}{-1}$}{\True $\dfrac{x-2}{1}=\dfrac{y-1}{-2}=\dfrac{z+1}{3}$}{$\dfrac{x+1}{2}=\dfrac{y-2}{1}=\dfrac{z+3}{-1}$}{$\dfrac{x+2}{1}=\dfrac{y+1}{-2}=\dfrac{z-1}{3}$}
+\loigiai{
+Đường thẳng $d$ đi qua $M(2;1;-1)$ và có vectơ chỉ phương $\overrightarrow{u}=(1;-2;3)$ có phương trình chính tắc là:
+\[\dfrac{x-2}{1}=\dfrac{y-1}{-2}=\dfrac{z+1}{3}.\]
+}
 \end{ex}
 
 %---------------- Câu 35 ----------------
@@ -472,10 +764,24 @@ thiết lập như hình vẽ (đơn vị mét).}
 % [/HV]
 }
 \choiceDS
-{Trực thăng cứu hộ đang cách trạm cứu hộ $20$ m về hướng Nam, $30$ mét về hướng Tây và cao $100$ m so với trạm cứu hộ; tọa độ trực thăng cứu hộ là $(20;-30;100)$}
+{\True Trực thăng cứu hộ đang cách trạm cứu hộ $20$ m về hướng Nam, $30$ mét về hướng Tây và cao $100$ m so với trạm cứu hộ; tọa độ trực thăng cứu hộ là $(20;-30;100)$}
 {Một nhóm cứu hộ phát tín hiệu cầu cứu tại vị trí $(-300;200;-30)$. Khi đó vectơ có điểm đầu là trực thăng, điểm cuối là vị trí cần cứu hộ có tọa độ là $(320;-230;130)$}
 {Khoảng cách từ trực thăng đến nơi cứu hộ \textit{(làm tròn đến hàng đơn vị)} là $400$ m}
-{Trạm cứu hộ xác định vectơ vận tốc gió là $(10;5;1)$ (m/s), yêu cầu trực thăng sau $3$ phút đến vị trí cứu hộ. Trực thăng cần thiết lập vectơ vận tốc riêng có tọa độ $\left(-\dfrac{106}{9};-\dfrac{67}{18};-\dfrac{31}{18}\right)$ (m/s) để đảm bảo đến đúng nơi, đúng thời gian theo yêu cầu}
+{\True Trạm cứu hộ xác định vectơ vận tốc gió là $(10;5;1)$ (m/s), yêu cầu trực thăng sau $3$ phút đến vị trí cứu hộ. Trực thăng cần thiết lập vectơ vận tốc riêng có tọa độ $\left(-\dfrac{106}{9};-\dfrac{67}{18};-\dfrac{31}{18}\right)$ (m/s) để đảm bảo đến đúng nơi, đúng thời gian theo yêu cầu}
+\loigiai{
+Theo hình vẽ, trục $Ox$ hướng Nam, trục $Oy$ hướng Đông và trục $Oz$ hướng lên trên.
+\begin{itemize}
+\item a) \textbf{Đúng.} Trực thăng ở cách $O$ một khoảng $20$ m về hướng Nam ($x=20$), $30$ m về hướng Tây ($y=-30$) và cao $100$ m ($z=100$) nên có tọa độ $H(20;-30;100)$.
+\item b) \textbf{Sai.} Gọi $K(-300;200;-30)$ là vị trí cần cứu hộ. Vectơ có điểm đầu là trực thăng, điểm cuối là vị trí cứu hộ là:
+\[\overrightarrow{HK}=(-300-20;200-(-30);-30-100)=(-320;230;-130).\]
+\item c) \textbf{Sai.} Khoảng cách từ trực thăng đến nơi cứu hộ là:
+\[HK=\sqrt{(-320)^2+230^2+(-130)^2}=\sqrt{172\,200}\approx 414{,}97\approx 415\text{ m}\ne 400\text{ m}.\]
+\item d) \textbf{Đúng.} Đổi $3$ phút $=180$ giây. Vectơ vận tốc tổng hợp cần đạt để bay từ $H$ đến $K$ trong $180$ giây là:
+\[\overrightarrow{v}=\dfrac{1}{180}\overrightarrow{HK}=\left(-\dfrac{16}{9};\dfrac{23}{18};-\dfrac{13}{18}\right)\text{ (m/s)}.\]
+Vì $\overrightarrow{v}=\overrightarrow{v}_{\text{riêng}}+\overrightarrow{v}_{\text{gió}}$ nên vectơ vận tốc riêng cần thiết lập là:
+\[\overrightarrow{v}_{\text{riêng}}=\overrightarrow{v}-\overrightarrow{v}_{\text{gió}}=\left(-\dfrac{16}{9}-10;\dfrac{23}{18}-5;-\dfrac{13}{18}-1\right)=\left(-\dfrac{106}{9};-\dfrac{67}{18};-\dfrac{31}{18}\right)\text{ (m/s)}.\]
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 36 ----------------
@@ -483,13 +789,31 @@ thiết lập như hình vẽ (đơn vị mét).}
 Có $4$ cặp vợ chồng ngồi vào một bàn tròn có $8$ ghế (hai cách xếp coi là như nhau nếu chúng chuyển
 được cho nhau bằng phép quay bàn). Hỏi có bao nhiêu cách xếp chỗ để không có cặp vợ chồng nào
 ngồi cạnh nhau?
+\shortans{1488}
+\loigiai{
+Số cách xếp $8$ người vào bàn tròn (tính đến phép quay) là $(8-1)!=7!=5\,040$.\\
+Áp dụng nguyên lí bù trừ: với $k\in\{1;2;3;4\}$, chọn $k$ cặp vợ chồng ngồi cạnh nhau có $\mathrm{C}_4^k$ cách. Coi mỗi cặp ngồi cạnh nhau là một khối, ta còn $8-k$ đối tượng xếp vào bàn tròn nên có $(7-k)!$ cách, và trong mỗi khối có $2$ cách hoán vị vợ chồng nên nhân thêm $2^k$.\\
+Số cách xếp thỏa mãn không có cặp vợ chồng nào ngồi cạnh nhau là:
+\[\sum_{k=0}^{4}(-1)^k\mathrm{C}_4^k\cdot (7-k)!\cdot 2^k=7!-4\cdot 6!\cdot 2+6\cdot 5!\cdot 4-4\cdot 4!\cdot 8+1\cdot 3!\cdot 16\]
+\[=5\,040-5\,760+2\,880-768+96=1\,488.\]
+}
 \end{ex}
 
 %---------------- Câu 37 ----------------
 \begin{ex}
 \phuongankeotha{$34$}{$31$}{$32$}{$33$}
 Với số lẻ dương $n$, kí hiệu $n!!$ là tích của tất cả các số lẻ dương không vượt quá $n$, ví dụ $5!!=5\cdot3\cdot1=15$.
-Biết rằng $2025!!=31^k\cdot A$ và $A$ không chia hết cho $31$, giá trị của $k$ bằng \oktha{}.
+Biết rằng $2025!!=31^k\cdot A$ và $A$ không chia hết cho $31$, giá trị của $k$ bằng \oktha{$34$}.
+\loigiai{
+Ta có $2025!!=\dfrac{2025!}{2^{1012}\cdot 1012!}$. Vì $31$ là số nguyên tố lẻ nên số mũ của $31$ trong phân tích thừa số nguyên tố của $2025!!$ là:
+\[k=v_{31}(2025!!)=v_{31}(2025!)-v_{31}(1012!).\]
+Áp dụng công thức Legendre:
+\begin{itemize}
+\item $v_{31}(2025!)=\left\lfloor\dfrac{2025}{31}\right\rfloor+\left\lfloor\dfrac{2025}{31^2}\right\rfloor=65+2=67$.
+\item $v_{31}(1012!)=\left\lfloor\dfrac{1012}{31}\right\rfloor+\left\lfloor\dfrac{1012}{31^2}\right\rfloor=32+1=33$.
+\end{itemize}
+Vậy $k=67-33=34$.
+}
 \end{ex}
 
 %---------------- Câu 38 ----------------
@@ -497,12 +821,31 @@ Biết rằng $2025!!=31^k\cdot A$ và $A$ không chia hết cho $31$, giá tr�
 Có $6$ thành phố $A_1,A_2,\ldots,A_6$, hai thành phố bất kì đều có đường bay trực tiếp. Một máy bay xuất
 phát từ $A_1$, mỗi chặng bay đến một thành phố khác với thành phố hiện tại. Hỏi có bao nhiêu hành
 trình gồm đúng $8$ chặng bay mà kết thúc tại $A_1$?
+\shortans{65105}
+\loigiai{
+Gọi $a_n$ là số hành trình gồm $n$ chặng bay xuất phát từ $A_1$ và kết thúc tại $A_1$, còn $b_n$ là số hành trình gồm $n$ chặng bay xuất phát từ $A_1$ và kết thúc tại một thành phố khác $A_1$.\\
+Ta có $a_0=1$, $b_0=0$ và tổng số hành trình $n$ chặng là $a_n+b_n=5^n$ (vì mỗi chặng có $5$ cách chọn thành phố khác thành phố hiện tại).\\
+Để kết thúc tại $A_1$ sau $n$ chặng, sau $n-1$ chặng máy bay phải ở một thành phố khác $A_1$, rồi bay về $A_1$ (có $1$ cách), do đó:
+\[a_n=b_{n-1}=5^{n-1}-a_{n-1}.\]
+Giải hệ thức truy hồi với $a_0=1$:
+\[a_n=\dfrac{5^n+5\cdot(-1)^n}{6}.\]
+Với $n=8$, ta được $a_8=\dfrac{5^8+5}{6}=\dfrac{390\,625+5}{6}=65\,105$.
+}
 \end{ex}
 
 %---------------- Câu 39 ----------------
 \begin{ex}
 Một que dài $1$ m được bẻ gãy tại hai điểm chọn ngẫu nhiên độc lập, đều trên que, thành ba đoạn. Tính
 xác suất để cả ba đoạn đều có độ dài nhỏ hơn $0{,}4$ m.
+\shortans{0,04}
+\loigiai{
+Gọi $x,y\in[0;1]$ là tọa độ hai điểm bẻ độc lập, phân bố đều trên $[0;1]$. Không gian mẫu là hình vuông đơn vị $[0;1]^2$ có diện tích bằng $1$.\\
+Xét trường hợp $x<y$, ba đoạn thu được có độ dài lần lượt là $x$, $y-x$ và $1-y$. Điều kiện cả ba đoạn đều nhỏ hơn $0{,}4$ là:
+\[\begin{cases} 0<x<0{,}4\\ y-x<0{,}4\\ 1-y<0{,}4 \end{cases}\Leftrightarrow \begin{cases} 0<x<0{,}4\\ 0{,}6<y<x+0{,}4. \end{cases}\]
+Để tồn tại $y$ thì $0{,}6<x+0{,}4\Leftrightarrow x>0{,}2$. Như vậy miền thỏa mãn trong nửa $x<y$ là tam giác vuông có các đỉnh $(0{,}2;0{,}6)$, $(0{,}4;0{,}6)$, $(0{,}4;0{,}8)$, có diện tích bằng $\dfrac{1}{2}\cdot 0{,}2\cdot 0{,}2=0{,}02$.\\
+Do tính đối xứng giữa hai trường hợp $x<y$ và $y<x$, tổng diện tích miền thuận lợi là $2\cdot 0{,}02=0{,}04$.\\
+Vậy xác suất cần tìm là $0{,}04$.
+}
 \end{ex}
 
 %---------------- Câu 40 ----------------
@@ -510,5 +853,14 @@ xác suất để cả ba đoạn đều có độ dài nhỏ hơn $0{,}4$ m.
 \phuongankeotha{$2999$}{$3001$}{$2993$}{$3007$}
 Cho ba số nguyên $i,j,k$ thỏa mãn $0\le i,j,k\le1000$ và $i+j+k=1500$. Đặt
 \[\mathcal{M}=\sum_{i,j,k}\mathrm{C}_{1000}^{i}\cdot\mathrm{C}_{1000}^{j}\cdot\mathrm{C}_{1000}^{k}.\]
-Khi đó ước nguyên tố lớn nhất của $\mathcal{M}$ bằng \oktha{}.
+Khi đó ước nguyên tố lớn nhất của $\mathcal{M}$ bằng \oktha{$2999$}.
+\loigiai{
+Xét đa thức $(1+x)^{1000}\cdot(1+x)^{1000}\cdot(1+x)^{1000}=(1+x)^{3000}$.\\
+Hệ số của $x^{1500}$ ở vế trái là $\displaystyle\sum_{\substack{0\le i,j,k\le 1000\\ i+j+k=1500}}\mathrm{C}_{1000}^i\cdot\mathrm{C}_{1000}^j\cdot\mathrm{C}_{1000}^k=\mathcal{M}$.\\
+Hệ số của $x^{1500}$ ở vế phải là $\mathrm{C}_{3000}^{1500}$. Do đó:
+\[\mathcal{M}=\mathrm{C}_{3000}^{1500}=\dfrac{3000!}{(1500!)^2}.\]
+Mọi ước nguyên tố của $\mathcal{M}$ đều không vượt quá $3000$, và mọi số nguyên tố $p$ thỏa mãn $1500<p\le 3000$ đều chia hết tử số $3000!$ nhưng không chia hết mẫu số $(1500!)^2$, nên $p\mid\mathcal{M}$.\\
+Kiểm tra từ $3000$ trở xuống: $2999$ không chia hết cho bất kì số nguyên tố nào $\le\sqrt{2999}\approx 54{,}7$ nên $2999$ là số nguyên tố.\\
+Vậy ước nguyên tố lớn nhất của $\mathcal{M}$ là $2999$.
+}
 \end{ex}

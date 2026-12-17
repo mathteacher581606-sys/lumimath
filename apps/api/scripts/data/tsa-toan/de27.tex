@@ -16,9 +16,21 @@ nghiệm không chính xác tuyệt đối:
 Chọn ngẫu nhiên một người vừa thực hiện xét nghiệm:
 \choiceDS
 {Xác suất để người đó có kết quả Âm tính là $0{,}98$}
-{Xác suất để người đó thực sự không nhiễm bệnh, biết rằng kết quả xét nghiệm là Âm tính, bằng $0{,}98$}
-{Xác suất để người đó thực sự không nhiễm bệnh là $0{,}8684$}
+{\True Xác suất để người đó thực sự không nhiễm bệnh, biết rằng kết quả xét nghiệm là Âm tính, bằng $0{,}98$}
+{\True Xác suất để người đó thực sự không nhiễm bệnh là $0{,}8684$}
 {Xác suất để người đó có kết quả Âm tính, biết rằng người đó thực sự không nhiễm bệnh bé hơn $0{,}99$}
+\loigiai{
+Gọi $D$ là biến cố người được chọn có kết quả xét nghiệm Dương tính ($\overline{D}$ là Âm tính) và $K$ là biến cố người đó thực sự không nhiễm bệnh.
+Theo đề bài: $P(D)=0{,}12$, $P(K\mid D)=0{,}05$ và $P(\overline{K}\mid\overline{D})=0{,}02$.
+\begin{itemize}
+\item[a)] \textbf{Sai.} $P(\overline{D})=1-P(D)=1-0{,}12=0{,}88\ne 0{,}98$.
+\item[b)] \textbf{Đúng.} $P(K\mid\overline{D})=1-P(\overline{K}\mid\overline{D})=1-0{,}02=0{,}98$.
+\item[c)] \textbf{Đúng.} Theo công thức xác suất toàn phần:
+\[P(K)=P(D)P(K\mid D)+P(\overline{D})P(K\mid\overline{D})=0{,}12\cdot 0{,}05+0{,}88\cdot 0{,}98=0{,}006+0{,}8624=0{,}8684.\]
+\item[d)] \textbf{Sai.} Theo công thức Bayes:
+\[P(\overline{D}\mid K)=\dfrac{P(\overline{D})P(K\mid\overline{D})}{P(K)}=\dfrac{0{,}8624}{0{,}8684}\approx 0{,}9931>0{,}99.\]
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 2 ----------------
@@ -55,7 +67,15 @@ tỉnh G?
 \end{tikzpicture}
 % [/HV]
 \end{center}
-\choice{$361$}{$2\,538$}{$262\,080$}{$786$}
+\choice{$361$}{\True $2\,538$}{$262\,080$}{$786$}
+\loigiai{
+Để đi từ tỉnh $A$ đến tỉnh $G$ (qua tỉnh $D$), ta thực hiện hai công đoạn liên tiếp:
+\begin{itemize}
+\item Đi từ $A$ đến $D$: có thể đi qua $B$ ($2\cdot 3=6$ cách) hoặc qua $C$ ($8\cdot 6=48$ cách), nên có $6+48=54$ cách.
+\item Đi từ $D$ đến $G$: có thể đi qua $E$ ($5\cdot 7=35$ cách) hoặc qua $F$ ($3\cdot 4=12$ cách), nên có $35+12=47$ cách.
+\end{itemize}
+Theo quy tắc nhân, tổng số cách đi từ $A$ đến $G$ là $54\cdot 47=2\,538$ cách.
+}
 \end{ex}
 
 %---------------- Câu 3 ----------------
@@ -68,17 +88,33 @@ Số vận động viên & $3$ & $8$ & $12$ & $12$ & $4$\\\hline
 \end{tabular}
 \end{center}
 \choiceDS
-{Bảng tần số ghép lớp trên có $5$ nhóm}
-{Tứ phân vị thứ ba của mẫu số liệu trên (làm tròn đến hàng phần trăm) là $7{,}04$}
+{\True Bảng tần số ghép lớp trên có $5$ nhóm}
+{\True Tứ phân vị thứ ba của mẫu số liệu trên (làm tròn đến hàng phần trăm) là $7{,}04$}
 {Giá trị đại diện của nhóm $[6;8)$ là $6{,}5$}
-{Giá trị trung bình của mẫu số liệu trên (làm tròn đến hàng phần trăm) là $5{,}31$}
+{\True Giá trị trung bình của mẫu số liệu trên (làm tròn đến hàng phần trăm) là $5{,}31$}
+\loigiai{
+Tổng cỡ mẫu là $n=3+8+12+12+4=39$. Giá trị đại diện của $5$ nhóm lần lượt là $1;3;5;7;9$.
+\begin{itemize}
+\item[a)] \textbf{Đúng.} Bảng tần số ghép nhóm gồm $5$ nhóm.
+\item[b)] \textbf{Đúng.} Ta có $\dfrac{3n}{4}=\dfrac{117}{4}=29{,}25$. Tần số tích lũy đến hết nhóm $3$ là $3+8+12=23<29{,}25$ và đến hết nhóm $4$ là $35\ge 29{,}25$, nên $Q_3$ thuộc nhóm $[6;8)$:
+\[Q_3=6+\dfrac{29{,}25-23}{12}\cdot 2=\dfrac{169}{24}\approx 7{,}04.\]
+\item[c)] \textbf{Sai.} Giá trị đại diện của nhóm $[6;8)$ là $\dfrac{6+8}{2}=7\ne 6{,}5$.
+\item[d)] \textbf{Đúng.} Giá trị trung bình của mẫu số liệu là:
+\[\overline{x}=\dfrac{3\cdot 1+8\cdot 3+12\cdot 5+12\cdot 7+4\cdot 9}{39}=\dfrac{207}{39}=\dfrac{69}{13}\approx 5{,}31.\]
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 4 ----------------
 \begin{ex}
 Hai bạn An và Tâm tham gia hai cuộc thi khác nhau. Xác suất để An và Tâm vào chung kết cuộc thi
 của mình lần lượt là $0{,}8$ và $0{,}85$. Xác suất chỉ có Tâm được vào chung kết bằng
-\choice{$0{,}85$}{$0{,}17$}{$0{,}2$}{$0{,}65$}
+\choice{$0{,}85$}{\True $0{,}17$}{$0{,}2$}{$0{,}65$}
+\loigiai{
+Gọi $A$, $T$ lần lượt là biến cố An, Tâm vào chung kết. Hai biến cố $A$ và $T$ độc lập với $P(A)=0{,}8$, $P(T)=0{,}85$.
+Xác suất chỉ có Tâm vào chung kết là:
+\[P(\overline{A}\cap T)=P(\overline{A})\cdot P(T)=(1-0{,}8)\cdot 0{,}85=0{,}2\cdot 0{,}85=0{,}17.\]
+}
 \end{ex}
 
 %---------------- Câu 5 ----------------
@@ -87,16 +123,34 @@ Một công ty đấu thầu hai dự án. Xác suất trúng thầu dự án th
 thứ nhất thì xác suất trúng thầu dự án thứ hai là $0{,}9$. Nếu không trúng thầu dự án thứ nhất thì xác
 suất trúng thầu dự án thứ hai là $0{,}2$.
 \choiceDS
-{Xác suất để công ty không trúng thầu dự án thứ nhất là $0{,}2$}
-{Xác suất để công ty trúng thầu dự án thứ hai là $0{,}76$}
-{Xác suất để công ty trúng thầu cả hai dự án là $0{,}72$}
+{\True Xác suất để công ty không trúng thầu dự án thứ nhất là $0{,}2$}
+{\True Xác suất để công ty trúng thầu dự án thứ hai là $0{,}76$}
+{\True Xác suất để công ty trúng thầu cả hai dự án là $0{,}72$}
 {Nếu công ty không trúng thầu dự án thứ hai thì xác suất trúng thầu dự án thứ nhất là $0{,}12$}
+\loigiai{
+Gọi $A$, $B$ lần lượt là biến cố công ty trúng thầu dự án thứ nhất, dự án thứ hai. Ta có $P(A)=0{,}8$, $P(B\mid A)=0{,}9$, $P(B\mid\overline{A})=0{,}2$.
+\begin{itemize}
+\item[a)] \textbf{Đúng.} $P(\overline{A})=1-P(A)=0{,}2$.
+\item[b)] \textbf{Đúng.} Theo công thức xác suất toàn phần:
+\[P(B)=P(A)P(B\mid A)+P(\overline{A})P(B\mid\overline{A})=0{,}8\cdot 0{,}9+0{,}2\cdot 0{,}2=0{,}72+0{,}04=0{,}76.\]
+\item[c)] \textbf{Đúng.} $P(A\cap B)=P(A)P(B\mid A)=0{,}8\cdot 0{,}9=0{,}72$.
+\item[d)] \textbf{Sai.} Ta có $P(\overline{B})=1-0{,}76=0{,}24$ và $P(A\cap\overline{B})=P(A)P(\overline{B}\mid A)=0{,}8\cdot 0{,}1=0{,}08$. Do đó:
+\[P(A\mid\overline{B})=\dfrac{0{,}08}{0{,}24}=\dfrac{1}{3}\approx 0{,}33\ne 0{,}12.\]
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 6 ----------------
 \begin{ex}
 Khai triển $P(x)=(2x+3)^4=a_0+a_1x+a_2x^2+a_3x^3+a_4x^4$. Tính giá trị biểu thức $a_2+a_3$
-\choice{$312$}{$310$}{$311$}{$313$}
+\choice{\True $312$}{$310$}{$311$}{$313$}
+\loigiai{
+Theo công thức nhị thức Newton:
+\[P(x)=(2x+3)^4=\sum_{k=0}^4 C_4^k (2x)^k 3^{4-k}.\]
+Hệ số của $x^2$ là $a_2=C_4^2\cdot 2^2\cdot 3^2=6\cdot 4\cdot 9=216$.
+Hệ số của $x^3$ là $a_3=C_4^3\cdot 2^3\cdot 3^1=4\cdot 8\cdot 3=96$.
+Vậy $a_2+a_3=216+96=312$.
+}
 \end{ex}
 
 %---------------- Câu 7 ----------------
@@ -104,7 +158,12 @@ Khai triển $P(x)=(2x+3)^4=a_0+a_1x+a_2x^2+a_3x^3+a_4x^4$. Tính giá trị bi�
 Một hộp chứa $9$ viên bi màu xanh, $5$ viên bi màu đỏ có cùng kích thước và khối lượng. Bạn Hạnh lấy
 một viên bi từ hộp và không trả lại, sau đó đến lượt bạn Phúc lấy một viên bi từ hộp. Xác suất để hai
 bạn Hạnh và Phúc lấy được hai viên bi cùng màu bằng
-\choice{$\dfrac{46}{91}$}{$\dfrac{36}{91}$}{$\dfrac{10}{91}$}{$\dfrac{45}{91}$}
+\choice{\True $\dfrac{46}{91}$}{$\dfrac{36}{91}$}{$\dfrac{10}{91}$}{$\dfrac{45}{91}$}
+\loigiai{
+Tổng số bi trong hộp là $9+5=14$.
+Số cách lấy lần lượt $2$ viên bi không hoàn lại (hoặc chọn $2$ viên đồng thời) có xác suất bằng nhau:
+\[P=\dfrac{C_9^2+C_5^2}{C_{14}^2}=\dfrac{36+10}{91}=\dfrac{46}{91}.\]
+}
 \end{ex}
 
 %---------------- Câu 8 ----------------
@@ -123,7 +182,17 @@ $[104;110]$ & $8$ & $30$\\\hline
 \end{tabular}
 \end{center}
 Khoảng tứ phân vị của mẫu số liệu ghép nhóm trên là (kết quả làm tròn tới hàng phần nghìn)
-\choice{$24{,}225$}{$23{,}125$}{$24{,}025$}{$22{,}232$}
+\choice{$24{,}225$}{$23{,}125$}{$24{,}025$}{\True $22{,}232$}
+\loigiai{
+Cỡ mẫu $n=30$.
+\begin{itemize}
+\item Ta có $\dfrac{n}{4}=7{,}5$. Nhóm chứa $Q_1$ là $[80;86)$ (tần số tích lũy trước đó bằng $5$, tần số bằng $7$):
+\[Q_1=80+\dfrac{7{,}5-5}{7}\cdot 6=80+\dfrac{15}{7}=\dfrac{575}{7}.\]
+\item Ta có $\dfrac{3n}{4}=22{,}5$. Nhóm chứa $Q_3$ là $[104;110]$ (tần số tích lũy trước đó bằng $22$, tần số bằng $8$):
+\[Q_3=104+\dfrac{22{,}5-22}{8}\cdot 6=104+\dfrac{3}{8}=\dfrac{835}{8}.\]
+\end{itemize}
+Khoảng tứ phân vị là $\Delta_Q=Q_3-Q_1=\dfrac{835}{8}-\dfrac{575}{7}=\dfrac{1245}{56}\approx 22{,}232$.
+}
 \end{ex}
 
 %---------------- Câu 9 ----------------
@@ -138,16 +207,42 @@ Tần số (tỉnh B) & $1$ & $2$ & $1$ & $3$ & $2$ & $3$ & $n=12$\\\hline
 \end{tabular}
 \end{center}
 \choiceDS
-{Độ lệch chuẩn của mẫu số liệu ghép nhóm tỉnh B là $s_B\approx4{,}9$}
+{\True Độ lệch chuẩn của mẫu số liệu ghép nhóm tỉnh B là $s_B\approx4{,}9$}
 {Phương sai mẫu số liệu ghép nhóm của tỉnh A là $s_A^2\approx21{,}75$}
-{Tỉnh A có nhiệt độ không khí trung bình các tháng năm $2024$ đồng đều hơn tỉnh B}
-{Số trung bình cộng của mẫu số liệu ghép nhóm tỉnh B là $\overline{x}_B=24{,}5$}
+{\True Tỉnh A có nhiệt độ không khí trung bình các tháng năm $2024$ đồng đều hơn tỉnh B}
+{\True Số trung bình cộng của mẫu số liệu ghép nhóm tỉnh B là $\overline{x}_B=24{,}5$}
+\loigiai{
+Giá trị đại diện của $6$ nhóm lần lượt là $15{,}5;\;18{,}5;\;21{,}5;\;24{,}5;\;27{,}5;\;30{,}5$, cỡ mẫu $n=12$.
+\begin{itemize}
+\item Với tỉnh A: $\overline{x}_A=\dfrac{1\cdot 15{,}5+2\cdot 18{,}5+1\cdot 21{,}5+4\cdot 24{,}5+2\cdot 27{,}5+2\cdot 30{,}5}{12}=24$, phương sai:
+\[s_A^2=\dfrac{1(15{,}5-24)^2+2(18{,}5-24)^2+1(21{,}5-24)^2+4(24{,}5-24)^2+2(27{,}5-24)^2+2(30{,}5-24)^2}{12}=\dfrac{249}{12}=20{,}75.\]
+\item Với tỉnh B: $\overline{x}_B=\dfrac{1\cdot 15{,}5+2\cdot 18{,}5+1\cdot 21{,}5+3\cdot 24{,}5+2\cdot 27{,}5+3\cdot 30{,}5}{12}=24{,}5$, phương sai:
+\[s_B^2=\dfrac{1(-9)^2+2(-6)^2+1(-3)^2+3\cdot 0^2+2\cdot 3^2+3\cdot 6^2}{12}=\dfrac{288}{12}=24\Rightarrow s_B=\sqrt{24}\approx 4{,}9.\]
+\end{itemize}
+Xét các mệnh đề:
+\begin{itemize}
+\item[a)] \textbf{Đúng.} $s_B=\sqrt{24}\approx 4{,}9$.
+\item[b)] \textbf{Sai.} $s_A^2=20{,}75\ne 21{,}75$.
+\item[c)] \textbf{Đúng.} Vì $s_A^2=20{,}75<24=s_B^2$ nên nhiệt độ trung bình các tháng của tỉnh A đồng đều hơn tỉnh B.
+\item[d)] \textbf{Đúng.} $\overline{x}_B=24{,}5$.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 10 ----------------
 \begin{ex}
 Có bao nhiêu giá trị nguyên dương nhỏ hơn $2023$ của tham số $m$ để hàm số $y=\left|x^3-mx+1\right|$ có $5$
 điểm cực trị trên $\mathbb{R}$?
+\shortans{2021}
+\loigiai{
+Đặt $g(x)=x^3-mx+1$. Hàm số $y=|g(x)|$ có đúng $5$ điểm cực trị trên $\mathbb{R}$ khi và chỉ khi hàm bậc ba $g(x)$ có $2$ điểm cực trị và đồ thị $g(x)$ cắt trục hoành tại $3$ điểm phân biệt, tức là $g_{\text{CĐ}}\cdot g_{\text{CT}}<0$.
+Ta có $g'(x)=3x^2-m=0\Leftrightarrow x=\pm\sqrt{\dfrac{m}{3}}$ (với $m>0$).
+Tính giá trị cực trị:
+\[g_{\text{CĐ}}=g\left(-\sqrt{\dfrac{m}{3}}\right)=1+\dfrac{2m}{3}\sqrt{\dfrac{m}{3}}>0,\qquad g_{\text{CT}}=g\left(\sqrt{\dfrac{m}{3}}\right)=1-\dfrac{2m}{3}\sqrt{\dfrac{m}{3}}.\]
+Điều kiện $g_{\text{CĐ}}\cdot g_{\text{CT}}<0\Leftrightarrow g_{\text{CT}}<0\Leftrightarrow \dfrac{2m}{3}\sqrt{\dfrac{m}{3}}>1\Leftrightarrow \dfrac{4m^3}{27}>1\Leftrightarrow m^3>\dfrac{27}{4}=6{,}75$.
+Vì $m$ là số nguyên dương nhỏ hơn $2023$ nên $m\in\{2;3;\ldots;2022\}$.
+Vậy có $2022-2+1=2021$ giá trị của $m$.
+}
 \end{ex}
 
 %---------------- Câu 11 ----------------
@@ -161,7 +256,15 @@ Cho hàm số $y=f(x)$ có bảng biến thiên như sau
 \end{tikzpicture}
 \end{center}
 Tổng số đường tiệm cận đứng và tiệm cận ngang của đồ thị hàm số bằng
-\choice{$4$}{$1$}{$2$}{$3$}
+\choice{$4$}{$1$}{\True $2$}{$3$}
+\loigiai{
+Từ bảng biến thiên ta có:
+\begin{itemize}
+\item $\lim\limits_{x\to-\infty}f(x)=3$ và $\lim\limits_{x\to+\infty}f(x)=+\infty$, nên đồ thị có đúng $1$ đường tiệm cận ngang là $y=3$.
+\item $\lim\limits_{x\to(-1)^-}f(x)=+\infty$, nên đồ thị có đúng $1$ đường tiệm cận đứng là $x=-1$.
+\end{itemize}
+Vậy tổng số đường tiệm cận đứng và tiệm cận ngang của đồ thị hàm số bằng $1+1=2$.
+}
 \end{ex}
 
 %---------------- Câu 12 ----------------
@@ -172,6 +275,16 @@ tia $Ox$ trùng với tia $OD$ ($O$ là trung điểm $CD$), tia $Oy$ cùng hư�
 mặt phẳng $Oxy$ và có phương trình $y=202\left(\mathrm{e}^{\frac{x}{404}}+\mathrm{e}^{-\frac{x}{404}}\right)-386$, với $-50\le x\le50$. Gọi độ võng của
 dây điện là khoảng cách từ điểm thấp nhất của dây đến đường thẳng $AB$. Tính độ võng của dây điện
 (làm tròn đến hàng phần mười).
+\shortans{3,1}
+\loigiai{
+Xét hàm số $y(x)=202\left(\mathrm{e}^{\frac{x}{404}}+\mathrm{e}^{-\frac{x}{404}}\right)-386$ trên $[-50;50]$.
+Áp dụng bất đẳng thức AM--GM: $\mathrm{e}^{\frac{x}{404}}+\mathrm{e}^{-\frac{x}{404}}\ge 2$, dấu bằng xảy ra khi $x=0$.
+Do đó điểm thấp nhất của dây điện có tung độ $y_{\min}=y(0)=202\cdot 2-386=18$ (m).
+Hai đầu dây $A(-50;y(-50))$ và $B(50;y(50))$ có cùng tung độ:
+\[y(50)=202\left(\mathrm{e}^{\frac{50}{404}}+\mathrm{e}^{-\frac{50}{404}}\right)-386.\]
+Độ võng của dây điện (khoảng cách từ điểm thấp nhất đến đường thẳng nằm ngang $AB$) là:
+\[d=y(50)-y(0)=202\left(\mathrm{e}^{\frac{50}{404}}+\mathrm{e}^{-\frac{50}{404}}-2\right)\approx 3{,}098\approx 3{,}1\text{ (m)}.\]
+}
 \end{ex}
 
 %---------------- Câu 13 ----------------
@@ -180,6 +293,16 @@ Một xưởng may dự định sản xuất không quá $300$ áo thun. Nếu x
 thì doanh thu khi bán hết số áo đó là $F(x)=-2x^2+1\,312x$ (nghìn đồng), và chi phí sản xuất bình
 quân cho một chiếc áo là $G(x)=x^2-74x+1\,012+\dfrac{40\,000}{x}$ (nghìn đồng). Lợi nhuận lớn nhất mà xưởng
 may đạt được bằng bao nhiêu triệu đồng?
+\shortans{30}
+\loigiai{
+Tổng chi phí sản xuất $x$ chiếc áo ($1\le x\le 300$) là:
+\[C(x)=x\cdot G(x)=x^3-74x^2+1\,012x+40\,000\text{ (nghìn đồng)}.\]
+Lợi nhuận thu được khi bán hết $x$ chiếc áo là:
+\[L(x)=F(x)-C(x)=\left(-2x^2+1\,312x\right)-\left(x^3-74x^2+1\,012x+40\,000\right)=-x^3+72x^2+300x-40\,000.\]
+Đạo hàm $L'(x)=-3x^2+144x+300=0\Leftrightarrow x^2-48x-100=0\Leftrightarrow \hoac{&x=50\in[1;300]\\&x=-2\text{ (loại)}.}$
+Vì $L'(x)>0$ trên $[1;50)$ và $L'(x)<0$ trên $(50;300]$ nên lợi nhuận đạt giá trị lớn nhất tại $x=50$:
+\[L(50)=-50^3+72\cdot 50^2+300\cdot 50-40\,000=30\,000\text{ (nghìn đồng)}=30\text{ (triệu đồng)}.\]
+}
 \end{ex}
 
 %---------------- Câu 14 ----------------
@@ -191,18 +314,40 @@ của công ty là $x$ (km/h). Biết rằng loại xe tải mà công ty đang 
 là $12+\dfrac{x^2}{450}$ lít mỗi giờ và loại nhiên liệu này có giá $20\,000$ đồng/lít. Đồng thời, công ty trả lương cho
 tài xế $120\,000$ đồng mỗi giờ lái xe. Xe tải nên được lái với tốc độ bao nhiêu km/h để chi phí mà công
 ty phải trả cho toàn bộ việc vận chuyển là ít nhất?
+\shortans{90}
+\loigiai{
+Gọi $S>0$ (km) là quãng đường từ thành phố $A$ đến thành phố $B$. Thời gian vận chuyển là $t=\dfrac{S}{x}$ (giờ), với $x\in[60;120]$.
+Tổng chi phí vận chuyển là:
+\[C(x)=\dfrac{S}{x}\left[\left(12+\dfrac{x^2}{450}\right)\cdot 20\,000+120\,000\right]=S\left(\dfrac{360\,000}{x}+\dfrac{400}{9}x\right).\]
+Áp dụng bất đẳng thức AM--GM cho hai số dương:
+\[\dfrac{360\,000}{x}+\dfrac{400}{9}x\ge 2\sqrt{\dfrac{360\,000}{x}\cdot\dfrac{400}{9}x}=2\cdot 4\,000=8\,000.\]
+Dấu bằng xảy ra khi và chỉ khi:
+\[\dfrac{360\,000}{x}=\dfrac{400}{9}x\Leftrightarrow x^2=8\,100\Leftrightarrow x=90\in[60;120].\]
+Vậy xe tải nên chạy với tốc độ $90$ km/h.
+}
 \end{ex}
 
 %---------------- Câu 15 ----------------
 \begin{ex}
 Cho $a,b$ là các số thực dương, $a\ne1$ thỏa mãn $\log_ab=3$. Tính $\log_{\sqrt{a}}\left(a^2b^3\right)$.
+\shortans{22}
+\loigiai{
+Ta có:
+\[\log_{\sqrt{a}}\left(a^2b^3\right)=\log_{a^{1/2}}\left(a^2b^3\right)=2\log_a\left(a^2b^3\right)=2\left(2+3\log_ab\right)=2(2+3\cdot 3)=22.\]
+}
 \end{ex}
 
 %---------------- Câu 16 ----------------
 \begin{ex}
 Biết đồ thị hàm số $y=f(x)$ đối xứng với đồ thị hàm số $y=a^x$ ($a>0$, $a\ne1$) qua điểm $I(1;1)$. Giá
 trị của biểu thức $f\left(2+\log_a\dfrac{1}{2\,026}\right)$ bằng
-\choice{$-2\,026$}{$2\,025$}{$2\,026$}{$-2\,024$}
+\choice{$-2\,026$}{$2\,025$}{$2\,026$}{\True $-2\,024$}
+\loigiai{
+Lấy điểm $M(x;y)$ thuộc đồ thị $y=f(x)$. Điểm đối xứng với $M$ qua $I(1;1)$ là $M'(2-x;2-y)$, điểm này thuộc đồ thị $y=a^x$ nên:
+\[2-y=a^{2-x}\Leftrightarrow y=f(x)=2-a^{2-x}.\]
+Thay $x=2+\log_a\dfrac{1}{2\,026}$ ta được:
+\[f\left(2+\log_a\dfrac{1}{2\,026}\right)=2-a^{-\log_a\frac{1}{2\,026}}=2-a^{\log_a 2\,026}=2-2\,026=-2\,024.\]
+}
 \end{ex}
 
 %---------------- Câu 17 ----------------
@@ -210,9 +355,20 @@ trị của biểu thức $f\left(2+\log_a\dfrac{1}{2\,026}\right)$ bằng
 Mỗi khẳng định sau đây đúng hay sai?
 \choiceDS
 {$x=2$ là một nghiệm của phương trình $4^x=1$}
-{Bất phương trình $4^x>16$ có tập nghiệm là $(2;+\infty)$}
-{Phương trình $\log_4x^2=5$ có đúng hai nghiệm phân biệt}
+{\True Bất phương trình $4^x>16$ có tập nghiệm là $(2;+\infty)$}
+{\True Phương trình $\log_4x^2=5$ có đúng hai nghiệm phân biệt}
 {Biết nghiệm của phương trình $\left(\dfrac{1}{4}\right)^x=\dfrac{32^x}{8}$ có dạng $\dfrac{a}{b}$ ($a,b\in\mathbb{N}$ và $\dfrac{a}{b}$ tối giản). Giá trị của biểu thức $P=2a+b$ bằng $11$}
+\loigiai{
+Ta kiểm tra từng khẳng định:
+\begin{itemize}
+\item[a)] \textbf{Sai.} $4^x=1\Leftrightarrow x=0$ (không phải $x=2$).
+\item[b)] \textbf{Đúng.} $4^x>16=4^2\Leftrightarrow x>2$, tập nghiệm là $(2;+\infty)$.
+\item[c)] \textbf{Đúng.} $\log_4 x^2=5\Leftrightarrow x^2=4^5=1024\Leftrightarrow x=\pm 32$, có đúng hai nghiệm phân biệt.
+\item[d)] \textbf{Sai.} Ta có:
+\[\left(\dfrac{1}{4}\right)^x=\dfrac{32^x}{8}\Leftrightarrow 2^{-2x}=2^{5x-3}\Leftrightarrow -2x=5x-3\Leftrightarrow x=\dfrac{3}{7}.\]
+Suy ra $a=3$, $b=7$ và $P=2a+b=2\cdot 3+7=13\ne 11$.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 18 ----------------
@@ -223,12 +379,23 @@ vùng Tohoku, Nhật Bản có cường độ $9{,}1$ độ Richter. Trước đ
 ở phía Bắc Algeria có cường độ $6{,}8$ độ Richter. Hỏi biên độ rung chấn tối đa của trận động đất ở vùng
 Tohoku, Nhật Bản gấp bao nhiêu lần biên độ rung chấn tối đa của trận động đất ở phía Bắc Algeria
 (làm tròn đến hàng đơn vị)?
+\shortans{200}
+\loigiai{
+Gọi $A_1$, $A_2$ lần lượt là biên độ rung chấn tối đa của trận động đất ở Tohoku ($M_1=9{,}1$) và ở phía Bắc Algeria ($M_2=6{,}8$).
+Ta có:
+\[M_1-M_2=(\log A_1-\log A_0)-(\log A_2-\log A_0)=\log\dfrac{A_1}{A_2}=9{,}1-6{,}8=2{,}3.\]
+Suy ra $\dfrac{A_1}{A_2}=10^{2{,}3}\approx 199{,}53\approx 200$ lần.
+}
 \end{ex}
 
 %---------------- Câu 19 ----------------
 \begin{ex}
 Tập giá trị của hàm số $y=2\sin x+1$ là
-\choice{$[-2;2]$}{$[1;2]$}{$\mathbb{R}$}{$[-1;3]$}
+\choice{$[-2;2]$}{$[1;2]$}{$\mathbb{R}$}{\True $[-1;3]$}
+\loigiai{
+Vì $-1\le\sin x\le 1$ với mọi $x\in\mathbb{R}$ nên $-2\le 2\sin x\le 2\Leftrightarrow -1\le 2\sin x+1\le 3$.
+Vậy tập giá trị của hàm số là $[-1;3]$.
+}
 \end{ex}
 
 %---------------- Câu 20 ----------------
@@ -236,10 +403,20 @@ Tập giá trị của hàm số $y=2\sin x+1$ là
 Độ sâu $h$ (mét) của mực nước trong một con kênh thay đổi theo thủy triều. Tại thời điểm $t$ giờ
 ($0<t\le24$), độ sâu được tính bằng công thức $h(t)=2{,}5+2\cos\left(\dfrac{\pi t}{6}\right)$.
 \choiceDS
-{Tại mọi thời điểm trong ngày, ta luôn xác định được độ sâu của con kênh}
+{\True Tại mọi thời điểm trong ngày, ta luôn xác định được độ sâu của con kênh}
 {Độ sâu của con kênh lúc $6$ giờ là $2{,}5$ mét}
-{Độ sâu lớn nhất của con kênh là $4{,}5$ mét}
+{\True Độ sâu lớn nhất của con kênh là $4{,}5$ mét}
 {Trong khoảng thời gian được khảo sát, có $3$ thời điểm mà con kênh có độ sâu là $3{,}5$ mét}
+\loigiai{
+Xét hàm số $h(t)=2{,}5+2\cos\left(\dfrac{\pi t}{6}\right)$ trên $(0;24]$:
+\begin{itemize}
+\item[a)] \textbf{Đúng.} Hàm số xác định với mọi $t\in(0;24]$ (tại mọi thời điểm trong ngày).
+\item[b)] \textbf{Sai.} Tại $t=6$: $h(6)=2{,}5+2\cos\pi=2{,}5-2=0{,}5\text{ (m)}\ne 2{,}5\text{ (m)}$.
+\item[c)] \textbf{Đúng.} Vì $\cos\left(\dfrac{\pi t}{6}\right)\le 1$ nên $h_{\max}=2{,}5+2\cdot 1=4{,}5$ (m) (đạt tại $t=12$ và $t=24$).
+\item[d)] \textbf{Sai.} Giải phương trình $h(t)=3{,}5\Leftrightarrow \cos\left(\dfrac{\pi t}{6}\right)=\dfrac{1}{2}\Leftrightarrow \dfrac{\pi t}{6}=\pm\dfrac{\pi}{3}+k2\pi\Leftrightarrow t=\pm 2+12k$ ($k\in\mathbb{Z}$).
+  Với $t\in(0;24]$, ta có $4$ thời điểm là $t\in\{2;10;14;22\}$ (không phải $3$).
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 21 ----------------
@@ -249,6 +426,14 @@ có $50$ ống, hàng thứ hai có $49$ ống, hàng thứ ba có $48$ ống,\l
 hàng ngay phía dưới là $1$ ống và hàng trên cùng có $21$ ống. Biết giá tiền nhập kho của mỗi ống thép là
 $250\,000$ đồng. Tính tổng số tiền công ty đó đã chi để nhập toàn bộ số ống thép trên (kết quả làm tròn
 đến hàng đơn vị của triệu đồng).
+\shortans{266}
+\loigiai{
+Số ống thép ở mỗi hàng từ dưới lên trên lập thành cấp số cộng với $u_1=50$, công sai $d=-1$ và số hạng cuối $u_n=21$.
+Số hàng ống thép là $n=\dfrac{50-21}{1}+1=30$.
+Tổng số ống thép là:
+\[S_{30}=\dfrac{30\cdot(50+21)}{2}=1\,065\text{ (ống)}.\]
+Tổng số tiền nhập kho là $1\,065\cdot 250\,000=266\,250\,000\text{ (đồng)}=266{,}25\text{ (triệu đồng)}\approx 266\text{ (triệu đồng)}$.
+}
 \end{ex}
 
 %---------------- Câu 22 ----------------
@@ -257,14 +442,29 @@ $250\,000$ đồng. Tính tổng số tiền công ty đó đã chi để nhập
 Cho hai dãy số $(u_n)$ và $(v_n)$ biết hai số hạng tổng quát là $u_n=3n-1$ và $v_n=2^{n-1}$, $n\in\mathbb{N}^*$.
 \choiceDS
 {Tổng hai số hạng đầu của hai dãy là $u_1+v_1=3+1=4$}
-{Dãy số $(u_n)$ là cấp số cộng có số hạng thứ hai là $u_2=5$ và công sai $d=3$}
-{Dãy số $(v_n)$ là cấp số nhân có số hạng đầu $v_1=1$ và công bội $q=2$}
-{Tổng bình phương của $10$ số hạng đầu của dãy số $(u_n)$ là số không chia hết cho số $3$}
+{\True Dãy số $(u_n)$ là cấp số cộng có số hạng thứ hai là $u_2=5$ và công sai $d=3$}
+{\True Dãy số $(v_n)$ là cấp số nhân có số hạng đầu $v_1=1$ và công bội $q=2$}
+{\True Tổng bình phương của $10$ số hạng đầu của dãy số $(u_n)$ là số không chia hết cho số $3$}
+\loigiai{
+Ta có $u_n=3n-1$ và $v_n=2^{n-1}$ với $n\in\mathbb{N}^*$.
+\begin{itemize}
+\item[a)] \textbf{Sai.} Ta có $u_1=3\cdot 1-1=2$ và $v_1=2^0=1$, nên $u_1+v_1=2+1=3\ne 4$.
+\item[b)] \textbf{Đúng.} $u_{n+1}-u_n=3$ không đổi nên $(u_n)$ là cấp số cộng với $d=3$ và $u_2=3\cdot 2-1=5$.
+\item[c)] \textbf{Đúng.} $\dfrac{v_{n+1}}{v_n}=2$ không đổi nên $(v_n)$ là cấp số nhân với $v_1=1$ và công bội $q=2$.
+\item[d)] \textbf{Đúng.} Với mọi $n$, ta có $u_n=3n-1\equiv -1\pmod 3\Rightarrow u_n^2\equiv 1\pmod 3$.
+  Do đó $\displaystyle\sum_{n=1}^{10}u_n^2\equiv 10\cdot 1=10\equiv 1\pmod 3$, không chia hết cho $3$ (tính trực tiếp tổng bằng $3\,145$).
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 23 ----------------
 \begin{ex}
 Cho hàm số $f(x)=\begin{cases}x^2+x+1, & \text{khi } x\ne4\\ 2a+1, & \text{khi } x=4\end{cases}$. Tìm $a$ để hàm số liên tục tại $x_0=4$.
+\shortans{10}
+\loigiai{
+Hàm số $f(x)$ liên tục tại $x_0=4$ khi và chỉ khi:
+\[\lim\limits_{x\to 4}f(x)=f(4)\Leftrightarrow 4^2+4+1=2a+1\Leftrightarrow 21=2a+1\Leftrightarrow a=10.\]
+}
 \end{ex}
 
 %---------------- Câu 24 ----------------
@@ -275,10 +475,19 @@ này, ô tô chuyển động chậm dần đều với tốc độ $v(t)=-10t+2
 bằng giây kể từ lúc đạp phanh. Gọi $s(t)$ là quãng đường xe ô tô đi được trong $t$ (giây) kể từ lúc đạp
 phanh.
 \choiceDS
-{Quãng đường $s(t)$ mà xe ô tô đi được trong thời gian $t$ (giây) là một nguyên hàm của hàm số $v(t)$}
-{$s(t)=-5t^2+20t$}
-{Thời gian kể từ lúc đạp phanh đến khi xe ô tô dừng hẳn là $2$ giây}
+{\True Quãng đường $s(t)$ mà xe ô tô đi được trong thời gian $t$ (giây) là một nguyên hàm của hàm số $v(t)$}
+{\True $s(t)=-5t^2+20t$}
+{\True Thời gian kể từ lúc đạp phanh đến khi xe ô tô dừng hẳn là $2$ giây}
 {Xe ô tô đó va vào chướng ngại vật ở trên đường}
+\loigiai{
+Đổi vận tốc ban đầu $72\text{ km/h}=20\text{ m/s}$.
+\begin{itemize}
+\item[a)] \textbf{Đúng.} Theo ý nghĩa vật lí của đạo hàm và nguyên hàm, $s'(t)=v(t)$ nên $s(t)$ là một nguyên hàm của $v(t)$.
+\item[b)] \textbf{Đúng.} Ta có $s(t)=\displaystyle\int(-10t+20)\,\mathrm{d}t=-5t^2+20t+C$. Vì $s(0)=0$ nên $C=0$, suy ra $s(t)=-5t^2+20t$.
+\item[c)] \textbf{Đúng.} Xe dừng hẳn khi $v(t)=0\Leftrightarrow -10t+20=0\Leftrightarrow t=2$ (giây).
+\item[d)] \textbf{Sai.} Trong $1$ giây phản ứng, xe đi được $20\cdot 1=20$ (m). Trong $2$ giây đạp phanh đến khi dừng hẳn, xe đi thêm $s(2)=-5\cdot 2^2+20\cdot 2=20$ (m). Tổng quãng đường đi được là $20+20=40\text{ (m)}<110\text{ (m)}$, nên ô tô không va vào chướng ngại vật.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 25 ----------------
@@ -288,7 +497,7 @@ Trong mặt phẳng $Oxy$, cho hai đồ thị $(\mathrm{C}_1)\colon y=\sqrt{5-x
 $(\mathrm{C}_2)\colon y=\dfrac{1}{4}x$. Gọi $(H)$ là hình phẳng giới hạn bởi hai đồ thị
 $(\mathrm{C}_1)$, $(\mathrm{C}_2)$, trục hoành $Ox$. Tính thể tích $V$ của khối tròn xoay
 sinh ra khi quay $(H)$ quanh trục hoành $Ox$.
-\choice{$V=\dfrac{50}{3}\pi$}{$V=\dfrac{11}{6}\pi$}{$V=\dfrac{43}{6}\pi$}{$V=\dfrac{13}{6}\pi$}}
+\choice{$V=\dfrac{50}{3}\pi$}{\True $V=\dfrac{11}{6}\pi$}{$V=\dfrac{43}{6}\pi$}{$V=\dfrac{13}{6}\pi$}}
 {% [HV 27-25] hình vẽ lại theo toạ độ của PDF gốc
 \begin{tikzpicture}[hinh,line cap=butt]
 \draw[line width=0.4pt,draw=black!20] (0,0.35) -- (5.6,0.35);
@@ -327,6 +536,13 @@ sinh ra khi quay $(H)$ quanh trục hoành $Ox$.
 \end{tikzpicture}
 % [/HV]
 }
+\loigiai{
+Tìm hoành độ giao điểm của $(\mathrm{C}_1)\colon y=\sqrt{5-x}$ và $(\mathrm{C}_2)\colon y=\dfrac{1}{4}x$ (với $0\le x\le 5$):
+\[\sqrt{5-x}=\dfrac{1}{4}x\Leftrightarrow 16(5-x)=x^2\Leftrightarrow x^2+16x-80=0\Leftrightarrow \hoac{&x=4\text{ (nhận)}\\&x=-20\text{ (loại)}.}\]
+Ngoài ra $(\mathrm{C}_2)$ cắt $Ox$ tại $x=0$ và $(\mathrm{C}_1)$ cắt $Ox$ tại $x=5$.
+Thể tích khối tròn xoay khi quay $(H)$ quanh trục $Ox$ là:
+\[V=\pi\int_0^4\left(\dfrac{x}{4}\right)^2\mathrm{d}x+\pi\int_4^5\left(\sqrt{5-x}\right)^2\mathrm{d}x=\pi\left.\dfrac{x^3}{48}\right|_0^4+\pi\left.\left(5x-\dfrac{x^2}{2}\right)\right|_4^5=\dfrac{4}{3}\pi+\dfrac{1}{2}\pi=\dfrac{11}{6}\pi.\]
+}
 \end{ex}
 
 %---------------- Câu 26 ----------------
@@ -334,16 +550,43 @@ sinh ra khi quay $(H)$ quanh trục hoành $Ox$.
 Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có $AB=2a$, $AC=2\sqrt{2}a$, $\left(AB',(A'B'C'D')\right)=60^\circ$. Xét
 tính đúng sai của các khẳng định sau.
 \choiceDS
-{Độ dài đường chéo hình hộp chữ nhật là $2\sqrt{5}a$}
-{$B'D'\perp(ACC'A')$}
+{\True Độ dài đường chéo hình hộp chữ nhật là $2\sqrt{5}a$}
+{\True $B'D'\perp(ACC'A')$}
 {$(CC',AB)=45^\circ$}
 {$\left(AB',(ACC'A')\right)=30^\circ$}
+\loigiai{
+Trong hình hộp chữ nhật $ABCD.A'B'C'D'$ có $AB=2a$, $AC=2\sqrt{2}a$, suy ra $AD=\sqrt{AC^2-AB^2}=2a$, nên hai đáy là hình vuông cạnh $2a$.
+Hình chiếu vuông góc của $AB'$ lên $(A'B'C'D')$ là $A'B'$, nên $\left(AB',(A'B'C'D')\right)=\widehat{AB'A'}=60^\circ$.
+Suy ra $AA'=A'B'\tan 60^\circ=2a\sqrt{3}$ và $AB'=\dfrac{A'B'}{\cos 60^\circ}=4a$.
+\begin{itemize}
+\item[a)] \textbf{Đúng.} Độ dài đường chéo hình hộp chữ nhật là $\sqrt{AB^2+AD^2+AA'^2}=\sqrt{4a^2+4a^2+12a^2}=2\sqrt{5}a$.
+\item[b)] \textbf{Đúng.} Do đáy $A'B'C'D'$ là hình vuông nên $B'D'\perp A'C'$; lại có $B'D'\perp AA'$, suy ra $B'D'\perp(ACC'A')$.
+\item[c)] \textbf{Sai.} Vì $CC'\perp(ABCD)$ nên $CC'\perp AB$, do đó $(CC',AB)=90^\circ\ne 45^\circ$.
+\item[d)] \textbf{Sai.} Gọi $O'$ là tâm hình vuông $A'B'C'D'$, khi đó $B'O'\perp(ACC'A')$ và $B'O'=a\sqrt{2}$.
+  Góc giữa $AB'$ và $(ACC'A')$ là $\varphi=\widehat{B'AO'}$ thỏa mãn $\sin\varphi=\dfrac{B'O'}{AB'}=\dfrac{a\sqrt{2}}{4a}=\dfrac{\sqrt{2}}{4}\ne\dfrac{1}{2}=\sin 30^\circ$.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 27 ----------------
 \begin{ex}
 Cho hình chóp $S.ABC$ có $SA\perp(ABC)$ và $SA=\sqrt{5}$, $AB=\sqrt{2}$, $BC=2$, $\widehat{ABC}=135^\circ$. Số đo của
 góc nhị diện $[A,SC,B]$ bằng $m^\circ$. Giá trị của $m$ bằng bao nhiêu? \textit{(Kết quả làm tròn đến hàng đơn vị)}.
+\shortans{30}
+\loigiai{
+Đặt hệ trục tọa độ $Oxyz$ với $B(0;0;0)$, $A(\sqrt{2};0;0)$, $C(-\sqrt{2};\sqrt{2};0)$ (khi đó $AB=\sqrt{2}$, $BC=2$, $\overrightarrow{BA}\cdot\overrightarrow{BC}=-2\Rightarrow\cos\widehat{ABC}=-\dfrac{\sqrt{2}}{2}\Rightarrow\widehat{ABC}=135^\circ$) và $S(\sqrt{2};0;\sqrt{5})$.
+Ta có $\overrightarrow{SC}=(-2\sqrt{2};\sqrt{2};-\sqrt{5})$, $|\overrightarrow{SC}|^2=8+2+5=15$.
+Tìm hình chiếu vuông góc $H_A$, $H_B$ của $A$, $B$ lên đường thẳng $SC$:
+\begin{itemize}
+\item $\overrightarrow{SA}=(0;0;-\sqrt{5})$, $\overrightarrow{SA}\cdot\overrightarrow{SC}=5$, nên vectơ vuông góc với $SC$ hướng về $A$ là:
+\[\vec{v}_A=\overrightarrow{SA}-\dfrac{5}{15}\overrightarrow{SC}=\left(\dfrac{2\sqrt{2}}{3};-\dfrac{\sqrt{2}}{3};-\dfrac{2\sqrt{5}}{3}\right),\qquad |\vec{v}_A|=\sqrt{\dfrac{8+2+20}{9}}=\dfrac{\sqrt{30}}{3}.\]
+\item $\overrightarrow{SB}=(-\sqrt{2};0;-\sqrt{5})$, $\overrightarrow{SB}\cdot\overrightarrow{SC}=4+5=9$, nên vectơ vuông góc với $SC$ hướng về $B$ là:
+\[\vec{v}_B=\overrightarrow{SB}-\dfrac{9}{15}\overrightarrow{SC}=\left(\dfrac{\sqrt{2}}{5};-\dfrac{3\sqrt{2}}{5};-\dfrac{2\sqrt{5}}{5}\right),\qquad |\vec{v}_B|=\sqrt{\dfrac{2+18+20}{25}}=\dfrac{2\sqrt{10}}{5}.\]
+\end{itemize}
+Côsin góc nhị diện $[A,SC,B]$ là:
+\[\cos[A,SC,B]=\dfrac{\vec{v}_A\cdot\vec{v}_B}{|\vec{v}_A|\cdot|\vec{v}_B|}=\dfrac{\frac{4+6+20}{15}}{\frac{\sqrt{30}}{3}\cdot\frac{2\sqrt{10}}{5}}=\dfrac{2}{\frac{20\sqrt{3}}{15}}=\dfrac{\sqrt{3}}{2}.\]
+Suy ra góc nhị diện $[A,SC,B]=30^\circ$, tức $m=30$.
+}
 \end{ex}
 
 %---------------- Câu 28 ----------------
@@ -351,6 +594,17 @@ góc nhị diện $[A,SC,B]$ bằng $m^\circ$. Giá trị của $m$ bằng bao n
 Cho hình chóp $S.ABC$ có tam giác $ABC$ vuông tại $B$, $\widehat{SAB}=\widehat{SCB}=90^\circ$, $AB=4$. Biết khoảng cách
 từ $S$ đến mặt phẳng $(ABC)$ bằng $4$. Tính khoảng cách từ $A$ đến mặt phẳng $(SBC)$ (kết quả làm tròn
 đến hàng phần trăm).
+\shortans{2,83}
+\loigiai{
+Gọi $H$ là hình chiếu vuông góc của $S$ lên mặt phẳng $(ABC)$, suy ra $SH=\mathrm{d}(S,(ABC))=4$.
+Ta có $AB\perp SA$ và $AB\perp SH\Rightarrow AB\perp(SAH)\Rightarrow AB\perp AH$.
+Tương tự, $BC\perp SC$ và $BC\perp SH\Rightarrow BC\perp(SCH)\Rightarrow BC\perp CH$.
+Kết hợp với $AB\perp BC$, suy ra tứ giác $ABCH$ là hình chữ nhật, do đó $CH=AB=4$ và $AH\parallel BC$.
+Vì $AH\parallel BC\subset(SBC)$ nên $AH\parallel(SBC)$, suy ra $\mathrm{d}(A,(SBC))=\mathrm{d}(H,(SBC))$.
+Do $BC\perp(SCH)$ nên $(SBC)\perp(SCH)$ theo giao tuyến $SC$. Kẻ $HK\perp SC$ ($K\in SC$) thì $HK=\mathrm{d}(H,(SBC))$.
+Tam giác $SHC$ vuông cân tại $H$ với $SH=HC=4$, nên:
+\[\mathrm{d}(A,(SBC))=HK=\dfrac{SH\cdot HC}{\sqrt{SH^2+HC^2}}=\dfrac{4\cdot 4}{4\sqrt{2}}=2\sqrt{2}\approx 2{,}83.\]
+}
 \end{ex}
 
 %---------------- Câu 29 ----------------
@@ -359,12 +613,29 @@ Cho lăng trụ $ABC.A'B'C'$ có đáy là tam giác đều cạnh bằng $7$. H
 mặt phẳng $(ABC)$ trùng với trọng tâm $G$ của tam giác $ABC$. Biết khoảng cách giữa hai đường thẳng
 $AA'$ và $BC$ bằng $\dfrac{7\sqrt{3}}{4}$. Thể tích của khối lăng trụ là bao nhiêu? (kết quả làm tròn đến hàng phần
 mười).
+\shortans{49,5}
+\loigiai{
+Gọi $M$ là trung điểm của $BC$. Vì $\triangle ABC$ đều cạnh $a=7$ nên $AM=\dfrac{7\sqrt{3}}{2}$, $AG=\dfrac{2}{3}AM=\dfrac{7\sqrt{3}}{3}$ và $BC\perp AM$.
+Lại có $A'G\perp(ABC)\Rightarrow BC\perp A'G$, suy ra $BC\perp(A'AM)$, do đó $BC\perp AA'$.
+Khi đó khoảng cách giữa hai đường thẳng chéo nhau $AA'$ và $BC$ bằng khoảng cách từ $M$ đến $AA'$ trong mặt phẳng $(A'AM)$.
+Gọi $\alpha=\widehat{A'AG}\in(0^\circ;90^\circ)$ là góc tạo bởi $AA'$ và mặt đáy. Ta có:
+\[\mathrm{d}(AA',BC)=\mathrm{d}(M,AA')=AM\sin\alpha=\dfrac{7\sqrt{3}}{2}\sin\alpha=\dfrac{7\sqrt{3}}{4}\Rightarrow \sin\alpha=\dfrac{1}{2}\Rightarrow \alpha=30^\circ.\]
+Chiều cao lăng trụ là $A'G=AG\tan 30^\circ=\dfrac{7\sqrt{3}}{3}\cdot\dfrac{1}{\sqrt{3}}=\dfrac{7}{3}$.
+Thể tích khối lăng trụ là:
+\[V=S_{\triangle ABC}\cdot A'G=\dfrac{7^2\sqrt{3}}{4}\cdot\dfrac{7}{3}=\dfrac{343\sqrt{3}}{12}\approx 49{,}51\approx 49{,}5.\]
+}
 \end{ex}
 
 %---------------- Câu 30 ----------------
 \begin{ex}
 Cho tứ diện $ABCD$. Gọi $I$, $J$ lần lượt là trọng tâm các tam giác $ABC$, $ABD$. Khi đó tỉ số $\dfrac{CD}{IJ}$ bằng
 bao nhiêu?
+\shortans{3}
+\loigiai{
+Gọi $M$ là trung điểm của cạnh $AB$.
+Vì $I$ là trọng tâm $\triangle ABC$ và $J$ là trọng tâm $\triangle ABD$ nên $I\in MC$ với $\dfrac{MI}{MC}=\dfrac{1}{3}$ và $J\in MD$ với $\dfrac{MJ}{MD}=\dfrac{1}{3}$.
+Theo định lí Thalès trong tam giác $MCD$, ta có $IJ\parallel CD$ và $\dfrac{IJ}{CD}=\dfrac{1}{3}$, suy ra $\dfrac{CD}{IJ}=3$.
+}
 \end{ex}
 
 %---------------- Câu 31 ----------------
@@ -373,30 +644,62 @@ Cho hình chóp $S.ABC$ có $SA\perp(ABC)$, $SA=5$ và đáy $ABC$ là tam giác
 điểm của BC. Thiết lập hệ tọa độ Oxyz như sau: các vectơ $\overrightarrow{OC},\overrightarrow{OA},\overrightarrow{AS}$ theo thứ tự cùng hướng với
 $\overrightarrow{i}$, $\overrightarrow{j}$, $\overrightarrow{k}$.
 \choiceDS
-{Tọa độ của điểm $A$ là $(0;\sqrt{3};0)$}
-{Tọa độ của điểm $B$ là $(-1;0;0)$}
+{\True Tọa độ của điểm $A$ là $(0;\sqrt{3};0)$}
+{\True Tọa độ của điểm $B$ là $(-1;0;0)$}
 {Tọa độ của điểm $S$ là $(\sqrt{3};0;5)$}
 {Chân đường cao $H(a;b;c)$ của tam giác $SBC$ kẻ từ $C$. Khi đó $a+b+c>0$}
+\loigiai{
+Theo cách thiết lập hệ trục $Oxyz$ với $O$ là trung điểm $BC$, $BC=2$, $OA=\sqrt{3}$, $SA=5$:
+\begin{itemize}
+\item[a)] \textbf{Đúng.} $A\in Oy$ theo chiều dương và $OA=\sqrt{3}$ nên $A(0;\sqrt{3};0)$.
+\item[b)] \textbf{Đúng.} $B\in Ox$ theo chiều âm và $OB=1$ nên $B(-1;0;0)$ (và $C(1;0;0)$).
+\item[c)] \textbf{Sai.} Do $SA\perp(ABC)$ và $SA=5$ nên $S(0;\sqrt{3};5)$ (không phải $(\sqrt{3};0;5)$).
+\item[d)] \textbf{Sai.} Ta có $\overrightarrow{BS}=(1;\sqrt{3};5)$ và $\overrightarrow{BC}=(2;0;0)$. Chân đường cao $H$ của $\triangle SBC$ kẻ từ $C$ nằm trên $BS$ thỏa mãn $H=B+t\overrightarrow{BS}$ với:
+\[t=\dfrac{\overrightarrow{BC}\cdot\overrightarrow{BS}}{|\overrightarrow{BS}|^2}=\dfrac{2}{1+3+25}=\dfrac{2}{29}.\]
+Suy ra $H\left(-\dfrac{27}{29};\dfrac{2\sqrt{3}}{29};\dfrac{10}{29}\right)$, nên $a+b+c=\dfrac{-17+2\sqrt{3}}{29}\approx -0{,}47<0$.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 32 ----------------
 \begin{ex}
 Trong không gian $Oxyz$, mặt phẳng đi qua gốc tọa độ và nhận $\overrightarrow{n}=(-1;0;3)$ làm một vectơ pháp
 tuyến có phương trình tổng quát là
-\choice{$-y+3z=0$}{$-x+3z=0$}{$-x+3y=0$}{$-x-3z=0$}
+\choice{$-y+3z=0$}{\True $-x+3z=0$}{$-x+3y=0$}{$-x-3z=0$}
+\loigiai{
+Mặt phẳng đi qua gốc tọa độ $O(0;0;0)$ và có vectơ pháp tuyến $\overrightarrow{n}=(-1;0;3)$ có phương trình:
+\[-1(x-0)+0(y-0)+3(z-0)=0\Leftrightarrow -x+3z=0.\]
+}
 \end{ex}
 
 %---------------- Câu 33 ----------------
 \begin{ex}
 Trong không gian $Oxyz$, cho hai đường thẳng $d_1\colon\dfrac{x}{-1}=\dfrac{y+1}{2}=\dfrac{z}{2}$; $d_2\colon\begin{cases}x=2t\\ y=1\\ z=1-t\end{cases}$, $t\in\mathbb{R}$. Tính
 góc giữa hai đường thẳng $d_1$, $d_2$ (làm tròn kết quả đến hàng đơn vị theo đơn vị độ).
+\shortans{53}
+\loigiai{
+Đường thẳng $d_1$ có vectơ chỉ phương $\vec{u}_1=(-1;2;2)$, đường thẳng $d_2$ có vectơ chỉ phương $\vec{u}_2=(2;0;-1)$.
+Côsin góc giữa hai đường thẳng $d_1$ và $d_2$ là:
+\[\cos(d_1,d_2)=\dfrac{|\vec{u}_1\cdot\vec{u}_2|}{|\vec{u}_1|\cdot|\vec{u}_2|}=\dfrac{|-2+0-2|}{\sqrt{1+4+4}\cdot\sqrt{4+0+1}}=\dfrac{4}{3\sqrt{5}}.\]
+Suy ra $(d_1,d_2)=\arccos\left(\dfrac{4}{3\sqrt{5}}\right)\approx 53{,}4^\circ\approx 53^\circ$.
+}
 \end{ex}
 
 %---------------- Câu 34 ----------------
 \begin{ex}
 Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có $AB=2a$, $AD=3a$, $AA'=4a$. Gọi $\alpha$ là góc giữa $2$ mặt
 phẳng $(AB'D')$ và $(A'C'D)$. Giá trị của $\cos\alpha$ bằng
-\choice{$\dfrac{\sqrt{2}}{2}$}{$\dfrac{29}{61}$}{$\dfrac{137}{169}$}{$\dfrac{27}{34}$}
+\choice{$\dfrac{\sqrt{2}}{2}$}{\True $\dfrac{29}{61}$}{$\dfrac{137}{169}$}{$\dfrac{27}{34}$}
+\loigiai{
+Chọn hệ trục tọa độ $Oxyz$ với $A(0;0;0)$, $B(2a;0;0)$, $D(0;3a;0)$, $A'(0;0;4a)$. Khi đó $B'(2a;0;4a)$, $C'(2a;3a;4a)$, $D'(0;3a;4a)$.
+Chuẩn hóa $a=1$:
+\begin{itemize}
+\item Mặt phẳng $(AB'D')$ có $\overrightarrow{AB'}=(2;0;4)$, $\overrightarrow{AD'}=(0;3;4)\Rightarrow \vec{n}_1=\left[\overrightarrow{AB'},\overrightarrow{AD'}\right]=(-12;-8;6)\parallel(-6;-4;3)$.
+\item Mặt phẳng $(A'C'D)$ có $\overrightarrow{A'C'}=(2;3;0)$, $\overrightarrow{A'D}=(0;3;-4)\Rightarrow \vec{n}_2=\left[\overrightarrow{A'C'},\overrightarrow{A'D}\right]=(-12;8;6)\parallel(-6;4;3)$.
+\end{itemize}
+Ta có:
+\[\cos\alpha=\dfrac{|\vec{n}_1\cdot\vec{n}_2|}{|\vec{n}_1|\cdot|\vec{n}_2|}=\dfrac{|36-16+9|}{\sqrt{36+16+9}\cdot\sqrt{36+16+9}}=\dfrac{29}{61}.\]
+}
 \end{ex}
 
 %---------------- Câu 35 ----------------
@@ -404,10 +707,10 @@ phẳng $(AB'D')$ và $(A'C'D)$. Giá trị của $\cos\alpha$ bằng
 \immini{%
 Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $a$.
 \choiceDS
-{$\overrightarrow{B'B}-\overrightarrow{DB}=\overrightarrow{B'D}$}
+{\True $\overrightarrow{B'B}-\overrightarrow{DB}=\overrightarrow{B'D}$}
 {$\overrightarrow{BA}+\overrightarrow{BC}+\overrightarrow{BB'}=\overrightarrow{BD}$}
 {$\left|\overrightarrow{BA}+\overrightarrow{BC}+\overrightarrow{BB'}\right|=a\sqrt{2}$}
-{$\left|\overrightarrow{BC}-\overrightarrow{BA}+\overrightarrow{C'A}\right|=a$}}
+{\True $\left|\overrightarrow{BC}-\overrightarrow{BA}+\overrightarrow{C'A}\right|=a$}}
 {% [HV 27-35] hình vẽ lại theo toạ độ của PDF gốc
 \begin{tikzpicture}[hinh,line cap=butt]
 \draw[line width=0.4pt] (0.02,1.94) -- (0.62,2.6) -- (2.78,2.6) -- (2.18,1.94) -- (0.02,1.94) -- (0.02,0.02) -- (2.18,0.02) -- (2.78,0.68) -- (2.78,2.6);
@@ -437,6 +740,15 @@ Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $a$.
 \end{tikzpicture}
 % [/HV]
 }
+\loigiai{
+Xét hình lập phương $ABCD.A'B'C'D'$ cạnh $a$:
+\begin{itemize}
+\item[a)] \textbf{Đúng.} $\overrightarrow{B'B}-\overrightarrow{DB}=\overrightarrow{B'B}+\overrightarrow{BD}=\overrightarrow{B'D}$.
+\item[b)] \textbf{Sai.} Theo quy tắc hình hộp, $\overrightarrow{BA}+\overrightarrow{BC}+\overrightarrow{BB'}=\overrightarrow{BD'}\ne\overrightarrow{BD}$.
+\item[c)] \textbf{Sai.} $\left|\overrightarrow{BA}+\overrightarrow{BC}+\overrightarrow{BB'}\right|=\left|\overrightarrow{BD'}\right|=BD'=a\sqrt{3}\ne a\sqrt{2}$.
+\item[d)] \textbf{Đúng.} $\overrightarrow{BC}-\overrightarrow{BA}+\overrightarrow{C'A}=\overrightarrow{AC}+\overrightarrow{C'A}=\overrightarrow{C'C}$, nên $\left|\overrightarrow{BC}-\overrightarrow{BA}+\overrightarrow{C'A}\right|=C'C=a$.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 36 ----------------
@@ -444,17 +756,43 @@ Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $a$.
 Có $5$ cặp vợ chồng ngồi vào một bàn tròn có $10$ ghế (hai cách xếp coi là như nhau nếu chúng chuyển
 được cho nhau bằng phép quay bàn). Hỏi có bao nhiêu cách xếp chỗ để không có cặp vợ chồng nào
 ngồi cạnh nhau?
+\shortans{112512}
+\loigiai{
+Số cách xếp $10$ người quanh bàn tròn (không phân biệt các phép quay) là $(10-1)!=9!$.
+Gọi $A_i$ ($i=1,\ldots,5$) là tập các cách xếp sao cho cặp vợ chồng thứ $i$ ngồi cạnh nhau.
+Với $k$ cặp vợ chồng cụ thể ($1\le k\le 5$) đều ngồi cạnh nhau, coi mỗi cặp là một khối (có $2$ cách xếp vợ -- chồng trong khối). Khi đó còn $10-k$ đối tượng xếp quanh bàn tròn, nên số cách xếp là:
+\[2^k\cdot(10-k-1)!=2^k\cdot(9-k)!.\]
+Theo nguyên lí bù trừ, số cách xếp để không có cặp vợ chồng nào ngồi cạnh nhau là:
+\begin{align*}
+N&=\sum_{k=0}^5 (-1)^k C_5^k\cdot 2^k\cdot (9-k)!\\
+&=9!-5\cdot 2\cdot 8!+10\cdot 4\cdot 7!-10\cdot 8\cdot 6!+5\cdot 16\cdot 5!-32\cdot 4!\\
+&=362\,880-403\,200+201\,600-57\,600+9\,600-768=112\,512.
+\end{align*}
+}
 \end{ex}
 
 %---------------- Câu 37 ----------------
 \begin{ex}
 Có bao nhiêu cặp số nguyên dương $(x;y)$ thỏa mãn $\dfrac{1}{x}+\dfrac{1}{y}=\dfrac{1}{60}$?
+\shortans{45}
+\loigiai{
+Phương trình $\dfrac{1}{x}+\dfrac{1}{y}=\dfrac{1}{60}$ ($x,y\in\mathbb{Z}^+$) tương đương với:
+\[60(x+y)=xy\Leftrightarrow (x-60)(y-60)=3600.\]
+Vì $x,y>0$ và $\dfrac{1}{x},\dfrac{1}{y}<\dfrac{1}{60}$ nên $x-60>0$ và $y-60>0$.
+Mỗi ước nguyên dương $d$ của $3600$ ứng với đúng một cặp nghiệm $(x;y)=(60+d;60+\frac{3600}{d})$.
+Phân tích thừa số nguyên tố: $3600=60^2=2^4\cdot 3^2\cdot 5^2$.
+Số ước nguyên dương của $3600$ là $(4+1)(2+1)(2+1)=5\cdot 3\cdot 3=45$.
+Vậy có $45$ cặp số nguyên dương $(x;y)$ thỏa mãn.
+}
 \end{ex}
 
 %---------------- Câu 38 ----------------
 \begin{ex}
 \phuongankeotha{$6$}{$-1$}{$\frac{2}{3}$}{$5$}
-Nếu cấp số nhân $(u_n)$ có số hạng đầu $u_1=2$ và công bội $q=3$ thì giá trị của $u_2$ bằng \oktha{}.
+Nếu cấp số nhân $(u_n)$ có số hạng đầu $u_1=2$ và công bội $q=3$ thì giá trị của $u_2$ bằng \oktha{$6$}.
+\loigiai{
+Với cấp số nhân $(u_n)$ có $u_1=2$ và $q=3$, ta có $u_2=u_1\cdot q=2\cdot 3=6$.
+}
 \end{ex}
 
 %---------------- Câu 39 ----------------
@@ -462,6 +800,18 @@ Nếu cấp số nhân $(u_n)$ có số hạng đầu $u_1=2$ và công bội $q
 Có $9$ lá thư khác nhau $T_1,\ldots,T_9$ và $9$ phong bì $P_1,\ldots,P_9$ ($T_i$ đúng địa chỉ là $P_i$). Có bao nhiêu cách
 bỏ mỗi lá thư vào một phong bì khác nhau sao cho không lá nào đúng địa chỉ và riêng lá $T_1$ bỏ vào
 phong bì $P_2$?
+\shortans{16687}
+\loigiai{
+Gọi $D_n$ là số cách bỏ $n$ lá thư vào $n$ phong bì sao cho không lá nào đúng địa chỉ (số hoán vị không có điểm bất động).
+Ta có công thức truy hồi $D_1=0$, $D_2=1$, $D_n=(n-1)(D_{n-1}+D_{n-2})$:
+\[D_3=2,\; D_4=9,\; D_5=44,\; D_6=265,\; D_7=1\,854,\; D_8=14\,833.\]
+Với $9$ lá thư, khi cố định lá $T_1$ bỏ vào phong bì $P_2$, ta xét hai trường hợp cho lá $T_2$:
+\begin{itemize}
+\item Nếu $T_2$ bỏ vào $P_1$: $7$ lá còn lại bỏ sai địa chỉ vào $7$ phong bì còn lại, có $D_7=1\,854$ cách.
+\item Nếu $T_2$ không bỏ vào $P_1$: coi $P_1$ là ``địa chỉ cấm'' của $T_2$, thì $8$ lá $\{T_2,\ldots,T_9\}$ bỏ vào $8$ phong bì $\{P_1,P_3,\ldots,P_9\}$ không trùng địa chỉ cấm, có $D_8=14\,833$ cách.
+\end{itemize}
+Vậy số cách thỏa mãn là $D_7+D_8=1\,854+14\,833=16\,687$.
+}
 \end{ex}
 
 %---------------- Câu 40 ----------------
@@ -469,4 +819,17 @@ phong bì $P_2$?
 Sơn $6$ mặt của một khối lập phương, mỗi mặt bằng một trong $3$ màu cho trước (có thể dùng lặp màu,
 có thể không dùng hết). Hai cách sơn là như nhau nếu quay được khối này để trùng với khối kia. Có
 bao nhiêu cách sơn khác nhau?
+\shortans{57}
+\loigiai{
+Nhóm các phép quay khối lập phương gồm $24$ phép quay. Áp dụng bổ đề Burnside cho tập các cách tô $6$ mặt bằng $3$ màu:
+\begin{itemize}
+\item $1$ phép đồng nhất: có $6$ chu trình $\Rightarrow 3^6=729$ cách tô bất biến.
+\item $6$ phép quay góc $\pm 90^\circ$ quanh $3$ trục nối tâm hai mặt đối diện: mỗi phép giữ cố định $2$ mặt và xoay vòng $4$ mặt còn lại ($3$ chu trình) $\Rightarrow 6\cdot 3^3=162$.
+\item $3$ phép quay góc $180^\circ$ quanh $3$ trục nối tâm hai mặt đối diện: giữ cố định $2$ mặt và đổi chỗ $2$ cặp mặt ($4$ chu trình) $\Rightarrow 3\cdot 3^4=243$.
+\item $8$ phép quay góc $\pm 120^\circ$ quanh $4$ đường chéo lớn: chia $6$ mặt thành $2$ chu trình độ dài $3$ $\Rightarrow 8\cdot 3^2=72$.
+\item $6$ phép quay góc $180^\circ$ quanh $6$ trục nối trung điểm hai cạnh đối diện: chia $6$ mặt thành $3$ cặp ($3$ chu trình) $\Rightarrow 6\cdot 3^3=162$.
+\end{itemize}
+Số cách sơn khác nhau là:
+\[N=\dfrac{729+162+243+72+162}{24}=\dfrac{1368}{24}=57.\]
+}
 \end{ex}

@@ -8,13 +8,37 @@
 \begin{ex}
 Số hoán vị $a_1,a_2,a_3,\ldots,a_{10}$ của các số $1,2,3,\ldots,10$ để $\sqrt{a_1a_2a_3}$, $\sqrt{a_4a_5a_6}$, $\sqrt{a_7a_8a_9}$ đều là các số nguyên
 bằng bao nhiêu?
+\shortans{2592}
+\loigiai{
+Để $\sqrt{a_1a_2a_3}$, $\sqrt{a_4a_5a_6}$, $\sqrt{a_7a_8a_9}$ đều là các số nguyên thì tích của mỗi bộ ba số phải là một số chính phương.
+Trong tập $\{1;2;3;4;5;6;7;8;9;10\}$, thừa số nguyên tố $7$ chỉ xuất hiện duy nhất ở số $7$, nên $7$ không thể nằm trong bất kỳ bộ ba nào có tích là số chính phương. Do đó bắt buộc $a_{10}=7$.
+Ta cần chia tập $9$ số còn lại $\{1;2;3;4;5;6;8;9;10\}$ thành $3$ bộ ba không phân biệt thứ tự sao cho tích mỗi bộ là số chính phương:
+\begin{itemize}
+\item Thừa số nguyên tố $5$ chỉ xuất hiện ở $5$ và $10$, nên $5$ và $10$ phải ở cùng một bộ. Vì $5\cdot 10=50=2\cdot 5^2$, số thứ ba trong bộ này phải có dạng $2k^2$, tức là $2$ hoặc $8$.
+\item \textbf{Trường hợp 1:} Bộ chứa $5,10$ là $\{2;5;10\}$. Còn lại $\{1;3;4;6;8;9\}$. Thừa số nguyên tố $3$ (với số mũ lẻ) chỉ xuất hiện ở $3$ và $6$, nên $3$ và $6$ ở cùng một bộ; vì $3\cdot 6=2\cdot 3^2$, số thứ ba phải là $8$, cho bộ $\{3;6;8\}$. Bộ còn lại là $\{1;4;9\}$ (tích bằng $36=6^2$, thỏa mãn).
+\item \textbf{Trường hợp 2:} Bộ chứa $5,10$ là $\{5;8;10\}$. Tương tự, $3$ và $6$ phải đi cùng với $2$, cho bộ $\{2;3;6\}$, và bộ còn lại là $\{1;4;9\}$ (thỏa mãn).
+\end{itemize}
+Vậy có đúng $2$ cách chia tập $9$ số thành $3$ bộ ba.
+Với mỗi cách chia:
+\begin{itemize}
+\item Có $3!=6$ cách phân phối $3$ bộ vào $3$ nhóm $(a_1,a_2,a_3)$, $(a_4,a_5,a_6)$, $(a_7,a_8,a_9)$.
+\item Trong mỗi nhóm có $3!=6$ cách hoán vị các phần tử, nên có $(3!)^3=216$ cách sắp xếp nội bộ.
+\end{itemize}
+Tổng số hoán vị thỏa mãn là $2\cdot 6\cdot 216=2592$.
+}
 \end{ex}
 
 %---------------- Câu 2 ----------------
 \begin{ex}
 Một tổ học sinh gồm có $5$ học sinh nữ và $7$ học sinh nam, chọn ngẫu nhiên $2$ học sinh. Tính xác suất
 để $2$ học sinh được chọn có cả học sinh nam và học sinh nữ?
-\choice{$\dfrac{1}{6}$}{$\dfrac{35}{66}$}{$\dfrac{1}{3}$}{$\dfrac{3}{55}$}
+\choice{$\dfrac{1}{6}$}{\True $\dfrac{35}{66}$}{$\dfrac{1}{3}$}{$\dfrac{3}{55}$}
+\loigiai{
+Tổng số học sinh của tổ là $5+7=12$.
+Số phần tử của không gian mẫu là $n(\Omega)=C_{12}^2=66$.
+Số cách chọn $2$ học sinh gồm $1$ nữ và $1$ nam là $C_5^1\cdot C_7^1=5\cdot 7=35$.
+Xác suất cần tìm là $P=\dfrac{35}{66}$.
+}
 \end{ex}
 
 %---------------- Câu 3 ----------------
@@ -23,6 +47,30 @@ Một tổ học sinh gồm có $5$ học sinh nữ và $7$ học sinh nam, ch�
 Cho $(a_1,a_2,\ldots,a_{10})$ là một hoán vị của $(1,2,\ldots,10)$. Ta định nghĩa
 \[S_n=a_1+a_2+\cdots+a_n,\qquad n=\overline{1,10}.\]
 Số bộ $(a_1,a_2,\ldots,a_{10})$ sao cho trong các số $S_1,S_2,\ldots,S_{10}$ có đúng $5$ số chẵn bằng
+\shortans{864000}
+\loigiai{
+Tính chẵn lẻ của các tổng $S_1,S_2,\ldots,S_{10}$ chỉ phụ thuộc vào tính chẵn lẻ của các phần tử $a_1,a_2,\ldots,a_{10}$.
+Trong tập $\{1;2;\ldots;10\}$ có đúng $5$ số lẻ và $5$ số chẵn.
+Năm số lẻ trong dãy chia $10$ vị trí thành $6$ khoảng (trước số lẻ thứ nhất, giữa các số lẻ liên tiếp, và sau số lẻ thứ năm). Gọi $x_0,x_1,x_2,x_3,x_4,x_5\in\mathbb{N}$ là số các số chẵn nằm trong $6$ khoảng đó; ta có $x_0+x_1+x_2+x_3+x_4+x_5=5$.
+Xét tính chẵn lẻ của $S_n$:
+\begin{itemize}
+\item Trước số lẻ thứ $1$: có $x_0$ số chẵn tạo ra $x_0$ tổng chẵn.
+\item Từ số lẻ thứ $1$ đến trước số lẻ thứ $2$: tất cả đều là tổng lẻ.
+\item Từ số lẻ thứ $2$ đến trước số lẻ thứ $3$: số lẻ thứ $2$ và $x_2$ số chẵn liền sau nó tạo ra $1+x_2$ tổng chẵn.
+\item Từ số lẻ thứ $3$ đến trước số lẻ thứ $4$: tất cả đều là tổng lẻ.
+\item Từ số lẻ thứ $4$ đến trước số lẻ thứ $5$: số lẻ thứ $4$ và $x_4$ số chẵn liền sau nó tạo ra $1+x_4$ tổng chẵn.
+\item Từ số lẻ thứ $5$ trở đi: tất cả đều là tổng lẻ.
+\end{itemize}
+Số tổng chẵn trong $S_1,S_2,\ldots,S_{10}$ là $2+x_0+x_2+x_4$. Theo giả thiết:
+\[2+x_0+x_2+x_4=5\Leftrightarrow x_0+x_2+x_4=3\quad\text{và}\quad x_1+x_3+x_5=2.\]
+Theo bài toán chia kẹo Euler:
+\begin{itemize}
+\item Số nghiệm tự nhiên của $x_0+x_2+x_4=3$ là $C_{3+3-1}^{3-1}=C_5^2=10$.
+\item Số nghiệm tự nhiên của $x_1+x_3+x_5=2$ là $C_{2+3-1}^{3-1}=C_4^2=6$.
+\end{itemize}
+Suy ra có $10\cdot 6=60$ cách xếp vị trí chẵn -- lẻ. Với mỗi cách xếp vị trí, có $5!$ cách điền $5$ số lẻ và $5!$ cách điền $5$ số chẵn.
+Vậy số bộ $(a_1,a_2,\ldots,a_{10})$ thỏa mãn là $60\cdot 5!\cdot 5!=60\cdot 120\cdot 120=864\,000$.
+}
 \end{ex}
 
 %---------------- Câu 4 ----------------
@@ -32,8 +80,15 @@ không có chữ số $5$.
 \choice
 {$2\left(\dfrac{9}{10}\right)^5+\left(\dfrac{8}{10}\right)^5$}
 {$\left(\dfrac{9}{10}\right)^5-\left(\dfrac{8}{10}\right)^5$}
-{$2\left(\dfrac{9}{10}\right)^5-\left(\dfrac{8}{10}\right)^5$}
+{\True $2\left(\dfrac{9}{10}\right)^5-\left(\dfrac{8}{10}\right)^5$}
 {$\left(\dfrac{9}{10}\right)^5+\left(\dfrac{8}{10}\right)^5$}
+\loigiai{
+Không gian mẫu gồm tất cả các vé xổ số $5$ chữ số (từ $00000$ đến $99999$), nên $n(\Omega)=10^5$.
+Gọi $A$ là biến cố ``vé không có chữ số $1$'' và $B$ là biến cố ``vé không có chữ số $5$''. Ta có:
+\[P(A)=\left(\dfrac{9}{10}\right)^5,\qquad P(B)=\left(\dfrac{9}{10}\right)^5,\qquad P(A\cap B)=\left(\dfrac{8}{10}\right)^5.\]
+Theo công thức cộng xác suất:
+\[P(A\cup B)=P(A)+P(B)-P(A\cap B)=2\left(\dfrac{9}{10}\right)^5-\left(\dfrac{8}{10}\right)^5.\]
+}
 \end{ex}
 
 %---------------- Câu 5 ----------------
@@ -42,12 +97,24 @@ Một sản phẩm do hai nhà máy $A$ và $B$ sản xuất. Tỉ lệ phế ph
 $B$ là $1\%$. Trong một lô hàng có: $120$ sản phẩm của nhà máy $A$; $80$ sản phẩm của nhà máy $B$. Lấy
 ngẫu nhiên một sản phẩm từ lô hàng. Xét các mệnh đề sau
 \choiceDS
-{Xác suất lấy được sản phẩm do nhà máy $A$ sản xuất là $0{,}6$}
-{Xác suất lấy được sản phẩm tốt biết rằng sản phẩm đó thuộc nhà máy $A$ bằng
+{\True Xác suất lấy được sản phẩm do nhà máy $A$ sản xuất là $0{,}6$}
+{\True Xác suất lấy được sản phẩm tốt biết rằng sản phẩm đó thuộc nhà máy $A$ bằng
 $0{,}96$}
 {Xác suất lấy được sản phẩm tốt là $0{,}964$}
 {Biết sản phẩm lấy ra là sản phẩm tốt. Xác suất sản phẩm đó do nhà máy $B$
 sản xuất lớn hơn xác suất do nhà máy $A$ sản xuất}
+\loigiai{
+Gọi $A$, $B$ lần lượt là biến cố sản phẩm lấy ra do nhà máy $A$, $B$ sản xuất và $T$ là biến cố lấy được sản phẩm tốt. Tổng số sản phẩm là $120+80=200$.
+\begin{itemize}
+\item[a)] \textbf{Đúng.} $P(A)=\dfrac{120}{200}=0{,}6$ và $P(B)=\dfrac{80}{200}=0{,}4$.
+\item[b)] \textbf{Đúng.} Tỉ lệ phế phẩm của nhà máy $A$ là $4\%$ nên $P(T\mid A)=1-0{,}04=0{,}96$.
+\item[c)] \textbf{Sai.} Tương tự $P(T\mid B)=1-0{,}01=0{,}99$. Theo công thức xác suất toàn phần:
+\[P(T)=P(A)P(T\mid A)+P(B)P(T\mid B)=0{,}6\cdot 0{,}96+0{,}4\cdot 0{,}99=0{,}576+0{,}396=0{,}972\ne 0{,}964.\]
+\item[d)] \textbf{Sai.} Theo công thức Bayes:
+\[P(A\mid T)=\dfrac{0{,}576}{0{,}972}=\dfrac{16}{27}\approx 0{,}593,\qquad P(B\mid T)=\dfrac{0{,}396}{0{,}972}=\dfrac{11}{27}\approx 0{,}407.\]
+Do đó $P(B\mid T)<P(A\mid T)$.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 6 ----------------
@@ -58,6 +125,16 @@ với xác suất $0{,}09$, trong khi mỗi chiếc được sản xuất tại 
 hai chiếc đồng hồ được sản xuất tại cùng một nhà máy, với khả năng như nhau là nhà máy A hoặc nhà
 máy B. Nếu chiếc đồng hồ đầu tiên Đức kiểm tra bị lỗi, thì xác suất để chiếc còn lại cũng bị lỗi là bao
 nhiêu? (kết quả làm tròn đến hàng phần trăm) .
+\shortans{0,08}
+\loigiai{
+Gọi $A$, $B$ lần lượt là biến cố hai chiếc đồng hồ được sản xuất tại nhà máy $A$, nhà máy $B$ ($P(A)=P(B)=\dfrac{1}{2}$).
+Gọi $E_1$, $E_2$ lần lượt là biến cố chiếc đồng hồ thứ nhất, thứ hai bị lỗi.
+Ta có:
+\[P(E_1)=P(A)P(E_1\mid A)+P(B)P(E_1\mid B)=\dfrac{1}{2}\cdot 0{,}09+\dfrac{1}{2}\cdot 0{,}05=0{,}07,\]
+\[P(E_1\cap E_2)=P(A)P(E_1\cap E_2\mid A)+P(B)P(E_1\cap E_2\mid B)=\dfrac{1}{2}\cdot 0{,}09^2+\dfrac{1}{2}\cdot 0{,}05^2=0{,}0053.\]
+Xác suất để chiếc đồng hồ còn lại cũng bị lỗi biết chiếc đầu tiên bị lỗi là:
+\[P(E_2\mid E_1)=\dfrac{P(E_1\cap E_2)}{P(E_1)}=\dfrac{0{,}0053}{0{,}07}=\dfrac{53}{700}\approx 0{,}0757\approx 0{,}08.\]
+}
 \end{ex}
 
 %---------------- Câu 7 ----------------
@@ -65,6 +142,16 @@ nhiêu? (kết quả làm tròn đến hàng phần trăm) .
 \begin{ex}
 Xung quanh cái ao hình tròn có trồng $20$ cây cau. Người ta cần chặt đi $5$ cây để giảm mật độ. Số cách
 chặt để không có hai cây kế nhau nào bị chặt là bao nhiêu?
+\shortans{4004}
+\loigiai{
+Đánh số $20$ cây cau xung quanh ao theo chiều kim đồng hồ từ $1$ đến $20$.
+Ta chia hai trường hợp theo cây số $1$:
+\begin{itemize}
+\item \textbf{Trường hợp 1:} Chặt cây số $1$. Khi đó không được chặt cây số $2$ và cây số $20$. Ta cần chọn $4$ cây không kề nhau trong $17$ cây xếp thành hàng từ cây $3$ đến cây $19$. Số cách chọn là $C_{17-4+1}^4=C_{14}^4=1001$.
+\item \textbf{Trường hợp 2:} Không chặt cây số $1$. Ta cần chọn $5$ cây không kề nhau trong $19$ cây xếp thành hàng từ cây $2$ đến cây $20$. Số cách chọn là $C_{19-5+1}^5=C_{15}^5=3003$.
+\end{itemize}
+Vậy tổng số cách chặt thỏa mãn là $1001+3003=4004$.
+}
 \end{ex}
 
 %---------------- Câu 8 ----------------
@@ -77,7 +164,16 @@ Số người & $10$ & $6$ & $15$ & $19$ & $25$\\\hline
 \end{tabular}
 \end{center}
 Tính độ lệch chuẩn của mẫu số liệu trên (kết quả làm tròn đến hàng phần trăm).
-\choice{$187{,}13$}{$13{,}68$}{$189{,}66$}{$13{,}77$}
+\choice{$187{,}13$}{\True $13{,}68$}{$189{,}66$}{$13{,}77$}
+\loigiai{
+Cỡ mẫu là $n=10+6+15+19+25=75$.
+Giá trị đại diện của các nhóm lần lượt là $15$; $25$; $35$; $45$; $55$.
+Số trung bình của mẫu số liệu ghép nhóm:
+\[\overline{x}=\dfrac{10\cdot 15+6\cdot 25+15\cdot 35+19\cdot 45+25\cdot 55}{75}=\dfrac{3055}{75}=\dfrac{611}{15}\approx 40{,}7333.\]
+Phương sai của mẫu số liệu ghép nhóm:
+\[s^2=\dfrac{1}{75}\left[10\cdot 15^2+6\cdot 25^2+15\cdot 35^2+19\cdot 45^2+25\cdot 55^2\right]-\left(\dfrac{611}{15}\right)^2\approx 187{,}1289.\]
+Độ lệch chuẩn của mẫu số liệu là $s=\sqrt{s^2}\approx 13{,}68$.
+}
 \end{ex}
 
 %---------------- Câu 9 ----------------
@@ -101,9 +197,28 @@ Số học sinh & $m_1$ & $m_2$ & $m_3$ & $m_4$ & $m_5$\\\hline
 \end{center}
 \choiceDS
 {Bảng số liệu trên có $5$ nhóm; trong đó nhóm $[169;172)$ có $4$ học sinh}
-{Giá trị $m_1=6$; $m_2=12$; $m_3=10$; $m_4=5$; $m_5=3$}
-{Chiều cao trung bình của $36$ học sinh là $166$ cm}
-{Có $75\%$ học sinh có chiều cao dưới $168{,}7$ cm}
+{\True Giá trị $m_1=6$; $m_2=12$; $m_3=10$; $m_4=5$; $m_5=3$}
+{\True Chiều cao trung bình của $36$ học sinh là $166$ cm}
+{\True Có $75\%$ học sinh có chiều cao dưới $168{,}7$ cm}
+\loigiai{
+Đếm tần số của từng nhóm từ mẫu số liệu $36$ học sinh:
+\begin{itemize}
+\item $[160;163)$: $160,161,161,162,162,162\Rightarrow m_1=6$.
+\item $[163;166)$: $163$ ($3$ lần), $164$ ($4$ lần), $165$ ($5$ lần) $\Rightarrow m_2=12$.
+\item $[166;169)$: $166$ ($4$ lần), $167$ ($2$ lần), $168$ ($4$ lần) $\Rightarrow m_3=10$.
+\item $[169;172)$: $169,169,170,171,171\Rightarrow m_4=5$.
+\item $[172;175)$: $172,172,174\Rightarrow m_5=3$.
+\end{itemize}
+Xét từng mệnh đề:
+\begin{itemize}
+\item[a)] \textbf{Sai.} Nhóm $[169;172)$ có $m_4=5$ học sinh (không phải $4$).
+\item[b)] \textbf{Đúng.} $m_1=6$; $m_2=12$; $m_3=10$; $m_4=5$; $m_5=3$.
+\item[c)] \textbf{Đúng.} Tổng chiều cao của $36$ học sinh trong mẫu gốc là $5976$ cm, suy ra chiều cao trung bình là $\dfrac{5976}{36}=166$ cm.
+\item[d)] \textbf{Đúng.} Với cỡ mẫu $n=36$, ta có $\dfrac{3n}{4}=27$. Tần số tích lũy đến hết nhóm $2$ là $6+12=18<27$ và đến hết nhóm $3$ là $18+10=28\ge 27$, nên tứ phân vị thứ ba thuộc nhóm $[166;169)$:
+\[Q_3=166+\dfrac{27-18}{10}\cdot 3=168{,}7\text{ (cm)}.\]
+Do đó có khoảng $75\%$ học sinh có chiều cao dưới $168{,}7$ cm.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 10 ----------------
@@ -119,7 +234,14 @@ Cho hàm số $y=f(x)$ xác định trên đoạn $\left[-\sqrt{3};\sqrt{5}\righ
 Xét tính đúng/sai của các mệnh đề sau.
 \choiceDS
 {Giá trị cực tiểu của hàm số là $1$}
-{Ta có $\min\limits_{\left[-\sqrt{3};\sqrt{5}\right)}y=-2$}
+{\True Ta có $\min\limits_{\left[-\sqrt{3};\sqrt{5}\right)}y=-2$}
+\loigiai{
+Từ bảng biến thiên trên đoạn $\left[-\sqrt{3};\sqrt{5}\right]$:
+\begin{itemize}
+\item[a)] \textbf{Sai.} Hàm số đạt cực tiểu tại điểm $x=1$, còn giá trị cực tiểu của hàm số là $y_{\text{CT}}=-2$ (không phải $1$).
+\item[b)] \textbf{Đúng.} Trên nửa khoảng $\left[-\sqrt{3};\sqrt{5}\right)$, giá trị nhỏ nhất của hàm số đạt tại $x=1$ và bằng $-2$.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 11 ----------------
@@ -133,7 +255,11 @@ Cho hàm số $y=f(x)$ có bảng biến thiên như hình vẽ.
 \end{tikzpicture}
 \end{center}
 Giá trị lớn nhất của hàm số đã cho trên đoạn $[-3;3]$ bằng
-\choice{$8$}{$1$}{$3$}{$0$}
+\choice{\True $8$}{$1$}{$3$}{$0$}
+\loigiai{
+Quan sát bảng biến thiên trên đoạn $[-3;3]$, ta có các giá trị $f(-3)=1$, $f(-2)=-3$, $f(0)=0$, $f(1)=-2$, $f(3)=8$.
+Do đó $\max\limits_{[-3;3]}f(x)=f(3)=8$.
+}
 \end{ex}
 
 %---------------- Câu 12 ----------------
@@ -142,6 +268,17 @@ Giá trị lớn nhất của hàm số đã cho trên đoạn $[-3;3]$ bằng
 Cho hàm số $y=f(x)=-x^3+3x^2-4$ có đồ thị là $(C)$. Đường thẳng đi qua hai điểm cực trị của $(C)$ là đồ
 thị hàm số $g(x)=ax+b$. Gọi $M$, $m$ lần lượt là giá trị lớn nhất nhỏ nhất của hàm $h(x)=\sqrt{-x(ax+b)}$.
 Tính giá trị $\sqrt{8}(300M-20m)$.
+\shortans{1200}
+\loigiai{
+Ta có $f'(x)=-3x^2+6x=0\Leftrightarrow \hoac{&x=0\Rightarrow y=-4\\&x=2\Rightarrow y=0.}$
+Hai điểm cực trị của $(C)$ là $A(0;-4)$ và $B(2;0)$.
+Đường thẳng $AB$ có phương trình $y=2x-4$, suy ra $g(x)=2x-4$ ($a=2$, $b=-4$).
+Xét hàm số $h(x)=\sqrt{-x(2x-4)}=\sqrt{-2x^2+4x}$ trên tập xác định $[0;2]$:
+Ta có $-2x^2+4x=-2(x-1)^2+2\in[0;2]$ với mọi $x\in[0;2]$.
+Suy ra giá trị lớn nhất $M=\sqrt{2}$ (tại $x=1$) và giá trị nhỏ nhất $m=0$ (tại $x=0$ hoặc $x=2$).
+Do đó:
+\[\sqrt{8}(300M-20m)=2\sqrt{2}\left(300\sqrt{2}-0\right)=1200.\]
+}
 \end{ex}
 
 %---------------- Câu 13 ----------------
@@ -154,7 +291,11 @@ Cho hàm số $f(x)$ có bảng xét dấu của $f'(x)$ như sau.
 \end{tikzpicture}
 \end{center}
 Hàm số $f(x)$ đạt cực đại tại điểm
-\choice{$x=-1$}{$x=-3$}{$x=1$}{$x=0$}
+\choice{\True $x=-1$}{$x=-3$}{$x=1$}{$x=0$}
+\loigiai{
+Từ bảng xét dấu của $f'(x)$, đạo hàm $f'(x)$ đổi dấu từ dương ($+$) sang âm ($-$) khi qua $x=-1$.
+Do đó hàm số $f(x)$ đạt cực đại tại điểm $x=-1$.
+}
 \end{ex}
 
 %---------------- Câu 14 ----------------
@@ -167,6 +308,16 @@ $g(x)=x^2+140x+5$ (đơn vị triệu đồng). Ngoài ra khi bán $1$ tấn s�
 mức thuế phụ thu là $m$ (đơn vị triệu đồng), (với $0<m<50$). Tìm giá trị của $m$ sao cho nhà nước
 nhận được số tiền thuế phụ thu lớn nhất và doanh nghiệp cũng thu được lợi nhuận lớn nhất theo mức
 thuế phụ thu đó.
+\shortans{30}
+\loigiai{
+Khi bán $x$ tấn sản phẩm với mức thuế phụ thu $m$ triệu đồng/tấn, lợi nhuận của doanh nghiệp là:
+\[L(x)=f(x)-g(x)-mx=(200x-x^2)-(x^2+140x+5)-mx=-2x^2+(60-m)x-5.\]
+Với mỗi $m\in(0;50)$, tam thức bậc hai $L(x)$ có hệ số bậc hai âm nên đạt giá trị lớn nhất tại:
+\[x_0=\dfrac{60-m}{4}\in\left(\dfrac{5}{2};15\right)\subset(0;100].\]
+Khi doanh nghiệp chọn sản lượng $x_0$ để tối đa hóa lợi nhuận, số tiền thuế phụ thu nhà nước thu được là:
+\[T(m)=m\cdot x_0=\dfrac{m(60-m)}{4}=\dfrac{-m^2+60m}{4}.\]
+Hàm số $T(m)$ trên $(0;50)$ đạt giá trị lớn nhất tại $m=30$. Vậy $m=30$.
+}
 \end{ex}
 
 %---------------- Câu 15 ----------------
@@ -179,7 +330,7 @@ là $(-k)$ đi qua $P$, cắt trục $Ox,Oy$ lần lượt tại hai điểm $A$
 $B$. Đường thẳng có hệ số góc là $(-k)$ đi qua $Q$, cắt trục $Ox$
 tại điểm $C$. Quan sát hình vẽ mô tả bên phải. Biết rằng
 \[AB=4PB,\qquad CQ=3AB.\]
-Giá trị của biểu thức $36(x_P+x_Q)$ bằng \oktha{}.}
+Giá trị của biểu thức $36(x_P+x_Q)$ bằng \oktha{$88$}.}
 {\begin{tikzpicture}[hinh,scale=0.95]
   \draw[truc] (-0.6,0)--(5.6,0) node[above] {$x$};
   \draw[truc] (0,-0.5)--(0,5.4) node[left] {$y$};
@@ -194,12 +345,32 @@ Giá trị của biểu thức $36(x_P+x_Q)$ bằng \oktha{}.}
   \node[below,font=\footnotesize] at (0.94,0) {$A$};
   \node[below,font=\footnotesize] at (4.9,0) {$C$};
 \end{tikzpicture}}
+\loigiai{
+Gọi $P(x_P;y_P)$ và $Q(x_Q;y_Q)$ với $y_P=2^{x_P}$, $y_Q=2^{x_Q}$ và $x_Q>x_P>0$.
+Đường thẳng đi qua $P$ có hệ số góc $-k$ cắt $Oy$ tại $B(0;y_B)$ và cắt $Ox$ tại $A(x_A;0)$.
+Theo hình vẽ, $P$ nằm trên đoạn $AB$ và $AB=4PB$. Chiếu lên hai trục tọa độ (theo định lí Thalès):
+\[\dfrac{x_P}{x_A}=\dfrac{PB}{AB}=\dfrac{1}{4}\Rightarrow x_A=4x_P,\qquad \dfrac{y_P}{y_B}=\dfrac{AP}{AB}=\dfrac{3}{4}\Rightarrow y_B=\dfrac{4}{3}y_P.\]
+Hệ số góc của đường thẳng $AB$ là $-k=-\dfrac{y_B}{x_A}=-\dfrac{\frac{4}{3}y_P}{4x_P}=-\dfrac{y_P}{3x_P}\Rightarrow k=\dfrac{y_P}{3x_P}$.
+Mặt khác, hai đoạn $CQ$ và $AB$ nằm trên hai đường thẳng song song (cùng hệ số góc $-k$) với $C,A\in Ox$. Vì $CQ=3AB$ nên tỉ số tung độ tương ứng thỏa mãn:
+\[y_Q=3y_B=3\cdot\dfrac{4}{3}y_P=4y_P\Leftrightarrow 2^{x_Q}=4\cdot 2^{x_P}=2^{x_P+2}\Leftrightarrow x_Q=x_P+2.\]
+Hệ số góc của đường thẳng $PQ$ là:
+\[k=\dfrac{y_Q-y_P}{x_Q-x_P}=\dfrac{4y_P-y_P}{2}=\dfrac{3}{2}y_P.\]
+Từ hai biểu thức của $k$ ta có:
+\[\dfrac{y_P}{3x_P}=\dfrac{3}{2}y_P\Leftrightarrow 9x_P=2\Leftrightarrow x_P=\dfrac{2}{9}\Rightarrow x_Q=\dfrac{2}{9}+2=\dfrac{20}{9}.\]
+Vậy $36(x_P+x_Q)=36\left(\dfrac{2}{9}+\dfrac{20}{9}\right)=36\cdot\dfrac{22}{9}=88$.
+}
 \end{ex}
 
 %---------------- Câu 16 ----------------
 \begin{ex}
 Có bao nhiêu giá trị nguyên của tham số $m$ để $2^{x^2+3}=9-m^2$ có nghiệm?
-\choice{$1$}{$7$}{$5$}{$3$}
+\choice{$1$}{$7$}{$5$}{\True $3$}
+\loigiai{
+Vì $x^2+3\ge 3$ với mọi $x\in\mathbb{R}$ nên $2^{x^2+3}\ge 2^3=8$ với mọi $x\in\mathbb{R}$, và tập giá trị của vế trái là $[8;+\infty)$.
+Do đó phương trình $2^{x^2+3}=9-m^2$ có nghiệm khi và chỉ khi:
+\[9-m^2\ge 8\Leftrightarrow m^2\le 1\Leftrightarrow -1\le m\le 1.\]
+Vì $m\in\mathbb{Z}$ nên $m\in\{-1;0;1\}$. Vậy có $3$ giá trị nguyên của $m$.
+}
 \end{ex}
 
 %---------------- Câu 17 ----------------
@@ -207,7 +378,15 @@ Có bao nhiêu giá trị nguyên của tham số $m$ để $2^{x^2+3}=9-m^2$ c�
 Cho đa thức $P(x)=\left(x^3+x^2+x+2\right)^4$. Xét tính đúng/sai của các mệnh đề sau.
 \choiceDS
 {Khai triển của $P(x)$ có $12$ số hạng}
-{Tổng hệ số các hạng tử có số mũ lẻ trong khai triển của $P(x)$ là $312$}
+{\True Tổng hệ số các hạng tử có số mũ lẻ trong khai triển của $P(x)$ là $312$}
+\loigiai{
+Xét đa thức $P(x)=\left(x^3+x^2+x+2\right)^4$:
+\begin{itemize}
+\item[a)] \textbf{Sai.} Đa thức $P(x)$ có bậc $3\cdot 4=12$ và mọi hệ số của $x^k$ ($k=0,1,\ldots,12$) đều dương (khác $0$). Do đó khai triển của $P(x)$ có $12+1=13$ số hạng (không phải $12$).
+\item[b)] \textbf{Đúng.} Gọi $S_{\text{lẻ}}$ là tổng các hệ số của các hạng tử có số mũ lẻ trong khai triển $P(x)$. Ta có:
+\[S_{\text{lẻ}}=\dfrac{P(1)-P(-1)}{2}=\dfrac{(1+1+1+2)^4-(-1+1-1+2)^4}{2}=\dfrac{5^4-1^4}{2}=\dfrac{625-1}{2}=312.\]
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 18 ----------------
@@ -215,12 +394,29 @@ Cho đa thức $P(x)=\left(x^3+x^2+x+2\right)^4$. Xét tính đúng/sai của c�
 \begin{ex}
 Cho các số thực dương $a,b$ thỏa mãn $\sqrt{\log a}+\sqrt{\log b}+\log\sqrt{a}+\log\sqrt{b}=100$ và $\sqrt{\log a}$, $\sqrt{\log b}$, $\log\sqrt{a}$,
 $\log\sqrt{b}$ đều là các số nguyên dương. Giá trị của $\log(ab)$ bằng
+\shortans{164}
+\loigiai{
+Đặt $u=\sqrt{\log a}$ và $v=\sqrt{\log b}$ ($u,v\in\mathbb{Z}^+$).
+Khi đó $\log a=u^2$, $\log b=v^2$, nên:
+\[\log\sqrt{a}=\dfrac{u^2}{2},\qquad \log\sqrt{b}=\dfrac{v^2}{2}.\]
+Vì $\log\sqrt{a}$ và $\log\sqrt{b}$ là các số nguyên dương nên $u$ và $v$ đều là các số nguyên dương chẵn. Đặt $u=2x$, $v=2y$ với $x,y\in\mathbb{Z}^+$.
+Thay vào phương trình đã cho:
+\[2x+2y+2x^2+2y^2=100\Leftrightarrow x(x+1)+y(y+1)=50.\]
+Các giá trị của $t(t+1)$ với $t\in\mathbb{Z}^+$ lần lượt là $2,6,12,20,30,42,56,\ldots$
+Trong dãy này, chỉ có duy nhất một cặp có tổng bằng $50$ là $20+30=50$, ứng với $\{x;y\}=\{4;5\}$.
+Do đó $\{u;v\}=\{8;10\}$, suy ra:
+\[\log(ab)=\log a+\log b=u^2+v^2=8^2+10^2=64+100=164.\]
+}
 \end{ex}
 
 %---------------- Câu 19 ----------------
 \begin{ex}
 Nghiệm của phương trình $\sin 2x=1$ là
-\choice{$x=\dfrac{1}{2}+k2\pi$ $(k\in\mathbb{Z})$}{$x=\dfrac{1}{2}+k\pi$ $(k\in\mathbb{Z})$}{$x=\dfrac{\pi}{4}+k\pi$ $(k\in\mathbb{Z})$}{$x=k\pi$ $(k\in\mathbb{Z})$}
+\choice{$x=\dfrac{1}{2}+k2\pi$ $(k\in\mathbb{Z})$}{$x=\dfrac{1}{2}+k\pi$ $(k\in\mathbb{Z})$}{\True $x=\dfrac{\pi}{4}+k\pi$ $(k\in\mathbb{Z})$}{$x=k\pi$ $(k\in\mathbb{Z})$}
+\loigiai{
+Ta có:
+\[\sin 2x=1\Leftrightarrow 2x=\dfrac{\pi}{2}+k2\pi\Leftrightarrow x=\dfrac{\pi}{4}+k\pi\quad (k\in\mathbb{Z}).\]
+}
 \end{ex}
 
 %---------------- Câu 20 ----------------
@@ -229,8 +425,22 @@ Cho dãy số thực dương $\{x_n\}$ được xác định bởi
 \[x_1=\frac{\sqrt[16]{3}+\sqrt[16]{2}}{\sqrt[16]{3}-\sqrt[16]{2}},\qquad x_{n+1}=\frac{x_n}{2}+\frac{1}{2x_n},\ n\in\mathbb{Z}^+.\]
 Biết rằng $x_n=\dfrac{a_n}{b_n}$, với $\gcd(a_n,b_n)=1$. Xét tính đúng, sai của các mệnh đề sau:
 \choiceDS
-{Giá trị $a_8+b_8=13122$}
-{Chữ số tận cùng của $a_{2026}\times b_{2026}$ là $5$}
+{\True Giá trị $a_8+b_8=13122$}
+{\True Chữ số tận cùng của $a_{2026}\times b_{2026}$ là $5$}
+\loigiai{
+Nhận xét: nếu $x_n=\dfrac{u+v}{u-v}$ (với $u>v>0$) thì:
+\[x_{n+1}=\dfrac{x_n^2+1}{2x_n}=\dfrac{(u+v)^2+(u-v)^2}{2(u^2-v^2)}=\dfrac{u^2+v^2}{u^2-v^2}.\]
+Bằng quy nạp theo $n$, từ $x_1=\dfrac{3^{1/16}+2^{1/16}}{3^{1/16}-2^{1/16}}$ ta thu được công thức tổng quát:
+\[x_n=\dfrac{3^{2^{n-1}/16}+2^{2^{n-1}/16}}{3^{2^{n-1}/16}-2^{2^{n-1}/16}}=\dfrac{3^{2^{n-5}}+2^{2^{n-5}}}{3^{2^{n-5}}-2^{2^{n-5}}}\quad (\forall n\ge 5).\]
+Với mọi $k=2^{n-5}\in\mathbb{Z}^+$, gọi $d=\gcd(3^k+2^k,3^k-2^k)$. Khi đó $d\mid 2\cdot 3^k$ và $d\mid 2\cdot 2^k$, suy ra $d\mid 2$. Mà $3^k+2^k$ là số lẻ nên $d=1$. Vậy với mọi $n\ge 5$:
+\[a_n=3^{2^{n-5}}+2^{2^{n-5}},\qquad b_n=3^{2^{n-5}}-2^{2^{n-5}}.\]
+\begin{itemize}
+\item[a)] \textbf{Đúng.} Với $n=8$, ta có $2^{8-5}=8$, nên $a_8=3^8+2^8=6817$, $b_8=3^8-2^8=6305$. Do đó $a_8+b_8=2\cdot 3^8=2\cdot 6561=13122$.
+\item[b)] \textbf{Đúng.} Với $n=2026$, đặt $k=2^{2021}$ (số chẵn). Ta có:
+\[a_{2026}\cdot b_{2026}=\left(3^k+2^k\right)\left(3^k-2^k\right)=9^k-4^k.\]
+Vì $k$ chẵn nên $9^k\equiv 1\pmod{10}$ và $4^k\equiv 6\pmod{10}$, suy ra $9^k-4^k\equiv 1-6\equiv 5\pmod{10}$. Vậy chữ số tận cùng của $a_{2026}\times b_{2026}$ là $5$.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 21 ----------------
@@ -238,6 +448,13 @@ Biết rằng $x_n=\dfrac{a_n}{b_n}$, với $\gcd(a_n,b_n)=1$. Xét tính đúng
 \begin{ex}
 Cho dãy số $a_n$ thỏa mãn $a_{n+1}+a_{n-1}=2a_n$ và $a_{n+2}+a_n=2a_{n+1}$ và $a_3=\dfrac{3}{2}a_2=3a_1=9$, giá trị của
 $a_{2026}$ bằng
+\shortans{6078}
+\loigiai{
+Từ $a_{n+1}+a_{n-1}=2a_n$ suy ra $(a_n)$ là một cấp số cộng.
+Theo giả thiết $a_3=\dfrac{3}{2}a_2=3a_1=9$, ta có $a_1=3$, $a_2=6$, $a_3=9$.
+Công sai của cấp số cộng là $d=a_2-a_1=3$.
+Do đó $a_n=a_1+(n-1)d=3n$, suy ra $a_{2026}=3\cdot 2026=6078$.
+}
 \end{ex}
 
 %---------------- Câu 22 ----------------
@@ -245,8 +462,16 @@ $a_{2026}$ bằng
 Cho hàm số $f(x)=\dfrac{2x^m-3x+2}{3x^n+5}$ với $m,n\in\mathbb{N}$. Xét tính đúng, sai của các mệnh đề sau:
 \choiceDS
 {Khi $m=n=2$ thì $\lim\limits_{x\to+\infty}f(x)=+\infty$}
-{Khi $m=2$, $n=3$ thì $\lim\limits_{x\to+\infty}f(x)=0$}
+{\True Khi $m=2$, $n=3$ thì $\lim\limits_{x\to+\infty}f(x)=0$}
 {Khi $1<m<n$ thì $\lim\limits_{x\to+\infty}f(x)=+\infty$}
+\loigiai{
+Xét $f(x)=\dfrac{2x^m-3x+2}{3x^n+5}$ với $m,n\in\mathbb{N}$:
+\begin{itemize}
+\item[a)] \textbf{Sai.} Khi $m=n=2$, $\lim\limits_{x\to+\infty}\dfrac{2x^2-3x+2}{3x^2+5}=\dfrac{2}{3}\ne+\infty$.
+\item[b)] \textbf{Đúng.} Khi $m=2$, $n=3$, bậc tử nhỏ hơn bậc mẫu nên $\lim\limits_{x\to+\infty}\dfrac{2x^2-3x+2}{3x^3+5}=0$.
+\item[c)] \textbf{Sai.} Khi $1<m<n$, bậc tử nhỏ hơn bậc mẫu nên $\lim\limits_{x\to+\infty}f(x)=0\ne+\infty$.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 23 ----------------
@@ -254,6 +479,21 @@ Cho hàm số $f(x)=\dfrac{2x^m-3x+2}{3x^n+5}$ với $m,n\in\mathbb{N}$. Xét t�
 \begin{ex}
 Với số nguyên dương $k$, định nghĩa $f(k)$ là bốn lần tổng các chữ số thập phân của $k$. Ví dụ $f(36)=
 4(3+6)=36$. Cho dãy số xác định bởi $a_1=56$ và $a_{n+1}=f(a_n)$ với $n\ge1$. Giá trị của $a_{2026}$ bằng
+\shortans{20}
+\loigiai{
+Ta tính các số hạng đầu tiên của dãy số:
+\begin{itemize}
+\item $a_1=56$;
+\item $a_2=4(5+6)=44$;
+\item $a_3=4(4+4)=32$;
+\item $a_4=4(3+2)=20$;
+\item $a_5=4(2+0)=8$;
+\item $a_6=4(8)=32=a_3$.
+\end{itemize}
+Kể từ $n=3$, dãy số tuần hoàn với chu kì $3$: $32,20,8,32,20,8,\ldots$
+Cụ thể với $n\ge 3$: $a_n=32$ nếu $n\equiv 0\pmod 3$; $a_n=20$ nếu $n\equiv 1\pmod 3$; $a_n=8$ nếu $n\equiv 2\pmod 3$.
+Vì $2026=3\cdot 675+1\equiv 1\pmod 3$ nên $a_{2026}=20$.
+}
 \end{ex}
 
 %---------------- Câu 24 ----------------
@@ -263,9 +503,9 @@ Cho đồ thị hàm số $y=f(x)$ và hai điểm phân biệt $P$ và $Q$ như
 Giả sử hàm số $F(x)$ thỏa mãn $F'(x)=f(x)$. Xét tính đúng, sai của các
 mệnh đề sau:
 \choiceDS
-{$F(x)$ đồng biến trên đoạn $[a,b]$}
-{$\dfrac{F(b)-F(a)}{b-a}>0$}
-{$\displaystyle\int_a^b\left(f(x)-f(b)\right)\mathrm{d}x\le\dfrac{(b-a)\left(f(a)-f(b)\right)}{2}$}}
+{\True $F(x)$ đồng biến trên đoạn $[a,b]$}
+{\True $\dfrac{F(b)-F(a)}{b-a}>0$}
+{\True $\displaystyle\int_a^b\left(f(x)-f(b)\right)\mathrm{d}x\le\dfrac{(b-a)\left(f(a)-f(b)\right)}{2}$}}
 {\begin{tikzpicture}[hinh,scale=0.95]
   \draw[->] (-0.2,0)--(4.6,0) node[below,font=\footnotesize] {$x$};
   \draw[red,line width=0.8pt,domain=0:4.4,samples=60] plot (\x,{0.18+2.06*exp(-1.1*\x)});
@@ -278,6 +518,16 @@ mệnh đề sau:
   \node[below,font=\footnotesize] at (3.25,0) {$b$};
   \node[font=\footnotesize] at (1.2,2.85) {$y=f(x)$};
 \end{tikzpicture}}
+\loigiai{
+Quan sát đồ thị hàm số $y=f(x)$ trên đoạn $[a;b]$ (với $a<b$): đồ thị nằm hoàn toàn phía trên trục hoành ($f(x)>0$), nghịch biến và nằm hoàn toàn phía dưới dây cung $PQ$ (hàm số lồi trên $[a;b]$).
+\begin{itemize}
+\item[a)] \textbf{Đúng.} Vì $F'(x)=f(x)>0$ với mọi $x\in[a;b]$ nên $F(x)$ đồng biến trên đoạn $[a;b]$.
+\item[b)] \textbf{Đúng.} Do $F(x)$ đồng biến trên $[a;b]$ và $b>a$ nên $F(b)>F(a)$, suy ra $\dfrac{F(b)-F(a)}{b-a}>0$.
+\item[c)] \textbf{Đúng.} Vế trái $\displaystyle\int_a^b\left(f(x)-f(b)\right)\mathrm{d}x$ là diện tích hình phẳng giới hạn bởi đồ thị $y=f(x)$, đường thẳng nằm ngang $y=f(b)$ và hai đường $x=a$, $x=b$.
+  Vế phải $\dfrac{(b-a)\left(f(a)-f(b)\right)}{2}$ là diện tích tam giác vuông tạo bởi dây cung $PQ$, đường thẳng $y=f(b)$ và đường thẳng $x=a$.
+  Vì trên $[a;b]$ đồ thị $y=f(x)$ nằm phía dưới dây cung $PQ$ nên diện tích hình phẳng nhỏ hơn hoặc bằng diện tích tam giác vuông đó.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 25 ----------------
@@ -286,10 +536,17 @@ Cho hàm số $y=f(x)$ có đạo hàm liên tục trên $\mathbb{R}$ thỏa mã
 \[\int_0^1 x^3f'(x)\,\mathrm{d}x=1.\]
 Tính giá trị của biểu thức tích phân $\displaystyle\int_0^1 f\left(\sqrt[3]{x}\right)\mathrm{d}x$.
 \choice
-{$\displaystyle\int_0^1 f\left(\sqrt[3]{x}\right)\mathrm{d}x=9$}
+{\True $\displaystyle\int_0^1 f\left(\sqrt[3]{x}\right)\mathrm{d}x=9$}
 {$\displaystyle\int_0^1 f\left(\sqrt[3]{x}\right)\mathrm{d}x=-9$}
 {$\displaystyle\int_0^1 f\left(\sqrt[3]{x}\right)\mathrm{d}x=-3$}
 {$\displaystyle\int_0^1 f\left(\sqrt[3]{x}\right)\mathrm{d}x=3$}
+\loigiai{
+Đặt $t=\sqrt[3]{x}\Rightarrow x=t^3\Rightarrow \mathrm{d}x=3t^2\,\mathrm{d}t$.
+Đổi cận: $x=0\Rightarrow t=0$; $x=1\Rightarrow t=1$. Khi đó:
+\[I=\int_0^1 f\left(\sqrt[3]{x}\right)\mathrm{d}x=\int_0^1 3t^2 f(t)\,\mathrm{d}t.\]
+Tích phân từng phần với $u=f(t)\Rightarrow \mathrm{d}u=f'(t)\,\mathrm{d}t$ và $\mathrm{d}v=3t^2\,\mathrm{d}t\Rightarrow v=t^3$:
+\[I=\left.t^3 f(t)\right|_0^1-\int_0^1 t^3 f'(t)\,\mathrm{d}t=f(1)-1=10-1=9.\]
+}
 \end{ex}
 
 %---------------- Câu 26 ----------------
@@ -299,11 +556,11 @@ Cho hình chóp đều $S.ABC$ có $ABC$ là tam giác đều cạnh $a$, cạnh
 $SA=\tfrac{a\sqrt{21}}{6}$. Gọi $G$ là trọng tâm của $\triangle ABC$ và kẻ $AM\perp BC$. Xét tính
 đúng/sai của các mệnh đề sau.
 \choiceDS
-{Đường thẳng $SG$ vuông góc với mặt phẳng
+{\True Đường thẳng $SG$ vuông góc với mặt phẳng
 $(ABC)$}
-{Góc giữa hai mặt phẳng $(SBC)$ và $(ABC)$ là
+{\True Góc giữa hai mặt phẳng $(SBC)$ và $(ABC)$ là
 $\widehat{SMA}$}
-{Giá trị góc $\alpha$ giữa hai mặt phẳng $(SBC)$ và
+{\True Giá trị góc $\alpha$ giữa hai mặt phẳng $(SBC)$ và
 $(ABC)$ bằng $60^\circ$}}
 {\begin{tikzpicture}[hinh,x=1.8cm,y=-1.8cm]
   \coordinate (S) at (7.30,0.68); \coordinate (A) at (6.38,1.88); \coordinate (B) at (7.58,2.13);
@@ -313,6 +570,18 @@ $(ABC)$ bằng $60^\circ$}}
   \foreach \p in {S,A,B,C} \fill (\p) circle (0.9pt);
   \node[above] at (S) {$S$}; \node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[right] at (C) {$C$};
 \end{tikzpicture}}
+\loigiai{
+Vì $S.ABC$ là hình chóp tam giác đều có đáy $\triangle ABC$ đều cạnh $a$ và $G$ là trọng tâm (cũng là tâm đường tròn ngoại tiếp) của $\triangle ABC$:
+\begin{itemize}
+\item[a)] \textbf{Đúng.} Trong hình chóp đều, đường thẳng nối đỉnh $S$ với tâm đáy $G$ vuông góc với mặt phẳng đáy $(ABC)$.
+\item[b)] \textbf{Đúng.} Vì $AM\perp BC$ và $\triangle ABC$ đều nên $M$ là trung điểm $BC$, đồng thời $SM\perp BC$ (do $\triangle SBC$ cân tại $S$). Do đó góc giữa hai mặt phẳng $(SBC)$ và $(ABC)$ là góc giữa hai đường thẳng $SM$ và $AM$, chính là góc nhọn $\widehat{SMA}$.
+\item[c)] \textbf{Đúng.} Ta có $AM=\dfrac{a\sqrt{3}}{2}$, nên $AG=\dfrac{2}{3}AM=\dfrac{a\sqrt{3}}{3}$ và $GM=\dfrac{1}{3}AM=\dfrac{a\sqrt{3}}{6}$.
+  Trong tam giác vuông $SGA$:
+  \[SG=\sqrt{SA^2-AG^2}=\sqrt{\dfrac{21a^2}{36}-\dfrac{a^2}{3}}=\sqrt{\dfrac{9a^2}{36}}=\dfrac{a}{2}.\]
+  Trong tam giác vuông $SGM$:
+  \[\tan\widehat{SMA}=\dfrac{SG}{GM}=\dfrac{\frac{a}{2}}{\frac{a\sqrt{3}}{6}}=\sqrt{3}\Rightarrow \widehat{SMA}=60^\circ.\]
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 27 ----------------
@@ -335,6 +604,14 @@ phần mười})?}
   \node[above] at (A1) {$A'$}; \node[above] at (A) {$A$}; \node[below left] at (B1) {$B'$};
   \node[above right] at (C1) {$C'$}; \node[below] at (B) {$B$}; \node[right] at (C) {$C$};
 \end{tikzpicture}}
+\shortans{49,2}
+\loigiai{
+Vì $ABC.A'B'C'$ là hình lăng trụ nên $A'B'\parallel AB$.
+Do đó góc giữa hai đường thẳng $A'B'$ và $AC$ bằng góc giữa hai đường thẳng $AB$ và $AC$.
+Áp dụng định lí côsin trong tam giác $ABC$:
+\[\cos\widehat{BAC}=\dfrac{AB^2+AC^2-BC^2}{2\cdot AB\cdot AC}=\dfrac{2{,}4^2+2{,}4^2-2^2}{2\cdot 2{,}4\cdot 2{,}4}=\dfrac{7{,}52}{11{,}52}=\dfrac{47}{72}>0.\]
+Suy ra $(A'B',AC)=\widehat{BAC}=\arccos\left(\dfrac{47}{72}\right)\approx 49{,}25^\circ\approx 49{,}2^\circ$.
+}
 \end{ex}
 
 %---------------- Câu 28 ----------------
@@ -342,6 +619,17 @@ phần mười})?}
 \begin{ex}
 Cho hình chóp đều $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh bằng $1$ và cạnh bên $SA=2$. Tính
 khoảng cách giữa hai đường thẳng $SD$ và $AB$. (Kết quả làm tròn đến hàng phần trăm).
+\shortans{0,97}
+\loigiai{
+Gọi $O$ là tâm hình vuông $ABCD$ và $M$ là trung điểm của $CD$.
+Vì $AB\parallel CD$ nên $AB\parallel(SCD)$, suy ra:
+\[\mathrm{d}(SD,AB)=\mathrm{d}(AB,(SCD))=\mathrm{d}(A,(SCD))=2\mathrm{d}(O,(SCD)).\]
+Ta có $OA=\dfrac{\sqrt{2}}{2}$, $OM=\dfrac{1}{2}$, và $SO=\sqrt{SA^2-OA^2}=\sqrt{4-\dfrac{1}{2}}=\dfrac{\sqrt{14}}{2}$.
+Do $CD\perp OM$ và $CD\perp SO$ nên $CD\perp(SOM)$, suy ra $(SCD)\perp(SOM)$ theo giao tuyến $SM$.
+Kẻ $OH\perp SM$ ($H\in SM$) thì $OH=\mathrm{d}(O,(SCD))$. Trong tam giác vuông $SOM$:
+\[\dfrac{1}{OH^2}=\dfrac{1}{SO^2}+\dfrac{1}{OM^2}=\dfrac{2}{7}+4=\dfrac{30}{7}\Rightarrow OH=\sqrt{\dfrac{7}{30}}.\]
+Vậy $\mathrm{d}(SD,AB)=2OH=2\sqrt{\dfrac{7}{30}}=\dfrac{\sqrt{210}}{15}\approx 0{,}966\approx 0{,}97$.
+}
 \end{ex}
 
 %---------------- Câu 29 ----------------
@@ -361,6 +649,16 @@ chiếc lồng đèn đó, kết quả làm tròn đến hàng đơn vị.}
   \draw (T6)--(D6)--(D5)--(D4)--(D3)--(T3) (T5)--(D5) (T4)--(D4);
   \draw[khuat] (T1)--(D1) (T2)--(D2) (D6)--(D1)--(D2)--(D3);
 \end{tikzpicture}}
+\shortans{5321}
+\loigiai{
+Hình lăng trụ lục giác đều có $6$ mặt bên là $6$ hình chữ nhật bằng nhau có kích thước $8\text{ cm}\times h$.
+Tổng diện tích các mặt bên là:
+\[S_{\text{xq}}=6\cdot 8\cdot h=1536\Rightarrow h=\dfrac{1536}{48}=32\text{ (cm)}.\]
+Đáy là lục giác đều cạnh $8$ cm gồm $6$ tam giác đều cạnh $8$ cm, nên diện tích đáy là:
+\[S_{\text{đáy}}=6\cdot\dfrac{8^2\sqrt{3}}{4}=96\sqrt{3}\text{ (cm}^2\text{)}.\]
+Thể tích của chiếc lồng đèn là:
+\[V=S_{\text{đáy}}\cdot h=96\sqrt{3}\cdot 32=3072\sqrt{3}\approx 5320{,}86\approx 5321\text{ (cm}^3\text{)}.\]
+}
 \end{ex}
 
 %---------------- Câu 30 ----------------
@@ -368,6 +666,17 @@ chiếc lồng đèn đó, kết quả làm tròn đến hàng đơn vị.}
 \begin{ex}
 Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $G$ là trọng tâm tam giác $ABC$ và $M$
 là trung điểm $SC$. Gọi $K$ là giao điểm của $SD$ với mặt phẳng $(AGM)$. Tính tỉ số $\dfrac{KS}{KD}$.
+\shortans{0,5}
+\loigiai{
+Vì tỉ số $\dfrac{KS}{KD}$ không đổi qua phép biến đổi afin, ta chọn hệ tọa độ afin với $A(0;0;0)$, $B(1;0;0)$, $D(0;1;0)$, $C(1;1;0)$ và $S(0;0;1)$.
+Khi đó $G=\dfrac{A+B+C}{3}=\left(\dfrac{2}{3};\dfrac{1}{3};0\right)$ và $M=\dfrac{S+C}{2}=\left(\dfrac{1}{2};\dfrac{1}{2};\dfrac{1}{2}\right)$.
+Vectơ pháp tuyến của mặt phẳng $(AGM)$ là:
+\[\left[\overrightarrow{AG},\overrightarrow{AM}\right]=\left(\dfrac{1}{6};-\dfrac{1}{3};\dfrac{1}{6}\right)=\dfrac{1}{6}(1;-2;1).\]
+Phương trình mặt phẳng $(AGM)$ là $x-2y+z=0$.
+Điểm $K\in SD$ có dạng $K(0;t;1-t)$ với $t=\dfrac{SK}{SD}$. Thay $K$ vào phương trình $(AGM)$:
+\[0-2t+(1-t)=0\Leftrightarrow 3t=1\Leftrightarrow t=\dfrac{1}{3}.\]
+Suy ra $\dfrac{KS}{SD}=\dfrac{1}{3}\Rightarrow \dfrac{KS}{KD}=\dfrac{1}{2}=0{,}5$.
+}
 \end{ex}
 
 %---------------- Câu 31 ----------------
@@ -375,8 +684,16 @@ là trung điểm $SC$. Gọi $K$ là giao điểm của $SD$ với mặt phẳn
 Trong không gian $Oxyz$, cho $\vec{a}=(2;3;1)$, $\vec{b}=(5;7;0)$, $\vec{c}=(3;-2;4)$ và $\vec{d}=(4;12;-3)$. Xét tính
 đúng, sai của các mệnh đề sau:
 \choiceDS
-{$\cos\left(\vec{a},\vec{c}\right)=\dfrac{4}{\sqrt{406}}$}
-{$\vec{a}+\vec{b}=\vec{d}+\vec{c}$}
+{\True $\cos\left(\vec{a},\vec{c}\right)=\dfrac{4}{\sqrt{406}}$}
+{\True $\vec{a}+\vec{b}=\vec{d}+\vec{c}$}
+\loigiai{
+Ta kiểm tra từng mệnh đề:
+\begin{itemize}
+\item[a)] \textbf{Đúng.} Ta có $\vec{a}\cdot\vec{c}=2\cdot 3+3\cdot(-2)+1\cdot 4=4$, $|\vec{a}|=\sqrt{2^2+3^2+1^2}=\sqrt{14}$, $|\vec{c}|=\sqrt{3^2+(-2)^2+4^2}=\sqrt{29}$.
+  Do đó $\cos\left(\vec{a},\vec{c}\right)=\dfrac{4}{\sqrt{14}\cdot\sqrt{29}}=\dfrac{4}{\sqrt{406}}$.
+\item[b)] \textbf{Đúng.} Ta có $\vec{a}+\vec{b}=(2+5;3+7;1+0)=(7;10;1)$ và $\vec{d}+\vec{c}=(4+3;12-2;-3+4)=(7;10;1)$, nên $\vec{a}+\vec{b}=\vec{d}+\vec{c}$.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 32 ----------------
@@ -384,7 +701,14 @@ Trong không gian $Oxyz$, cho $\vec{a}=(2;3;1)$, $\vec{b}=(5;7;0)$, $\vec{c}=(3;
 Trong không gian $Oxyz$, cho hai đường thẳng
 \[d_1\colon\frac{x-1}{2}=\frac{y}{1}=\frac{z+2}{-2},\qquad d_2\colon\frac{x+2}{-2}=\frac{y-1}{-1}=\frac{z}{2}.\]
 Xét vị trí tương đối của hai đường thẳng đã cho.
-\choice{Chéo nhau}{Trùng nhau}{Cắt nhau}{Song song}
+\choice{Chéo nhau}{Trùng nhau}{Cắt nhau}{\True Song song}
+\loigiai{
+Đường thẳng $d_1$ đi qua điểm $M_1(1;0;-2)$ và có vectơ chỉ phương $\vec{u}_1=(2;1;-2)$.
+Đường thẳng $d_2$ đi qua điểm $M_2(-2;1;0)$ và có vectơ chỉ phương $\vec{u}_2=(-2;-1;2)=-\vec{u}_1$.
+Vì $\vec{u}_1$ và $\vec{u}_2$ cùng phương nên $d_1$ và $d_2$ song song hoặc trùng nhau.
+Thay $M_1(1;0;-2)$ vào phương trình $d_2$: $\dfrac{1+2}{-2}=-\dfrac{3}{2}\ne\dfrac{0-1}{-1}=1$, nên $M_1\notin d_2$.
+Vậy hai đường thẳng $d_1$ và $d_2$ song song với nhau.
+}
 \end{ex}
 
 %---------------- Câu 33 ----------------
@@ -406,12 +730,30 @@ các sợi dây cáp $MA$, $NA$ với mặt phẳng sườn đồi (làm tròn k
   \foreach \p in {O,A,M,N} \fill (\p) circle (1.2pt);
   \node[right] at (O) {$O$}; \node[right] at (A) {$A$}; \node[left] at (M) {$M$}; \node[left] at (N) {$N$};
 \end{hinhve}
+\shortans{97}
+\loigiai{
+Mặt phẳng sườn đồi $(P)$ đi qua ba điểm $O(0;0;0)$, $M(3;-4;3)$ và $N(-5;-2;2)$.
+Ta có $\overrightarrow{OM}=(3;-4;3)$, $\overrightarrow{ON}=(-5;-2;2)$. Vectơ pháp tuyến của mặt phẳng $(P)$ là:
+\[\vec{n}=\left[\overrightarrow{OM},\overrightarrow{ON}\right]=(-2;-21;-26),\]
+có độ dài $|\vec{n}|=\sqrt{(-2)^2+(-21)^2+(-26)^2}=\sqrt{1121}$.
+Xét hai sợi dây cáp:
+\begin{itemize}
+\item $\overrightarrow{MA}=(-3;4;3)$, $|\overrightarrow{MA}|=\sqrt{34}$. Gọi $\alpha_1$ là góc giữa $MA$ và $(P)$:
+  \[\sin\alpha_1=\dfrac{\left|\overrightarrow{MA}\cdot\vec{n}\right|}{|\overrightarrow{MA}|\cdot|\vec{n}|}=\dfrac{|6-84-78|}{\sqrt{34}\cdot\sqrt{1121}}=\dfrac{156}{\sqrt{38114}}\Rightarrow \alpha_1\approx 53{,}04^\circ.\]
+\item $\overrightarrow{NA}=(5;2;4)$, $|\overrightarrow{NA}|=\sqrt{45}$. Gọi $\alpha_2$ là góc giữa $NA$ và $(P)$:
+  \[\sin\alpha_2=\dfrac{\left|\overrightarrow{NA}\cdot\vec{n}\right|}{|\overrightarrow{NA}|\cdot|\vec{n}|}=\dfrac{|-10-42-104|}{\sqrt{45}\cdot\sqrt{1121}}=\dfrac{156}{\sqrt{50445}}\Rightarrow \alpha_2\approx 43{,}99^\circ.\]
+\end{itemize}
+Tổng góc cần tìm là $\alpha_1+\alpha_2\approx 53{,}04^\circ+43{,}99^\circ=97{,}03^\circ\approx 97^\circ$.
+}
 \end{ex}
 
 %---------------- Câu 34 ----------------
 \begin{ex}
 Trong không gian $Oxyz$, mặt phẳng $(Oxy)$ có phương trình là
-\choice{$y=0$}{$x=0$}{$z=0$}{$x+y=0$}
+\choice{$y=0$}{$x=0$}{\True $z=0$}{$x+y=0$}
+\loigiai{
+Trong không gian $Oxyz$, mọi điểm thuộc mặt phẳng $(Oxy)$ đều có cao độ bằng $0$, nên phương trình mặt phẳng $(Oxy)$ là $z=0$.
+}
 \end{ex}
 
 %---------------- Câu 35 ----------------
@@ -424,10 +766,24 @@ cảm biến được kết nối bằng một đường truyền $BC$, trong đ
 mặt phẳng $(\alpha)$ với điều kiện thiết bị định vị tại $A$ là trung điểm của đoạn thẳng $BC$.
 \choiceDS
 {$\Delta$ có phương trình tham số là $\heva{&x=-3+t\\&y=1+2t\\&z=-4-t}$, $(t\in\mathbb{R})$}
-{Mặt phẳng $(\alpha)$ có phương trình tổng quát là $2x-y+z+1=0$}
-{Với $t=2$ thì điểm $D(-t-1;-2t+1;t)$ thuộc mặt phẳng $(\alpha)$}
+{\True Mặt phẳng $(\alpha)$ có phương trình tổng quát là $2x-y+z+1=0$}
+{\True Với $t=2$ thì điểm $D(-t-1;-2t+1;t)$ thuộc mặt phẳng $(\alpha)$}
 {Đường thẳng $BC$ có một vectơ chỉ phương là $\vec{u}=(-2;a;b)$, khi đó
 $a+2b=1{,}5$}
+\loigiai{
+Ta kiểm tra từng mệnh đề:
+\begin{itemize}
+\item[a)] \textbf{Sai.} Đường thẳng $\Delta\colon\dfrac{x-3}{1}=\dfrac{y+1}{2}=\dfrac{z-4}{-1}$ có phương trình tham số là $\heva{&x=3+t\\&y=-1+2t\\&z=4-t}$ ($t\in\mathbb{R}$). Điểm $(-3;1;-4)$ không thuộc $\Delta$.
+\item[b)] \textbf{Đúng.} Ta có $\overrightarrow{NM}=(1;1;-1)$, $\overrightarrow{NP}=(0;-1;-1)$, nên vectơ pháp tuyến của $(\alpha)$ là $\vec{n}=\left[\overrightarrow{NM},\overrightarrow{NP}\right]=(-2;1;-1)\parallel (2;-1;1)$. Phương trình $(\alpha)$ đi qua $N(0;1;0)$ là:
+\[2(x-0)-1(y-1)+1(z-0)=0\Leftrightarrow 2x-y+z+1=0.\]
+\item[c)] \textbf{Đúng.} Với $t=2$, ta có $D(-3;-3;2)$. Thay vào phương trình $(\alpha)$: $2(-3)-(-3)+2+1=0$ (đúng), nên $D\in(\alpha)$.
+\item[d)] \textbf{Sai.} Vì $B\in\Delta$ nên $B(3+t;-1+2t;4-t)$. Do $A(1;0;2)$ là trung điểm $BC$ nên:
+\[C=2A-B=(-1-t;1-2t;t).\]
+Vì $C\in(\alpha)$ nên $2(-1-t)-(1-2t)+t+1=0\Leftrightarrow t-2=0\Leftrightarrow t=2$.
+Suy ra $B(5;3;2)$, $C(-3;-3;2)$ và $\overrightarrow{BC}=(-8;-6;0)=4\left(-2;-\dfrac{3}{2};0\right)$.
+Vậy $\vec{u}=(-2;a;b)$ có $a=-\dfrac{3}{2}$, $b=0$, dẫn tới $a+2b=-1{,}5\ne 1{,}5$.
+\end{itemize}
+}
 \end{ex}
 
 %---------------- Câu 36 ----------------
@@ -450,6 +806,21 @@ bằng \dotfill}
   \node[above left] at (A) {$A$}; \node[above right] at (B) {$B$}; \node[below left=-1pt] at (C) {$C$};
   \node[below] at (M) {$M$}; \node[right] at (F) {$F$}; \node[below left] at (E) {$E$}; \node[below] at (G) {$G$};
 \end{tikzpicture}}
+\shortans{7}
+\loigiai{
+Vì $ABC.EFG$ là lăng trụ đứng có $\widehat{ABC}=90^\circ$ nên $EF=AB=6$ và $EF\perp(BCFG)$, suy ra $EF\perp CF$.
+Mặt bên $BCFG$ là hình vuông cạnh $BC=BF=\sqrt{2}$, nên đường chéo $CF=\sqrt{2}\cdot\sqrt{2}=2$ và $\triangle BCF$ vuông cân tại $B$ với đường cao $BH=1$ ($H$ là trung điểm $CF$, $FH=CH=1$).
+Trải phẳng hai tam giác $ECF$ và $BCF$ lên cùng một mặt phẳng chứa $CF$ sao cho $E$ và $B$ nằm về hai phía đối nhau của đường thẳng $CF$.
+Chọn hệ trục tọa độ $Fxy$ trong mặt phẳng trải với $F(0;0)$, $C(2;0)$ nằm trên trục hoành:
+\begin{itemize}
+\item Vì $EF\perp CF$ và $EF=6$ nên $E(0;6)$.
+\item Vì $FH=1$, $BH=1$ và $B$ khác phía $E$ so với $CF$ nên $B(1;-1)$.
+\end{itemize}
+Khi $M$ di động trên đoạn $CF$, ta có $EM+MB\ge EB$. Dấu bằng xảy ra khi $M$ là giao điểm của đoạn $EB$ với $CF$ (điểm $M$ có hoành độ $x_M=\dfrac{6}{7}\in(0;2)$, thuộc đoạn $CF$).
+Do đó:
+\[(EM+MB)_{\min}=EB=\sqrt{(1-0)^2+(-1-6)^2}=\sqrt{1+49}=\sqrt{50}=5\sqrt{2}.\]
+Vậy $a=5$, $b=2$ (đều là các số nguyên tố) và $a+b=5+2=7$.
+}
 \end{ex}
 
 %---------------- Câu 37 ----------------
@@ -472,6 +843,20 @@ tố cùng nhau. Số các ước nguyên dương của $a+b$ bằng}
   \draw[khuat] (P)--(1.87,0.40);
   \node[above] at (1.87,0.40) {$\alpha$};
 \end{tikzpicture}}
+\shortans{11}
+\loigiai{
+Mỗi khối tứ diện đều có góc nhị diện giữa hai mặt kề nhau là $\theta$ thỏa mãn $\cos\theta=\dfrac{1}{3}$ và $\sin\theta=\dfrac{2\sqrt{2}}{3}$.
+Khi ghép $5$ khối tứ diện đều chung một cạnh, hình chiếu vuông góc xuống mặt phẳng vuông góc với cạnh chung là $5$ tam giác cân bằng nhau có góc ở đỉnh bằng $\theta$. Vì $5\theta\approx 352{,}64^\circ<360^\circ$, giữa khối thứ nhất và khối thứ năm còn lại góc khe hở là:
+\[\alpha=2\pi-5\theta.\]
+Ta tính $\cos 5\theta$ và $\sin 5\theta$ từ $\left(\cos\theta+i\sin\theta\right)^5=\left(\dfrac{1+2\sqrt{2}\,i}{3}\right)^5$:
+\[\left(1+2\sqrt{2}\,i\right)^5=1+5(2\sqrt{2}\,i)+10(-8)+10(-16\sqrt{2}\,i)+5(64)+32\sqrt{2}\,i=241-22\sqrt{2}\,i.\]
+Suy ra $\cos 5\theta=\dfrac{241}{243}$ và $\sin 5\theta=-\dfrac{22\sqrt{2}}{243}$.
+Vì $\alpha=2\pi-5\theta$ nên $\cos\alpha=\dfrac{241}{243}$ và $\sin\alpha=\dfrac{22\sqrt{2}}{243}$. Do đó:
+\[\tan^2\alpha=\dfrac{\sin^2\alpha}{\cos^2\alpha}=\dfrac{(22\sqrt{2})^2}{241^2}=\dfrac{968}{58081}.\]
+Ta có $968=2^3\cdot 11^2$ và $58081=241^2$ ($241$ là số nguyên tố), nên $\gcd(968,58081)=1$, suy ra $a=968$, $b=58081$.
+Tổng $a+b=968+58081=59049=243^2=\left(3^5\right)^2=3^{10}$.
+Vậy số các ước nguyên dương của $a+b$ là $10+1=11$.
+}
 \end{ex}
 
 %---------------- Câu 38 ----------------
@@ -487,6 +872,18 @@ Bạn Hà & $a_1$ & $a_2$ & $a_3$ & $a_4$ & $a_5$ & $a_6$\\\hline
 \end{center}
 Khi bạn Hà viết xong, bạn An tính giá trị của $\gcd(a_1,2a_2,3a_3,4a_4,6a_5,12a_6)$ và thấy rằng kết quả ra
 lớn hơn $1$. Khi đó bạn Hà có tất cả bao nhiêu cách viết?
+\shortans{308}
+\loigiai{
+Các ước nguyên dương của $12$ là $S=\{1;2;3;4;6;12\}$, đều chỉ chứa các thừa số nguyên tố $2$ và $3$.
+Do đó $d=\gcd(a_1,2a_2,3a_3,4a_4,6a_5,12a_6)>1$ khi và chỉ khi $2\mid d$ hoặc $3\mid d$.
+\begin{itemize}
+\item Gọi $A$ là tập các hoán vị sao cho $2\mid d$. Vì $2a_2,4a_4,6a_5,12a_6$ luôn chẵn nên chỉ cần $a_1$ và $a_3$ đều chẵn. Trong $S$ có $4$ số chẵn $\{2;4;6;12\}$, nên có $A_4^2=12$ cách chọn $(a_1,a_3)$ và $4!=24$ cách xếp $4$ số còn lại. Suy ra $|A|=12\cdot 24=288$.
+\item Gọi $B$ là tập các hoán vị sao cho $3\mid d$. Vì $3a_3,6a_5,12a_6$ luôn chia hết cho $3$ nên chỉ cần $a_1,a_2,a_4$ đều chia hết cho $3$. Trong $S$ có đúng $3$ bội của $3$ là $\{3;6;12\}$, nên có $3!=6$ cách xếp chúng vào $(a_1,a_2,a_4)$ và $3!=6$ cách xếp $3$ số còn lại. Suy ra $|B|=6\cdot 6=36$.
+\item Gọi $A\cap B$ là tập các hoán vị sao cho $6\mid d$: khi đó $a_1,a_2,a_4\in\{3;6;12\}$ với $a_1$ chẵn (nên $a_1\in\{6;12\}$: $2$ cách; $a_2,a_4$ có $2!=2$ cách), và $a_3,a_5,a_6\in\{1;2;4\}$ với $a_3$ chẵn (nên $a_3\in\{2;4\}$: $2$ cách; $a_5,a_6$ có $2!=2$ cách). Suy ra $|A\cap B|=2\cdot 2\cdot 2\cdot 2=16$.
+\end{itemize}
+Theo nguyên lí bù trừ, số cách viết của bạn Hà là:
+\[|A\cup B|=|A|+|B|-|A\cap B|=288+36-16=308.\]
+}
 \end{ex}
 
 %---------------- Câu 39 ----------------
@@ -525,6 +922,22 @@ $5050$ (hàng dưới).}
     \begin{scope}[shift={(2.7,0)}]\ledchu1111110\end{scope}
   \end{scope}
 \end{tikzpicture}}
+\shortans{2005}
+\loigiai{
+Khi nhìn bảng LED $7$ đoạn trong suốt từ phía sau, thứ tự $4$ chữ số bị đảo ngược và mỗi chữ số bị lật đối xứng theo trục dọc.
+Xét phép lật đối xứng ngang từng chữ số chuẩn trên đèn $7$ đoạn (có khung $7$ thanh cố định):
+\begin{itemize}
+\item $0\leftrightarrow 0$; $8\leftrightarrow 8$; $2\leftrightarrow 5$ và $5\leftrightarrow 2$.
+\item Chữ số $1$ gồm $2$ thanh dọc bên phải khi lật sang thành $2$ thanh dọc bên trái (không trùng chuẩn hiển thị của chữ số $1$ trên khung $7$ đoạn); các chữ số $3,4,6,7,9$ khi lật không tạo ra chữ số hợp lệ.
+\end{itemize}
+Gọi số có $4$ chữ số cần tìm là $\overline{abcd}$ ($a\ne 0$). Để nhìn từ phía trước và phía sau đều thấy cùng một số, cặp $(a,d)$ và cặp $(b,c)$ phải là các cặp đối xứng nhau trong $\{(0,0),(8,8),(2,5),(5,2)\}$.
+Để $\overline{abcd}$ nhỏ nhất (với $a\ne 0$):
+\begin{itemize}
+\item Chọn chữ số hàng nghìn $a$ nhỏ nhất có thể: $a=2\Rightarrow d=5$.
+\item Chọn chữ số hàng trăm $b$ nhỏ nhất có thể: $b=0\Rightarrow c=0$.
+\end{itemize}
+Vậy số nhỏ nhất cần tìm là $2005$.
+}
 \end{ex}
 
 %---------------- Câu 40 ----------------
@@ -532,4 +945,27 @@ $5050$ (hàng dưới).}
 \begin{ex}
 Một chiếc máy đọc lần lượt các số nguyên từ $1$ tới $2026$, nhưng do lỗi kĩ thuật nên cứ gặp một số là bội
 của $3$ hoặc có chứa chữ số $3$ thì máy bị lỗi âm thanh. Máy đã bị lỗi âm thanh bao nhiêu lần?
+\shortans{1038}
+\loigiai{
+Gọi $A$ là tập các số trong $\{1;2;\ldots;2026\}$ chia hết cho $3$, và $B$ là tập các số trong $\{1;2;\ldots;2026\}$ có chứa chữ số $3$. Ta cần tính $|A\cup B|=|A|+|B|-|A\cap B|$.
+\begin{itemize}
+\item Số bội của $3$ từ $1$ đến $2026$ là $|A|=\left\lfloor\dfrac{2026}{3}\right\rfloor=675$.
+\item Đếm số các số trong $\{1;\ldots;2026\}$ \textbf{không} chứa chữ số $3$ (xét từ $0$ đến $2026$ rồi bỏ số $0$):
+  \begin{itemize}
+  \item Từ $0000$ đến $1999$: chữ số hàng nghìn $\in\{0;1\}$ ($2$ cách), $3$ chữ số sau $\in\{0;1;2;4;5;6;7;8;9\}$ ($9^3=729$ cách) $\Rightarrow 2\cdot 729=1458$ số.
+  \item Từ $2000$ đến $2026$: có $27$ số, trong đó các số chứa chữ số $3$ là $2003,2013,2023$ ($3$ số) $\Rightarrow 27-3=24$ số không chứa chữ số $3$.
+  \end{itemize}
+  Trừ đi số $0$, số các số trong $\{1;\ldots;2026\}$ không chứa chữ số $3$ là $1458+24-1=1481$.
+  Suy ra $|B|=2026-1481=545$.
+\item Đếm số các số trong $\{1;\ldots;2026\}$ \textbf{vừa} chia hết cho $3$ \textbf{vừa không} chứa chữ số $3$:
+  Trong tập $9$ chữ số $\{0;1;2;4;5;6;7;8;9\}$, số các chữ số chia $3$ dư $0,1,2$ đều bằng nhau và bằng $3$ ($\{0;6;9\}$, $\{1;4;7\}$, $\{2;5;8\}$).
+  \begin{itemize}
+  \item Từ $0000$ đến $1999$: chọn $3$ chữ số đầu tùy ý ($2\cdot 9\cdot 9=162$ cách), chữ số cuối có đúng $3$ cách chọn để tổng các chữ số chia hết cho $3\Rightarrow 162\cdot 3=486$ số (kể cả số $0$). Trừ số $0$ còn $485$ số.
+  \item Từ $2000$ đến $2026$: các bội của $3$ là $2001,2004,2007,2010,2013,2016,2019,2022,2025$ ($9$ số), trong đó có $1$ số chứa chữ số $3$ ($2013$) nên có $8$ số không chứa chữ số $3$.
+  \end{itemize}
+  Vậy có $485+8=493$ số chia hết cho $3$ và không chứa chữ số $3$, suy ra $|A\cap B|=675-493=182$.
+\end{itemize}
+Do đó số lần máy bị lỗi âm thanh là:
+\[|A\cup B|=675+545-182=1038.\]
+}
 \end{ex}

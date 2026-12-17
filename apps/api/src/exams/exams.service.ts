@@ -4036,17 +4036,31 @@ export class ExamsService {
         teacher: { select: { id: true, fullName: true } },
         _count: { select: { items: true } },
       },
-      orderBy: { createdAt: 'desc' },
+      orderBy: { createdAt: 'asc' },
     });
+    // Xếp theo số trong tên ("Đề TSA Đề 2" trước "Đề TSA Đề 10"), đề không có số xếp sau
+    const num = (t: string) => {
+      const m = /(\d+)\s*$/.exec(t || '');
+      return m ? Number(m[1]) : Number.MAX_SAFE_INTEGER;
+    };
+    exams.sort((x, y) => num(x.title) - num(y.title) || x.title.localeCompare(y.title, 'vi'));
     const attempts = await this.prisma.examAttempt.findMany({
       where: { studentId, examId: { in: exams.map((e) => e.id) } },
+      orderBy: { startedAt: 'asc' },
     });
-    const bestByExam: Record<string, number> = {};
+    const done: Record<string, { best: number; last: number; count: number }> = {};
+    const open = new Set<string>();
     for (const a of attempts) {
-      const s = a.score ?? 0;
-      if (!(a.examId in bestByExam) || s > bestByExam[a.examId]) {
-        bestByExam[a.examId] = s;
+      if (!a.submittedAt) {
+        open.add(a.examId); // lượt đang làm dở
+        continue;
       }
+      const s = a.score ?? 0;
+      const d = done[a.examId] || { best: s, last: s, count: 0 };
+      d.best = Math.max(d.best, s);
+      d.last = s;
+      d.count += 1;
+      done[a.examId] = d;
     }
     return exams.map((e) => ({
       id: e.id,
@@ -4056,8 +4070,10 @@ export class ExamsService {
       totalScore: e.totalScore,
       sections: e.sections,
       questionCount: e._count?.items ?? 0,
-      bestScore: bestByExam[e.id] ?? null,
-      attempts: attempts.filter((a) => a.examId === e.id).length,
+      bestScore: done[e.id]?.best ?? null,
+      lastScore: done[e.id]?.last ?? null,
+      attempts: done[e.id]?.count ?? 0,
+      inProgress: open.has(e.id),
     }));
   }
 
