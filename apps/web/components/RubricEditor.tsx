@@ -85,6 +85,13 @@ export default function RubricEditor({
   const setStep = (it: Item, i: number, p: Partial<Step>) =>
     patch(it.key, { steps: it.steps.map((s, j) => (j === i ? { ...s, ...p } : s)) });
 
+  function move(it: Item, i: number, by: -1 | 1) {
+    const steps = [...it.steps];
+    [steps[i], steps[i + by]] = [steps[i + by], steps[i]];
+    setEditing(null);
+    patch(it.key, { steps });
+  }
+
   async function draft(keys?: string[]) {
     if (keys && !confirm('AI sẽ soạn lại và thay barem hiện có của câu này. Tiếp tục?')) return;
     try {
@@ -102,6 +109,11 @@ export default function RubricEditor({
 
   async function save(approve: boolean) {
     if (!items) return;
+    const noPoint = items.find((i) => i.steps.some((s) => s.text.trim() && !(Number(s.points) > 0)));
+    if (noPoint) {
+      setError(`${noPoint.label}: có bước chưa ghi điểm`);
+      return;
+    }
     setSaving(true);
     setError('');
     try {
@@ -125,7 +137,10 @@ export default function RubricEditor({
     }
   }
 
-  const wrong = (items || []).filter((i) => !i.steps.length || Math.abs(sumOf(i) - Number(i.maxScore)) > 0.001);
+  const wrong = (items || []).filter(
+    (i) =>
+      !i.steps.length ||
+      i.steps.some((s) => !s.text.trim() || !(Number(s.points) > 0)) || Math.abs(sumOf(i) - Number(i.maxScore)) > 0.001);
   const total = r2((items || []).reduce((s, i) => s + (Number(i.maxScore) || 0), 0));
   const empty = (items || []).some((i) => !i.steps.length || i.stale);
 
@@ -255,11 +270,39 @@ export default function RubricEditor({
                           aria-label={`Điểm bước ${i + 1}`}
                           onChange={(e) => setStep(it, i, { points: e.target.value })}
                         />
+                        {it.steps.length > 1 && (
+                          <span className="aig-move">
+                            <button
+                              type="button"
+                              className="aig-close"
+                              title="Chuyển lên"
+                              aria-label={`Chuyển bước ${i + 1} lên`}
+                              disabled={i === 0}
+                              onClick={() => move(it, i, -1)}
+                            >
+                              ↑
+                            </button>
+                            <button
+                              type="button"
+                              className="aig-close"
+                              title="Chuyển xuống"
+                              aria-label={`Chuyển bước ${i + 1} xuống`}
+                              disabled={i === it.steps.length - 1}
+                              onClick={() => move(it, i, 1)}
+                            >
+                              ↓
+                            </button>
+                          </span>
+                        )}
                         <button
                           type="button"
                           className="aig-close"
+                          title="Xóa bước"
                           aria-label={`Xóa bước ${i + 1}`}
-                          onClick={() => patch(it.key, { steps: it.steps.filter((_, j) => j !== i) })}
+                          onClick={() => {
+                            setEditing(null);
+                            patch(it.key, { steps: it.steps.filter((_, j) => j !== i) });
+                          }}
                         >
                           ✕
                         </button>
@@ -270,7 +313,9 @@ export default function RubricEditor({
                         type="button"
                         className="aig-link"
                         onClick={() => {
-                          patch(it.key, { steps: [...it.steps, { id: '', text: '', points: 0.25 }] });
+                          // Điểm mặc định = phần còn thiếu; đã đủ thì để trống cho thầy cô tự chia lại
+                          const left = r2(Number(it.maxScore) - sum);
+                          patch(it.key, { steps: [...it.steps, { id: '', text: '', points: left > 0 ? left : '' }] });
                           setEditing(`${it.key}#${it.steps.length}`);
                         }}
                       >
@@ -306,7 +351,7 @@ export default function RubricEditor({
         <footer>
           {error && <p className="aig-error">{error}</p>}
           {!error && items && wrong.length > 0 && !drafting && (
-            <p className="aig-hint">Chưa duyệt được: {wrong.map((w) => w.label).join(', ')} chưa có bước hoặc tổng chưa khớp.</p>
+            <p className="aig-hint">Chưa duyệt được: {wrong.map((w) => w.label).join(', ')} còn bước trống, bước chưa có điểm hoặc tổng chưa khớp.</p>
           )}
           <span style={{ flex: 1 }} />
           <button type="button" className="btn btn-outline" disabled={saving || drafting || !items} onClick={() => save(false)}>

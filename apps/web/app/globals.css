@@ -5839,8 +5839,11 @@ span.bk-stats-h { cursor: default; }
 .aig-item input, .aig-item textarea { padding: 6px 8px; min-height: 38px; border: 1px solid var(--color-rule-2); border-radius: 8px; background: var(--color-surface); color: var(--color-ink); font-size: 14px; font-family: inherit; }
 .aig-item input[type='number'] { width: 76px; }
 .aig-row { display: flex; align-items: flex-start; gap: 8px; }
-.aig-row textarea { width: 100%; }
-.aig-row textarea, .aig-view, .aig-edit { flex: 1; min-width: 0; line-height: 1.5; resize: vertical; }
+.aig-row textarea { width: 100%; resize: vertical; }
+.aig-move { flex: none; display: flex; }
+.aig-close:disabled { opacity: 0.3; cursor: default; }
+@media (max-width: 600px) { .aig-row { flex-wrap: wrap; } .aig-row .aig-view, .aig-row .aig-edit { flex-basis: calc(100% - 40px); } .aig-row > input { margin-left: 28px; } }
+.aig-row textarea, .aig-view, .aig-edit { flex: 1; min-width: 0; line-height: 1.5; }
 .aig-view { font-size: 15px; padding: 8px 10px; min-height: 38px; overflow-x: auto; cursor: text; border: 1px solid transparent; border-radius: 8px; }
 .aig-view:hover, .aig-view:focus-visible { border-color: var(--color-rule-2); background: var(--color-paper-2); }
 .aig-live { padding: 6px 10px; font-size: 15px; overflow-x: auto; }

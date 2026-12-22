@@ -19,6 +19,7 @@ Chủ dự án duyệt 22/12/2026: Đợt 1 + Đợt 2, được thêm bảng CS
 
 ## Đợt 2 — barem
 - [x] 23/12: hộp soạn barem hiện sẵn công thức; bấm vào bước mới mở ô sửa, có xem trước ngay bên dưới.
+- [x] 23/12: nút ↑ ↓ đổi thứ tự bước; bước mới tự lấy phần điểm còn thiếu; chặn duyệt khi còn bước trống hoặc chưa có điểm.
 - [x] Bảng `GradingRubric`, `AiGrading` (chỉ thêm mới).
 - [x] `GET /courses/:c/assignments/:id/rubric`, `POST …/rubric/draft`, `PATCH …/rubric`, `POST|GET …/submissions/:s/ai-grade`; soạn và chấm chạy nền, tối đa 2 lượt gọi AI cùng lúc.
 - [x] Web: `components/AiGradingPanel.tsx`, `components/RubricEditor.tsx`.
