@@ -39,7 +39,7 @@ export default function RubricEditor({
   const [items, setItems] = useState<Item[] | null>(null);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
-  const [preview, setPreview] = useState<Record<string, boolean>>({});
+  const [editing, setEditing] = useState<string | null>(null); // "<mã câu>#<số thứ tự bước>" đang mở ô sửa
   const dirty = useRef<Set<string>>(new Set());
   const box = useRef<HTMLDivElement>(null);
 
@@ -144,7 +144,7 @@ export default function RubricEditor({
           <div>
             <h2 id="aig-title">Barem chấm tự luận</h2>
             <p className="aig-hint">
-              AI soạn nháp, thầy cô sửa và duyệt. Tổng {vn(total)} điểm.
+              AI soạn nháp, thầy cô bấm vào từng bước để sửa rồi duyệt. Tổng {vn(total)} điểm.
             </p>
           </div>
           <button type="button" className="aig-close" aria-label="Đóng" onClick={close}>
@@ -206,17 +206,46 @@ export default function RubricEditor({
                     {it.steps.map((s, i) => (
                       <div key={i} className="aig-row">
                         <span className="aig-no">{i + 1}</span>
-                        {preview[it.key] ? (
-                          <div className="aig-view">
-                            <LatexRenderer content={s.text} />
+                        {editing === `${it.key}#${i}` || !s.text.trim() ? (
+                          <div className="aig-edit">
+                            <textarea
+                              rows={2}
+                              value={s.text}
+                              autoFocus={editing === `${it.key}#${i}`}
+                              placeholder="Nội dung bước, công thức đặt trong $...$"
+                              aria-label={`${it.label}, bước ${i + 1}`}
+                              onFocus={() => setEditing(`${it.key}#${i}`)}
+                              onBlur={() => setEditing(null)}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Escape') {
+                                  e.stopPropagation(); // chỉ đóng ô sửa, không đóng cả hộp barem
+                                  setEditing(null);
+                                }
+                              }}
+                              onChange={(e) => setStep(it, i, { text: e.target.value })}
+                            />
+                            {s.text.includes('$') && (
+                              <div className="aig-live">
+                                <LatexRenderer content={s.text} />
+                              </div>
+                            )}
                           </div>
                         ) : (
-                          <textarea
-                            rows={2}
-                            value={s.text}
-                            aria-label={`${it.label}, bước ${i + 1}`}
-                            onChange={(e) => setStep(it, i, { text: e.target.value })}
-                          />
+                          <div
+                            className="aig-view"
+                            role="button"
+                            tabIndex={0}
+                            title="Bấm để sửa"
+                            onClick={() => setEditing(`${it.key}#${i}`)}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault();
+                                setEditing(`${it.key}#${i}`);
+                              }
+                            }}
+                          >
+                            <LatexRenderer content={s.text} />
+                          </div>
                         )}
                         <input
                           type="number"
@@ -240,19 +269,15 @@ export default function RubricEditor({
                       <button
                         type="button"
                         className="aig-link"
-                        onClick={() => patch(it.key, { steps: [...it.steps, { id: '', text: '', points: 0.25 }] })}
+                        onClick={() => {
+                          patch(it.key, { steps: [...it.steps, { id: '', text: '', points: 0.25 }] });
+                          setEditing(`${it.key}#${it.steps.length}`);
+                        }}
                       >
                         Thêm bước
                       </button>
                       {it.steps.length > 0 && (
                         <>
-                          <button
-                            type="button"
-                            className="aig-link"
-                            onClick={() => setPreview((p) => ({ ...p, [it.key]: !p[it.key] }))}
-                          >
-                            {preview[it.key] ? 'Sửa chữ' : 'Xem công thức'}
-                          </button>
                           <button type="button" className="aig-link" onClick={() => draft([it.key])}>
                             AI soạn lại
                           </button>
