@@ -407,10 +407,47 @@ model AssignmentSubmission {
   gradedAt       DateTime?
 
   history        AssignmentSubmissionHistory[]
+  aiGrading      AiGrading?
 
   @@unique([assignmentId, studentId])
   @@index([assignmentId])
   @@index([studentId])
+}
+
+// Barem chấm tự luận từng bước. Bảng riêng (không phải cột trong Question/Assignment)
+// để không bao giờ lọt sang học sinh qua các API trả nguyên câu hỏi / bài giao.
+//   key = "a:<assignmentId>:<mã câu>" : barem của câu trong một bài giao
+//   key = "q:<questionId>"            : barem đã duyệt của câu ngân hàng, dùng lại cho bài/đề khác
+model GradingRubric {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  maxScore    Float
+  steps       Json     // [{id, text, points}]
+  note        String?  @db.Text // lưu ý riêng của GV cho AI
+  warning     String?  @db.Text // AI thấy lời giải mẫu có vấn đề
+  approved    Boolean  @default(false)
+  contentHash String   // đề/lời giải đổi → phải duyệt lại
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Kết quả AI chấm một bài nộp (chỉ GV xem). GV chốt điểm ở AssignmentSubmission.score
+model AiGrading {
+  id           String   @id @default(cuid())
+  submissionId String   @unique
+  submission   AssignmentSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  status       String   // RUNNING | DONE | ERROR
+  result       Json?    // {units: [{key, label, score, maxScore, transcription, comment, steps, flags}], notes}
+  aiScore      Float?
+  teacherSteps Json?    // điểm từng bước GV đã sửa: {"<mã câu>#<bước>": điểm}
+  teacherScore Float?   // tổng theo GV, để đo độ lệch AI – GV
+  model        String?
+  inputTokens  Int      @default(0)
+  outputTokens Int      @default(0)
+  error        String?  @db.Text
+  submittedAt  DateTime? // bản nộp đã chấm; khác submission.submittedAt = HS đã nộp lại
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 }
 
 // Lịch sử từng lần nộp/sửa bài (để giáo viên đối chiếu)

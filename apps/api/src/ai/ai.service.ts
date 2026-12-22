@@ -1,190 +1,257 @@
-import { HttpException, Injectable } from '@nestjs/common';
+import { HttpException, Injectable, Logger } from '@nestjs/common';
+import {
+  draftPrompt,
+  fitSteps,
+  gradePrompt,
+  parseAiJson,
+  readGrades,
+  type GradedUnit,
+  type GradeUnit,
+  type RubricStep,
+} from './essay-rubric';
+
+type Provider = { name: string; base: string; key: string; model: string };
+type AiReply = { text: string; model: string; inputTokens: number; outputTokens: number };
+type CallOpts = { maxTokens: number; temperature?: number; thinking?: boolean; timeoutMs?: number };
+
+// DeepSeek đã khai tử các tên này từ 24/07/2026
+const RETIRED_DEEPSEEK = ['deepseek-chat', 'deepseek-reasoner'];
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 @Injectable()
 export class AiService {
-  private async chat(
-    messages: { role: string; content: string }[],
-  ): Promise<string> {
-    const baseUrl = process.env.DEEPSEEK_BASE_URL || 'https://api.deepseek.com';
-    const apiKey = process.env.DEEPSEEK_API_KEY;
+  private readonly log = new Logger('AI');
 
-    if (!apiKey || apiKey.startsWith('sk-chua')) {
-      throw new HttpException('Chưa cấu hình DeepSeek API key', 500);
-    }
+  // ============ NGUỒN AI (cấu hình trong .env) ============
 
-    let res: Response;
-    try {
-      res = await fetch(`${baseUrl}/chat/completions`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${apiKey}`,
-        },
-        body: JSON.stringify({
-          model: 'deepseek-chat',
-          messages,
-          temperature: 0.3,
-          max_tokens: 2000,
-        }),
-      });
-    } catch (e) {
-      throw new HttpException(
-        'Không kết nối được DeepSeek: ' + (e as Error).message,
-        503,
-      );
-    }
-
-    if (!res.ok) {
-      const err = await res.text();
-      throw new HttpException(
-        'DeepSeek API lỗi: ' + err.slice(0, 300),
-        502,
-      );
-    }
-
-    const data: any = await res.json();
-    return data.choices?.[0]?.message?.content || '';
+  private deepseek(): Provider | null {
+    const key = process.env.DEEPSEEK_API_KEY;
+    if (!key || key.startsWith('sk-chua')) return null;
+    const base = (process.env.DEEPSEEK_BASE_URL || 'https://api.deepseek.com').replace(/\/$/, '');
+    const official = base.includes('deepseek.com');
+    let model = process.env.DEEPSEEK_MODEL || (official ? 'deepseek-flash' : 'deepseek-chat');
+    if (official && RETIRED_DEEPSEEK.includes(model)) model = 'deepseek-flash';
+    return { name: 'DeepSeek', base, key, model };
   }
 
-  private parseJson(text: string): any {
-    let cleaned = text.trim();
-    const fence = cleaned.match(/```(?:json)?\s*([\s\S]*?)```/);
-    if (fence) cleaned = fence[1].trim();
-    // Hỗ trợ cả đối tượng {...} và mảng [...]
-    const startObj = cleaned.indexOf('{');
-    const startArr = cleaned.indexOf('[');
-    let start: number;
-    let end: number;
-    if (startArr !== -1 && (startObj === -1 || startArr < startObj)) {
-      start = startArr;
-      end = cleaned.lastIndexOf(']');
-    } else {
-      start = startObj;
-      end = cleaned.lastIndexOf('}');
-    }
-    if (start !== -1 && end > start) cleaned = cleaned.slice(start, end + 1);
-    return JSON.parse(cleaned);
+  private envProvider(prefix: string, name: string): Provider | null {
+    const key = process.env[`${prefix}_API_KEY`];
+    const base = process.env[`${prefix}_BASE_URL`];
+    const model = process.env[`${prefix}_MODEL`];
+    return key && base && model ? { name, base: base.replace(/\/$/, ''), key, model } : null;
   }
 
-  async gradeEssay(prompt: string, rubric: string, studentAnswer: string) {
-    const system =
-      'Bạn là giáo viên Toán THPT giàu kinh nghiệm, chấm bài RẤT NGHIÊM KHẮC như chấm thi thật. Chỉ trả về JSON hợp lệ.';
-    const user = [
-      'Đề bài: ' + prompt,
-      'Đáp án/tiêu chí: ' + (rubric || 'Không có'),
-      'Bài làm học sinh: ' + studentAnswer,
-      '',
-      'Yêu cầu chấm nghiêm khắc như giáo viên:',
-      '- Trừ điểm nếu thiếu bước lập luận, thiếu điều kiện, thiếu kết luận',
-      '- Trừ điểm nếu trình bày lộn xộn, không rõ ràng, sai ký hiệu toán học',
-      '- Không cho điểm tối đa nếu bài làm không hoàn chỉnh',
-      '',
-      'Hãy trả về JSON với đúng các trường sau:',
-      '{"score": <số từ 0 đến 10>, "strengths": [<các điểm mạnh>], "weaknesses": [<các điểm yếu cần cải thiện>], "suggestion": "<nhận xét tổng thể về cả nội dung VÀ cách trình bày>"}',
-    ].join('\n');
+  // Nguồn đọc được ảnh, theo thứ tự ưu tiên: VISION → model dự phòng của VISION → DeepSeek → Cloudflare
+  private visionProviders(): Provider[] {
+    const v = this.envProvider('VISION', 'VISION');
+    const fb = process.env.VISION_MODEL_FALLBACK;
+    return [
+      v,
+      v && fb && fb !== v.model ? { ...v, name: 'VISION dự phòng', model: fb } : null,
+      this.deepseek(),
+      this.envProvider('CF_VISION', 'Cloudflare'),
+    ].filter((x): x is Provider => !!x);
+  }
 
-    const content = await this.chat([
-      { role: 'system', content: system },
-      { role: 'user', content: user },
-    ]);
+  // Nguồn chấm tự luận: đặt GRADE_API_KEY / GRADE_BASE_URL / GRADE_MODEL để dùng riêng một AI cho việc chấm
+  private gradeProviders(): Provider[] {
+    const g = this.envProvider('GRADE', 'GRADE');
+    return g ? [g, ...this.visionProviders()] : this.visionProviders();
+  }
 
-    try {
-      return this.parseJson(content);
-    } catch (e) {
+  // Gọi một nguồn (chuẩn OpenAI chat/completions). Lỗi → ném Error có nội dung đọc được, không lộ khóa.
+  private async call(p: Provider, messages: any[], o: CallOpts): Promise<AiReply> {
+    const body: any = { model: p.model, messages, max_tokens: o.maxTokens };
+    // Claude đời mới từ chối temperature khác mặc định → không gửi
+    if (o.temperature !== undefined && !p.base.includes('anthropic.com')) body.temperature = o.temperature;
+    if (o.thinking === false && p.base.includes('deepseek.com')) body.thinking = { type: 'disabled' };
+
+    for (let attempt = 0; ; attempt++) {
+      let res: Response;
+      try {
+        res = await fetch(`${p.base}/chat/completions`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${p.key}` },
+          body: JSON.stringify(body),
+          signal: AbortSignal.timeout(o.timeoutMs ?? 90000),
+        });
+      } catch (e) {
+        const timeout = (e as Error).name === 'TimeoutError';
+        throw new Error(timeout ? 'quá thời gian chờ' : 'không kết nối được');
+      }
+      if ([429, 500, 502, 503, 529].includes(res.status) && attempt < 2) {
+        await res.text().catch(() => '');
+        await sleep(2500 * (attempt + 1));
+        continue;
+      }
+      if (!res.ok) {
+        const t = (await res.text().catch(() => '')).split(p.key).join('***');
+        throw new Error(`mã ${res.status}: ${t.replace(/\s+/g, ' ').slice(0, 200)}`);
+      }
+      const data: any = await res.json();
+      const choice = data?.choices?.[0];
+      const text = String(choice?.message?.content || '');
+      if (choice?.finish_reason === 'length') throw new Error('câu trả lời quá dài, bị cắt giữa chừng');
+      if (!text.trim()) throw new Error('trả về rỗng');
       return {
-        raw: content,
-        score: null,
-        strengths: [],
-        weaknesses: [],
-        suggestion: '',
+        text,
+        model: p.model,
+        inputTokens: Number(data?.usage?.prompt_tokens) || 0,
+        outputTokens: Number(data?.usage?.completion_tokens) || 0,
       };
     }
   }
 
-  // ============ CHẤM ẢNH BÀI LÀM (VISION: Qwen-VL / Gemini) ============
-
-  visionConfigured(): boolean {
-    return !!(
-      (process.env.DEEPSEEK_API_KEY && process.env.DEEPSEEK_BASE_URL) ||
-      (process.env.CF_VISION_API_KEY &&
-        process.env.CF_VISION_BASE_URL &&
-        process.env.CF_VISION_MODEL) ||
-      (process.env.VISION_API_KEY &&
-        process.env.VISION_BASE_URL &&
-        process.env.VISION_MODEL)
-    );
+  // Thử lần lượt các nguồn, mỗi nguồn trả JSON hợp lệ mới tính là được. Hỏng hết → báo rõ từng nguồn lỗi gì.
+  private async askJson<T>(
+    providers: Provider[],
+    messages: any[],
+    o: CallOpts,
+    read: (json: any) => T | null,
+  ): Promise<{ value: T; reply: AiReply }> {
+    if (!providers.length) throw new HttpException('Chưa cấu hình khóa AI trên máy chủ', 503);
+    const errors: string[] = [];
+    for (const p of providers) {
+      try {
+        const reply = await this.call(p, messages, o);
+        let value: T | null = null;
+        try {
+          value = read(parseAiJson(reply.text));
+        } catch {
+          /* JSON hỏng → coi như nguồn này lỗi */
+        }
+        if (value !== null) return { value, reply };
+        errors.push(`${p.name} (${p.model}): trả lời sai định dạng`);
+      } catch (e) {
+        errors.push(`${p.name} (${p.model}): ${(e as Error).message}`);
+      }
+      this.log.warn(errors[errors.length - 1]);
+    }
+    throw new HttpException('AI không trả được kết quả. ' + errors.join(' · '), 502);
   }
 
-  // Gọi vision qua NHIỀU nguồn: DeepSeek (chính) → Gemini (dự phòng) → Cloudflare (nếu cấu hình)
-  private async visionChat(contentParts: any[], maxTokens = 1500): Promise<string | null> {
-    const providers: { base: string; key: string; model: string }[] = [];
-    if (
-      process.env.DEEPSEEK_API_KEY &&
-      process.env.DEEPSEEK_BASE_URL
-    ) {
-      providers.push({
-        base: process.env.DEEPSEEK_BASE_URL.replace(/\/$/, ''),
-        key: process.env.DEEPSEEK_API_KEY,
-        model: process.env.DEEPSEEK_MODEL || 'deepseek-chat',
-      });
+  private async chat(
+    messages: { role: string; content: string }[],
+  ): Promise<string> {
+    const p = this.deepseek();
+    if (!p) throw new HttpException('Chưa cấu hình DeepSeek API key', 500);
+    try {
+      return (await this.call(p, messages, { maxTokens: 4000, temperature: 0.3, thinking: false })).text;
+    } catch (e) {
+      throw new HttpException('DeepSeek API lỗi: ' + (e as Error).message, 502);
     }
-    if (
-      process.env.CF_VISION_API_KEY &&
-      process.env.CF_VISION_BASE_URL &&
-      process.env.CF_VISION_MODEL
-    ) {
-      providers.push({
-        base: process.env.CF_VISION_BASE_URL,
-        key: process.env.CF_VISION_API_KEY,
-        model: process.env.CF_VISION_MODEL,
-      });
-    }
-    if (
-      process.env.VISION_API_KEY &&
-      process.env.VISION_BASE_URL &&
-      process.env.VISION_MODEL
-    ) {
-      providers.push({
-        base: process.env.VISION_BASE_URL,
-        key: process.env.VISION_API_KEY,
-        model: process.env.VISION_MODEL,
-      });
-    }
-    if (!providers.length) return null;
+  }
 
-    for (const prov of providers) {
+  private parseJson(text: string): any {
+    return parseAiJson(text);
+  }
+
+  // ============ CHẤM TỰ LUẬN THEO BAREM ============
+
+  // Tối đa 2 bài chấm cùng lúc (VPS 2GB; mỗi bài giữ vài MB ảnh trong bộ nhớ)
+  private running = 0;
+  private waiting: (() => void)[] = [];
+  private async slot<T>(fn: () => Promise<T>): Promise<T> {
+    if (this.running >= 2) await new Promise<void>((r) => this.waiting.push(r));
+    else this.running++;
+    try {
+      return await fn();
+    } finally {
+      const next = this.waiting.shift();
+      if (next) next(); // nhường chỗ cho bài kế tiếp
+      else this.running--;
+    }
+  }
+
+  gradingConfigured(): boolean {
+    return this.gradeProviders().length > 0;
+  }
+
+  /** Soạn nháp barem cho một câu. Thầy cô phải duyệt trước khi dùng để chấm. */
+  async draftRubric(
+    u: { content: string; solution?: string | null; maxScore: number; note?: string | null },
+    images: string[] = [],
+  ): Promise<{ steps: RubricStep[]; warning: string }> {
+    return this.slot(async () => {
+      const content = [
+        { type: 'text', text: draftPrompt(u) },
+        ...images.map((url) => ({ type: 'image_url', image_url: { url } })),
+      ];
+      const { value } = await this.askJson(
+        this.gradeProviders(),
+        [{ role: 'user', content }],
+        { maxTokens: 16000, timeoutMs: 180000 },
+        (j) => {
+          const steps = fitSteps(j?.steps, u.maxScore);
+          return steps.length ? { steps, warning: String(j?.warning || '').trim() } : null;
+        },
+      );
+      return value;
+    });
+  }
+
+  /** Chấm các câu theo barem trong MỘT lần gọi (ảnh chỉ gửi một lần). Hỏng → ném lỗi, không trả điểm giả. */
+  async gradeWithRubric(
+    units: GradeUnit[],
+    studentText: string,
+    load: () => Promise<{ images: string[]; examImages?: string[]; notes?: string[] }>,
+  ): Promise<{ units: GradedUnit[]; notes: string[]; model: string; inputTokens: number; outputTokens: number }> {
+    return this.slot(async () => {
+      const { images, examImages = [], notes = [] } = await load();
+      if (!images.length && !studentText.trim()) {
+        throw new HttpException('Không mở được bài làm (không có chữ, ảnh hoặc PDF đọc được)', 422);
+      }
+      const pic = (url: string) => ({ type: 'image_url', image_url: { url } });
+      const content: any[] = [{ type: 'text', text: gradePrompt(units, studentText) }];
+      if (examImages.length) {
+        content.push({ type: 'text', text: 'ẢNH ĐỀ BÀI (không phải bài làm):' }, ...examImages.map(pic));
+      }
+      images.forEach((url, i) => {
+        content.push({ type: 'text', text: `ẢNH BÀI LÀM — trang ${i + 1}/${images.length}:` }, pic(url));
+      });
+      const { value, reply } = await this.askJson(
+        this.gradeProviders(),
+        [{ role: 'user', content }],
+        { maxTokens: 24000, timeoutMs: 240000 },
+        (j) => {
+          const g = readGrades(j, units);
+          // Không đọc được bước nào → coi như trả lời hỏng, chuyển nguồn khác
+          return g.some((x) => x.steps.some((s) => s.got !== null)) ? g : null;
+        },
+      );
+      return {
+        units: value,
+        notes,
+        model: reply.model,
+        inputTokens: reply.inputTokens,
+        outputTokens: reply.outputTokens,
+      };
+    });
+  }
+
+  // ============ ĐỌC ẢNH CÔNG THỨC ============
+
+  visionConfigured(): boolean {
+    return this.visionProviders().length > 0;
+  }
+
+  // Thử lần lượt các nguồn đọc ảnh; hỏng hết → null
+  private async visionChat(contentParts: any[], maxTokens = 1500): Promise<string | null> {
+    for (const p of this.visionProviders()) {
       try {
-        for (let attempt = 0; attempt < 2; attempt++) {
-          const res = await fetch(`${prov.base}/chat/completions`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Authorization: `Bearer ${prov.key}`,
-            },
-            body: JSON.stringify({
-              model: prov.model,
-              messages: [{ role: 'user', content: contentParts }],
-              temperature: 0.1,
-              max_tokens: maxTokens,
-            }),
-          });
-          if (res.status === 429) {
-            await new Promise((r) => setTimeout(r, 2500));
-            continue;
-          }
-          if (!res.ok) break; // lỗi khác → chuyển nguồn dự phòng
-          const data: any = await res.json();
-          let text: string = data?.choices?.[0]?.message?.content || '';
-          text = String(text)
-            .trim()
-            .replace(/^```(?:latex|tex)?\s*/i, '')
-            .replace(/\s*```$/, '')
-            .trim();
-          if (text) return text;
-          break;
-        }
-      } catch {
-        /* chuyển nguồn dự phòng */
+        const r = await this.call(p, [{ role: 'user', content: contentParts }], {
+          maxTokens: Math.max(maxTokens, 4000),
+          temperature: 0.1,
+          thinking: false,
+        });
+        const text = r.text
+          .trim()
+          .replace(/^```(?:latex|tex)?\s*/i, '')
+          .replace(/\s*```$/, '')
+          .trim();
+        if (text) return text;
+      } catch (e) {
+        this.log.warn(`Đọc ảnh — ${p.name} (${p.model}): ${(e as Error).message}`);
       }
     }
     return null;
@@ -259,163 +326,6 @@ export class AiService {
       if (r2) latex = r2;
     }
     return latex;
-  }
-
-  // Chấm bài qua ảnh chụp (trình bày + nội dung). Trả null nếu không có vision
-  async gradeEssayImages(
-    prompt: string,
-    rubric: string,
-    images: string[],
-  ): Promise<any | null> {
-    if (!this.visionConfigured() || !images || !images.length) return null;
-
-    const publicBase = (process.env.PUBLIC_WEB_URL || '').replace(/\/$/, '');
-    const contentParts: any[] = [
-      {
-        type: 'text',
-        text: [
-          'Bạn là giáo viên Toán THPT chấm bài qua ẢNH CHỤP vở của học sinh. Chấm NGHIÊM KHẮC như giáo viên.',
-          'Đề bài: ' + prompt,
-          'Tiêu chí chấm: ' + (rubric || 'Không có'),
-          'Các ảnh dưới đây là bài làm của học sinh (có thể nhiều trang).',
-          'Hãy đánh giá: (1) tính đúng đắn của lời giải; (2) đầy đủ các bước lập luận; (3) CÁCH TRÌNH BÀY: chữ viết, sạch sẽ, bố cục rõ ràng, đúng ký hiệu toán học.',
-          'Chỉ trả về JSON: {"score": <số 0-10>, "strengths": [..], "weaknesses": [..], "suggestion": "<nhận xét cả nội dung và trình bày>"}',
-        ].join('\n'),
-      },
-      ...images.map((url) => ({
-        type: 'image_url',
-        image_url: { url: publicBase + url },
-      })),
-    ];
-
-    try {
-      let res: Response | null = null;
-      let data: any = null;
-      // Thử lại khi nguồn quá tải (429/503/529) — Gemini hay báo "high demand" tạm thời
-      const fallbackModel =
-        process.env.VISION_MODEL_FALLBACK || 'gemini-3.5-flash';
-      for (let attempt = 0; attempt < 3; attempt++) {
-        res = await fetch(
-          `${process.env.VISION_BASE_URL}/chat/completions`,
-          {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Authorization: `Bearer ${process.env.VISION_API_KEY}`,
-            },
-            body: JSON.stringify({
-              // Model chính bận → tự chuyển model dự phòng
-              model:
-                attempt === 2 && fallbackModel
-                  ? fallbackModel
-                  : process.env.VISION_MODEL,
-              messages: [{ role: 'user', content: contentParts }],
-              temperature: 0.3,
-              max_tokens: 2000,
-            }),
-          },
-        );
-        if (res.status === 429 || res.status === 503 || res.status === 529) {
-          await new Promise((r) => setTimeout(r, 2500 * (attempt + 1)));
-          continue;
-        }
-        break;
-      }
-      if (!res || !res.ok) {
-        // Thử nguồn dự phòng (visionChat có nhiều provider + retry)
-        const fb = await this.visionChat(contentParts, 2000);
-        if (fb) return this.parseJson(fb);
-        throw new Error(
-          'Vision API lỗi: ' +
-            (res ? (await res.text()).slice(0, 200) : 'không phản hồi'),
-        );
-      }
-      data = await res.json();
-      const text = data.choices?.[0]?.message?.content || '';
-      return this.parseJson(text);
-    } catch (e) {
-      return { error: (e as Error).message };
-    }
-  }
-
-  // Chấm tổng hợp: nội dung chữ (DeepSeek) + trình bày ảnh (Vision nếu có)
-  async gradeEssayFull(
-    prompt: string,
-    rubric: string,
-    content: string,
-    images: string[],
-  ) {
-    // Nếu bài nộp CHỈ có ảnh/PDF (không có chữ) → bỏ qua chấm chữ, chỉ chấm ảnh
-    const hasRealText =
-      !!content &&
-      content.trim() !== '' &&
-      content !== '(bài làm chỉ có ảnh)' &&
-      content !== '(bài làm dạng PDF)' &&
-      content !== '(xem ảnh/PDF)' &&
-      content !== '(xem ảnh)';
-    let textResult: any;
-    if (hasRealText) {
-      try {
-        textResult = await this.gradeEssay(prompt, rubric, content);
-      } catch (e) {
-        textResult = { error: (e as Error).message };
-      }
-    } else {
-      textResult = {};
-    }
-
-    const visionResult = await this.gradeEssayImages(
-      prompt,
-      rubric,
-      images || [],
-    );
-
-    const hasTextScore = typeof textResult?.score === 'number';
-    const hasVisionScore =
-      visionResult && typeof visionResult.score === 'number';
-
-    let score: number | null = null;
-    if (hasTextScore && hasVisionScore) {
-      score = Math.round((0.6 * textResult.score + 0.4 * visionResult.score) * 10) / 10;
-    } else if (hasTextScore) {
-      score = textResult.score;
-    } else if (hasVisionScore) {
-      score = visionResult.score;
-    }
-
-    const parts: string[] = [];
-    if (hasTextScore || textResult?.suggestion) {
-      parts.push(
-        `Nội dung: ${textResult?.suggestion || '—'}` +
-          (textResult?.strengths?.length
-            ? '\n' + textResult.strengths.map((s: string) => `• Mạnh: ${s}`).join('\n')
-            : ''),
-      );
-    }
-    if (hasVisionScore || visionResult?.suggestion) {
-      parts.push(
-        `Trình bày (qua ảnh): ${visionResult?.suggestion || '—'}` +
-          (visionResult?.weaknesses?.length
-            ? '\n' +
-              visionResult.weaknesses
-                .map((w: string) => `• Cần cải thiện: ${w}`)
-                .join('\n')
-            : ''),
-      );
-    }
-    if (!hasVisionScore && (images || []).length > 0) {
-      parts.push(
-        '(AI đọc ảnh chưa trả kết quả — có thể nguồn AI đang bận, hãy bấm "Chấm bằng AI" lại sau ít phút.)',
-      );
-    }
-
-    return {
-      score,
-      suggestion: parts.join('\n'),
-      strengths: textResult?.strengths || visionResult?.strengths || [],
-      weaknesses: textResult?.weaknesses || visionResult?.weaknesses || [],
-      raw: { text: textResult, vision: visionResult },
-    };
   }
 
   async classifyQuestion(content: string) {

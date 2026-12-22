@@ -13,6 +13,16 @@ import { QuestionType, Role } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { GamificationService } from '../gamification/gamification.service';
 import { AiService } from '../ai/ai.service';
+import {
+  contentHash,
+  feedbackText,
+  fitSteps,
+  round2,
+  wholeQuestionStep,
+  type GradedUnit,
+  type RubricStep,
+} from '../ai/essay-rubric';
+import { loadEssayImages } from '../common/essay-images';
 import { MailService } from '../mail/mail.service';
 import { CreateExamDto } from './dto/create-exam.dto';
 import { buildTablePdf, buildXlsx, escapeTex, safeFilename } from '../common/export.helper';
@@ -3081,12 +3091,14 @@ export class ExamsService {
     const finalScore = Math.round(
       Math.max(0, Math.min(item.score, Number(dto.finalScore) || 0)) * 100,
     ) / 100;
+    const prevFinal = ans.finalScore;
     ans.finalScore = finalScore;
     ans.finalComment = dto.finalComment || null;
     answers[itemId] = ans;
 
-    // Tính lại tổng điểm: trừ điểm AI cũ, cộng điểm GV chốt
-    const oldAiScore = typeof ans.aiScore === 'number' ? ans.aiScore : 0;
+    // Tính lại tổng điểm: trừ điểm đang tính cho câu này (GV đã chốt trước đó, nếu không thì điểm AI)
+    const oldAiScore =
+      typeof prevFinal === 'number' ? prevFinal : typeof ans.aiScore === 'number' ? ans.aiScore : 0;
     const newTotal = Math.round(
       ((attempt.score ?? 0) - oldAiScore + finalScore) * 100,
     ) / 100;
@@ -4991,6 +5003,130 @@ export class ExamsService {
     return this.prisma.exam.update({ where: { id: examId }, data });
   }
 
+  // Điểm tự động (mọi loại câu trừ tự luận) khi bài làm nộp ngoài phòng thi online.
+  // Bài làm có thể ghi theo mã mục đề (item.id) hoặc mã câu hỏi (question.id).
+  autoScoreObjective(exam: any, answers: any): number {
+    let sum = 0;
+    for (const item of exam?.items || []) {
+      const q = item.question;
+      if (q.type === QuestionType.ESSAY) continue;
+      const a = answers?.[item.id] ?? answers?.[q.id];
+      if (a === undefined || a === null || a === '') continue;
+      sum +=
+        q.type === QuestionType.TRUE_FALSE
+          ? (item.score || 0) * this.tfFraction(q, a, this.isTsa(exam)).fraction
+          : this.gradeQuestion(q, a)
+            ? item.score || 0
+            : 0;
+    }
+    return round2(sum);
+  }
+
+  // AI chấm các câu tự luận của một lượt thi rồi ghi điểm vào lượt thi.
+  // rubrics: barem theo mã mục đề; thiếu → barem đã duyệt của câu ngân hàng → chấm chung cả câu.
+  async gradeAttemptEssays(
+    attemptId: string,
+    rubrics: Record<string, { steps: RubricStep[]; note?: string | null }> = {},
+  ): Promise<{
+    units: GradedUnit[];
+    notes: string[];
+    errors: string[];
+    model: string;
+    inputTokens: number;
+    outputTokens: number;
+    score: number | null;
+  }> {
+    const out = {
+      units: [] as GradedUnit[],
+      notes: [] as string[],
+      errors: [] as string[],
+      model: '',
+      inputTokens: 0,
+      outputTokens: 0,
+      score: null as number | null,
+    };
+    const attempt = await this.prisma.examAttempt.findUnique({ where: { id: attemptId } });
+    if (!attempt) return out;
+    const exam = await this.prisma.exam.findUnique({
+      where: { id: attempt.examId },
+      include: { items: { include: { question: true }, orderBy: { order: 'asc' } } },
+    });
+    if (!exam) return out;
+    const essays = (exam.items as any[])
+      .map((item, i) => ({ item, no: i + 1 }))
+      .filter((x) => x.item.question.type === QuestionType.ESSAY);
+    const saved = await this.prisma.gradingRubric.findMany({
+      where: { key: { in: essays.map((x) => 'q:' + x.item.question.id) }, approved: true },
+    });
+    const byKey = new Map<string, any>(saved.map((r: any) => [r.key, r]));
+    const answers = (attempt.answers as any) || {};
+
+    for (const { item, no } of essays) {
+      const q = item.question;
+      const raw = answers[item.id];
+      const text = typeof raw === 'string' ? raw : raw?.text || '';
+      const images: string[] = Array.isArray(raw?.images) ? raw.images : [];
+      if (!text.trim() && !images.length) continue; // bỏ trống
+
+      const bank = byKey.get('q:' + q.id);
+      const bankOk = bank && bank.contentHash === contentHash(q.content, q.solution);
+      const steps =
+        rubrics[item.id]?.steps ||
+        (bankOk ? fitSteps(bank.steps, item.score) : []);
+      const label = `Câu ${no}`;
+      try {
+        const r = await this.ai.gradeWithRubric(
+          [
+            {
+              key: item.id,
+              label,
+              content: q.content,
+              solution: q.solution,
+              maxScore: item.score,
+              steps: steps.length ? steps : wholeQuestionStep(item.score),
+              note: rubrics[item.id]?.note ?? (bankOk ? bank.note : null),
+            },
+          ],
+          text,
+          () => loadEssayImages(images),
+        );
+        out.units.push(...r.units);
+        out.notes.push(...r.notes.map((n) => `${label}: ${n}`));
+        out.model = r.model;
+        out.inputTokens += r.inputTokens;
+        out.outputTokens += r.outputTokens;
+      } catch (e) {
+        out.errors.push(`${label}: ${(e as Error).message}`);
+      }
+    }
+    if (!out.units.length) return out;
+
+    // Chấm mất vài phút → đọc lại bản mới nhất để không đè điểm GV vừa chốt
+    const fresh = await this.prisma.examAttempt.findUnique({ where: { id: attemptId } });
+    if (!fresh) return out;
+    const cur = (fresh.answers as any) || {};
+    let delta = 0;
+    for (const u of out.units) {
+      const raw = cur[u.key];
+      const obj = raw && typeof raw === 'object' ? raw : { text: raw || '', images: [] };
+      const hasFinal = typeof obj.finalScore === 'number';
+      if (!hasFinal) delta += u.score - (typeof obj.aiScore === 'number' ? obj.aiScore : 0);
+      cur[u.key] = {
+        ...obj,
+        aiScore: u.score,
+        aiFeedback: feedbackText([u]) || null,
+        finalScore: obj.finalScore ?? null,
+        finalComment: obj.finalComment ?? null,
+      };
+    }
+    out.score = round2((fresh.score ?? 0) + delta);
+    await this.prisma.examAttempt.update({
+      where: { id: attemptId },
+      data: { answers: cur as any, score: out.score },
+    });
+    return out;
+  }
+
   // Chấm AI các câu tự luận + phân tích điểm mạnh/yếu (chạy nền sau khi nộp)
   private async processPostSubmit(
     examId: string,
@@ -5012,72 +5148,23 @@ export class ExamsService {
     if (!exam || !attempt) return;
 
     const answers = (attempt.answers as any) || {};
-    let essayScore = 0;
     const analysisItems: { topic: string; difficulty: string; correct: boolean }[] = [];
-
     for (const item of exam.items) {
       const q = item.question as any;
       const stuAns = answers[item.id];
+      const essay = q.type === QuestionType.ESSAY;
+      analysisItems.push({
+        topic: q.topic?.name || (essay ? 'Tự luận' : 'Chưa phân loại'),
+        difficulty: q.difficulty || '',
+        correct: essay
+          ? !!(typeof stuAns === 'string' ? stuAns.trim() : stuAns?.text?.trim() || stuAns?.images?.length)
+          : this.gradeQuestion(q, stuAns),
+      });
+    }
 
-      if (q.type === QuestionType.ESSAY) {
-        // Bài làm có thể là chuỗi {text} hoặc object {text, images}
-        const isObj = stuAns && typeof stuAns === 'object';
-        const text = isObj ? stuAns.text || '' : typeof stuAns === 'string' ? stuAns : '';
-        const images = isObj && Array.isArray(stuAns.images) ? stuAns.images : [];
-        const hasAnswer = text.trim().length > 0 || images.length > 0;
-
-        if (hasAnswer) {
-          try {
-            const ai = await this.ai.gradeEssayFull(
-              q.content,
-              q.solution || '',
-              text,
-              images,
-            );
-            const aiScore =
-              typeof ai?.score === 'number'
-                ? Math.round(Math.max(0, Math.min(item.score, (ai.score / 10) * item.score)) * 100) / 100
-                : null;
-            const feedback = [
-              ai?.suggestion,
-              ...(ai?.strengths || []).map((s: string) => `• Điểm mạnh: ${s}`),
-              ...(ai?.weaknesses || []).map((w: string) => `• Cần cải thiện: ${w}`),
-            ]
-              .filter(Boolean)
-              .join('\n');
-            answers[item.id] = {
-              text,
-              images,
-              aiScore,
-              aiFeedback: feedback || null,
-              finalScore: null,
-              finalComment: null,
-            };
-            if (aiScore !== null) essayScore += aiScore;
-          } catch (e) {
-            answers[item.id] = {
-              text,
-              images,
-              aiScore: null,
-              aiFeedback: null,
-              finalScore: null,
-              finalComment: null,
-            };
-          }
-        }
-        analysisItems.push({
-          topic: q.topic?.name || 'Tự luận',
-          difficulty: q.difficulty || '',
-          correct: hasAnswer,
-        });
-      } else {
-        const correct = this.gradeQuestion(q, stuAns);
-        analysisItems.push({
-          topic: q.topic?.name || 'Chưa phân loại',
-          difficulty: q.difficulty || '',
-          correct,
-        });
-      }
+    const graded = await this.gradeAttemptEssays(attemptId);
+    if (graded.errors.length) {
+      console.error(`[AI chấm tự luận] lượt thi ${attemptId}: ${graded.errors.join(' | ')}`);
     }
 
     // Phân tích điểm mạnh/yếu
@@ -5088,23 +5175,19 @@ export class ExamsService {
       analysis = { strengths: [], weaknesses: [], advice: '' };
     }
 
-    const baseScore = attempt.score ?? 0;
-    const newScore = Math.round((baseScore + essayScore) * 100) / 100;
-
+    const newScore = graded.score ?? attempt.score ?? 0;
     await this.prisma.examAttempt.update({
       where: { id: attemptId },
-      data: {
-        answers: answers as any,
-        score: newScore,
-        perPart: { aiAnalysis: analysis } as any,
-      },
+      data: { perPart: { aiAnalysis: analysis } as any },
     });
 
     await this.prisma.notification.create({
       data: {
         userId: studentId,
-        title: '✅ Bài thi đã chấm xong',
-        body: 'Điểm tự luận (AI) và phân tích điểm mạnh/yếu đã sẵn sàng. Xem trong Lịch sử làm bài.',
+        title: graded.errors.length ? '📝 Bài thi đã nộp' : '✅ Bài thi đã chấm xong',
+        body: graded.errors.length
+          ? 'Phần tự luận đang chờ thầy cô chấm. Phân tích điểm mạnh/yếu xem trong Lịch sử làm bài.'
+          : 'Điểm tự luận (AI) và phân tích điểm mạnh/yếu đã sẵn sàng. Xem trong Lịch sử làm bài.',
         link: '/student/attempts',
       },
     });
@@ -5120,8 +5203,10 @@ export class ExamsService {
         this.mail
           .sendNotification(
             student.email,
-            'Bài thi của bạn đã được chấm xong',
-            `Điểm của bạn: ${newScore}/${exam.totalScore}. Điểm tự luận (AI) và phân tích điểm mạnh/yếu đã sẵn sàng.`,
+            graded.errors.length ? 'Bài thi của bạn đã được ghi nhận' : 'Bài thi của bạn đã được chấm xong',
+            graded.errors.length
+              ? `Điểm tạm tính: ${newScore}/${exam.totalScore}. Phần tự luận đang chờ thầy cô chấm.`
+              : `Điểm của bạn: ${newScore}/${exam.totalScore}. Điểm tự luận (AI) và phân tích điểm mạnh/yếu đã sẵn sàng.`,
             `${webUrl}/student/attempts`,
           )
           .catch(() => {});

@@ -9,6 +9,7 @@ import BackButton from '@/components/BackButton';
 import LatexRenderer from '@/components/LatexRenderer';
 import GradingBoard, { type BoardMap } from '@/components/GradingBoard';
 import { usePdfDoc } from '@/lib/pdf-doc';
+import AiGradingPanel, { type StepScores } from '@/components/AiGradingPanel';
 import { downloadBlob, exportMarkedPdf } from '@/lib/board-export';
 
 type Stroke = {
@@ -85,7 +86,7 @@ export default function GradeAssignmentPage() {
   const [saving, setSaving] = useState(false);
   const [dlBusy, setDlBusy] = useState(false);
   const [focusItem, setFocusItem] = useState(''); // chế độ chấm theo câu: itemId câu đang chấm cho cả lớp
-  const [aiBusy, setAiBusy] = useState(false);
+  const [stepScores, setStepScores] = useState<StepScores>({});
 
   // Chấm đề thi (trắc nghiệm + tự luận từng phần)
   const [examReview, setExamReview] = useState<any>(null);
@@ -402,21 +403,26 @@ export default function GradeAssignmentPage() {
     return Math.round(s * 100) / 100;
   }
 
-  async function runAi() {
-    if (!submission) return;
-    setAiBusy(true);
-    try {
-      await apiFetch(
-        `/courses/${courseId}/assignments/${assignmentId}/submissions/${submission.id}/ai-grade`,
-        { method: 'POST' },
-      );
-      showToast('🤖 AI đã chấm các câu tự luận xong');
-      load(submission.id);
-    } catch (e: any) {
-      showToast('❌ ' + e.message);
-    } finally {
-      setAiBusy(false);
+  // Lấy điểm + nhận xét AI đề xuất vào ô chấm (GV vẫn phải bấm Lưu)
+  function applyAi(a: { total: number; perUnit: Record<string, number>; comment: string }) {
+    if (examReview) {
+      setEssayScores((p) => {
+        const next = { ...p };
+        for (const k of Object.keys(a.perUnit)) if (k in next) next[k] = [a.perUnit[k]];
+        return next;
+      });
+    } else {
+      setScore(String(a.total));
     }
+    const el = commentRef.current;
+    if (a.comment && el) {
+      const had = (el.textContent || '').trim();
+      if (!had || confirm('Ô nhận xét đang có nội dung. Thay bằng nhận xét của AI?')) {
+        el.innerText = a.comment;
+        setComment(el.innerHTML);
+      }
+    }
+    showToast('Đã điền điểm AI đề xuất. Kiểm tra rồi bấm Lưu dữ liệu');
   }
 
   function showToast(msg: string) {
@@ -623,12 +629,14 @@ export default function GradeAssignmentPage() {
                   assessment: assessment || null,
                   teacherComment: commentHtml,
                   published,
+                  stepScores: Object.keys(stepScores).length ? stepScores : undefined,
                 }
               : {
                   score: score === '' ? null : Number(score),
                   assessment: assessment || null,
                   teacherComment: commentHtml,
                   published,
+                  stepScores: Object.keys(stepScores).length ? stepScores : undefined,
                 },
           ),
         },
@@ -1649,13 +1657,15 @@ export default function GradeAssignmentPage() {
                 />
               </div>
 
-              {submission.aiScore != null && (
-                <div style={{ padding: 10, borderRadius: 8, background: 'var(--color-paper-2)', fontSize: 12.5, marginBottom: 12 }}>
-                  <div style={{ fontWeight: 800, color: 'var(--color-warning)', marginBottom: 4 }}>🤖 AI chấm thô: {submission.aiScore}đ</div>
-                  {submission.aiFeedback && (
-                    <div style={{ color: 'var(--color-warning)', whiteSpace: 'pre-wrap' }}>{String(submission.aiFeedback).slice(0, 300)}</div>
-                  )}
-                </div>
+              {(!examReview || examReview.results.some((r: any) => r.type === 'ESSAY')) && (
+                <AiGradingPanel
+                  base={`/courses/${courseId}/assignments/${assignmentId}`}
+                  submissionId={submission.id}
+                  values={stepScores}
+                  onValues={setStepScores}
+                  onApply={applyAi}
+                  onToast={showToast}
+                />
               )}
 
               <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13.5, marginBottom: 14, cursor: 'pointer' }}>
@@ -1666,9 +1676,6 @@ export default function GradeAssignmentPage() {
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 <button className="btn" style={{ width: '100%' }} disabled={saving} onClick={() => save()}>
                   {saving ? '⏳ Đang lưu…' : '💾 Lưu dữ liệu'}
-                </button>
-                <button className="btn" style={{ width: '100%', background: 'var(--lm-maroon)', color: '#fff' }} disabled={aiBusy} onClick={runAi}>
-                  {aiBusy ? '⏳ AI đang chấm tự luận…' : '🤖 Chấm bằng AI (câu tự luận)'}
                 </button>
                 <button className="btn btn-outline" style={{ width: '100%', color: 'var(--color-warning)', borderColor: 'var(--color-rule-2)' }} onClick={requestReturn}>
                   🔁 Yêu cầu nộp lại

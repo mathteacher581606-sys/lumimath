@@ -1,5 +1,6 @@
 'use client';
 
+import { plainMath } from '@/lib/plain-math';
 import { useMemo, useState } from 'react';
 import LatexRenderer from '@/components/LatexRenderer';
 import { formatAnswer } from '@/lib/answer';
@@ -228,7 +229,7 @@ function AnswerDetail({ r, st }: { r: any; st: Status }) {
         {note && (
           <div className="rv-note">
             <span className="rv-label">{note.title}</span>
-            <div style={{ whiteSpace: 'pre-wrap' }}>{note.text}</div>
+            <div style={{ whiteSpace: 'pre-wrap' }}>{plainMath(String(note.text))}</div>
           </div>
         )}
         {!note && st === 'pending' && <p className="sh-muted">Bài tự luận đang được chấm.</p>}

@@ -5,8 +5,6 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { QuestionType } from '@prisma/client';
-import { randomUUID } from 'crypto';
-import { spawnSync } from 'child_process';
 import * as fs from 'fs';
 import * as path from 'path';
 import { PrismaService } from '../prisma/prisma.service';
@@ -14,6 +12,7 @@ import { AiService } from '../ai/ai.service';
 import { MailService } from '../mail/mail.service';
 import { GamificationService } from '../gamification/gamification.service';
 import { ExamsService } from '../exams/exams.service';
+import { AiGradingService } from './ai-grading.service';
 import { escapeTex, safeFilename } from '../common/export.helper';
 import * as XLSX from 'xlsx';
 
@@ -25,6 +24,7 @@ export class AssignmentsService {
     private mail: MailService,
     private gamification: GamificationService,
     private exams: ExamsService,
+    private aiGrading: AiGradingService,
   ) {}
 
   // Chủ khóa học hoặc trợ giảng → được xem/ quản lý như giáo viên
@@ -133,6 +133,8 @@ export class AssignmentsService {
       const aid = (s.answers as any).attemptId;
       const sc = scoreById.get(aid);
       if (sc == null || typeof sc !== 'number') continue;
+      // GV đã chấm tay phần tự luận → giữ nguyên điểm GV, không đè bằng điểm bài thi
+      if (s.essayScores && Object.keys(s.essayScores).length) continue;
       // Điểm lệch → cập nhật cả điểm cuối lẫn điểm hệ thống theo bài thi
       if (s.score === sc && s.aiScore === sc) continue;
       await this.prisma.assignmentSubmission.update({
@@ -559,10 +561,23 @@ export class AssignmentsService {
               !a.postManually ||
               a.gradesPosted ||
               (a.postAt && new Date(a.postAt).getTime() <= Date.now());
+            // Chưa công bố → không gửi điểm/nhận xét (kể cả kết quả AI). Riêng bài thi online giữ điểm tạm tính.
+            const visible = mine.published && posted;
+            const online = !!(mine.answers as any)?.__fromExam;
             return {
               ...rest,
+              ...(visible
+                ? {}
+                : {
+                    score: null,
+                    assessment: null,
+                    teacherComment: null,
+                    essayScores: null,
+                    aiScore: online ? mine.aiScore : null,
+                    aiFeedback: null,
+                  }),
               marks:
-                mine.published && posted && annotations
+                visible && annotations
                   ? {
                       boardSnapshots: annotations.boardSnapshots || {},
                       pdfBoard: annotations.pdfBoard || {},
@@ -743,16 +758,35 @@ export class AssignmentsService {
     });
   }
 
-  // GV bấm nút → AI chấm các câu TỰ LUẬN (trắc nghiệm tính điểm tự động từ đáp án đã lưu)
-  async aiGrade(
-    courseId: string,
-    assignmentId: string,
-    submissionId: string,
-    teacherId: string,
-  ) {
+  // ===== AI CHẤM TỰ LUẬN (chi tiết ở ai-grading.service.ts) =====
+  async aiGrade(courseId: string, assignmentId: string, submissionId: string, teacherId: string) {
     await this.ensureTeacher(courseId, teacherId);
     await this.assertScope(courseId, assignmentId, submissionId);
-    return this.runAiGrade(submissionId);
+    return this.aiGrading.start(assignmentId, submissionId);
+  }
+
+  async aiGradeResult(courseId: string, assignmentId: string, submissionId: string, teacherId: string) {
+    await this.ensureTeacher(courseId, teacherId);
+    await this.assertScope(courseId, assignmentId, submissionId);
+    return this.aiGrading.result(submissionId);
+  }
+
+  async rubric(courseId: string, assignmentId: string, teacherId: string) {
+    await this.ensureTeacher(courseId, teacherId);
+    await this.assertScope(courseId, assignmentId);
+    return this.aiGrading.rubric(assignmentId);
+  }
+
+  async draftRubric(courseId: string, assignmentId: string, teacherId: string, body: any) {
+    await this.ensureTeacher(courseId, teacherId);
+    await this.assertScope(courseId, assignmentId);
+    return this.aiGrading.draft(assignmentId, body?.keys, body?.maxScores);
+  }
+
+  async saveRubric(courseId: string, assignmentId: string, teacherId: string, body: any) {
+    await this.ensureTeacher(courseId, teacherId);
+    await this.assertScope(courseId, assignmentId);
+    return this.aiGrading.save(assignmentId, body);
   }
 
   // Tự động đồng bộ điểm thi vào TẤT CẢ bài giao (kind=EXAM) mà học sinh đã đăng ký.
@@ -870,176 +904,6 @@ export class AssignmentsService {
         });
     await this.gamification.awardXp(studentId, 15);
     return submission;
-  }
-
-  // Chuyển PDF → ảnh trang (120dpi, tối đa 12 trang) để AI đọc
-  private pdfToImages(pdfUrl: string): string[] {
-    try {
-      const filename = path.basename(pdfUrl);
-      const src = path.join(process.cwd(), 'storage', 'uploads', filename);
-      if (!fs.existsSync(src)) return [];
-      const outBase = path.join(process.cwd(), 'storage', 'uploads', randomUUID());
-      const gs = spawnSync(
-        'gs',
-        [
-          '-sDEVICE=png16m',
-          '-r120',
-          '-dNOPAUSE',
-          '-dBATCH',
-          '-sOutputFile=' + outBase + '-%d.png',
-          src,
-        ],
-        { timeout: 60000 },
-      );
-      if (gs.error) return [];
-      const urls: string[] = [];
-      for (let i = 1; i <= 12; i++) {
-        const f = `${outBase}-${i}.png`;
-        if (!fs.existsSync(f)) break;
-        urls.push('/api/uploads/' + path.basename(f));
-      }
-      return urls;
-    } catch {
-      return [];
-    }
-  }
-
-  // ============ CHẤM TỰ ĐỘNG / AI THÔ ============
-
-  private async runAiGrade(submissionId: string) {
-    const submission = await this.prisma.assignmentSubmission.findUnique({
-      where: { id: submissionId },
-    });
-    if (!submission) return;
-    const assignment = await this.prisma.assignment.findUnique({
-      where: { id: submission.assignmentId },
-      include: {
-        exam: {
-          include: {
-            items: {
-              include: { question: true },
-              orderBy: { order: 'asc' },
-            },
-          },
-        },
-      },
-    });
-    if (!assignment) return;
-
-    // Bài làm từ hệ thống thi online đã có điểm đầy đủ → không chấm lại
-    const fromExam = (submission.answers as any)?.__fromExam;
-    if (fromExam) {
-      return this.prisma.assignmentSubmission.findUnique({
-        where: { id: submissionId },
-      });
-    }
-
-    let visionImages: string[] = submission.imageUrls || [];
-    if (submission.pdfUrl) {
-      visionImages = visionImages.concat(this.pdfToImages(submission.pdfUrl));
-    }
-
-    let score: number | null = null;
-    let aiFeedback: string | null = null;
-
-    if (assignment.kind === 'EXAM' && assignment.exam) {
-      // Đề thi: trắc nghiệm chấm tự động + tự luận AI chấm thô
-      const answers: Record<string, string> = (submission.answers as any) || {};
-      let mcqScore = 0;
-      const essayPrompts: { content: string; solution: string | null }[] = [];
-      const essayScores: number[] = [];
-      for (const item of assignment.exam.items) {
-        const q: any = item.question;
-        if (q.type === 'MCQ' || q.type === 'TRUE_FALSE') {
-          if (answers[q.id] === q.answer) mcqScore += item.score || 0;
-        } else {
-          essayPrompts.push({ content: q.content, solution: q.solution });
-        }
-      }
-      // Tự luận trong đề: AI chấm thô từng câu (theo thang 10)
-      if (essayPrompts.length && (visionImages.length || submission.content)) {
-        for (const p of essayPrompts.slice(0, 5)) {
-          const ai = await this.ai.gradeEssayFull(
-            p.content,
-            p.solution || '',
-            submission.content || '(xem ảnh)',
-            visionImages,
-          );
-          if (ai && typeof ai.score === 'number') {
-            // quy đổi tạm: điểm 10 → chia đều theo số câu tự luận trên thang 10 tổng đề
-            essayScores.push(ai.score);
-          }
-        }
-      }
-      const totalExam = assignment.exam.totalScore || 10;
-      const essayItems = assignment.exam.items.filter(
-        (i) =>
-          (i.question as any).type !== 'MCQ' &&
-          (i.question as any).type !== 'TRUE_FALSE',
-      );
-      const essayWeight = essayItems.reduce((s, i) => s + (i.score || 0), 0);
-      let essayTotal = 0;
-      if (essayScores.length && essayWeight > 0) {
-        // Điểm AI trung bình (thang 10) → quy về phần điểm tự luận của đề
-        const avg10 =
-          essayScores.reduce((a, b) => a + b, 0) / essayScores.length;
-        essayTotal = (avg10 / 10) * essayWeight;
-      }
-      score = Math.min(
-        totalExam,
-        Math.round((mcqScore + essayTotal) * 100) / 100,
-      );
-      aiFeedback = essayPrompts.length
-        ? `Trắc nghiệm đã chấm tự động; phần tự luận AI chấm thô — giáo viên chốt điểm cuối.`
-        : `Chấm tự động toàn bộ trắc nghiệm.`;
-    } else {
-      // Tự luận / tự gõ đề: AI chấm thô toàn bài
-      // Nếu bài giao chọn câu từ NGÂN HÀNG ĐỀ → nạp đề + lời giải làm căn cứ chấm
-      const qIds: string[] = Array.isArray((assignment as any).questionIds)
-        ? ((assignment as any).questionIds as string[])
-        : [];
-      let bankPrompt = '';
-      if (qIds.length) {
-        const rows = await this.prisma.question.findMany({
-          where: { id: { in: qIds } },
-          select: { id: true, content: true, answer: true, solution: true },
-        });
-        const byId = new Map(rows.map((r) => [r.id, r]));
-        bankPrompt = qIds
-          .map((id, i) => {
-            const q: any = byId.get(id);
-            if (!q) return '';
-            const ans = q.answer ? `\nĐÁP ÁN: ${JSON.stringify(q.answer)}` : '';
-            const sol = q.solution ? `\nLỜI GIẢI: ${q.solution}` : '';
-            return `Câu ${i + 1}. ${q.content}${ans}${sol}`;
-          })
-          .filter(Boolean)
-          .join('\n\n');
-      }
-      const promptText = [
-        assignment.customContent,
-        ...(assignment.customQuestions || []),
-        bankPrompt,
-      ]
-        .filter(Boolean)
-        .join('\n\n');
-      const ai = await this.ai.gradeEssayFull(
-        promptText || assignment.description || assignment.title,
-        '',
-        submission.content || '(xem ảnh/PDF)',
-        visionImages,
-      );
-      if (ai && typeof ai.score === 'number') {
-        score = Math.round(Math.max(0, Math.min(10, ai.score)) * 100) / 100;
-        aiFeedback = ai.suggestion || null;
-      }
-    }
-
-    const updated = await this.prisma.assignmentSubmission.update({
-      where: { id: submissionId },
-      data: { aiScore: score, aiFeedback, aiComment: null },
-    });
-    return updated;
   }
 
   // ============ GV CHỐT ĐIỂM ============
@@ -1195,6 +1059,11 @@ export class AssignmentsService {
       where: { id: submissionId },
       data,
     });
+
+    // GV sửa điểm từng bước trên kết quả AI → lưu để đối chiếu AI – GV
+    if (body?.stepScores && typeof body.stepScores === 'object') {
+      await this.aiGrading.saveTeacherSteps(submissionId, body.stepScores);
+    }
 
     if (data.published && !assignment?.postManually) {
       await this.prisma.notification.create({

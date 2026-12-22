@@ -152,6 +152,55 @@ export class AssignmentsController {
     return this.assignments.aiGrade(courseId, id, submissionId, user.id);
   }
 
+  // Kết quả AI chấm (trang chấm bài hỏi lại vài giây một lần khi đang chạy)
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.TEACHER)
+  @Get(':id/submissions/:submissionId/ai-grade')
+  aiGradeResult(
+    @Param('courseId') courseId: string,
+    @Param('id') id: string,
+    @Param('submissionId') submissionId: string,
+    @CurrentUser() user: any,
+  ) {
+    return this.assignments.aiGradeResult(courseId, id, submissionId, user.id);
+  }
+
+  // Barem chấm tự luận: xem / nhờ AI soạn nháp / lưu + duyệt
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.TEACHER)
+  @Get(':id/rubric')
+  rubric(
+    @Param('courseId') courseId: string,
+    @Param('id') id: string,
+    @CurrentUser() user: any,
+  ) {
+    return this.assignments.rubric(courseId, id, user.id);
+  }
+
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.TEACHER)
+  @Post(':id/rubric/draft')
+  draftRubric(
+    @Param('courseId') courseId: string,
+    @Param('id') id: string,
+    @CurrentUser() user: any,
+    @Body() body: any,
+  ) {
+    return this.assignments.draftRubric(courseId, id, user.id, body);
+  }
+
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.TEACHER)
+  @Patch(':id/rubric')
+  saveRubric(
+    @Param('courseId') courseId: string,
+    @Param('id') id: string,
+    @CurrentUser() user: any,
+    @Body() body: any,
+  ) {
+    return this.assignments.saveRubric(courseId, id, user.id, body);
+  }
+
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(Role.TEACHER)
   @Post(':id/submissions/:submissionId/return')
