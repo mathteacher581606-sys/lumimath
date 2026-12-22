@@ -88,7 +88,11 @@ export class ReportsController {
     });
 
     const exams = await this.prisma.exam.findMany({
-      where: { teacherId: user.id },
+      where: {
+        teacherId: user.id,
+        // Đề học sinh tự luyện không tính là đề của giáo viên
+        OR: [{ source: null }, { source: { not: 'PRACTICE' } }],
+      },
       select: { id: true, title: true, totalScore: true },
       orderBy: { createdAt: 'desc' },
       take: 15,
@@ -215,7 +219,11 @@ export class ReportsController {
     }
 
     const exams = await this.prisma.exam.findMany({
-      where: { teacherId },
+      where: {
+        teacherId,
+        // Đề học sinh tự luyện không tính là đề của giáo viên
+        OR: [{ source: null }, { source: { not: 'PRACTICE' } }],
+      },
       select: { id: true, title: true, totalScore: true },
       orderBy: { createdAt: 'desc' },
       take: 20,

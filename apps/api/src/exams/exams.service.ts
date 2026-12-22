@@ -22,6 +22,7 @@ import {
   type GradedUnit,
   type RubricStep,
 } from '../ai/essay-rubric';
+import { practiceXp, startOfDayVN } from './practice-pick';
 import { loadEssayImages } from '../common/essay-images';
 import { MailService } from '../mail/mail.service';
 import { CreateExamDto } from './dto/create-exam.dto';
@@ -3120,233 +3121,6 @@ export class ExamsService {
     return { finalScore, totalScore: newTotal };
   }
 
-  // ============ LUYỆN TẬP CÁ NHÂN HÓA (AI) ============
-
-  // Phân tích chủ đề yếu từ các lần làm bài
-  private async analyzeWeakTopics(studentId: string) {
-    const attempts = await this.prisma.examAttempt.findMany({
-      where: { studentId, submittedAt: { not: null } },
-      include: {
-        exam: {
-          include: {
-            teacher: { select: { id: true, fullName: true } },
-            items: { include: { question: { include: { topic: true } } } },
-          },
-        },
-      },
-      orderBy: { submittedAt: 'desc' },
-    });
-    if (!attempts.length) return { weakTopics: [], teacher: null };
-
-    const byTopic = new Map<
-      string,
-      { name: string; wrong: number; total: number }
-    >();
-    for (const a of attempts) {
-      const answers = (a.answers as any) || {};
-      for (const item of a.exam.items) {
-        const q = item.question as any;
-        if (q.type === QuestionType.ESSAY) continue;
-        const key = q.topicId || 'unknown';
-        const entry = byTopic.get(key) || {
-          name: q.topic?.name || 'Chưa phân loại',
-          wrong: 0,
-          total: 0,
-        };
-        entry.total++;
-        if (!this.gradeQuestion(q, answers[item.id])) entry.wrong++;
-        byTopic.set(key, entry);
-      }
-    }
-
-    const weakTopics = [...byTopic.entries()]
-      .map(([topicId, v]) => ({
-        topicId: topicId === 'unknown' ? null : topicId,
-        name: v.name,
-        wrong: v.wrong,
-        total: v.total,
-        rate: v.total ? v.wrong / v.total : 0,
-      }))
-      .filter((t) => t.topicId && t.wrong > 0)
-      .sort((a, b) => b.wrong - a.wrong || b.rate - a.rate)
-      .slice(0, 3);
-
-    const teacher = attempts[0].exam.teacher;
-    return { weakTopics, teacher };
-  }
-
-  // Gợi ý ôn tập
-  async recommendPractice(studentId: string) {
-    const { weakTopics, teacher } = await this.analyzeWeakTopics(studentId);
-    if (!weakTopics.length) {
-      return {
-        weakTopics: [],
-        available: 0,
-        teacher: null,
-        message:
-          'Chưa có đủ dữ liệu. Hãy làm thêm vài bài thi để hệ thống phân tích!',
-      };
-    }
-    const topicIds = weakTopics.map((t) => t.topicId as string);
-    const available = await this.prisma.question.count({
-      where: { bank: { teacherId: teacher.id }, topicId: { in: topicIds } },
-    });
-    return {
-      weakTopics,
-      available,
-      teacher: { id: teacher.id, fullName: teacher.fullName },
-      message: '',
-    };
-  }
-
-  // Tạo đề luyện tập từ chủ đề yếu
-  // Helper: tạo đề luyện từ danh sách câu hỏi đã chọn
-  private async buildPracticeExam(
-    teacherId: string,
-    studentId: string,
-    title: string,
-    picked: any[],
-    meta?: { topics?: string[] },
-  ) {
-    const n = picked.length;
-    const totalScore = Math.round(n * 100) / 100;
-    return this.prisma.$transaction(async (tx) => {
-      const exam = await tx.exam.create({
-        data: {
-          teacherId,
-          title,
-          published: false,
-          duration: Math.max(10, Math.ceil(n * 1.5)),
-          totalScore,
-          isTemplate: false,
-          // Đề do HỌC SINH tự luyện: KHÔNG lưu vào Kho đề thi của giáo viên
-          source: 'PRACTICE',
-        },
-      });
-      let order = 1;
-      for (const q of picked) {
-        await tx.examItem.create({
-          data: {
-            examId: exam.id,
-            questionId: q.id,
-            order: order++,
-            part: 1,
-            score: 1,
-          },
-        });
-      }
-      return {
-        examId: exam.id,
-        title: exam.title,
-        count: picked.length,
-        topics: meta?.topics || [],
-      };
-    });
-  }
-
-  async createPractice(studentId: string, count: number) {
-    const { weakTopics, teacher } = await this.analyzeWeakTopics(studentId);
-    if (!teacher) {
-      throw new ForbiddenException(
-        'Chưa có dữ liệu bài làm để tạo đề luyện tập',
-      );
-    }
-    if (!weakTopics.length) {
-      throw new ForbiddenException('Chưa phát hiện chủ đề nào cần luyện tập');
-    }
-    const topicIds = weakTopics.map((t) => t.topicId as string);
-    const pool = await this.prisma.question.findMany({
-      where: { bank: { teacherId: teacher.id }, topicId: { in: topicIds } },
-    });
-    const n = Math.max(1, Math.min(Number(count) || 10, pool.length));
-    if (!pool.length) {
-      throw new ForbiddenException(
-        'Ngân hàng đề chưa có câu hỏi cho các chủ đề này',
-      );
-    }
-    const picked = this.shuffle(pool).slice(0, n);
-    const student = await this.prisma.user.findUnique({
-      where: { id: studentId },
-    });
-    const title = `Luyện tập: ${weakTopics
-      .slice(0, 2)
-      .map((t) => t.name)
-      .join(', ')} — ${student?.fullName || 'HS'}`;
-
-    return this.buildPracticeExam(teacher.id, studentId, title, picked, {
-      topics: weakTopics.map((t) => t.name),
-    });
-  }
-
-  // ============ LUYỆN NHANH THEO CHỦ ĐỀ (HS TỰ CHỌN) ============
-
-  // Danh sách chủ đề khả dụng (từ ngân hàng của GV chính, >= 3 câu)
-  async practiceTopics(studentId: string) {
-    const { teacher } = await this.analyzeWeakTopics(studentId);
-    if (!teacher) {
-      return {
-        teacher: null,
-        topics: [],
-        message: 'Chưa có dữ liệu bài làm. Hãy làm 1 bài thi để mở khóa luyện tập.',
-      };
-    }
-    const topics = await this.prisma.topic.findMany({
-      where: { bank: { teacherId: teacher.id } },
-      include: { _count: { select: { questions: true } } },
-      orderBy: { name: 'asc' },
-    });
-    return {
-      teacher: { id: teacher.id, fullName: teacher.fullName },
-      topics: topics
-        .filter((t) => t._count.questions >= 3)
-        .map((t) => ({
-          id: t.id,
-          name: t.name,
-          grade: t.grade,
-          count: t._count.questions,
-        })),
-      message: '',
-    };
-  }
-
-  // Tạo đề luyện nhanh theo chủ đề đã chọn
-  async createQuickPractice(
-    studentId: string,
-    dto: { topicId?: string; difficulty?: string; count?: number },
-  ) {
-    const { teacher } = await this.analyzeWeakTopics(studentId);
-    if (!teacher) {
-      throw new ForbiddenException(
-        'Chưa có dữ liệu bài làm. Hãy làm 1 bài thi trước.',
-      );
-    }
-    if (!dto?.topicId) throw new ForbiddenException('Vui lòng chọn chủ đề');
-
-    const topic = await this.prisma.topic.findFirst({
-      where: { id: dto.topicId, bank: { teacherId: teacher.id } },
-    });
-    if (!topic) throw new ForbiddenException('Chủ đề không hợp lệ');
-
-    const where: any = { bank: { teacherId: teacher.id }, topicId: dto.topicId };
-    if (dto.difficulty) where.difficulty = dto.difficulty;
-
-    const pool = await this.prisma.question.findMany({ where });
-    if (!pool.length) {
-      throw new ForbiddenException('Chủ đề này chưa có câu hỏi');
-    }
-    const n = Math.max(1, Math.min(Number(dto.count) || 10, pool.length));
-    const picked = this.shuffle(pool).slice(0, n);
-    const student = await this.prisma.user.findUnique({
-      where: { id: studentId },
-    });
-    const diffLabel = dto.difficulty ? ` · ${dto.difficulty}` : '';
-    const title = `Luyện nhanh: ${topic.name}${diffLabel} — ${student?.fullName || 'HS'}`;
-
-    return this.buildPracticeExam(teacher.id, studentId, title, picked, {
-      topics: [topic.name],
-    });
-  }
-
   // ============ GIAO BÀI HÀNG LOẠT ============
 
   // Giao 1 đề cho nhiều khóa học (tạo bài giảng BTVN trong từng khóa)
@@ -4322,6 +4096,11 @@ export class ExamsService {
       where: { examId, studentId, submittedAt: null },
       orderBy: { startedAt: 'desc' },
     });
+    // Đề luyện tự tạo là của riêng học sinh đó (lượt làm được tạo cùng lúc với đề)
+    const selfPractice = exam.source === 'PRACTICE';
+    if (selfPractice && !existing && !usedAttempts) {
+      throw new ForbiddenException('Đề luyện này không phải của em');
+    }
     const attempt = existing
       ? existing
       : await this.prisma.examAttempt.create({
@@ -4329,7 +4108,7 @@ export class ExamsService {
         });
 
     // Trả câu hỏi KHÔNG kèm đáp án (trừ chế độ luyện tập: kèm luôn để hiện ngay)
-    const practice = exam.practiceMode || exam.answersAtEnd === false;
+    const practice = exam.practiceMode || selfPractice || exam.answersAtEnd === false;
     const questions = exam.items.map((item) => ({
       itemId: item.id,
       order: item.order,
@@ -4358,11 +4137,12 @@ export class ExamsService {
       totalScore: exam.totalScore,
       maxAttempts,
       attemptsUsed: usedAttempts + 1,
-      practiceMode: exam.practiceMode,
+      practiceMode: exam.practiceMode || selfPractice,
+      selfPractice,
       answersAtEnd: exam.answersAtEnd,
       passMark: exam.passMark,
       oneTimeResults: exam.oneTimeResults,
-      resume: !!existing,
+      resume: !!existing && (!!existing.timeSpent || Object.keys((existing.answers as any) || {}).length > 0),
       savedAnswers: (attempt.answers as any) || {},
       savedTimeSpent: attempt.timeSpent || 0,
       questions,
@@ -4405,6 +4185,7 @@ export class ExamsService {
       where: { id: examId },
       select: {
         practiceMode: true,
+        source: true,
         answersAtEnd: true,
         teacherId: true,
         items: {
@@ -4417,7 +4198,7 @@ export class ExamsService {
       throw new NotFoundException('Không tìm thấy câu hỏi');
     }
     const isTeacher = exam.teacherId === studentId;
-    if (!isTeacher && !exam.practiceMode && exam.answersAtEnd !== false) {
+    if (!isTeacher && !exam.practiceMode && exam.source !== 'PRACTICE' && exam.answersAtEnd !== false) {
       throw new ForbiddenException('Đề này không bật chế độ xem đáp án từng câu');
     }
     const item = exam.items[0];
@@ -4713,6 +4494,22 @@ export class ExamsService {
     });
     if (!attempt) throw new NotFoundException('Không tìm thấy bài làm');
 
+    // Mỗi lượt chỉ nộp MỘT lần: nộp lại (bấm hai lần, mạng chập chờn, hoặc cố sửa sau khi xem
+    // đáp án) chỉ nhận lại kết quả cũ, không chấm lại và không cộng XP.
+    let first = false;
+    if (!attempt.submittedAt) {
+      const claimed = await this.prisma.examAttempt.updateMany({
+        where: { id: attemptId, submittedAt: null },
+        data: { submittedAt: new Date(), answers: (answers ?? {}) as any, timeSpent: timeSpent ?? null },
+      });
+      first = claimed.count === 1;
+    }
+    let stored: typeof attempt = attempt;
+    if (!first) {
+      stored = (await this.prisma.examAttempt.findUnique({ where: { id: attemptId } })) || attempt;
+      answers = (stored.answers as any) || {};
+    }
+
     let score = 0;
     let essayCount = 0;
     const results: any[] = [];
@@ -4791,27 +4588,35 @@ export class ExamsService {
     );
 
     const rawScore = Math.round(score * 100) / 100;
-    await this.prisma.examAttempt.update({
-      where: { id: attemptId },
-      data: {
-        answers: (answers ?? {}) as any,
-        rawScore,
-        score: rawScore, // fudge/phạt = 0 lúc nộp
-        late,
-        submittedAt: new Date(),
-        timeSpent: timeSpent ?? null,
-      },
-    });
-
-    // Cộng XP, level, thành tích
-    const gamification = await this.gamification.processExamResult(
-      studentId,
-      score,
-      exam.totalScore,
-    );
+    let gamification: any = null;
+    if (first) {
+      await this.prisma.examAttempt.update({
+        where: { id: attemptId },
+        data: { rawScore, score: rawScore, late }, // fudge/phạt = 0 lúc nộp
+      });
+      // Cộng XP, level, thành tích. Đề tự luyện: tối đa 50 XP mỗi ngày
+      if (exam.source === 'PRACTICE') {
+        const today = await this.prisma.examAttempt.findMany({
+          where: {
+            studentId,
+            id: { not: attemptId },
+            submittedAt: { gte: startOfDayVN() },
+            exam: { source: 'PRACTICE' },
+          },
+          select: { rawScore: true },
+        });
+        gamification = await this.gamification.processExamResult(studentId, score, exam.totalScore, {
+          xp: practiceXp(score, today.map((t) => t.rawScore ?? 0)),
+        });
+      } else {
+        gamification = await this.gamification.processExamResult(studentId, score, exam.totalScore);
+      }
+    } else {
+      score = stored.score ?? score; // giữ điểm đang có (kể cả phần tự luận đã chấm)
+    }
 
     // Chạy nền: chấm AI tự luận + phân tích điểm mạnh/yếu
-    if (essayCount > 0 || exam.items.length > 0) {
+    if (first && (essayCount > 0 || exam.items.length > 0)) {
       this.processPostSubmit(examId, studentId, attemptId).catch((e) =>
         console.warn('postSubmit loi:', e?.message),
       );
@@ -4837,7 +4642,7 @@ export class ExamsService {
       totalScore: exam.totalScore,
       passed: score >= passThreshold,
       passMark: passThreshold,
-      late,
+      late: first ? late : stored.late,
       results,
       answersVisible,
       xp: gamification,
@@ -5162,8 +4967,18 @@ export class ExamsService {
       });
     }
 
-    const graded = await this.gradeAttemptEssays(attemptId);
-    if (graded.errors.length) {
+    // Công tắc của giáo viên (Cài đặt): tắt → câu tự luận chờ thầy cô chấm, không gửi bài sang AI
+    const owner = await this.prisma.user.findUnique({
+      where: { id: exam.teacherId },
+      select: { aiAutoGrade: true },
+    });
+    const hasEssay = exam.items.some(
+      (i) => i.question.type === QuestionType.ESSAY && answers[i.id] !== undefined && answers[i.id] !== null,
+    );
+    const auto = owner?.aiAutoGrade !== false;
+    const graded = auto ? await this.gradeAttemptEssays(attemptId) : null;
+    const waiting = hasEssay && (!graded || graded.errors.length > 0);
+    if (graded?.errors.length) {
       console.error(`[AI chấm tự luận] lượt thi ${attemptId}: ${graded.errors.join(' | ')}`);
     }
 
@@ -5175,17 +4990,19 @@ export class ExamsService {
       analysis = { strengths: [], weaknesses: [], advice: '' };
     }
 
-    const newScore = graded.score ?? attempt.score ?? 0;
+    const newScore = graded?.score ?? attempt.score ?? 0;
     await this.prisma.examAttempt.update({
       where: { id: attemptId },
       data: { perPart: { aiAnalysis: analysis } as any },
     });
+    // Đề học sinh tự luyện: kết quả hiện ngay trên màn hình, không gửi thông báo / email
+    if (exam.source === 'PRACTICE') return;
 
     await this.prisma.notification.create({
       data: {
         userId: studentId,
-        title: graded.errors.length ? '📝 Bài thi đã nộp' : '✅ Bài thi đã chấm xong',
-        body: graded.errors.length
+        title: waiting ? '📝 Bài thi đã nộp' : '✅ Bài thi đã chấm xong',
+        body: waiting
           ? 'Phần tự luận đang chờ thầy cô chấm. Phân tích điểm mạnh/yếu xem trong Lịch sử làm bài.'
           : 'Điểm tự luận (AI) và phân tích điểm mạnh/yếu đã sẵn sàng. Xem trong Lịch sử làm bài.',
         link: '/student/attempts',
@@ -5203,8 +5020,8 @@ export class ExamsService {
         this.mail
           .sendNotification(
             student.email,
-            graded.errors.length ? 'Bài thi của bạn đã được ghi nhận' : 'Bài thi của bạn đã được chấm xong',
-            graded.errors.length
+            waiting ? 'Bài thi của bạn đã được ghi nhận' : 'Bài thi của bạn đã được chấm xong',
+            waiting
               ? `Điểm tạm tính: ${newScore}/${exam.totalScore}. Phần tự luận đang chờ thầy cô chấm.`
               : `Điểm của bạn: ${newScore}/${exam.totalScore}. Điểm tự luận (AI) và phân tích điểm mạnh/yếu đã sẵn sàng.`,
             `${webUrl}/student/attempts`,

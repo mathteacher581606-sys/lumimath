@@ -96,7 +96,7 @@ curl -s -o /dev/null -w "%{http_code}" http://localhost:4000/api/auth/me        
 
 Hiến pháp dự án: `.specify/memory/constitution.md` (6 nguyên tắc — đọc trước khi lập kế hoạch).
 
-## 7. Trạng thái hiện tại (tính đến 22/12/2026)
+## 7. Trạng thái hiện tại (tính đến 23/12/2026)
 
 Các feature đã xong (xem chi tiết trong `specs/`):
 
@@ -116,6 +116,7 @@ Các feature đã xong (xem chi tiết trong `specs/`):
 | 019 | Ma trận · PDF/.tex/Word · Trộn đề | Word tự viết LaTeX→OMML (`common/word/`), `POST /exams/:id/variants`, `/check-latex`; Nhập Word cũng tự viết (`zip-read/xml-dom/cfb-read/omml-to-latex`), CORS qua `CORS_ORIGINS` |
 | 020 | Đề TSA + phòng thi kiểu máy tính | `common/tsa-tex.ts`, loại câu `DRAG_DROP`, `components/tsa/`, `scripts/import-tsa-de.js` |
 | 021 | AI chấm tự luận theo barem | `ai/essay-rubric.ts` (hàm thuần), `assignments/ai-grading.service.ts`, bảng `GradingRubric` + `AiGrading`; AI chỉ đề xuất, code cộng điểm, GV chốt; đổi model bằng `VISION_*` / `GRADE_*` trong .env |
+| 022 | Học sinh tự tạo đề luyện | `exams/practice.service.ts` + `practice-pick.ts` (hàm thuần), `components/practice/PracticeBuilder.tsx`; đề có `source='PRACTICE'` (không vào kho đề, báo cáo, thông báo); không bốc câu của đề nháp / bài chưa hết hạn; tối đa 50 XP/ngày; mỗi lượt thi chỉ nộp một lần; `User.aiAutoGrade` |
 
 ## 8. Nhận việc từ file task
 

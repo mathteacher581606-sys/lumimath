@@ -133,6 +133,17 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
         setEssayFiles(ef);
         startTimeRef.current = Date.now() - (data.savedTimeSpent || 0) * 1000;
       }
+      // Đề tự luyện làm tiếp: hiện lại đúng/sai của các câu trắc nghiệm đã chọn
+      if (data.selfPractice && data.savedAnswers) {
+        const ck: Record<string, any> = {};
+        for (const q of data.questions) {
+          const a = data.savedAnswers[q.itemId];
+          if (q.type === 'MCQ' && a) {
+            ck[q.itemId] = { itemId: q.itemId, correct: a === q.answer, answer: q.answer, solution: q.solution || null };
+          }
+        }
+        setChecks(ck);
+      }
       // Bật toàn màn hình khi bắt đầu thi (trừ chế độ luyện tập)
       if (!data.practiceMode) {
         try {
@@ -282,6 +293,8 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
   }, [exam, result]);
 
   function setAnswer(itemId: string, value: any) {
+    // Đề tự luyện: đã xem đáp án câu trắc nghiệm thì không đổi được nữa (để thống kê câu sai đúng thực tế)
+    if (exam?.selfPractice && checks[itemId]) return;
     setAnswers((prev: any) => ({ ...prev, [itemId]: value }));
     checkItem(itemId, value);
   }
@@ -417,8 +430,18 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
       if (Date.now() < pickingUntilRef.current) return;
       // Có ảnh tự luận chưa nộp → không nộp non (sẽ mất ảnh); giữ bài để học sinh vào lại
       if (Object.values(essayFilesRef.current).some((arr) => arr.length > 0)) return;
-      submittedRef.current = true;
       const timeSpent = Math.round((Date.now() - startTimeRef.current) / 1000);
+      // Đề tự luyện: đóng trang chỉ LƯU để lần sau làm tiếp, không nộp
+      if (exam.selfPractice) {
+        fetch(`/api/exams/${examId}/attempts/${exam.attemptId}/autosave`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ answers: withEssayText(answersRef.current), timeSpent }),
+          keepalive: true,
+        }).catch(() => {});
+        return;
+      }
+      submittedRef.current = true;
       const body = JSON.stringify({
         attemptId: exam.attemptId,
         answers: withEssayText(answersRef.current),
@@ -441,6 +464,8 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
     window.addEventListener('beforeunload', submitNow);
     return () => {
       window.removeEventListener('beforeunload', submitNow);
+      // Bấm sang trang khác trong web: lưu ngay đề tự luyện, không đợi lần tự lưu kế tiếp
+      if (exam.selfPractice) submitNow();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [exam, result, examId]);
@@ -564,7 +589,7 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
               }}
             >
               <span className="mono" style={{ fontWeight: 700, color: 'var(--color-accent)' }}>
-                +{result.xp.xpEarned} XP
+                {exam?.selfPractice && result.xp.xpEarned === 0 ? 'Đã đủ 50 XP luyện tập hôm nay' : `+${result.xp.xpEarned} XP`}
               </span>
               <span style={{ color: 'var(--color-muted)', fontSize: 13 }}>
                 Level {result.xp.level} · Tổng {result.xp.xp} XP
@@ -606,7 +631,7 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
             style={{ width: 'auto', marginTop: 16 }}
             onClick={() => router.push('/student/exams')}
           >
-            Về danh sách đề thi
+            {exam?.selfPractice ? 'Tạo đề luyện khác' : 'Về danh sách đề thi'}
           </button>
           {result.answersVisible !== false && (
             <button
@@ -829,7 +854,10 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
       {exam.practiceMode && (
         <div className="ex-alert">
           <span>
-            <strong>Chế độ luyện tập:</strong> câu trắc nghiệm chọn xong là biết đúng/sai và xem lời giải ngay; câu Đúng/Sai, trả lời ngắn được chấm khi nộp bài. Không tính điểm.
+            <strong>Chế độ luyện tập:</strong> câu trắc nghiệm chọn xong là biết đúng/sai và xem lời giải ngay; câu Đúng/Sai, trả lời ngắn được chấm khi nộp bài.{' '}
+            {exam.selfPractice
+              ? 'Điểm chỉ để em tự theo dõi, thầy cô không thấy trong báo cáo. Thoát ra lúc nào cũng được, bài tự lưu.'
+              : 'Không tính điểm.'}
           </span>
         </div>
       )}

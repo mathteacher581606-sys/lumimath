@@ -67,6 +67,7 @@ model User {
   lastActiveAt  DateTime @default(now())
   isActive      Boolean  @default(true)
   emailNotify   Boolean  @default(true)
+  aiAutoGrade   Boolean  @default(true) // GV: tự gửi câu tự luận sang AI chấm ngay khi HS nộp đề online
   resetToken    String?
   resetExpires  DateTime?
   createdAt     DateTime @default(now())

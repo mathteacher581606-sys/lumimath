@@ -82,8 +82,9 @@ export class GamificationService {
     studentId: string,
     score: number,
     totalScore: number,
+    practice?: { xp: number }, // đề tự luyện: XP đã giới hạn theo ngày, không xét thành tích "điểm tuyệt đối"
   ) {
-    const xpEarned = Math.max(10, Math.round(score * 10));
+    const xpEarned = practice ? practice.xp : Math.max(10, Math.round(score * 10));
 
     const user = await this.prisma.user.update({
       where: { id: studentId },
@@ -100,7 +101,7 @@ export class GamificationService {
     // Xác định thành tích đủ điều kiện
     const candidates: string[] = [];
     if (attemptCount === 1) candidates.push('FIRST_EXAM');
-    if (totalScore > 0 && score >= totalScore) candidates.push('PERFECT_SCORE');
+    if (!practice && totalScore > 0 && score >= totalScore) candidates.push('PERFECT_SCORE');
     if (attemptCount >= 5) candidates.push('EXAM_5');
     if (attemptCount >= 10) candidates.push('EXAM_10');
     if (newLevel >= 5) candidates.push('LEVEL_5');

@@ -85,7 +85,7 @@ export default function StudentDashboard() {
     try {
       const data = await apiFetch('/exams/practice', {
         method: 'POST',
-        body: JSON.stringify({ count: 10 }),
+        body: JSON.stringify({ mode: 'weak', count: 10 }),
       });
       window.location.href = `/student/exams/${data.examId}/take`;
     } catch (e: any) {
@@ -295,7 +295,7 @@ export default function StudentDashboard() {
                 disabled={creatingPractice || practice.available < 3}
                 onClick={createPractice}
               >
-                {creatingPractice ? 'Đang tạo đề…' : 'Tạo đề luyện 10 câu'}
+                {creatingPractice ? 'Đang tạo đề…' : `Tạo đề luyện ${Math.min(10, practice.available)} câu`}
               </button>
               {practice.available < 3 && (
                 <p className="sh-muted sh-small">Chưa đủ câu hỏi để tạo đề ({practice.available} câu).</p>

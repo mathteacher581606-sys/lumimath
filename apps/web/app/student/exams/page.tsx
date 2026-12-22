@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { apiFetch } from '@/lib/api';
+import PracticeBuilder from '@/components/practice/PracticeBuilder';
 
 export default function StudentExams() {
   const router = useRouter();
@@ -10,20 +11,11 @@ export default function StudentExams() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
 
-  // Luyện nhanh theo chủ đề
-  const [topics, setTopics] = useState<any>(null);
-  const [selTopic, setSelTopic] = useState('');
-  const [selDiff, setSelDiff] = useState('');
-  const [selCount, setSelCount] = useState('10');
-  const [quickBusy, setQuickBusy] = useState(false);
-  const [quickError, setQuickError] = useState('');
-
   // Đề đang chuẩn bị vào thi (hiện nội quy trước khi bắt đầu)
   const [lobby, setLobby] = useState<any>(null);
 
   useEffect(() => {
     load();
-    apiFetch('/exams/practice/topics').then(setTopics).catch(() => setTopics({ topics: [], message: 'Chưa tải được chủ đề.' }));
   }, []);
 
   async function load() {
@@ -36,29 +28,6 @@ export default function StudentExams() {
       setLoadError(e.message || 'Không tải được danh sách đề');
     } finally {
       setLoading(false);
-    }
-  }
-
-  async function startQuick() {
-    if (!selTopic) {
-      setQuickError('Em chọn một chủ đề trước nhé');
-      return;
-    }
-    setQuickBusy(true);
-    setQuickError('');
-    try {
-      const data = await apiFetch('/exams/quick-practice', {
-        method: 'POST',
-        body: JSON.stringify({
-          topicId: selTopic,
-          difficulty: selDiff || null,
-          count: Math.min(20, Math.max(1, Number(selCount) || 10)),
-        }),
-      });
-      router.push(`/student/exams/${data.examId}/take`);
-    } catch (e: any) {
-      setQuickError(e.message || 'Không tạo được đề luyện');
-      setQuickBusy(false);
     }
   }
 
@@ -81,54 +50,7 @@ export default function StudentExams() {
         </p>
       </div>
 
-      {/* ===== Luyện nhanh theo chủ đề ===== */}
-      <section className="sh-box" aria-labelledby="qp-h">
-        <div>
-          <h2 id="qp-h">Luyện nhanh theo chủ đề</h2>
-          <p className="sh-muted">Chọn một chủ đề trong ngân hàng đề của giáo viên để luyện ngay, không tính điểm.</p>
-        </div>
-        {!topics ? (
-          <div className="skeleton" style={{ height: 48 }} aria-hidden="true" />
-        ) : topics.topics?.length === 0 ? (
-          <p className="sh-muted">{topics.message}</p>
-        ) : (
-          <div className="xl-quick">
-            <div className="st-field" style={{ flex: '2 1 220px' }}>
-              <label htmlFor="qp-topic">Chủ đề</label>
-              <select id="qp-topic" value={selTopic} onChange={(e) => { setSelTopic(e.target.value); setQuickError(''); }}>
-                <option value="">— Chọn chủ đề —</option>
-                {topics.topics.map((t: any) => (
-                  <option key={t.id} value={t.id}>
-                    {t.name} ({t.count} câu)
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="st-field" style={{ flex: '1 1 150px' }}>
-              <label htmlFor="qp-diff">Độ khó</label>
-              <select id="qp-diff" value={selDiff} onChange={(e) => setSelDiff(e.target.value)}>
-                <option value="">Tất cả</option>
-                <option value="NHAN_BIET">Nhận biết</option>
-                <option value="THONG_HIEU">Thông hiểu</option>
-                <option value="VAN_DUNG">Vận dụng</option>
-                <option value="VAN_DUNG_CAO">Vận dụng cao</option>
-              </select>
-            </div>
-            <div className="st-field" style={{ flex: '0 1 110px' }}>
-              <label htmlFor="qp-count">Số câu</label>
-              <input id="qp-count" type="number" min={1} max={20} value={selCount} onChange={(e) => setSelCount(e.target.value)} />
-            </div>
-            <button type="button" className="btn sh-btn-accent xl-quick-btn" disabled={quickBusy} onClick={startQuick}>
-              {quickBusy ? 'Đang tạo đề…' : 'Luyện ngay'}
-            </button>
-          </div>
-        )}
-        {quickError && (
-          <p className="sh-error" role="alert">
-            {quickError}
-          </p>
-        )}
-      </section>
+      <PracticeBuilder />
 
       {/* ===== Danh sách đề ===== */}
       <section aria-labelledby="xl-h" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>

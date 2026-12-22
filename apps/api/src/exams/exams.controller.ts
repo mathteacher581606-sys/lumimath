@@ -17,6 +17,7 @@ import {
 import { Response } from 'express';
 import { Role } from '@prisma/client';
 import { ExamsService } from './exams.service';
+import { PracticeService } from './practice.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
@@ -25,7 +26,8 @@ import { CreateExamDto } from './dto/create-exam.dto';
 
 @Controller('exams')
 export class ExamsController {
-  constructor(private readonly examsService: ExamsService) {}
+  constructor(private readonly examsService: ExamsService,
+    private practice: PracticeService,) {}
 
   // ===== Giới hạn biên dịch (chống làm treo TeX Live / đầy ổ đĩa) =====
   // Mỗi tài khoản: tối đa N lần biên dịch / 10 phút (ảnh đã có trong bộ nhớ đệm vẫn được tính
@@ -154,39 +156,46 @@ export class ExamsController {
     return this.examsService.myAttempts(user.id, examId || undefined);
   }
 
-  // Gợi ý ôn tập cá nhân hóa (phải khai báo trước :id)
+  // ===== Đề luyện học sinh tự tạo (khai báo trước :id) =====
+
+  // Chủ đề hay sai (Trang chủ)
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(Role.STUDENT)
   @Get('practice/recommend')
   recommendPractice(@CurrentUser() user: any) {
-    return this.examsService.recommendPractice(user.id);
+    return this.practice.recommend(user.id);
   }
 
-  // Tạo đề luyện tập từ chủ đề yếu
-  @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles(Role.STUDENT)
-  @Post('practice')
-  createPractice(
-    @CurrentUser() user: any,
-    @Body() body: { count?: number },
-  ) {
-    return this.examsService.createPractice(user.id, body?.count ?? 10);
-  }
-
-  // Danh sách chủ đề khả dụng để luyện nhanh
+  // Cây chủ đề + số câu luyện được
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(Role.STUDENT)
   @Get('practice/topics')
-  practiceTopics(@CurrentUser() user: any) {
-    return this.examsService.practiceTopics(user.id);
+  practiceTopics(@CurrentUser() user: any, @Query('teacherId') teacherId?: string) {
+    return this.practice.options(user.id, teacherId || undefined);
   }
 
-  // Tạo đề luyện nhanh theo chủ đề tự chọn
+  // Đề luyện đã tạo
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(Role.STUDENT)
-  @Post('quick-practice')
-  createQuickPractice(@CurrentUser() user: any, @Body() body: any) {
-    return this.examsService.createQuickPractice(user.id, body);
+  @Get('practice/mine')
+  myPractice(@CurrentUser() user: any) {
+    return this.practice.mine(user.id);
+  }
+
+  // Tạo đề: { mode: weak|wrong|topics, teacherId, topicIds[], types[], difficulties[], count }
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.STUDENT)
+  @Post('practice')
+  createPractice(@CurrentUser() user: any, @Body() body: any) {
+    return this.practice.create(user.id, body);
+  }
+
+  // Bỏ đề luyện làm dở
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.STUDENT)
+  @Delete('practice/:examId')
+  discardPractice(@CurrentUser() user: any, @Param('examId') examId: string) {
+    return this.practice.discard(user.id, examId);
   }
 
   // Giao bài hàng loạt cho nhiều khóa học (giáo viên)

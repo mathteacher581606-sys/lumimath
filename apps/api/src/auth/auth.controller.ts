@@ -83,6 +83,7 @@ export class AuthController {
     level: true,
     streakDays: true,
     emailNotify: true,
+    aiAutoGrade: true,
     theme: true,
   } as const;
 
@@ -120,6 +121,7 @@ export class AuthController {
       }
       data.fullName = name;
     }
+    if (b.aiAutoGrade !== undefined) data.aiAutoGrade = b.aiAutoGrade === true;
     if (b.className !== undefined) data.className = text(b.className, 20, 'Lớp');
     if (b.school !== undefined) data.school = text(b.school, 120, 'Trường');
     if (b.workplace !== undefined) data.workplace = text(b.workplace, 120, 'Nơi công tác');

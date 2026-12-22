@@ -498,6 +498,7 @@ function PasswordPanel({ isStudent, onLogout }: { isStudent: boolean; onLogout: 
       <section className="st-panel" style={{ maxWidth: 560 }} aria-labelledby="st-more-h">
         <h2 id="st-more-h">Thông báo và phiên đăng nhập</h2>
         <EmailNotifyToggle />
+        {!isStudent && <AiAutoGradeToggle />}
         <div className="st-row">
           <span className="st-hint" style={{ fontSize: 14 }}>
             {isStudent ? 'Dùng máy chung? Nhớ đăng xuất khi học xong.' : 'Dùng máy chung? Nhớ đăng xuất khi xong việc.'}
@@ -552,6 +553,53 @@ function EmailNotifyToggle() {
           {msg}
         </p>
       )}
+    </div>
+  );
+}
+
+// Giáo viên: có tự gửi câu tự luận sang AI ngay khi học sinh nộp đề online không
+function AiAutoGradeToggle() {
+  const [enabled, setEnabled] = useState<boolean | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState('');
+
+  useEffect(() => {
+    apiFetch('/auth/profile')
+      .then((d) => setEnabled(d?.aiAutoGrade !== false))
+      .catch((e) => setMsg(e.message));
+  }, []);
+
+  async function toggle() {
+    if (enabled === null) return;
+    setBusy(true);
+    setMsg('');
+    try {
+      const d = await apiFetch('/auth/profile', {
+        method: 'PATCH',
+        body: JSON.stringify({ aiAutoGrade: !enabled }),
+      });
+      setEnabled(d.aiAutoGrade !== false);
+      setMsg(
+        d.aiAutoGrade !== false
+          ? 'Đã bật: AI chấm tạm câu tự luận ngay khi học sinh nộp'
+          : 'Đã tắt: câu tự luận chờ thầy cô chấm, không tự gửi sang AI',
+      );
+    } catch (e: any) {
+      setMsg(e.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div>
+      <label className="st-switch">
+        <input type="checkbox" checked={!!enabled} disabled={busy || enabled === null} onChange={toggle} />
+        Tự gửi câu tự luận sang AI chấm tạm khi học sinh nộp đề thi online
+      </label>
+      <p className="st-hint" role="status" style={{ marginTop: 8 }}>
+        {msg || 'Bài làm được gửi tới dịch vụ AI bên ngoài. Tắt đi thì thầy cô vẫn bấm chấm bằng AI từng bài được.'}
+      </p>
     </div>
   );
 }
