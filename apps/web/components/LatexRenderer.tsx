@@ -306,6 +306,11 @@ function applyTextCommands(text: string): string {
   // \shortans/\SA là ĐÁP ÁN câu trả lời ngắn → không hiện (tránh lộ đáp án cho học sinh)
   t = replaceCmd(t, 'shortans', 1, () => '');
   t = replaceCmd(t, 'SA', 1, () => '');
+  // Hình có bề rộng ghi theo cm: giữ đúng cỡ như bản in (ảnh nét gấp đôi vẫn không bị phóng to)
+  t = t.replace(
+    /\\includegraphics\s*\[\s*width\s*=\s*([\d.]+)\s*cm\s*\]\s*\{\s*((?:https?:|\/)[^\s{}]+)\s*\}/g,
+    (_m, cm: string, src: string) => `![hình](${src} "rong:${cm}")`,
+  );
   t = replaceCmd(t, 'includegraphics', 1, (a) => {
     const src = a[0].trim();
     return /^(https?:|\/)/.test(src) ? `![hình](${src})` : `*(hình: ${src})*`;
@@ -1169,8 +1174,9 @@ function MarkdownBody({ text, defs }: { text: string; defs: UserDef[] }) {
       remarkPlugins={[remarkMath, remarkGfm]}
       rehypePlugins={[[rehypeKatex, { macros: katexMacros() }]]}
       components={{
-        img: ({ src, alt }) => {
+        img: ({ src, alt, title }) => {
           const s = src || '';
+          const cm = Number(/^rong:([\d.]+)$/.exec(title || '')?.[1]) || 0;
           if (s.startsWith('/lm-latex/')) {
             const idx = Number(s.slice('/lm-latex/'.length));
             return latexBlocks[idx] ? (
@@ -1187,7 +1193,7 @@ function MarkdownBody({ text, defs }: { text: string; defs: UserDef[] }) {
             <img
               src={s.replace(/^https?:\/\/localhost:4000\/api\//, '/api/')}
               alt={alt || 'ảnh'}
-              style={{ maxWidth: '100%', height: 'auto', borderRadius: 8, margin: '8px 0' }}
+              style={{ maxWidth: '100%', height: 'auto', borderRadius: 8, margin: '8px 0', ...(cm ? { width: Math.round(cm * 37.8) } : {}) }}
             />
           );
         },

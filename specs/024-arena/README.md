@@ -15,3 +15,7 @@ Luật chơi (hàm thuần): `apps/api/src/exams/arena-rules.ts`. Dịch vụ: `
 - Kỳ xếp hạng theo giờ Việt Nam: tuần (thứ Hai), tháng, mùa (1/7 đến 30/6).
 
 Kiểm thử: hàm thuần + dịch vụ trên Postgres 16 thật, gọi HTTP thật, chơi thử một trận trên Chrome.
+
+## Nhập bộ đề (30/12/2026)
+`apps/api/scripts/import-arena-de.js <thư-mục-gói> <email> [--apply] [--loai3=4]`. Gói `de.json` + `img/` có đáp án nên không để trong git.
+90 đề (30 đề 7 điểm, 30 đề 8 điểm, 30 đề thi thử), 1.800 câu, 819 hình vẽ sẵn. Hình ghi bề rộng `\includegraphics[width=…cm]`, web giữ đúng cỡ.

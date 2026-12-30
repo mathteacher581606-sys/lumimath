@@ -335,6 +335,12 @@ export function expandFileMacros(tex: string): string {
 
 // ===================== Chấm điểm (dùng chung) =====================
 
+/** Số viết thường (dấu phẩy hoặc chấm thập phân) → số; không phải số thì null. */
+function plainNumber(s: string): number | null {
+  const t = s.replace(/\$/g, '').replace(/[−–]/g, '-').replace(',', '.');
+  return /^[-+]?(\d+(\.\d*)?|\.\d+)$/.test(t) ? Number(t) : null;
+}
+
 /** Trả lời ngắn: 1 ô (chuỗi) hoặc nhiều ô (mảng). Nhiều ô thì phải đúng HẾT. */
 export function gradeShortAnswer(key: unknown, stu: unknown): boolean {
   const keys = Array.isArray(key) ? key : [key];
@@ -344,7 +350,10 @@ export function gradeShortAnswer(key: unknown, stu: unknown): boolean {
     const a = String(k ?? '').trim().toLowerCase().replace(/\s+/g, '');
     const b = String(ans[i] ?? '').trim().toLowerCase().replace(/\s+/g, '');
     if (!a.length) return false;
-    return a === b || (normAnswer(k) !== '' && normAnswer(k) === normAnswer(ans[i]));
+    if (a === b || (normAnswer(k) !== '' && normAnswer(k) === normAnswer(ans[i]))) return true;
+    // Cùng một số thì đúng: 15,0 = 15 · 0,5 = .5 · −2 = -2
+    const x = plainNumber(a);
+    return x !== null && x === plainNumber(b);
   });
 }
 
