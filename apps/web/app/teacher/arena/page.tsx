@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { apiFetch } from '@/lib/api';
+import ArenaHonors from '@/components/arena/ArenaHonors';
 import ArenaRanking from '@/components/arena/ArenaRanking';
 import ArenaScores from '@/components/arena/ArenaScores';
 import { num, TYPE_LABEL } from '@/components/arena/shared';
@@ -105,6 +106,8 @@ export default function TeacherArenaPage() {
           </section>
 
           <ArenaRanking courses={data.courses} classes={data.classes} />
+
+          <ArenaHonors />
         </>
       )}
     </div>

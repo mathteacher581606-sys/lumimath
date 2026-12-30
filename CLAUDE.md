@@ -96,7 +96,7 @@ curl -s -o /dev/null -w "%{http_code}" http://localhost:4000/api/auth/me        
 
 Hiến pháp dự án: `.specify/memory/constitution.md` (6 nguyên tắc — đọc trước khi lập kế hoạch).
 
-## 7. Trạng thái hiện tại (tính đến 30/12/2026)
+## 7. Trạng thái hiện tại (tính đến 31/12/2026)
 
 Các feature đã xong (xem chi tiết trong `specs/`):
 
@@ -120,6 +120,7 @@ Các feature đã xong (xem chi tiết trong `specs/`):
 | 023 | Rà soát bảo mật | `common/security.ts` (`jwtSecret`, `readBody`, `FailCounter`); đăng ký GV cần `TEACHER_INVITE_CODE` trong .env; `User.passwordChangedAt`; chi tiết bài chưa nộp không được trả đáp án |
 | 024 | Đấu trường ôn thi TN THPT | `exams/arena-rules.ts` (hàm thuần) + `arena.service.ts`, bảng `ArenaMatch`; đề gắn `examKind=ARENA_1..4`, đề ngẫu nhiên `source='ARENA'`; giờ do máy chủ giữ; mỗi đề gắn = “Thử thách số n”, chỉ tính lần đầu, sau đó luyện lại; bảng điểm GV `/arena/teacher/scores` |
 | 025 | Kỳ thi thử · passcode · chống gian lận | `exams/mock.service.ts` + `mock-rules.ts`, `exams/access.service.ts` (`PasscodeGuard`); bảng `MockSession`, `MockEntry`, `AccessCode`, `AppSetting`; đề kỳ thi là bản sao `source='MOCK'`; chưa tới `resultsAt` thì không lộ điểm ở bất kỳ API học sinh nào; `ExamAttempt.leaveCount/seat`, `Exam.shuffleOnline` |
+| 026 | Báo lỗi câu · Phân tích lớp · Thử thách ngày · Vinh danh | `exams/insight.service.ts` + `insight-rules.ts`, `season-rules.ts` (hàm thuần), trang `/teacher/insight`; bảng `QuestionReport`, `QuestionReview`, `ArenaDaily`; `rawScore` chỉ là phần tự chấm, tổng phải cộng `essayPoints()` |
 
 ## 8. Nhận việc từ file task
 

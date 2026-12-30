@@ -39,6 +39,11 @@ export const ACHIEVEMENT_DEFS = [
     icon: '🌟',
     desc: 'Đạt level 10',
   },
+  { code: 'ARENA_PASS_10', name: 'Vượt 10 ải', icon: '🥉', desc: 'Vượt 10 thử thách trong Đấu trường' },
+  { code: 'ARENA_PASS_20', name: 'Vượt 20 ải', icon: '🥈', desc: 'Vượt 20 thử thách trong Đấu trường' },
+  { code: 'ARENA_PASS_30', name: 'Vượt 30 ải', icon: '🥇', desc: 'Vượt 30 thử thách trong Đấu trường' },
+  { code: 'DAILY_7', name: 'Chuỗi 7 ngày', icon: '🔥', desc: 'Xong thử thách mỗi ngày 7 ngày liền' },
+  { code: 'DAILY_30', name: 'Chuỗi 30 ngày', icon: '🏆', desc: 'Xong thử thách mỗi ngày 30 ngày liền' },
 ];
 
 @Injectable()
@@ -154,6 +159,24 @@ export class GamificationService {
       newLevel,
       newAchievements,
     };
+  }
+
+  /** Trao huy hiệu (đã có thì bỏ qua). */
+  async grant(userId: string, codes: string[]) {
+    if (!codes.length) return;
+    const have = new Set(
+      (await this.prisma.achievement.findMany({ where: { userId, code: { in: codes } }, select: { code: true } })).map((a) => a.code),
+    );
+    for (const def of ACHIEVEMENT_DEFS.filter((d) => codes.includes(d.code) && !have.has(d.code))) {
+      const made = await this.prisma.achievement.createMany({
+        data: [{ userId, code: def.code, name: def.name, icon: def.icon }],
+        skipDuplicates: true, // hai trang mở cùng lúc chỉ trao một lần
+      });
+      if (!made.count) continue;
+      await this.prisma.notification.create({
+        data: { userId, title: `${def.icon} Huy hiệu mới: ${def.name}`, body: def.desc, link: '/student/arena' },
+      });
+    }
   }
 
   async leaderboard(viewerId: string, school?: string, full = false) {

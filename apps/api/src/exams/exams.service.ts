@@ -42,6 +42,17 @@ import { partInstruction } from '../common/exam-format';
 import { articleHead, isMissingLumimath, legacyFallback, LEGACY_PACKAGES, LUMIMATH_PKG, standaloneDoc } from '../common/tex-preamble';
 import * as XLSX from 'xlsx';
 
+/** Điểm các câu tự luận đã chấm trong bài (thầy cô chốt, nếu chưa thì điểm AI). */
+export function essayPoints(answers: any): number {
+  let sum = 0;
+  for (const a of Object.values((answers as any) || {}) as any[]) {
+    if (!a || typeof a !== 'object' || Array.isArray(a)) continue;
+    const p = typeof a.finalScore === 'number' ? a.finalScore : typeof a.aiScore === 'number' ? a.aiScore : 0;
+    sum += p;
+  }
+  return sum;
+}
+
 // Rời trang quá số lần này thì tự nộp bài
 export const MAX_LEAVES = 5;
 
@@ -4493,11 +4504,16 @@ export class ExamsService {
       throw new NotFoundException('Không tìm thấy bài làm');
     }
     const fudge = Math.round(Number(fudgePoints || 0) * 100) / 100;
+    // rawScore chỉ gồm phần tự chấm; bài cũ chưa có rawScore thì gỡ phần nới / phạt cũ khỏi tổng điểm
+    const base =
+      attempt.rawScore != null
+        ? attempt.rawScore + essayPoints(attempt.answers)
+        : (attempt.score ?? 0) - (attempt.fudgePoints || 0) + (attempt.penaltyPoints || 0);
     const finalScore =
       Math.max(
         0,
         Math.round(
-          ((attempt.rawScore ?? attempt.score ?? 0) + fudge - (attempt.penaltyPoints || 0)) * 100,
+          (base + fudge - (attempt.penaltyPoints || 0)) * 100,
         ) / 100,
       );
     const updated = await this.prisma.examAttempt.update({
@@ -4558,7 +4574,7 @@ export class ExamsService {
       for (const item of items) {
         const q: any = item.question;
         const stuAns = answers[item.id];
-        if (q.type === QuestionType.ESSAY) continue;
+        if (q.type === QuestionType.ESSAY) continue; // điểm tự luận đã chấm giữ nguyên, cộng ở newScore
         if (q.type === QuestionType.TRUE_FALSE) {
           raw += Math.round(item.score * this.tfFraction(q, stuAns, this.isTsa(exam)).fraction * 100) / 100;
         } else if (this.gradeQuestion(q, stuAns)) {
@@ -4568,7 +4584,7 @@ export class ExamsService {
       raw = Math.round(raw * 100) / 100;
       const newScore = Math.max(
         0,
-        Math.round((raw + (attempt.fudgePoints || 0) - (attempt.penaltyPoints || 0)) * 100) / 100,
+        Math.round((raw + essayPoints(answers) + (attempt.fudgePoints || 0) - (attempt.penaltyPoints || 0)) * 100) / 100,
       );
       scores[attempt.id] = newScore;
       if (newScore !== attempt.score) {
@@ -4583,7 +4599,7 @@ export class ExamsService {
             userId: attempt.studentId,
             title: '🔄 Đề thi được chấm lại',
             body: `Điểm bài thi đã cập nhật: ${attempt.score ?? '—'} → ${newScore}/${exam.totalScore}`,
-            link: `/student/exams/${examId}`,
+            link: `/student/attempts?attempt=${attempt.id}`,
           },
         });
         details.push({
@@ -4642,7 +4658,7 @@ export class ExamsService {
     const oldScore = attempt.score;
     const newScore = Math.max(
       0,
-      Math.round((raw + (attempt.fudgePoints || 0) - (attempt.penaltyPoints || 0)) * 100) / 100,
+      Math.round((raw + essayPoints(answers) + (attempt.fudgePoints || 0) - (attempt.penaltyPoints || 0)) * 100) / 100,
     );
     const updated = await this.prisma.examAttempt.update({
       where: { id: attemptId },
@@ -4655,7 +4671,7 @@ export class ExamsService {
           userId: attempt.studentId,
           title: '🔄 Đề thi được chấm lại',
           body: `Điểm bài thi đã cập nhật: ${oldScore ?? '—'} → ${newScore}/${exam.totalScore}`,
-          link: `/student/exams/${examId}`,
+          link: `/student/attempts?attempt=${attemptId}`,
         },
       });
     }

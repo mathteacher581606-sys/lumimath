@@ -5922,7 +5922,9 @@ span.pb-caret { cursor: default; }
 .ar-weak { list-style: none; margin: 12px 0 0; padding: 0; }
 .ar-weak li { display: flex; justify-content: space-between; gap: 14px; padding: 10px 0; border-top: 1px solid var(--color-rule); font-size: 14.5px; }
 .ar-weak li span:first-child { min-width: 0; overflow-wrap: anywhere; }
-.ar-weak li span:last-child { flex: none; color: var(--color-muted); font-size: 13.5px; }
+.ar-weak li { align-items: center; flex-wrap: wrap; }
+.ar-weak li span:first-child { flex: 1 1 220px; }
+.ar-weak li span + span { flex: none; color: var(--color-muted); font-size: 13.5px; }
 .ar-acts { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
 .ar-link { min-height: 40px; padding: 0; border: 0; background: none; color: var(--color-accent); font: 600 14px var(--font-body); text-decoration: underline; text-align: left; cursor: pointer; }
 .ar-rule summary { cursor: pointer; min-height: 32px; font-size: 14px; font-weight: 600; color: var(--color-accent); }
@@ -6027,3 +6029,44 @@ span.pb-caret { cursor: default; }
 }
 /* Ít đề thì thẻ không kéo giãn hết chiều ngang */
 .xl-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+/* Thử thách mỗi ngày + huy hiệu */
+.dl { display: flex; flex-direction: column; gap: 14px; }
+.dl .ar-map-head { align-items: center; }
+.dl-streak { margin: 0; display: flex; align-items: baseline; gap: 8px; }
+.dl-streak b { font: 700 34px/1 var(--font-display); color: var(--color-accent); font-variant-numeric: tabular-nums; }
+.dl-streak span { font-size: 13.5px; color: var(--color-muted); }
+.dl-badges { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.dl-badges li { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 1px dashed var(--color-rule-2); border-radius: 999px; color: var(--color-muted); font-size: 13px; }
+.dl-badges li > span[aria-hidden] { filter: grayscale(1); opacity: 0.5; }
+.dl-badges li.on { border-style: solid; border-color: var(--color-accent); color: var(--color-ink); font-weight: 600; }
+.dl-badges li.on > span[aria-hidden] { filter: none; opacity: 1; }
+/* Vinh danh, học sinh cần để ý */
+.hn-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; }
+.hn-cols h3 { margin: 0 0 8px; font-size: 16px; }
+.hn-list { list-style: none; margin: 0; padding: 0; }
+.hn-list li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--color-rule); }
+.hn-list li > span:nth-child(2) { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.hn-list li > b { font-variant-numeric: tabular-nums; }
+.hn-list li.me strong { color: var(--color-accent); }
+.in-people { list-style: none; margin: 0; padding: 0; }
+.in-people li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--color-rule); font-size: 14.5px; }
+.in-people li span:last-child { flex: none; color: var(--color-muted); }
+/* Câu cần xem lại */
+.in-q { display: flex; flex-direction: column; gap: 14px; }
+.ar .in-q h2 { margin: 0 0 2px; }
+.in-flag { margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--color-paper-2); }
+.in-flag strong:first-child { color: var(--color-warning); }
+.in-flag .katex-display, .in-flag p { display: inline; margin: 0; }
+.in-flag strong > div { display: inline-block; }
+.in-reports { margin: 6px 0 0; padding-left: 20px; font-size: 14.5px; }
+.in-opts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.in-opts li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 8px 12px; border: 1px solid var(--color-rule); border-radius: 10px; }
+.in-opts li.key { border-color: var(--color-success); }
+.in-opts li > span { font-size: 13px; font-weight: 600; color: var(--color-muted); }
+.in-opts li.key > span { color: var(--color-success); }
+.in-line { display: flex; gap: 8px; align-items: baseline; }
+.mk-meter.in-lost i { background: var(--color-danger); }
+/* Báo lỗi câu */
+.rq { margin-top: 12px; display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; border-radius: 12px; background: var(--color-paper-2); }
+.rq-note { width: 100%; padding: 10px 12px; resize: vertical; }
+.rq-open { margin-top: 8px; align-self: flex-start; font-size: 13.5px; color: var(--color-muted); }

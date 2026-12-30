@@ -4,6 +4,7 @@ import { plainMath } from '@/lib/plain-math';
 import { useMemo, useState } from 'react';
 import LatexRenderer from '@/components/LatexRenderer';
 import { formatAnswer } from '@/lib/answer';
+import ReportQuestion from '@/components/ReportQuestion';
 
 /**
  * Xem lại bài làm (dùng chung: màn hình kết quả sau khi nộp + Lịch sử làm bài).
@@ -52,10 +53,12 @@ export default function AttemptReview({
   results,
   answersVisible = true,
   lockedMessage,
+  attemptId,
 }: {
   results: any[];
   answersVisible?: boolean;
   lockedMessage?: string;
+  attemptId?: string; // có thì hiện nút "Báo lỗi câu này" (chỉ phía học sinh)
 }) {
   const [filter, setFilter] = useState<'all' | 'wrong' | 'right'>('all');
 
@@ -192,6 +195,7 @@ export default function AttemptReview({
               <LatexRenderer content={r.solution} />
             </div>
           )}
+          {attemptId && answersVisible && <ReportQuestion attemptId={attemptId} itemId={r.itemId} n={n} />}
         </article>
       ))}
     </div>

@@ -44,6 +44,20 @@ export class ArenaController {
     return this.arena.result(user.id, id);
   }
 
+  // Thử thách 5 câu hôm nay
+  @Roles(Role.STUDENT)
+  @Post('daily')
+  daily(@CurrentUser() user: any) {
+    return this.arena.startDaily(user.id);
+  }
+
+  // Vinh danh: ?key=2026-11|season-2026&courseId=&className=
+  @Roles(Role.STUDENT, Role.TEACHER)
+  @Get('honors')
+  honors(@CurrentUser() user: any, @Query() query: any) {
+    return this.arena.honors(user, query);
+  }
+
   // ?period=week|month|season&courseId=&className=
   @Roles(Role.STUDENT, Role.TEACHER)
   @Get('leaderboard')

@@ -85,6 +85,8 @@ model User {
   attempts        ExamAttempt[]
   arenaMatches    ArenaMatch[]
   mockSessions    MockSession[]
+  questionReports QuestionReport[]
+  arenaDaily      ArenaDaily[]
   mockEntries     MockEntry[]
   accessCodes     AccessCode[]    @relation("CodeOwner")
   usedCodes       AccessCode[]    @relation("CodeUser")
@@ -573,6 +575,8 @@ model Question {
   updatedAt     DateTime     @updatedAt
 
   examItems     ExamItem[]
+  reports       QuestionReport[]
+  review        QuestionReview?
 
   @@index([bankId])
   @@index([type])
@@ -628,6 +632,7 @@ model Exam {
   assignments Assignment[]
   arenaMatches ArenaMatch[]
   mockSession  MockSession?
+  arenaDaily   ArenaDaily?
   shuffleOnline Boolean @default(false) // thi online: mỗi em một thứ tự câu và phương án
 
   @@index([teacherId])
@@ -767,6 +772,47 @@ model MockEntry {
 
   @@unique([sessionId, studentId])
   @@index([studentId])
+}
+
+// Học sinh báo câu có vấn đề. Mỗi em một phiếu cho mỗi câu; báo lại thì mở lại phiếu cũ.
+model QuestionReport {
+  id         String    @id @default(cuid())
+  questionId String
+  question   Question  @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  studentId  String
+  student    User      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  teacherId  String    // chủ ngân hàng chứa câu
+  attemptId  String?   // bài làm lúc báo, để dẫn học sinh quay lại xem
+  reason     String    // ANSWER | CONTENT | IMAGE | SOLUTION
+  note       String?   @db.Text
+  status     String    @default("OPEN") // OPEN | FIXED | REJECTED
+  reply      String?   @db.Text
+  createdAt  DateTime  @default(now())
+  resolvedAt DateTime?
+
+  @@unique([questionId, studentId])
+  @@index([teacherId, status])
+}
+
+// Thầy cô đã xem câu bị nghi sai và xác nhận đáp án đúng → không nhắc lại
+model QuestionReview {
+  questionId String   @id
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  okAt       DateTime @default(now())
+}
+
+// Thử thách 5 câu mỗi ngày trong Đấu trường
+model ArenaDaily {
+  id        String    @id @default(cuid())
+  studentId String
+  student   User      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  day       String    // yyyy-mm-dd theo giờ Việt Nam
+  examId    String    @unique
+  exam      Exam      @relation(fields: [examId], references: [id], onDelete: Cascade)
+  doneAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@unique([studentId, day])
 }
 
 // Passcode mở Đấu trường và Phòng luyện đề: mỗi mã dùng cho một học sinh

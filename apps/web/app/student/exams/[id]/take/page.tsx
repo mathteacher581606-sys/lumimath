@@ -784,7 +784,7 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
             lockedMessage="Đáp án của đề này chỉ được xem đúng 1 lần — em đã xem rồi. Em vẫn xem được câu nào đúng, câu nào sai."
           />
         ) : (
-          <AttemptReview results={result.results || []} answersVisible={result.answersVisible !== false} />
+          <AttemptReview results={result.results || []} answersVisible={result.answersVisible !== false} attemptId={exam?.attemptId} />
         )}
       </div>
     );

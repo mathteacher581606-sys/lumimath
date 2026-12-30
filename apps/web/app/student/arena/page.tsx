@@ -4,7 +4,9 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { apiFetch } from '@/lib/api';
 import PasscodeGate from '@/components/PasscodeGate';
+import ArenaHonors from '@/components/arena/ArenaHonors';
 import ArenaRanking from '@/components/arena/ArenaRanking';
+import DailyCard from '@/components/arena/DailyCard';
 import ChallengeDialog from '@/components/arena/ChallengeDialog';
 import SpinDialog from '@/components/arena/SpinDialog';
 import { clock, num, signed, TYPE_LABEL } from '@/components/arena/shared';
@@ -74,6 +76,8 @@ function ArenaPageBody() {
           <Link className="btn" href={`/student/exams/${data.open.examId}/take`}>Vào làm tiếp</Link>
         </div>
       )}
+
+      {data.daily && <DailyCard daily={data.daily} badges={data.badges} blocked={!!data.open} />}
 
       {!data.hasTeacher ? (
         <section className="card">
@@ -145,6 +149,8 @@ function ArenaPageBody() {
       )}
 
       {data.hasTeacher && <ArenaRanking courses={data.courses} classes={data.className ? [data.className] : []} />}
+
+      {data.hasTeacher && <ArenaHonors />}
 
       {data.recent.length > 0 && (
         <section className="card" aria-labelledby="ar-mine-h">

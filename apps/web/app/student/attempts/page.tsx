@@ -190,7 +190,7 @@ export default function AttemptHistoryPage() {
                       </div>
                     )}
 
-                    <AttemptReview results={detail.results || []} answersVisible={detail.answersVisible !== false} />
+                    <AttemptReview results={detail.results || []} answersVisible={detail.answersVisible !== false} attemptId={detail.attemptId} />
                   </div>
                 )
               )}

@@ -286,6 +286,7 @@ export class PracticeService {
     const teachers = await this.teachers(studentId);
     if (!teachers.length) throw new ForbiddenException('Em cần vào lớp của thầy cô trước khi luyện tập');
 
+    await this.noLiveExam(studentId);
     const open = await this.prisma.exam.count({
       where: { source: 'PRACTICE', attempts: { some: { studentId, submittedAt: null } } },
     });
@@ -344,7 +345,20 @@ export class PracticeService {
           (names.length > 2 ? ` và ${names.length - 2} chủ đề khác` : '');
     const title = [label, diffs.map((d) => DIFF_LABEL[d]).join(', ')].filter(Boolean).join(' · ').slice(0, 200);
 
-    const exam = await this.prisma.$transaction(async (tx) => {
+    const examId = await this.prisma.$transaction((tx) => this.makeExam(tx, studentId, teacherId, title, picked));
+    return { examId, title, count: picked.length, requested: want };
+  }
+
+  // Bài luyện hiện đáp án từng câu, nên không mở được khi đang thi tính điểm
+  private async noLiveExam(studentId: string) {
+    const [a, b] = await Promise.all([
+      this.prisma.arenaMatch.count({ where: { studentId, finishedAt: null, attempt: { submittedAt: null }, deadline: { gt: new Date() } } }),
+      this.prisma.mockEntry.count({ where: { studentId, attempt: { submittedAt: null }, deadline: { gt: new Date() } } }),
+    ]);
+    if (a + b) throw new BadRequestException('Em đang thi dở một bài tính điểm. Làm xong bài đó rồi hãy luyện tập nhé.');
+  }
+
+  private async makeExam(tx: any, studentId: string, teacherId: string, title: string, picked: PoolQuestion[]): Promise<string> {
       const e = await tx.exam.create({
         data: {
           teacherId,
@@ -362,9 +376,34 @@ export class PracticeService {
         data: picked.map((q, i) => ({ examId: e.id, questionId: q.id, order: i + 1, part: 1, score: 1 })),
       });
       await tx.examAttempt.create({ data: { examId: e.id, studentId, answers: {} } });
-      return e;
-    });
-    return { examId: exam.id, title, count: picked.length, requested: want };
+      return e.id;
+  }
+
+  /** Đề 5 câu của thử thách mỗi ngày: 3 câu ở chủ đề hay sai, còn lại câu em chưa làm. */
+  async createDaily(studentId: string, day: string, count: number): Promise<string> {
+    const teachers = await this.teachers(studentId);
+    if (!teachers.length) throw new ForbiddenException('Em cần vào lớp của thầy cô trước');
+    await this.noLiveExam(studentId);
+    const seen = await this.history(studentId);
+    const weak = weakTopics(seen, teachers.map((t) => t.id));
+    for (const teacherId of new Set([...(weak ? [weak.teacherId] : []), ...teachers.map((t) => t.id)])) {
+      const pool = await this.pool(teacherId, studentId);
+      if (!pool.usable.length) continue;
+      let first: PoolQuestion[] = [];
+      if (weak?.teacherId === teacherId) {
+        const ids = withDescendants(await this.topicRows(teacherId), weak.topics.map((t) => t.topicId));
+        first = pickQuestions(pool.usable.filter((q) => q.topicId && ids.has(q.topicId)), 3, seen);
+      }
+      const used = new Set(first.map((q) => q.id));
+      const rest = pickQuestions(pool.usable.filter((q) => !used.has(q.id)), count - first.length, seen);
+      const [, m, d] = day.split('-').map(Number);
+      return this.prisma.$transaction(async (tx) => {
+        const examId = await this.makeExam(tx, studentId, teacherId, `Thử thách ngày ${d}/${m}`, [...first, ...rest]);
+        await tx.arenaDaily.create({ data: { studentId, day, examId } });
+        return examId;
+      });
+    }
+    throw new BadRequestException('Ngân hàng của thầy cô chưa có câu nào luyện được. Em làm vài thử thách trước để mở câu nhé.');
   }
 
   /** Đề luyện gần đây của học sinh (mới nhất trước). */

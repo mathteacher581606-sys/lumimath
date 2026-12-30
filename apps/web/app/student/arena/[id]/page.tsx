@@ -27,13 +27,13 @@ function ArenaResultPageBody() {
     apiFetch(`/arena/match/${id}`).then(setM).catch((e) => setError(e.message || 'Chưa tải được kết quả'));
   }, [id]);
 
-  async function practice() {
+  async function practice(topicIds: string[], count: number) {
     setBusy(true);
     setNote('');
     try {
       const d = await apiFetch('/exams/practice', {
         method: 'POST',
-        body: JSON.stringify({ mode: 'topics', teacherId: m.teacherId, topicIds: m.advice.weak.map((t: any) => t.topicId), count: 15 }),
+        body: JSON.stringify({ mode: 'topics', teacherId: m.teacherId, topicIds, count }),
       });
       router.push(`/student/exams/${d.examId}/take`);
     } catch (e: any) {
@@ -101,6 +101,7 @@ function ArenaResultPageBody() {
                 <li key={t.topicId}>
                   <span>{t.name}</span>
                   <span>mất {num(t.lost)} điểm, sai {t.wrong}/{t.total} câu</span>
+                  <button type="button" className="ar-link" disabled={busy} aria-label={`Luyện 10 câu ${t.name}`} onClick={() => practice([t.topicId], 10)}>Luyện 10 câu</button>
                 </li>
               ))}
             </ul>
@@ -108,10 +109,10 @@ function ArenaResultPageBody() {
             !a.message && <p>Em không mất điểm ở chủ đề nào. Rất tốt!</p>
           )}
           <div className="ar-acts">
-            {a.weak.length > 0 && (
-              <button type="button" className="btn" disabled={busy} onClick={practice}>{busy ? 'Đang tạo đề…' : 'Luyện 15 câu các chủ đề này'}</button>
+            {a.weak.length > 1 && (
+              <button type="button" className="btn" disabled={busy} onClick={() => practice(a.weak.map((t: any) => t.topicId), 15)}>{busy ? 'Đang tạo đề…' : 'Luyện 15 câu trộn các chủ đề'}</button>
             )}
-            <Link className={`btn${a.weak.length ? ' btn-outline' : ''}`} href={`/student/arena?loai=${a.suggest || m.level}`}>
+            <Link className={`btn${a.weak.length > 1 ? ' btn-outline' : ''}`} href={`/student/arena?loai=${a.suggest || m.level}`}>
               Tiếp tục loại {a.suggest || m.level}
             </Link>
           </div>
@@ -152,7 +153,7 @@ function ArenaResultPageBody() {
         </section>
       )}
 
-      {note && <p role="status" style={{ overflowWrap: 'anywhere' }}>{note}</p>}
+      {note && <p id="ar-msg" role="status" style={{ overflowWrap: 'anywhere' }}>{note}</p>}
       <div className="ar-acts" style={{ marginTop: 0 }}>
         {m.attemptId && <Link href={`/student/attempts?attempt=${m.attemptId}`}>Xem lại bài và lời giải</Link>}
         <Link href="/student/arena">Về Đấu trường</Link>
