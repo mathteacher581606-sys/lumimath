@@ -5898,18 +5898,9 @@ span.pb-caret { cursor: default; }
 .ar-level span { color: var(--color-muted); }
 .ar-level em { margin-top: auto; padding-top: 6px; font-style: normal; font-weight: 700; color: var(--color-accent); }
 .ar-level.on { border-color: var(--color-accent); box-shadow: inset 0 0 0 1px var(--color-accent); }
-.ar-level:focus-visible, .ar-pick:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.ar-level:focus-visible, .ar-gate:focus-visible, .ar-cell:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .ar-step { border: 0; margin: 0 0 18px; padding: 0; min-width: 0; }
 .ar-step legend { padding: 0 0 8px; font-size: 14.5px; font-weight: 700; }
-.ar-picks { display: flex; flex-direction: column; border: 1px solid var(--color-rule); border-radius: 12px; max-height: 320px; overflow-y: auto; }
-.ar-pick { display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 8px 14px; border: 0; border-bottom: 1px solid var(--color-rule); background: none; color: var(--color-ink); font: 500 14.5px/1.45 var(--font-body); text-align: left; cursor: pointer; }
-.ar-pick:last-child { border-bottom: 0; }
-.ar-pick:disabled { cursor: default; opacity: 0.55; }
-.ar-pick > span:nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.ar-pick small { display: block; color: var(--color-muted); font-size: 12.5px; }
-.ar-dot { flex: none; width: 18px; height: 18px; border: 2px solid var(--color-rule-2); border-radius: 50%; }
-.ar-pick.on { background: var(--color-paper-2); }
-.ar-pick.on .ar-dot { border: 6px solid var(--color-accent); }
 .ar-go { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .ar-go .btn, .ar-banner .btn, .ar-acts .btn { width: auto; min-height: 46px; padding: 0 24px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 .ar-banner { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 14px 18px; border: 1px solid var(--color-accent); border-radius: var(--radius-card); background: var(--color-surface); }
@@ -5947,3 +5938,44 @@ span.pb-caret { cursor: default; }
   .ar-weak li { flex-direction: column; gap: 2px; }
 }
 .ar-exp b.minus { color: var(--color-danger); }
+/* Bản đồ thử thách */
+.ar-map-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.ar-map-head > div { flex: 1 1 280px; min-width: 0; }
+.ar-map-head h2 { margin-bottom: 4px; }
+.ar-map-head .btn { width: auto; min-height: 44px; padding: 0 20px; }
+.ar-map-by { margin: 20px 0 0; font-size: 15px; }
+.ar-map { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 12px; }
+.ar-gate { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 8px; border: 1px solid var(--color-rule-2); border-radius: var(--radius-card); background: var(--color-surface); color: var(--color-ink); font: 500 13px/1.45 var(--font-body); text-align: center; cursor: pointer; transition: transform 140ms var(--ease-out); }
+.ar-gate:hover { transform: translateY(-2px); }
+.ar-gate > span, .ar-gate small { color: var(--color-muted); font-size: 12.5px; }
+.ar-gate b { font: 700 32px/1.15 var(--font-display); font-variant-numeric: tabular-nums; }
+.ar-gate strong { font-size: 14px; }
+.ar-gate.done { background: var(--color-paper-2); }
+.ar-gate.pass { border-color: var(--color-success); box-shadow: inset 0 0 0 1px var(--color-success); }
+.ar-gate.pass b, .ar-gate.pass small { color: var(--color-success); }
+.ar-dialog { width: min(520px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; gap: 14px; outline: none; }
+.ar-dialog.wide { width: min(920px, 100%); }
+.ar .ar-dialog h2 { margin: 0; }
+.ar-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ar-dialog .ar-step { margin: 0; }
+.ar-first { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 12px; background: var(--color-paper-2); }
+.ar-first b { font: 700 30px/1.2 var(--font-display); font-variant-numeric: tabular-nums; }
+.ar-reels { display: flex; justify-content: center; gap: 10px; }
+.ar-reels span { display: flex; align-items: center; justify-content: center; width: 62px; height: 78px; border: 1px solid var(--color-rule-2); border-radius: 12px; background: var(--color-paper-2); color: var(--color-muted); font: 700 40px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.ar-reels span.on { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-accent-ink); }
+.ar .ar-reel-cap { text-align: center; font-weight: 700; }
+/* Bảng điểm thử thách của giáo viên: cột tên đứng yên khi cuộn ngang */
+.ar-scores th.n, .ar-scores td.n { text-align: center; }
+.ar-scores th:first-child, .ar-scores td:first-child { position: sticky; left: 0; z-index: 1; background: var(--color-surface); min-width: 150px; }
+.ar-scores tbody tr td { background: var(--color-surface); }
+.ar-scores tfoot td { font-weight: 700; }
+.ar-cell { min-width: 46px; min-height: 40px; padding: 2px 6px; border: 0; border-radius: 8px; background: var(--color-paper-2); color: var(--color-danger); font: 700 14px/1.2 var(--font-body); font-variant-numeric: tabular-nums; cursor: pointer; }
+.ar-cell.pass { color: var(--color-success); }
+.ar-cell small { display: block; color: var(--color-muted); font-size: 11.5px; font-weight: 500; }
+@media (max-width: 640px) {
+  .ar-map { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+  .ar-scores th:first-child, .ar-scores td:first-child { min-width: 112px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ar-gate, .ar-gate:hover { transition: none; transform: none; }
+}

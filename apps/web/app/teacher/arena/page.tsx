@@ -4,31 +4,23 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { apiFetch } from '@/lib/api';
 import ArenaRanking from '@/components/arena/ArenaRanking';
-import { ExamBoard, num, TYPE_LABEL } from '@/components/arena/shared';
+import ArenaScores from '@/components/arena/ArenaScores';
+import { num, TYPE_LABEL } from '@/components/arena/shared';
 
 export default function TeacherArenaPage() {
   const [data, setData] = useState<any>(null);
   const [error, setError] = useState('');
-  const [board, setBoard] = useState<any>(null);
 
   useEffect(() => {
     apiFetch('/arena/teacher').then(setData).catch((e) => setError(e.message || 'Chưa tải được Đấu trường'));
   }, []);
-
-  function openBoard(id: string) {
-    if (board?.id === id) return setBoard(null);
-    setBoard({ id });
-    apiFetch(`/arena/teacher/exam/${id}`)
-      .then((d) => setBoard({ id, ...d }))
-      .catch((e) => setError(e.message));
-  }
 
   return (
     <div className="page-container ar">
       <header>
         <h1 className="page-title">Đấu trường ôn thi tốt nghiệp</h1>
         <p className="page-subtitle">
-          Học sinh chọn đề thầy cô gắn sẵn, hoặc để web bốc ngẫu nhiên từ ngân hàng. Để gắn đề: vào <Link href="/teacher/exams">Kho đề thi</Link>, bấm sửa đề, chọn “Loại đề”.
+          Mỗi đề thầy cô gắn là một thử thách, đánh số theo thứ tự tạo đề. Để gắn đề: vào <Link href="/teacher/exams">Kho đề thi</Link>, bấm sửa đề, chọn “Loại đề”.
         </p>
       </header>
       {error && <p className="sh-error" role="alert">{error}</p>}
@@ -36,6 +28,8 @@ export default function TeacherArenaPage() {
         !error && <p className="ar-note">Đang tải…</p>
       ) : (
         <>
+          <ArenaScores courses={data.courses} classes={data.classes} />
+
           <section className="card" aria-labelledby="ta-lv-h">
             <h2 id="ta-lv-h">Bốn loại đề</h2>
             <div className="ar-scroll">
@@ -44,7 +38,7 @@ export default function TeacherArenaPage() {
                   <tr>
                     <th scope="col">Loại đề</th>
                     <th scope="col">Đề ngẫu nhiên</th>
-                    <th scope="col">Đề đã gắn</th>
+                    <th scope="col" className="n">Thử thách</th>
                     <th scope="col" className="n">Trận mùa này</th>
                   </tr>
                 </thead>
@@ -57,18 +51,7 @@ export default function TeacherArenaPage() {
                           ? `Thiếu ${l.missing.map((x: any) => `${x.need - x.have} câu ${TYPE_LABEL[x.type].toLowerCase()}`).join(', ')}`
                           : 'Đủ câu'}
                       </td>
-                      <td>
-                        {l.exams.length
-                          ? l.exams.map((e: any) => (
-                              <div key={e.id}>
-                                <button type="button" className="ar-link" aria-expanded={board?.id === e.id} onClick={() => openBoard(e.id)}>
-                                  {e.title}
-                                </button>{' '}
-                                <span className="ar-note">{e.players} bạn đã đấu</span>
-                              </div>
-                            ))
-                          : 'Chưa có'}
-                      </td>
+                      <td className="n">{num(l.exams.length)}</td>
                       <td className="n">{num(l.matches)}</td>
                     </tr>
                   ))}
@@ -76,13 +59,6 @@ export default function TeacherArenaPage() {
               </table>
             </div>
           </section>
-
-          {board?.rows && (
-            <section className="card" aria-labelledby="ta-b-h">
-              <h2 id="ta-b-h">Xếp hạng: {board.title}</h2>
-              <ExamBoard board={board} />
-            </section>
-          )}
 
           <section className="card" aria-labelledby="ta-bank-h">
             <h2 id="ta-bank-h">Câu hỏi dùng được để bốc đề</h2>

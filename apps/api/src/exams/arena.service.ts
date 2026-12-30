@@ -113,11 +113,19 @@ export class ArenaService {
     });
   }
 
-  private myExams(teacherIds: string[]) {
-    return this.prisma.exam.findMany({
+  // Đề thầy cô gắn = các cửa ải. Số thử thách đếm theo thứ tự tạo đề, riêng từng thầy cô và từng loại,
+  // nên học sinh và thầy cô luôn thấy cùng một số; đề mới gắn nối tiếp vào cuối.
+  private async myExams(teacherIds: string[]) {
+    const list = await this.prisma.exam.findMany({
       where: { teacherId: { in: teacherIds }, examKind: { startsWith: 'ARENA_' }, archivedAt: null },
-      select: { id: true, title: true, examKind: true, totalScore: true, _count: { select: { items: true } } },
-      orderBy: { createdAt: 'desc' },
+      select: { id: true, title: true, examKind: true, teacherId: true, totalScore: true, _count: { select: { items: true } } },
+      orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+    });
+    const count = new Map<string, number>();
+    return list.map((e) => {
+      const key = `${e.teacherId}|${e.examKind}`;
+      count.set(key, (count.get(key) || 0) + 1);
+      return { ...e, n: count.get(key)! };
     });
   }
 
@@ -138,6 +146,7 @@ export class ArenaService {
         take: 10,
         select: {
           id: true, level: true, random: true, score: true, maxScore: true, seconds: true, exp: true, finishedAt: true,
+          examId: true,
           exam: { select: { title: true } },
         },
       }),
@@ -153,10 +162,17 @@ export class ArenaService {
       }),
     ]);
     const tries = await this.prisma.examAttempt.findMany({
-          where: { studentId, examId: { in: exams.map((e) => e.id) } },
-          orderBy: { startedAt: 'desc' },
-          select: { examId: true, submittedAt: true, score: true, arenaMatch: { select: { id: true } } },
-        });
+      where: { studentId, examId: { in: exams.map((e) => e.id) } },
+      orderBy: { startedAt: 'desc' },
+      select: {
+        examId: true,
+        submittedAt: true,
+        score: true,
+        arenaMatch: { select: { id: true, counted: true, score: true, maxScore: true, seconds: true, exp: true } },
+      },
+    });
+    // Kết quả chính thức của thử thách = lần làm đầu tiên
+    const first = new Map(tries.filter((d) => d.arenaMatch?.counted).map((d) => [d.examId, d.arenaMatch!]));
     const done = new Set(tries.filter((d) => d.submittedAt || !d.arenaMatch).map((d) => d.examId));
     // Luyện tập: lượt không gắn với trận nào
     const practiceOf = (examId: string) => {
@@ -176,6 +192,7 @@ export class ArenaService {
     }
     return {
       hasTeacher: teachers.length > 0,
+      teachers,
       levels: LEVELS.map(({ level, name, desc, minutes, base, slots }) => ({
         level,
         name,
@@ -186,12 +203,26 @@ export class ArenaService {
         random: random[level],
         exams: exams
           .filter((e) => arenaKindLevel(e.examKind) === level)
-          .map((e) => ({ id: e.id, title: e.title, totalScore: e.totalScore, count: e._count.items, done: done.has(e.id), practice: practiceOf(e.id) })),
+          .map((e) => ({
+            id: e.id,
+            n: e.n,
+            teacherId: e.teacherId,
+            title: e.title,
+            totalScore: e.totalScore,
+            count: e._count.items,
+            done: done.has(e.id),
+            first: first.get(e.id) || null,
+            practice: practiceOf(e.id),
+          })),
       })),
       pass: PASS,
       open: open && { ...open, remaining: Math.max(0, Math.round((+open.deadline - Date.now()) / 1000)) },
       season: { exp: Math.max(0, totals._sum.exp || 0), matches: totals._count._all },
-      recent: matches.map(({ exam, ...m }) => ({ ...m, title: exam?.title || 'Đề đã xóa' })),
+      recent: matches.map(({ exam, examId, ...m }) => ({
+        ...m,
+        n: exams.find((e) => e.id === examId)?.n || null,
+        title: exam?.title || 'Đề đã xóa',
+      })),
       courses: courses.map((c) => c.course),
       className: me?.className || null,
     };
@@ -228,6 +259,10 @@ export class ArenaService {
       if (!exam || exam.archivedAt || !lv || !teachers.some((t) => t.id === exam.teacherId)) {
         throw new NotFoundException('Đề này không còn trong Đấu trường của em');
       }
+      // Thử thách chỉ tính lần đầu; từ lần sau là luyện tập
+      if (!shared && (await this.opened(studentId, exam.id))) {
+        throw new BadRequestException('Em đã làm thử thách này rồi. Từ lần thứ hai, em bấm “Luyện lại” nhé.');
+      }
       examId = exam.id;
       teacherId = exam.teacherId;
     }
@@ -248,13 +283,15 @@ export class ArenaService {
     }
 
     const level = lv;
+    // Mã đề hiện trên vòng quay của học sinh, chỉ để gọi tên đề
+    const code = /^\d{4}$/.test(String(dto?.code ?? '')) ? String(dto.code) : '';
     const res = await this.prisma.$transaction(async (tx) => {
       if (!examId) {
         const day = new Date(Date.now() + 7 * 3600000);
         const e = await tx.exam.create({
           data: {
             teacherId,
-            title: `Đấu trường loại ${level.level} · ngẫu nhiên ${day.getUTCDate()}/${day.getUTCMonth() + 1}`,
+            title: `Đấu trường loại ${level.level} · ${code ? `mã đề ${code}` : 'ngẫu nhiên'} · ${day.getUTCDate()}/${day.getUTCMonth() + 1}`,
             grade: 12,
             published: false,
             duration: minutes,
@@ -289,7 +326,15 @@ export class ArenaService {
     return res;
   }
 
-  /** Luyện tập với đề thầy cô đã đưa vào Đấu trường: không giờ, xem đáp án từng câu, không tính điểm tích lũy. */
+  // Học sinh đã biết đề này chưa: đã nộp, hoặc đã mở ra luyện tập
+  private async opened(studentId: string, examId: string) {
+    const n = await this.prisma.examAttempt.count({
+      where: { examId, studentId, OR: [{ submittedAt: { not: null } }, { arenaMatch: null }] },
+    });
+    return n > 0;
+  }
+
+  /** Luyện lại một thử thách ĐÃ LÀM: không giờ, xem đáp án từng câu, không tính điểm tích lũy. */
   async startPractice(studentId: string, dto: any) {
     await this.closeExpired(studentId);
     // Đang trong trận mà mở luyện tập thì xem được đáp án
@@ -306,6 +351,10 @@ export class ArenaService {
     ]);
     if (!exam || exam.archivedAt || !arenaKindLevel(exam.examKind) || !teachers.some((t) => t.id === exam.teacherId)) {
       throw new NotFoundException('Đề này không còn trong Đấu trường của em');
+    }
+    // Luyện tập hiện đáp án, nên phải làm chính thức lần đầu trước
+    if (!(await this.opened(studentId, exam.id))) {
+      throw new BadRequestException('Em làm thử thách này lần đầu đã, rồi mới luyện lại nhé.');
     }
     const mine = { examId: exam.id, studentId, submittedAt: null };
     if (!(await this.prisma.examAttempt.count({ where: mine }))) {
@@ -385,6 +434,7 @@ export class ArenaService {
       level: m!.level,
       levelName: lv.name,
       title: m!.exam?.title || 'Đề đã xóa',
+      n: (m!.exam && (await this.myExams([m!.teacherId])).find((e) => e.id === m!.exam!.id)?.n) || null,
       examId: m!.exam?.id || null,
       attemptId: m!.attempt?.id || null,
       teacherId: m!.teacherId,
@@ -508,7 +558,10 @@ export class ArenaService {
       }),
       this.pool(teacherId, new Set()),
       this.prisma.user.findMany({
-        where: { arenaMatches: { some: { teacherId } }, className: { not: null } },
+        where: {
+          className: { not: null },
+          OR: [{ arenaMatches: { some: { teacherId } } }, { enrollments: { some: { course: { teacherId } } } }],
+        },
         distinct: ['className'],
         select: { className: true },
         orderBy: { className: 'asc' },
@@ -524,6 +577,7 @@ export class ArenaService {
           .filter((e) => arenaKindLevel(e.examKind) === l.level)
           .map((e) => ({
             id: e.id,
+            n: e.n,
             title: e.title,
             count: e._count.items,
             totalScore: e.totalScore,
@@ -541,6 +595,86 @@ export class ArenaService {
       }),
       courses,
       classes: classes.map((c) => c.className),
+    };
+  }
+
+  /** Bảng điểm: học sinh × thử thách của một loại đề. Điểm là lần làm ĐẦU TIÊN, kèm số lần luyện lại. */
+  async teacherScores(teacherId: string, q: any) {
+    const lv = levelOf(q?.level) || LEVELS[0];
+    const exams = (await this.myExams([teacherId])).filter((e) => arenaKindLevel(e.examKind) === lv.level);
+    const ids = exams.map((e) => e.id);
+    const where: Prisma.UserWhereInput = {
+      role: 'STUDENT',
+      // Học sinh các khóa của mình (kể cả bạn chưa đấu trận nào), và bạn đã nghỉ khóa nhưng từng đấu
+      OR: [
+        { enrollments: { some: { course: { teacherId } } } },
+        { arenaMatches: { some: { teacherId, examId: { in: ids } } } },
+      ],
+    };
+    if (q?.courseId) where.enrollments = { some: { courseId: String(q.courseId), course: { teacherId } } };
+    if (q?.className) where.className = String(q.className);
+    const students = await this.prisma.user.findMany({
+      where,
+      select: { id: true, fullName: true, className: true },
+    });
+    const own = { studentId: { in: students.map((s) => s.id) }, examId: { in: ids } };
+    const [matches, again] = await Promise.all([
+      this.prisma.arenaMatch.findMany({
+        where: { ...own, counted: true, finishedAt: { not: null } },
+        select: { studentId: true, examId: true, attemptId: true, score: true, maxScore: true, seconds: true },
+      }),
+      this.prisma.examAttempt.groupBy({
+        by: ['studentId', 'examId'],
+        where: { ...own, submittedAt: { not: null }, arenaMatch: null },
+        _count: { _all: true },
+        _max: { score: true },
+      }),
+    ]);
+    const rows = students.map((s) => {
+      const mine = matches.filter((m) => m.studentId === s.id);
+      const cells = Object.fromEntries(
+        mine.map((m) => {
+          const a = again.find((x) => x.studentId === s.id && x.examId === m.examId);
+          return [
+            m.examId!,
+            {
+              attemptId: m.attemptId,
+              score: m.score || 0,
+              pass: !!m.maxScore && (m.score || 0) / m.maxScore >= PASS - 1e-9,
+              seconds: m.seconds,
+              again: a?._count._all || 0,
+              best: a?._max.score ?? null,
+            },
+          ];
+        }),
+      );
+      const avg = mine.length ? mine.reduce((t, m) => t + (m.maxScore ? (m.score || 0) / m.maxScore : 0), 0) / mine.length : null;
+      return {
+        id: s.id,
+        name: s.fullName,
+        className: s.className,
+        done: mine.length,
+        passed: Object.values(cells).filter((c) => c.pass).length,
+        avg: avg === null ? null : Math.round(avg * 1000) / 10,
+        cells,
+      };
+    });
+    const last = (n: string) => n.trim().split(/\s+/).pop() || '';
+    rows.sort((a, b) => last(a.name).localeCompare(last(b.name), 'vi') || a.name.localeCompare(b.name, 'vi'));
+    return {
+      level: lv.level,
+      challenges: exams.map((e) => {
+        const list = matches.filter((m) => m.examId === e.id);
+        return {
+          id: e.id,
+          n: e.n,
+          title: e.title,
+          totalScore: e.totalScore,
+          players: list.length,
+          avg: list.length ? Math.round((list.reduce((t, m) => t + (m.score || 0), 0) / list.length) * 100) / 100 : null,
+        };
+      }),
+      rows,
     };
   }
 

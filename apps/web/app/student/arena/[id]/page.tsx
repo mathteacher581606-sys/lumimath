@@ -58,7 +58,7 @@ export default function ArenaResultPage() {
     <div className="page-container ar" style={{ maxWidth: 900 }}>
       <header>
         <h1 className="page-title">Kết quả trận đấu</h1>
-        <p className="page-subtitle">{m.title}. Loại {m.level}: {m.levelName}.</p>
+        <p className="page-subtitle">{m.n ? `Thử thách số ${m.n}: ` : ''}{m.title}. Loại {m.level}: {m.levelName}.</p>
       </header>
 
       <section className="card ar-hero" aria-label="Điểm của trận">
@@ -73,7 +73,7 @@ export default function ArenaResultPage() {
           <span>điểm tích lũy</span>
           <span className="ar-note">
             {!m.counted
-              ? 'Em đã làm hoặc đã luyện đề này trước đó nên trận này không cộng, không trừ điểm tích lũy.'
+              ? 'Em đã làm đề này trước đó nên trận này không cộng, không trừ điểm tích lũy.'
               : m.expBase < 0
                 ? `Bài đạt ${pct}% tổng điểm. Dưới 75% thì bị trừ điểm tích lũy${m.exp > m.expBase ? ', và chỉ trừ tới 0' : ''}.`
                 : `${num(m.expBase)} từ điểm bài làm, ${num(m.expTime)} thưởng thời gian.`}
@@ -103,7 +103,7 @@ export default function ArenaResultPage() {
               <button type="button" className="btn" disabled={busy} onClick={practice}>{busy ? 'Đang tạo đề…' : 'Luyện 15 câu các chủ đề này'}</button>
             )}
             <Link className={`btn${a.weak.length ? ' btn-outline' : ''}`} href={`/student/arena?loai=${a.suggest || m.level}`}>
-              Đấu tiếp loại {a.suggest || m.level}
+              Tiếp tục loại {a.suggest || m.level}
             </Link>
           </div>
         </section>
@@ -137,6 +137,7 @@ export default function ArenaResultPage() {
           <p className="ar-note" style={{ marginBottom: 8 }}>{m.board.players} bạn đã đấu. Điểm cao xếp trước, bằng điểm thì ai nhanh hơn. Tính lần làm đầu tiên.</p>
           <ExamBoard board={m.board} />
           <div className="ar-acts">
+            {m.n && <Link className="btn btn-outline" href={`/student/arena?thach=${m.examId}`}>Luyện lại đề này</Link>}
             <button type="button" className="btn btn-outline" onClick={share}>Thách đấu bạn bè</button>
           </div>
         </section>

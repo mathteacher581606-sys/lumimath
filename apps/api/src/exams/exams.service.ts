@@ -4219,6 +4219,7 @@ export class ExamsService {
       practiceMode: !match && (exam.practiceMode || selfPractice),
       selfPractice,
       arenaPractice,
+      arenaLevel: arenaKindLevel(exam.examKind),
       untimed: arenaPractice, // luyện tập không ép giờ
       answersAtEnd: match ? true : exam.answersAtEnd,
       passMark: exam.passMark,

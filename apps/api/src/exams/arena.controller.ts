@@ -17,14 +17,14 @@ export class ArenaController {
     return this.arena.home(user.id);
   }
 
-  // { level, minutes, examId? | teacherId? }
+  // { level, minutes, examId? | teacherId?, code? }
   @Roles(Role.STUDENT)
   @Post('start')
   start(@CurrentUser() user: any, @Body() body: any) {
     return this.arena.start(user.id, body);
   }
 
-  // { examId }: luyện tập với đề đã đưa vào Đấu trường
+  // { examId }: luyện lại thử thách đã làm
   @Roles(Role.STUDENT)
   @Post('practice')
   practice(@CurrentUser() user: any, @Body() body: any) {
@@ -54,6 +54,13 @@ export class ArenaController {
   @Get('teacher')
   teacher(@CurrentUser() user: any) {
     return this.arena.teacherView(user.id);
+  }
+
+  // ?level=1..4&courseId=&className=
+  @Roles(Role.TEACHER)
+  @Get('teacher/scores')
+  scores(@CurrentUser() user: any, @Query() query: any) {
+    return this.arena.teacherScores(user.id, query);
   }
 
   @Roles(Role.TEACHER)

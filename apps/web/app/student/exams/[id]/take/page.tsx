@@ -639,7 +639,7 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
           <button
             className="btn"
             style={{ width: 'auto', marginTop: 16 }}
-            onClick={() => router.push(exam?.arenaPractice ? '/student/arena?che-do=luyen' : '/student/exams')}
+            onClick={() => router.push(exam?.arenaPractice ? `/student/arena?loai=${exam.arenaLevel}` : '/student/exams')}
           >
             {exam?.arenaPractice ? 'Về Đấu trường' : exam?.selfPractice ? 'Tạo đề luyện khác' : 'Về danh sách đề thi'}
           </button>
