@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { apiFetch } from '@/lib/api';
 import ArenaRanking from '@/components/arena/ArenaRanking';
-import { clock, num, TYPE_LABEL } from '@/components/arena/shared';
+import { clock, num, signed, TYPE_LABEL } from '@/components/arena/shared';
 
 export default function ArenaPage() {
   const router = useRouter();
@@ -79,7 +79,7 @@ export default function ArenaPage() {
 
   const lv = data.levels.find((l: any) => l.level === level);
   const nothing = !challenge && !lv.random.length && !lv.exams.length;
-  const half = lv.today >= data.fullPerDay;
+  const max = lv.level === 1 ? 7 : 10;
 
   return (
     <div className="page-container ar">
@@ -167,11 +167,9 @@ export default function ArenaPage() {
                 )}
               </fieldset>
 
-              {half && (
-                <p className="ar-note" style={{ marginBottom: 12 }}>
-                  Hôm nay em đã đấu {lv.today} trận loại {lv.level}. Từ trận thứ {data.fullPerDay + 1} cùng loại, điểm tích lũy còn một nửa.
-                </p>
-              )}
+              <p className="ar-note" style={{ marginBottom: 12 }}>
+                Em cần đạt từ {data.pass * 100}% tổng điểm{source.startsWith('random') ? ` (${num(data.pass * max)}/${max})` : ''} để được cộng điểm tích lũy. Thấp hơn sẽ bị trừ, nhiều nhất {num(lv.base * 0.3)} điểm.
+              </p>
               {error && <p className="sh-error" role="alert" style={{ marginBottom: 12 }}>{error}</p>}
               <div className="ar-go">
                 <button type="button" className="btn" disabled={busy || nothing || !source} onClick={start}>
@@ -189,9 +187,10 @@ export default function ArenaPage() {
           <summary>Cách tính điểm tích lũy</summary>
           <ul>
             <li>Điểm bài làm quyết định gần hết. Hơn nhau 1 điểm (thang 10) ở cùng loại đề thì bạn điểm cao luôn được cộng nhiều hơn, dù làm chậm hơn.</li>
-            <li>Thời gian chỉ là phần thưởng, nhiều nhất 20%: chọn mốc ngắn hơn, nộp sớm hơn. Bài từ 5/10 trở lên mới có thưởng, và nộp quá nhanh so với đề thì không thưởng.</li>
-            <li>Loại đề càng khó, điểm tích lũy càng cao.</li>
-            <li>Mỗi đề chỉ tính lần làm đầu tiên. Mỗi ngày {data.fullPerDay} trận đầu của từng loại tính đủ điểm, các trận sau tính một nửa.</li>
+            <li>Thời gian chỉ là phần thưởng, nhiều nhất 20%: chọn mốc ngắn hơn, nộp sớm hơn. Nộp quá nhanh so với đề thì không thưởng.</li>
+            <li>Bài dưới {data.pass * 100}% tổng điểm bị trừ điểm tích lũy, càng thấp trừ càng nhiều. Bỏ trận giữa chừng vẫn chấm phần đã làm. Điểm tích lũy không xuống dưới 0.</li>
+            <li>Loại đề càng khó, điểm cộng càng cao và điểm trừ cũng càng nhiều. Em chọn loại vừa sức nhé.</li>
+            <li>Không giới hạn số trận. Riêng làm lại đúng một đề đã làm thì không cộng, không trừ, vì em đã xem đáp án.</li>
           </ul>
         </details>
       )}
@@ -214,7 +213,7 @@ export default function ArenaPage() {
                   </span>
                 </div>
                 <div className="pb-acts">
-                  <strong>+{num(m.exp)}</strong>
+                  <strong>{signed(m.exp)}</strong>
                   <Link href={`/student/arena/${m.id}`}>Xem kết quả</Link>
                 </div>
               </li>

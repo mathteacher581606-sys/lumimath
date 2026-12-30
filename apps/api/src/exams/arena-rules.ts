@@ -56,7 +56,8 @@ export const levelOf = (n: any) => LEVELS.find((l) => l.level === Number(n)) || 
 export const arenaKindLevel = (kind?: string | null) => Number(/^ARENA_([1-4])$/.exec(kind || '')?.[1]) || 0;
 
 export const GRACE_SECONDS = 60; // bù mạng chậm khi nộp
-export const FULL_MATCHES_PER_DAY = 2; // từ trận thứ 3 cùng loại trong ngày: nửa điểm
+export const PASS = 0.75; // dưới 75% tổng điểm của bài thì bị trừ điểm tích lũy
+export const MAX_LOSS = 0.3; // trừ nhiều nhất 30% điểm gốc của loại đề (khi được 0 điểm)
 
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
 
@@ -72,11 +73,16 @@ export function speedOf(lv: ArenaLevel, minutes: number, seconds: number): numbe
 
 /**
  * Điểm tích lũy = gốc × q² × (1 + thưởng thời gian), q = điểm / điểm tối đa.
- * Thưởng thời gian tối đa 20% và chỉ có từ 5/10 điểm trở lên, đủ 20% từ 8/10.
+ * Dưới 75% tổng điểm: bị trừ, càng thấp trừ càng nhiều, không xét thời gian.
+ * Từ 75%: thưởng thời gian tối đa 20% (đủ 20% từ 80% điểm).
  * Nhờ vậy ai hơn 1 điểm (thang 10) luôn được nhiều điểm tích lũy hơn, dù làm chậm nhất.
  */
 export function arenaExp(lv: ArenaLevel, score: number, max: number, minutes: number, seconds: number) {
   const q = max > 0 ? clamp(score / max) : 0;
+  if (q < PASS - 1e-9) {
+    const loss = Math.max(1, Math.round((lv.base * MAX_LOSS * (PASS - q)) / PASS));
+    return { exp: -loss, base: -loss, time: 0 };
+  }
   const bonus = 0.2 * speedOf(lv, minutes, seconds) * clamp((q - 0.5) / 0.3);
   const base = Math.round(lv.base * q * q);
   const exp = Math.round(lv.base * q * q * (1 + bonus));
@@ -182,7 +188,7 @@ export function advise(level: number, list: Outcome[]) {
   } else if (q >= 0.85 && level < 4) {
     suggest = level + 1;
     message = `Em đã vững loại ${level}. Thử loại ${level + 1} để tích điểm nhanh hơn nhé.`;
-  } else if (q < 0.65) {
+  } else if (q < PASS) {
     message = 'Điểm còn thấp ở vài chủ đề. Ôn các chủ đề dưới đây rồi đấu lại nhé.';
   } else if (weak.length) {
     message = 'Bài làm khá tốt. Ôn thêm các chủ đề mất nhiều điểm nhất để tiến tiếp.';

@@ -8,6 +8,9 @@ export const TYPE_LABEL: Record<string, string> = {
 
 export const num = (n: number | null | undefined) => (n ?? 0).toLocaleString('vi-VN');
 
+/** Điểm cộng/trừ có dấu: +56, −12. */
+export const signed = (n: number) => (n < 0 ? `−${num(-n)}` : `+${num(n)}`);
+
 export function clock(seconds: number | null | undefined) {
   const s = Math.max(0, Math.round(seconds || 0));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;

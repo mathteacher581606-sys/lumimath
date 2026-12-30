@@ -59,7 +59,7 @@ export default function ArenaRanking({ courses, classes }: { courses: { id: stri
       ) : !data ? (
         <p className="ar-note">Đang tải…</p>
       ) : !data.rows.length ? (
-        <p className="ar-note">Chưa có ai ghi điểm trong khoảng này. Trận đầu tiên sẽ mở bảng.</p>
+        <p className="ar-note">Chưa có ai đấu trong khoảng này. Trận đầu tiên sẽ mở bảng.</p>
       ) : (
         <div className="ar-scroll">
           <table className="ar-table">

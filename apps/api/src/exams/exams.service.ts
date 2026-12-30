@@ -4124,7 +4124,8 @@ export class ExamsService {
       const lv = levelOf(m.level);
       if (!lv || m.attempt?.score == null) continue;
       const max = m.exam?.totalScore || m.maxScore || 0;
-      const exp = m.counted ? Math.round(arenaExp(lv, m.attempt.score, max, m.minutes, m.seconds || 0).exp * m.rate) : 0;
+      if (m.score === m.attempt.score && m.maxScore === max) continue;
+      const exp = m.counted ? arenaExp(lv, m.attempt.score, max, m.minutes, m.seconds || 0).exp : 0;
       await this.prisma.arenaMatch.update({ where: { id: m.id }, data: { score: m.attempt.score, maxScore: max, exp } });
     }
   }

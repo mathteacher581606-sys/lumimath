@@ -716,8 +716,8 @@ model ArenaMatch {
   maxScore   Float?
   seconds    Int?     // đo bằng đồng hồ máy chủ
   counted    Boolean  @default(false) // lần đầu làm đề này → được tính điểm và lên bảng của đề
-  rate       Float    @default(1)     // 0.5 từ trận thứ 3 cùng loại trong ngày
-  exp        Int      @default(0)
+  rate       Float    @default(1)     // không còn dùng (giữ cột để không phải xóa dữ liệu)
+  exp        Int      @default(0) // âm khi bài dưới 75% tổng điểm
 
   @@index([studentId, finishedAt])
   @@index([teacherId, finishedAt])

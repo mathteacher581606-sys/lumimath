@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { apiFetch } from '@/lib/api';
-import { clock, ExamBoard, num, TYPE_LABEL } from '@/components/arena/shared';
+import { clock, ExamBoard, num, signed, TYPE_LABEL } from '@/components/arena/shared';
 
 export default function ArenaResultPage() {
   const { id } = useParams() as { id: string };
@@ -52,7 +52,7 @@ export default function ArenaResultPage() {
     );
   if (!m) return <div className="page-container"><p className="ar-note">Đang tải kết quả…</p></div>;
 
-  const pct = m.maxScore ? Math.round((m.score / m.maxScore) * 100) : 0;
+  const pct = m.maxScore ? Math.floor((m.score / m.maxScore) * 100) : 0;
   const a = m.advice;
   return (
     <div className="page-container ar" style={{ maxWidth: 900 }}>
@@ -69,14 +69,15 @@ export default function ArenaResultPage() {
           </div>
         </div>
         <div className="ar-exp">
-          <b>+{num(m.exp)}</b>
+          <b className={m.exp < 0 ? 'minus' : ''}>{signed(m.exp)}</b>
           <span>điểm tích lũy</span>
           <span className="ar-note">
             {!m.counted
-              ? 'Em đã làm đề này trước đó nên trận này không tính điểm tích lũy.'
-              : `${num(m.expBase)} từ điểm bài làm, ${num(m.expTime)} thưởng thời gian${m.rate < 1 ? ', rồi còn một nửa vì đây là trận thứ 3 trở đi cùng loại trong ngày' : ''}.`}
+              ? 'Em đã làm đề này trước đó nên trận này không cộng, không trừ điểm tích lũy.'
+              : m.expBase < 0
+                ? `Bài đạt ${pct}% tổng điểm. Dưới 75% thì bị trừ điểm tích lũy${m.exp > m.expBase ? ', và chỉ trừ tới 0' : ''}.`
+                : `${num(m.expBase)} từ điểm bài làm, ${num(m.expTime)} thưởng thời gian.`}
           </span>
-          {m.counted && pct < 50 && <span className="ar-note">Bài từ 5/10 trở lên mới có thưởng thời gian.</span>}
           <span className="ar-note">Làm trong {clock(m.seconds)} trên {m.minutes} phút.</span>
         </div>
       </section>

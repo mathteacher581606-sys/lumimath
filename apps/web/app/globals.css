@@ -5946,3 +5946,4 @@ span.pb-caret { cursor: default; }
   .ar-table th, .ar-table td { padding-left: 6px; padding-right: 6px; overflow-wrap: normal; word-break: normal; }
   .ar-weak li { flex-direction: column; gap: 2px; }
 }
+.ar-exp b.minus { color: var(--color-danger); }

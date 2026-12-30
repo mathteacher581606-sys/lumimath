@@ -4,17 +4,17 @@ import { PrismaService } from '../prisma/prisma.service';
 import { shortName } from '../common/short-name';
 import { ExamsService } from './exams.service';
 import { PracticeService } from './practice.service';
-import { hasAnswer, startOfDayVN } from './practice-pick';
+import { hasAnswer } from './practice-pick';
 import {
   advise,
   arenaExp,
   arenaKindLevel,
   type ArenaQuestion,
-  FULL_MATCHES_PER_DAY,
   GRACE_SECONDS,
   levelOf,
   LEVELS,
   missingFor,
+  PASS,
   periodStart,
   pickArena,
 } from './arena-rules';
@@ -80,18 +80,20 @@ export class ArenaService {
     }
     if (!m.attempt.submittedAt || m.attempt.score == null) return;
     const at = m.attempt.submittedAt;
-    const [before, today] = await Promise.all([
+    const [before, season] = await Promise.all([
       this.prisma.examAttempt.count({
         where: { examId: m.examId!, studentId: m.studentId, id: { not: m.attempt.id }, submittedAt: { not: null } },
       }),
-      this.prisma.arenaMatch.count({
-        where: { studentId: m.studentId, level: m.level, counted: true, finishedAt: { gte: startOfDayVN(+at) } },
+      this.prisma.arenaMatch.aggregate({
+        where: { studentId: m.studentId, finishedAt: { gte: periodStart('season', +at) } },
+        _sum: { exp: true },
       }),
     ]);
     const counted = before === 0; // chỉ lần đầu làm đề mới được tính: lần sau đã biết đáp án
-    const rate = today >= FULL_MATCHES_PER_DAY ? 0.5 : 1;
     const seconds = Math.min(m.minutes * 60, Math.max(0, Math.round((+at - +m.startedAt) / 1000)));
+    // Trừ điểm thì chỉ trừ tới 0, không để học sinh bị âm
     const { exp } = arenaExp(lv, m.attempt.score, m.exam.totalScore, m.minutes, seconds);
+    const gain = Math.max(exp, -Math.max(0, season._sum.exp || 0));
     await this.prisma.arenaMatch.updateMany({
       where: { id: m.id, finishedAt: null },
       data: {
@@ -100,8 +102,7 @@ export class ArenaService {
         maxScore: m.exam.totalScore,
         seconds,
         counted,
-        rate,
-        exp: counted ? Math.round(exp * rate) : 0,
+        exp: counted ? gain : 0,
       },
     });
   }
@@ -119,7 +120,7 @@ export class ArenaService {
     await this.closeExpired(studentId);
     const teachers = await this.practice.teachers(studentId);
     const ids = teachers.map((t) => t.id);
-    const [open, exams, matches, today, courses, me, totals] = await Promise.all([
+    const [open, exams, matches, courses, me, totals] = await Promise.all([
       this.prisma.arenaMatch.findFirst({
         where: { studentId, finishedAt: null, attemptId: { not: null } },
         select: { id: true, examId: true, level: true, deadline: true },
@@ -133,11 +134,6 @@ export class ArenaService {
           id: true, level: true, random: true, score: true, maxScore: true, seconds: true, exp: true, finishedAt: true,
           exam: { select: { title: true } },
         },
-      }),
-      this.prisma.arenaMatch.groupBy({
-        by: ['level'],
-        where: { studentId, counted: true, finishedAt: { gte: startOfDayVN() } },
-        _count: { _all: true },
       }),
       this.prisma.enrollment.findMany({
         where: { studentId },
@@ -177,11 +173,10 @@ export class ArenaService {
         exams: exams
           .filter((e) => arenaKindLevel(e.examKind) === level)
           .map((e) => ({ id: e.id, title: e.title, totalScore: e.totalScore, count: e._count.items, done: done.has(e.id) })),
-        today: today.find((x) => x.level === level)?._count._all || 0,
       })),
-      fullPerDay: FULL_MATCHES_PER_DAY,
+      pass: PASS,
       open: open && { ...open, remaining: Math.max(0, Math.round((+open.deadline - Date.now()) / 1000)) },
-      season: { exp: totals._sum.exp || 0, matches: totals._count._all },
+      season: { exp: Math.max(0, totals._sum.exp || 0), matches: totals._count._all },
       recent: matches.map(({ exam, ...m }) => ({ ...m, title: exam?.title || 'Đề đã xóa' })),
       courses: courses.map((c) => c.course),
       className: me?.className || null,
@@ -364,7 +359,6 @@ export class ArenaService {
       score: m!.score,
       maxScore: m!.maxScore,
       counted: m!.counted,
-      rate: m!.rate,
       exp: m!.exp,
       expBase: calc.base,
       expTime: calc.time,
@@ -429,8 +423,7 @@ export class ArenaService {
       _count: { _all: true },
     });
     const sorted = groups
-      .map((g) => ({ studentId: g.studentId, exp: g._sum.exp || 0, seconds: g._sum.seconds || 0, matches: g._count._all }))
-      .filter((g) => g.exp > 0)
+      .map((g) => ({ studentId: g.studentId, exp: Math.max(0, g._sum.exp || 0), seconds: g._sum.seconds || 0, matches: g._count._all }))
       .sort((a, b) => b.exp - a.exp || a.seconds - b.seconds);
     const myIndex = sorted.findIndex((g) => g.studentId === user.id);
     const shown = sorted.slice(0, staff ? 200 : 50);
