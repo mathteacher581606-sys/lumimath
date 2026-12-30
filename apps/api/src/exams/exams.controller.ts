@@ -120,11 +120,10 @@ export class ExamsController {
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(Role.STUDENT)
   @Get('available')
-  async listAvailable(@CurrentUser() user: any, @Query('grade') grade?: string) {
+  listAvailable(@CurrentUser() user: any, @Query('grade') grade?: string) {
     return this.examsService.listAvailableForStudent(
       user.id,
       grade ? Number(grade) : undefined,
-      await this.access.locked(user.id),
     );
   }
 

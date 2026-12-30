@@ -714,6 +714,8 @@ export default function ExamLibraryPage() {
                   {ex.topic && <span className="badge badge-accent">{ex.topic.name}</span>}
                   {ex.folder && <span className="badge badge-warning">📁 {ex.folder.name}</span>}
                   {ex.difficulty && <span className="badge badge-warning">{DIFF_LABEL[ex.difficulty] || ex.difficulty}</span>}
+                  {ex.examKind === 'TRIAL_SCHOOL' && <span className="badge badge-accent">Đề trường, sở</span>}
+                  {ex.examKind === 'TRIAL_THPT' && <span className="badge badge-accent">Thi thử tốt nghiệp</span>}
                   <span className="badge">{ex._count?.items ?? 0} câu</span>
                   <span className="badge">{ex.duration} phút</span>
                 </div>
@@ -968,9 +970,17 @@ export default function ExamLibraryPage() {
                 <label>Loại đề</label>
                 <select
                   value={editForm.examKind || 'STANDARD'}
-                  onChange={(e) => setEditForm({ ...editForm, examKind: e.target.value })}
+                  onChange={(e) => {
+                    const examKind = e.target.value;
+                    // Đề của mục Thi thử online phải công khai học sinh mới thấy → tích sẵn, thầy cô bỏ được
+                    setEditForm({ ...editForm, examKind, published: examKind.startsWith('TRIAL_') ? true : editForm.published });
+                  }}
                 >
                   <option value="STANDARD">Đề thường (giao bài, thi trên lớp)</option>
+                  <optgroup label="Thi thử online">
+                    <option value="TRIAL_SCHOOL">Đề thi các trường, sở giáo dục</option>
+                    <option value="TRIAL_THPT">Đề thi thử tốt nghiệp THPT</option>
+                  </optgroup>
                   <option value="PRACTICE_TSA">Luyện đề TSA — phòng thi kiểu máy tính</option>
                   <option value="PRACTICE_HSA">Luyện đề HSA</option>
                   <optgroup label="Đấu trường ôn thi tốt nghiệp">
@@ -980,6 +990,11 @@ export default function ExamLibraryPage() {
                     <option value="ARENA_4">Đấu trường loại 4: nâng cao</option>
                   </optgroup>
                 </select>
+                {(editForm.examKind || '').startsWith('TRIAL_') && (
+                  <p style={{ fontSize: 12, color: 'var(--color-muted)', marginTop: 4 }}>
+                    Đề hiện trong mục này ở trang Thi thử online của học sinh khi ô “Công khai” được tích.
+                  </p>
+                )}
                 {(editForm.examKind || '').startsWith('ARENA_') && (
                   <p style={{ fontSize: 12, color: 'var(--color-muted)', marginTop: 4 }}>
                     Đề hiện ngay trong Đấu trường, không cần tích “Công khai”, và ẩn khỏi mục Thi thử để không lộ đáp án.

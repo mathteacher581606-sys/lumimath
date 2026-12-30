@@ -6025,3 +6025,5 @@ span.pb-caret { cursor: default; }
   .mk-qs summary { grid-template-columns: minmax(0, 1fr) 76px; }
   .mk-meter { display: none; }
 }
+/* Ít đề thì thẻ không kéo giãn hết chiều ngang */
+.xl-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }

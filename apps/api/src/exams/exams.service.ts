@@ -2876,7 +2876,7 @@ export class ExamsService {
   }
 
   private cleanExamKind(k?: string): string {
-    return ['PRACTICE_TSA', 'PRACTICE_HSA'].includes(String(k)) || arenaKindLevel(k) ? String(k) : 'STANDARD';
+    return ['PRACTICE_TSA', 'PRACTICE_HSA', 'TRIAL_SCHOOL', 'TRIAL_THPT'].includes(String(k)) || arenaKindLevel(k) ? String(k) : 'STANDARD';
   }
 
   // Các phần thi của đề luyện: [{ title, duration (phút), count (số câu) }] — tối đa 6 phần
@@ -3818,11 +3818,15 @@ export class ExamsService {
 
   // ============ THI ONLINE (học sinh) ============
 
-  async listAvailableForStudent(studentId: string, grade?: number, hidePractice = false) {
-    // Đề Đấu trường chỉ làm trong Đấu trường
-    const where: any = { status: 'PUBLISHED', archivedAt: null, NOT: { examKind: { startsWith: 'ARENA_' } } };
+  async listAvailableForStudent(studentId: string, grade?: number) {
+    // Đề Đấu trường chỉ làm trong Đấu trường, đề TSA/HSA chỉ làm trong Phòng luyện đề.
+    // Thi thử online chia hai mục theo examKind: TRIAL_SCHOOL (đề trường, sở) và TRIAL_THPT (thi thử tốt nghiệp)
+    const where: any = {
+      status: 'PUBLISHED',
+      archivedAt: null,
+      NOT: [{ examKind: { startsWith: 'ARENA_' } }, { examKind: { startsWith: 'PRACTICE_' } }],
+    };
     if (grade) where.grade = grade;
-    if (hidePractice) where.examKind = 'STANDARD'; // chưa nhập passcode: không thấy đề Phòng luyện đề
 
     const exams = await this.prisma.exam.findMany({
       where,

@@ -616,7 +616,7 @@ model Exam {
   hideAnswersAt  DateTime? // khóa đáp án sau mốc giờ này
   extraTime      Int      @default(0)     // cộng thêm phút (HS cần hỗ trợ)
   // ===== Phòng luyện đề (TSA/HSA) =====
-  examKind    String  @default("STANDARD") // STANDARD | PRACTICE_TSA | PRACTICE_HSA
+  examKind    String  @default("STANDARD") // STANDARD | TRIAL_SCHOOL | TRIAL_THPT | PRACTICE_TSA | PRACTICE_HSA | ARENA_1..4
   sections    Json?   // [{title, duration, count}] — thời gian từng phần của đề luyện
   archivedAt  DateTime? // đã LƯU TRỮ (ẩn khỏi kho + học sinh, giữ nguyên bài làm); null = đang dùng
   createdAt   DateTime @default(now())

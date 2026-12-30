@@ -17,3 +17,7 @@
 - Trước `resultsAt`: mọi nơi phía học sinh đều không có điểm, đáp án, XP. Thêm nơi hiện điểm mới thì phải xét `scoreHeld`.
 
 Kiểm thử: 21 phép thử dịch vụ trên Postgres 16 thật, 11 qua HTTP, chơi thử trên Chrome (hai máy, tải lại, tự nộp).
+
+## Hai mục đề ở Thi thử online
+- `Exam.examKind`: `TRIAL_SCHOOL` (đề các trường, sở), `TRIAL_THPT` (thi thử tốt nghiệp). Chọn ở form sửa đề, đề phải công khai.
+- Đề TSA/HSA không hiện ở Thi thử, chỉ ở Phòng luyện đề. Đề công khai chưa xếp loại nằm ở "Đề khác", không có đề thì mục này tự ẩn.
