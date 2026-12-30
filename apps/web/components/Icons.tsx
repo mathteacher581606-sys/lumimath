@@ -66,6 +66,14 @@ export function IconTrophy() {
   );
 }
 
+export function IconBolt() {
+  return (
+    <svg {...base}>
+      <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" />
+    </svg>
+  );
+}
+
 export function IconHistory() {
   return (
     <svg {...base}>

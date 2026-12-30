@@ -1,5 +1,6 @@
 'use client';
 
+import { sanitizeHtml } from '@/lib/sanitize-html';
 import { useEffect, useRef, useState } from 'react';
 import { useParams, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
@@ -451,7 +452,7 @@ export default function GradeAssignmentPage() {
     setImgIndex(0);
     // Đặt nội dung khung nhận xét (contentEditable không điều khiển)
     setTimeout(() => {
-      if (commentRef.current) commentRef.current.innerHTML = sub?.teacherComment || '';
+      if (commentRef.current) commentRef.current.innerHTML = sanitizeHtml(sub?.teacherComment);
     }, 0);
     setPublished(!!sub?.published);
     // Nạp nét vẽ đã lưu

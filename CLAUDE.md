@@ -96,7 +96,7 @@ curl -s -o /dev/null -w "%{http_code}" http://localhost:4000/api/auth/me        
 
 Hiến pháp dự án: `.specify/memory/constitution.md` (6 nguyên tắc — đọc trước khi lập kế hoạch).
 
-## 7. Trạng thái hiện tại (tính đến 23/12/2026)
+## 7. Trạng thái hiện tại (tính đến 30/12/2026)
 
 Các feature đã xong (xem chi tiết trong `specs/`):
 
@@ -117,6 +117,8 @@ Các feature đã xong (xem chi tiết trong `specs/`):
 | 020 | Đề TSA + phòng thi kiểu máy tính | `common/tsa-tex.ts`, loại câu `DRAG_DROP`, `components/tsa/`, `scripts/import-tsa-de.js` |
 | 021 | AI chấm tự luận theo barem | `ai/essay-rubric.ts` (hàm thuần), `assignments/ai-grading.service.ts`, bảng `GradingRubric` + `AiGrading`; AI chỉ đề xuất, code cộng điểm, GV chốt; đổi model bằng `VISION_*` / `GRADE_*` trong .env |
 | 022 | Học sinh tự tạo đề luyện | `exams/practice.service.ts` + `practice-pick.ts` (hàm thuần), `components/practice/PracticeBuilder.tsx`; đề có `source='PRACTICE'` (không vào kho đề, báo cáo, thông báo); không bốc câu của đề nháp / bài chưa hết hạn; tối đa 50 XP/ngày; mỗi lượt thi chỉ nộp một lần; `User.aiAutoGrade` |
+| 023 | Rà soát bảo mật | `common/security.ts` (`jwtSecret`, `readBody`, `FailCounter`); đăng ký GV cần `TEACHER_INVITE_CODE` trong .env; `User.passwordChangedAt`; chi tiết bài chưa nộp không được trả đáp án |
+| 024 | Đấu trường ôn thi TN THPT | `exams/arena-rules.ts` (hàm thuần) + `arena.service.ts`, bảng `ArenaMatch`; đề gắn `examKind=ARENA_1..4`, đề ngẫu nhiên `source='ARENA'`; giờ do máy chủ giữ |
 
 ## 8. Nhận việc từ file task
 

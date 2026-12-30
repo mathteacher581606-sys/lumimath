@@ -13,6 +13,7 @@ import {
   IconPen,
   IconHistory,
   IconTrophy,
+  IconBolt,
   IconSettings,
 } from '@/components/Icons';
 
@@ -46,6 +47,7 @@ export default function StudentLayout({
     { href: '/student/courses', label: 'Khám phá', icon: <IconCompass /> },
     { href: '/student/exams', label: 'Thi thử online', icon: <IconPen /> },
     { href: '/student/practice', label: 'Phòng luyện đề', icon: <IconTrophy /> },
+    { href: '/student/arena', label: 'Đấu trường', icon: <IconBolt /> },
     { href: '/student/attempts', label: 'Lịch sử làm bài', icon: <IconHistory /> },
     { href: '/student/leaderboard', label: 'Bảng xếp hạng', icon: <IconTrophy /> },
     { href: '/settings', label: 'Cài đặt', icon: <IconSettings /> },

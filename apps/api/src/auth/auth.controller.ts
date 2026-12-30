@@ -4,6 +4,7 @@ import {
   Controller,
   ForbiddenException,
   Get,
+  Ip,
   Patch,
   Post,
   UseGuards,
@@ -21,6 +22,7 @@ import { Role } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { MailService } from '../mail/mail.service';
 import * as bcrypt from 'bcryptjs';
+import { safeEqual } from '../common/security';
 
 @Controller('auth')
 export class AuthController {
@@ -47,8 +49,8 @@ export class AuthController {
   // Chống brute-force: tối đa 10 lần đăng nhập/phút/IP
   @Throttle({ default: { limit: 10, ttl: 60000 } })
   @Post('login')
-  login(@Body() dto: LoginDto) {
-    return this.authService.login(dto);
+  login(@Body() dto: LoginDto, @Ip() ip: string) {
+    return this.authService.login(dto, ip);
   }
 
   @UseGuards(JwtAuthGuard)
@@ -212,6 +214,7 @@ export class AuthController {
   }
 
   // Đặt lại mật khẩu bằng token
+  @Throttle({ default: { limit: 10, ttl: 60000 } })
   @Post('reset-password')
   async resetPassword(
     @Body() body: { email?: string; token?: string; newPassword?: string },
@@ -232,7 +235,7 @@ export class AuthController {
       throw new ForbiddenException('Liên kết đã hết hạn, vui lòng yêu cầu lại');
     }
     const hash = createHash('sha256').update(token).digest('hex');
-    if (hash !== user.resetToken) {
+    if (!safeEqual(hash, user.resetToken)) {
       throw new ForbiddenException('Liên kết không hợp lệ');
     }
 
@@ -241,6 +244,7 @@ export class AuthController {
       where: { id: user.id },
       data: {
         passwordHash: newHash,
+        passwordChangedAt: new Date(),
         resetToken: null,
         resetExpires: null,
       },
@@ -280,11 +284,12 @@ export class AuthController {
     const ok = await bcrypt.compare(body?.currentPassword || '', me.passwordHash);
     if (!ok) throw new ForbiddenException('Mật khẩu hiện tại không đúng');
     const hash = await bcrypt.hash(newPassword, 10);
-    await this.prisma.user.update({
+    const updated = await this.prisma.user.update({
       where: { id: user.id },
-      data: { passwordHash: hash },
+      data: { passwordHash: hash, passwordChangedAt: new Date() },
     });
-    return { ok: true };
+    // Các phiên khác bị đăng xuất; phiên đang dùng nhận vé mới để không bị văng ra
+    return { ok: true, accessToken: this.authService.signToken(updated) };
   }
 
   // Giáo viên đặt lại mật khẩu cho học sinh
@@ -292,6 +297,7 @@ export class AuthController {
   @Roles(Role.TEACHER)
   @Post('reset-student-password')
   async resetStudentPassword(
+    @CurrentUser() teacher: any,
     @Body() body: { studentId?: string; newPassword?: string },
   ) {
     const newPassword = body?.newPassword || '';
@@ -299,13 +305,24 @@ export class AuthController {
       throw new ForbiddenException('Mật khẩu mới phải có ít nhất 6 ký tự');
     }
     const student = await this.prisma.user.findFirst({
-      where: { id: body?.studentId, role: Role.STUDENT },
+      where: {
+        id: String(body?.studentId || ''),
+        role: Role.STUDENT,
+        // CHỈ học sinh đang học khóa của chính giáo viên này (hoặc khóa mình trợ giảng)
+        enrollments: {
+          some: {
+            course: {
+              OR: [{ teacherId: teacher.id }, { assistants: { some: { userId: teacher.id } } }],
+            },
+          },
+        },
+      },
     });
-    if (!student) throw new ForbiddenException('Không tìm thấy học sinh');
+    if (!student) throw new ForbiddenException('Học sinh này không thuộc khóa học của bạn');
     const hash = await bcrypt.hash(newPassword, 10);
     await this.prisma.user.update({
       where: { id: student.id },
-      data: { passwordHash: hash },
+      data: { passwordHash: hash, passwordChangedAt: new Date() },
     });
     // Gửi email mật khẩu mới cho học sinh (nếu SMTP đã cấu hình)
     await this.mail.sendNewPassword(student.email, student.fullName, newPassword);

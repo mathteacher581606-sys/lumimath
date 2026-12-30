@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { apiFetch, getUser } from '@/lib/api';
+import { apiFetch } from '@/lib/api';
 import { SkeletonRows } from '@/components/Skeleton';
 
 export default function LeaderboardPage() {
@@ -9,10 +9,8 @@ export default function LeaderboardPage() {
   const [board, setBoard] = useState<any[]>([]);
   const [achievements, setAchievements] = useState<any>(null);
   const [loading, setLoading] = useState(true);
-  const [me, setMe] = useState<any>(null);
 
   useEffect(() => {
-    setMe(getUser());
     load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -104,10 +102,10 @@ export default function LeaderboardPage() {
               <tbody>
                 {board.map((u) => (
                   <tr
-                    key={u.id}
+                    key={u.rank}
                     style={{
                       borderBottom: '1px solid var(--color-rule)',
-                      background: u.id === me?.id ? 'color-mix(in oklch, var(--color-accent) 7%, transparent)' : 'transparent',
+                      background: u.me ? 'color-mix(in oklch, var(--color-accent) 7%, transparent)' : 'transparent',
                     }}
                   >
                     <td style={{ padding: '10px 14px' }}>
@@ -115,9 +113,9 @@ export default function LeaderboardPage() {
                         {u.rank <= 3 ? ['🥇', '🥈', '🥉'][u.rank - 1] : `#${u.rank}`}
                       </span>
                     </td>
-                    <td style={{ padding: '10px 14px', fontWeight: u.id === me?.id ? 700 : 500 }}>
+                    <td style={{ padding: '10px 14px', fontWeight: u.me ? 700 : 500 }}>
                       {u.fullName}
-                      {u.id === me?.id && <span style={{ color: 'var(--color-accent)', marginLeft: 6 }}>(bạn)</span>}
+                      {u.me && <span style={{ color: 'var(--color-accent)', marginLeft: 6 }}>(bạn)</span>}
                     </td>
                     <td style={{ padding: '10px 14px', color: 'var(--color-muted)' }}>
                       {u.className || '—'}

@@ -1,4 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { shortName } from '../common/short-name';
 import { PrismaService } from '../prisma/prisma.service';
 
 export const ACHIEVEMENT_DEFS = [
@@ -155,7 +156,7 @@ export class GamificationService {
     };
   }
 
-  async leaderboard(school?: string) {
+  async leaderboard(viewerId: string, school?: string, full = false) {
     const where: any = { role: 'STUDENT', isActive: true };
     if (school) where.school = school;
 
@@ -174,7 +175,13 @@ export class GamificationService {
       take: 50,
     });
 
-    return users.map((u, i) => ({ rank: i + 1, ...u }));
+    // Học sinh chỉ thấy tên rút gọn của bạn khác, không kèm mã tài khoản
+    return users.map(({ id, fullName, ...u }, i) => ({
+      rank: i + 1,
+      me: id === viewerId,
+      fullName: full || id === viewerId ? fullName : shortName(fullName),
+      ...u,
+    }));
   }
 
   async myAchievements(userId: string) {

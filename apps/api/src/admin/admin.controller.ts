@@ -12,15 +12,18 @@ import {
   Req,
   Res,
   UseGuards,
+  PayloadTooLargeException,
 } from '@nestjs/common';
 import { Response } from 'express';
 import { Role } from '@prisma/client';
 import * as bcrypt from 'bcryptjs';
 import * as XLSX from 'xlsx';
+import { randomPassword } from '../common/security';
 import { PrismaService } from '../prisma/prisma.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
+import { readBody } from '../common/security';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 
 const ROLE_LABEL: Record<string, string> = {
@@ -149,7 +152,7 @@ export class AdminController {
     const user = await this.prisma.user.findUnique({ where: { id } });
     if (!user) throw new NotFoundException('Không tìm thấy thành viên');
     const hash = await bcrypt.hash(newPassword, 10);
-    await this.prisma.user.update({ where: { id }, data: { passwordHash: hash } });
+    await this.prisma.user.update({ where: { id }, data: { passwordHash: hash, passwordChangedAt: new Date() } });
     return { ok: true };
   }
 
@@ -172,12 +175,7 @@ export class AdminController {
   }
 
   private randomPassword(): string {
-    const chars = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789';
-    let s = '';
-    for (let i = 0; i < 8; i++) {
-      s += chars[Math.floor(Math.random() * chars.length)];
-    }
-    return s;
+    return randomPassword();
   }
 
   private normalizeHeader(h: string): string {
@@ -236,11 +234,8 @@ export class AdminController {
   // Nhận file Excel (.xlsx) → tạo tài khoản học sinh hàng loạt
   @Post('import-students')
   async importStudents(@Req() req: any, @Res() res: Response) {
-    const chunks: Buffer[] = [];
-    for await (const chunk of req) {
-      chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
-    }
-    const buffer = Buffer.concat(chunks);
+    const buffer = await readBody(req, 10 * 1024 * 1024);
+    if (!buffer) throw new PayloadTooLargeException('File quá lớn (tối đa 10MB)');
     if (!buffer.length) {
       return res.status(400).json({ message: 'Không có file Excel' });
     }

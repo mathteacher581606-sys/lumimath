@@ -9,6 +9,7 @@ import { createHash, createHmac, timingSafeEqual } from 'crypto';
 import { Role } from '@prisma/client';
 import * as bcrypt from 'bcryptjs';
 import * as XLSX from 'xlsx';
+import { jwtSecret, randomPassword } from '../common/security';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateCourseDto } from './dto/create-course.dto';
 import { UpdateCourseDto } from './dto/update-course.dto';
@@ -431,7 +432,7 @@ export class CoursesService {
   }
 
   private quizSecret() {
-    return (process.env.JWT_ACCESS_SECRET || 'lumimath-access-secret-change-this-in-production') + ':lesson-quiz';
+    return jwtSecret() + ':lesson-quiz';
   }
 
   // token = base64url(json{q,s,ids,exp}).hmac — hạn 6 giờ
@@ -1116,10 +1117,7 @@ export class CoursesService {
   }
 
   private randomPassword(): string {
-    const chars = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789';
-    let s = '';
-    for (let i = 0; i < 8; i++) s += chars[Math.floor(Math.random() * chars.length)];
-    return s;
+    return randomPassword();
   }
 
   private normalizeHeader(h: string): string {

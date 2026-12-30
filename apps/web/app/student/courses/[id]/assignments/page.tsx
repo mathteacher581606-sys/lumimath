@@ -1,5 +1,6 @@
 'use client';
 
+import { sanitizeHtml } from '@/lib/sanitize-html';
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { apiFetch, getUser } from '@/lib/api';
@@ -383,7 +384,7 @@ export default function StudentCourseAssignments() {
                       {mySub.teacherComment && (
                         <div style={{ marginTop: 8, fontSize: 13.5, lineHeight: 1.6 }}>
                           💬{' '}
-                          <span dangerouslySetInnerHTML={{ __html: mySub.teacherComment }} />
+                          <span dangerouslySetInnerHTML={{ __html: sanitizeHtml(mySub.teacherComment) }} />
                         </div>
                       )}
                       {detail.showAnswers && detail.exam?.items && (

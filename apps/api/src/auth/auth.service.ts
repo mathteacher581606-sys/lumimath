@@ -12,6 +12,7 @@ import { createHash, randomInt } from 'crypto';
 import { Role } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { MailService } from '../mail/mail.service';
+import { FailCounter, safeEqual } from '../common/security';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
 
@@ -125,6 +126,16 @@ export class AuthService {
     if (dto.role === Role.ADMIN) {
       throw new ForbiddenException('Không thể đăng ký tài khoản ADMIN');
     }
+    // Giáo viên phải có mã mời (TEACHER_INVITE_CODE trong .env). Chưa đặt mã → khóa đăng ký giáo viên
+    if (dto.role === Role.TEACHER) {
+      const code = (process.env.TEACHER_INVITE_CODE || '').trim();
+      if (code.length < 8) {
+        throw new ForbiddenException('Hiện chưa mở đăng ký giáo viên. Liên hệ quản trị viên để được cấp tài khoản');
+      }
+      if (!safeEqual((dto.inviteCode || '').trim(), code)) {
+        throw new ForbiddenException('Mã mời giáo viên không đúng');
+      }
+    }
     const existing = await this.prisma.user.findUnique({
       where: { email: dto.email },
     });
@@ -181,30 +192,41 @@ export class AuthService {
     return this.buildAuthResponse(user);
   }
 
-  async login(dto: LoginDto) {
+  // Chống dò mật khẩu: 8 lần sai / 15 phút theo từng máy, 50 lần theo từng tài khoản (dò từ nhiều máy)
+  private failByIp = new FailCounter(8, 15 * 60000);
+  private failByEmail = new FailCounter(50, 15 * 60000);
+
+  async login(dto: LoginDto, ip = '') {
+    const who = String(dto.email || '').trim().toLowerCase();
+    const key = `${who}|${ip}`;
+    if (this.failByIp.blocked(key) || this.failByEmail.blocked(who)) {
+      throw new HttpException('Sai mật khẩu quá nhiều lần. Thử lại sau 15 phút hoặc dùng "Quên mật khẩu"', 429);
+    }
+    const fail = () => {
+      this.failByIp.fail(key);
+      this.failByEmail.fail(who);
+      return new UnauthorizedException('Email hoặc mật khẩu không đúng');
+    };
     const user = await this.prisma.user.findUnique({
       where: { email: dto.email },
     });
-    if (!user) {
-      throw new UnauthorizedException('Email hoặc mật khẩu không đúng');
-    }
+    if (!user) throw fail();
 
     const valid = await bcrypt.compare(dto.password, user.passwordHash);
-    if (!valid) {
-      throw new UnauthorizedException('Email hoặc mật khẩu không đúng');
-    }
+    if (!valid) throw fail();
+    if (!user.isActive) throw new ForbiddenException('Tài khoản đang bị khóa. Liên hệ thầy cô để được hỗ trợ');
+    this.failByIp.clear(key);
+    this.failByEmail.clear(who);
 
     return this.buildAuthResponse(user);
   }
 
-  private buildAuthResponse(user: any) {
-    const payload = {
-      sub: user.id,
-      email: user.email,
-      role: user.role,
-    };
+  signToken(user: any): string {
+    return this.jwtService.sign({ sub: user.id, email: user.email, role: user.role });
+  }
 
-    const accessToken = this.jwtService.sign(payload);
+  private buildAuthResponse(user: any) {
+    const accessToken = this.signToken(user);
 
     return {
       accessToken,

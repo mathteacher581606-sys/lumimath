@@ -75,7 +75,15 @@ export class ReportsController {
     if (!name) return { exams: [], students: [], className: name };
 
     const students = await this.prisma.user.findMany({
-      where: { role: Role.STUDENT, className: name },
+      where: {
+        role: Role.STUDENT,
+        className: name,
+        // Chỉ học sinh của mình: học khóa của mình, hoặc đã làm đề của mình
+        OR: [
+          { enrollments: { some: { course: { teacherId: user.id } } } },
+          { attempts: { some: { exam: { teacherId: user.id } } } },
+        ],
+      },
       select: {
         id: true,
         fullName: true,
@@ -91,7 +99,7 @@ export class ReportsController {
       where: {
         teacherId: user.id,
         // Đề học sinh tự luyện không tính là đề của giáo viên
-        OR: [{ source: null }, { source: { not: 'PRACTICE' } }],
+        OR: [{ source: null }, { source: { notIn: ['PRACTICE', 'ARENA'] } }],
       },
       select: { id: true, title: true, totalScore: true },
       orderBy: { createdAt: 'desc' },
@@ -222,7 +230,7 @@ export class ReportsController {
       where: {
         teacherId,
         // Đề học sinh tự luyện không tính là đề của giáo viên
-        OR: [{ source: null }, { source: { not: 'PRACTICE' } }],
+        OR: [{ source: null }, { source: { notIn: ['PRACTICE', 'ARENA'] } }],
       },
       select: { id: true, title: true, totalScore: true },
       orderBy: { createdAt: 'desc' },

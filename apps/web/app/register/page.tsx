@@ -21,6 +21,7 @@ export default function RegisterPage() {
   const [loading, setLoading] = useState(false);
   // OTP xác thực email (bắt buộc với HỌC SINH)
   const [otp, setOtp] = useState('');
+  const [inviteCode, setInviteCode] = useState('');
   const [otpSent, setOtpSent] = useState(false);
   const [otpBusy, setOtpBusy] = useState(false);
   const [otpCooldown, setOtpCooldown] = useState(0);
@@ -83,6 +84,8 @@ export default function RegisterPage() {
           return;
         }
         body.otp = otp.trim();
+      } else {
+        body.inviteCode = inviteCode.trim();
       }
 
       await apiFetch('/auth/register', {
@@ -196,6 +199,19 @@ export default function RegisterPage() {
                 <option value="TEACHER">Giáo viên</option>
               </select>
             </div>
+            {form.role === 'TEACHER' && (
+              <div className="form-group">
+                <label htmlFor="r-invite">Mã mời giáo viên</label>
+                <input
+                  id="r-invite"
+                  value={inviteCode}
+                  onChange={(e) => setInviteCode(e.target.value)}
+                  placeholder="Do quản trị viên LumiMath cấp"
+                  autoComplete="off"
+                  required
+                />
+              </div>
+            )}
             <div className="form-group">
               <label>Trường</label>
               <input

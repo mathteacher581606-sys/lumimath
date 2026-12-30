@@ -19,6 +19,7 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { Role } from '@prisma/client';
+import { readBody } from '../common/security';
 
 const UPLOAD_DIR = path.join(process.cwd(), 'storage', 'uploads');
 const MAX_SIZE = 25 * 1024 * 1024; // 25MB (web đã nén trước; ảnh lớn còn lại tự nén xuống < 1MB)
@@ -113,11 +114,9 @@ export class UploadsController {
   // Tải ảnh lên (dán clipboard / chọn file) → trả URL dùng trong nội dung câu hỏi
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Post('image')
-  async uploadImage(@Req() req: any, @Res() res: Response) {    const chunks: Buffer[] = [];
-    for await (const chunk of req) {
-      chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
-    }
-    const buffer = Buffer.concat(chunks);
+  async uploadImage(@Req() req: any, @Res() res: Response) {
+    const buffer = await readBody(req, MAX_SIZE);
+    if (!buffer) throw new PayloadTooLargeException('Ảnh quá lớn (tối đa 25MB)');
 
     if (!buffer.length) {
       return res.status(400).json({ message: 'Không có dữ liệu ảnh' });
@@ -136,7 +135,11 @@ export class UploadsController {
           'Ảnh định dạng HEIC chưa hỗ trợ. Em chụp lại bằng nút "Chụp ảnh" trên trang, hoặc vào Cài đặt camera chọn định dạng JPG/"Tương thích nhất".',
       });
     }
-    if (!contentType.startsWith('image/')) {
+    // SVG chứa được mã chạy trong trình duyệt → chỉ giáo viên được tải lên
+    if (contentType.startsWith('image/svg') && req.user?.role === Role.STUDENT) {
+      return res.status(415).json({ message: 'Ảnh SVG không được hỗ trợ. Em gửi ảnh JPG hoặc PNG nhé.' });
+    }
+    if (!contentType.startsWith('image/') || !EXT_BY_TYPE[contentType.split(';')[0].trim()]) {
       return res.status(415).json({ message: 'Tệp gửi lên không phải ảnh' });
     }
 
@@ -162,11 +165,8 @@ export class UploadsController {
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Post('pdf')
   async uploadPdf(@Req() req: any, @Res() res: Response) {
-    const chunks: Buffer[] = [];
-    for await (const chunk of req) {
-      chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
-    }
-    const buffer = Buffer.concat(chunks);
+    const buffer = await readBody(req, 10 * 1024 * 1024);
+    if (!buffer) throw new PayloadTooLargeException('PDF quá lớn (tối đa 10MB)');
     if (!buffer.length) {
       return res.status(400).json({ message: 'Không có dữ liệu PDF' });
     }
@@ -221,11 +221,8 @@ export class UploadsController {
   @Roles(Role.TEACHER)
   @Post('file')
   async uploadFile(@Req() req: any, @Res() res: Response) {
-    const chunks: Buffer[] = [];
-    for await (const chunk of req) {
-      chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
-    }
-    const buffer = Buffer.concat(chunks);
+    const buffer = await readBody(req, MAX_SIZE);
+    if (!buffer) throw new PayloadTooLargeException('File quá lớn (tối đa 25MB)');
     if (!buffer.length) {
       return res.status(400).json({ message: 'Không có dữ liệu file' });
     }
@@ -250,9 +247,15 @@ export class UploadsController {
       throw new NotFoundException('Không tìm thấy ảnh');
     }
     const ext = safe.split('.').pop()?.toLowerCase() || 'png';
-    const contentType =
-      ext === 'pdf' ? 'application/pdf' : TYPE_BY_EXT[ext] || 'image/png';
-    res.setHeader('Content-Type', contentType);
+    const contentType = ext === 'pdf' ? 'application/pdf' : TYPE_BY_EXT[ext];
+    res.setHeader('Content-Type', contentType || 'application/octet-stream');
+    // File lạ (docx, zip…) luôn tải về, không mở trong trang
+    if (!contentType) res.setHeader('Content-Disposition', 'attachment');
+    // Chặn trình duyệt chạy mã giấu trong file tải lên (SVG, HTML giả ảnh)
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    if (ext !== 'pdf') {
+      res.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; img-src data:; sandbox");
+    }
     res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
     return res.send(fs.readFileSync(filePath));
   }

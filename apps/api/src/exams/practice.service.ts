@@ -1,6 +1,7 @@
 import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { ExamsService } from './exams.service';
+import { arenaKindLevel } from './arena-rules';
 import {
   DIFF_LABEL,
   DIFFICULTIES,
@@ -16,7 +17,7 @@ import {
 
 const MAX_COUNT = 30;
 const MAX_OPEN = 5; // số đề luyện làm dở tối đa
-const NOT_PRACTICE = { OR: [{ source: null }, { source: { not: 'PRACTICE' } }] };
+const NOT_PRACTICE = { OR: [{ source: null }, { source: { notIn: ['PRACTICE', 'ARENA'] } }] };
 
 type Pool = { usable: PoolQuestion[]; held: number; missing: number };
 
@@ -29,7 +30,7 @@ export class PracticeService {
   ) {}
 
   // Thầy cô của học sinh: khóa học đã vào trước, rồi đến người ra đề mà em từng làm
-  private async teachers(studentId: string): Promise<{ id: string; fullName: string }[]> {
+  async teachers(studentId: string): Promise<{ id: string; fullName: string }[]> {
     const sel = { select: { id: true, fullName: true } };
     const [enrolled, done] = await Promise.all([
       this.prisma.enrollment.findMany({
@@ -51,7 +52,7 @@ export class PracticeService {
   }
 
   // Câu đang nằm trong đề chưa mở, hoặc bài giao chưa hết hạn / còn khóa đáp án → không cho luyện (lộ đề)
-  private async heldQuestions(teacherId: string, studentId: string): Promise<Set<string>> {
+  async heldQuestions(teacherId: string, studentId: string): Promise<Set<string>> {
     const now = Date.now();
     const later = (d: any) => !!d && +new Date(d) > now;
     const due = (a: any) =>
@@ -68,6 +69,7 @@ export class PracticeService {
           id: true,
           published: true,
           status: true,
+          examKind: true,
           hideAnswersAt: true,
           lessons: { select: { deadline: true } },
           assignments: {
@@ -88,6 +90,8 @@ export class PracticeService {
     const submitted = new Set(mine.map((m) => m.examId));
     const heldExams = exams
       .filter((e) => {
+        // Đề Đấu trường em chưa làm thì giữ kín
+        if (arenaKindLevel(e.examKind)) return !submitted.has(e.id);
         const open = e.published || e.status === 'PUBLISHED' || e.assignments.length || e.lessons.length;
         if (!open) return true; // còn là bản nháp
         return (
@@ -133,7 +137,7 @@ export class PracticeService {
   }
 
   // Kết quả gần nhất của từng câu, lấy từ 40 bài nộp mới nhất
-  private async history(studentId: string): Promise<Map<string, Seen>> {
+  async history(studentId: string): Promise<Map<string, Seen>> {
     const attempts = await this.prisma.examAttempt.findMany({
       where: { studentId, submittedAt: { not: null } },
       orderBy: { submittedAt: 'desc' },

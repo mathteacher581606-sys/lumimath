@@ -3,6 +3,7 @@ import { JwtModule } from '@nestjs/jwt';
 import { PassportModule } from '@nestjs/passport';
 import { AuthService } from './auth.service';
 import { AuthController } from './auth.controller';
+import { jwtSecret } from '../common/security';
 import { JwtStrategy } from './strategies/jwt.strategy';
 
 @Module({
@@ -10,9 +11,7 @@ import { JwtStrategy } from './strategies/jwt.strategy';
     PassportModule,
     JwtModule.registerAsync({
       useFactory: () => ({
-        secret:
-          process.env.JWT_ACCESS_SECRET ||
-          'lumimath-access-secret-change-this-in-production',
+        secret: jwtSecret(),
         signOptions: {
           expiresIn: process.env.JWT_ACCESS_EXPIRES || '15m',
         },

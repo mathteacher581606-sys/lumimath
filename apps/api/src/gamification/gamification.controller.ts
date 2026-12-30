@@ -14,8 +14,8 @@ export class GamificationController {
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(Role.STUDENT)
   @Get('leaderboard')
-  leaderboard(@Query('school') school?: string) {
-    return this.gamification.leaderboard(school);
+  leaderboard(@CurrentUser() user: any, @Query('school') school?: string) {
+    return this.gamification.leaderboard(user.id, school, user.role !== Role.STUDENT);
   }
 
   // Thành tích của tôi

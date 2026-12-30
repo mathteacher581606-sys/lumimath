@@ -66,6 +66,7 @@ model User {
   streakDays    Int      @default(0)
   lastActiveAt  DateTime @default(now())
   isActive      Boolean  @default(true)
+  passwordChangedAt DateTime? // phiên đăng nhập cấp trước mốc này không còn hiệu lực
   emailNotify   Boolean  @default(true)
   aiAutoGrade   Boolean  @default(true) // GV: tự gửi câu tự luận sang AI chấm ngay khi HS nộp đề online
   resetToken    String?
@@ -82,6 +83,7 @@ model User {
   examFolders     ExamFolder[]
   matrices        ExamMatrix[]
   attempts        ExamAttempt[]
+  arenaMatches    ArenaMatch[]
   achievements    Achievement[]
   notifications   Notification[]
   comments        LessonComment[]
@@ -620,6 +622,7 @@ model Exam {
   attempts    ExamAttempt[]
   lessons     Lesson[]
   assignments Assignment[]
+  arenaMatches ArenaMatch[]
 
   @@index([teacherId])
   @@index([folderId])
@@ -687,8 +690,37 @@ model ExamAttempt {
   timeSpent    Int?
   resultsViewedAt DateTime? // lần cuối HS xem kết quả (cho one_time_results)
   regradedAt   DateTime? // lần chấm lại gần nhất
+  arenaMatch   ArenaMatch?
 
   @@index([studentId])
+  @@index([examId])
+}
+
+// Một trận Đấu trường ôn thi tốt nghiệp THPT. Xóa đề thì điểm tích lũy vẫn còn.
+model ArenaMatch {
+  id         String   @id @default(cuid())
+  studentId  String
+  student    User     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  teacherId  String   // thầy cô có ngân hàng / đề được dùng
+  examId     String?
+  exam       Exam?    @relation(fields: [examId], references: [id], onDelete: SetNull)
+  attemptId  String?  @unique
+  attempt    ExamAttempt? @relation(fields: [attemptId], references: [id], onDelete: SetNull)
+  level      Int      // 1..4
+  random     Boolean  @default(false)
+  minutes    Int      // mốc thời gian học sinh chọn
+  deadline   DateTime
+  startedAt  DateTime @default(now())
+  finishedAt DateTime?
+  score      Float?
+  maxScore   Float?
+  seconds    Int?     // đo bằng đồng hồ máy chủ
+  counted    Boolean  @default(false) // lần đầu làm đề này → được tính điểm và lên bảng của đề
+  rate       Float    @default(1)     // 0.5 từ trận thứ 3 cùng loại trong ngày
+  exp        Int      @default(0)
+
+  @@index([studentId, finishedAt])
+  @@index([teacherId, finishedAt])
   @@index([examId])
 }
 

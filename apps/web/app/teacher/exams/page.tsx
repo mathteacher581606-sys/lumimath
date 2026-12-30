@@ -249,7 +249,7 @@ export default function ExamLibraryPage() {
           examKind: editForm.examKind || 'STANDARD',
           // Đề luyện: 1 phần thi gồm toàn bộ câu, thời gian = thời gian làm bài
           sections:
-            editForm.examKind && editForm.examKind !== 'STANDARD'
+            (editForm.examKind || '').startsWith('PRACTICE_')
               ? [
                   {
                     title: (editForm.sectionTitle || '').trim() || 'Phần thi',
@@ -971,8 +971,20 @@ export default function ExamLibraryPage() {
                   <option value="STANDARD">Đề thường (giao bài, thi trên lớp)</option>
                   <option value="PRACTICE_TSA">Luyện đề TSA — phòng thi kiểu máy tính</option>
                   <option value="PRACTICE_HSA">Luyện đề HSA</option>
+                  <optgroup label="Đấu trường ôn thi tốt nghiệp">
+                    <option value="ARENA_1">Đấu trường loại 1: mức 7 điểm (12 TN, 4 Đ/S)</option>
+                    <option value="ARENA_2">Đấu trường loại 2: mức 8 điểm (thêm 6 TLN cơ bản)</option>
+                    <option value="ARENA_3">Đấu trường loại 3: chuẩn cấu trúc</option>
+                    <option value="ARENA_4">Đấu trường loại 4: nâng cao</option>
+                  </optgroup>
                 </select>
-                {editForm.examKind && editForm.examKind !== 'STANDARD' && (
+                {(editForm.examKind || '').startsWith('ARENA_') && (
+                  <p style={{ fontSize: 12, color: 'var(--color-muted)', marginTop: 4 }}>
+                    Đề hiện ngay trong Đấu trường, không cần tích “Công khai”, và ẩn khỏi mục Thi thử để không lộ đáp án.
+                    Thời gian làm bài theo mốc học sinh chọn.
+                  </p>
+                )}
+                {(editForm.examKind || '').startsWith('PRACTICE_') && (
                   <>
                     <label style={{ marginTop: 8 }}>Tên phần thi</label>
                     <input

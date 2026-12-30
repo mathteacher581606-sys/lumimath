@@ -1,0 +1,15 @@
+# 024 · Đấu trường ôn thi tốt nghiệp THPT
+
+Luật chơi (hàm thuần): `apps/api/src/exams/arena-rules.ts`. Dịch vụ: `arena.service.ts`. Bảng: `ArenaMatch`.
+
+- 4 loại đề: 7 điểm (12 TN + 4 Đ/S) · 8 điểm (+6 TLN cơ bản) · chuẩn cấu trúc 90' · nâng cao 90'.
+- Nguồn đề: đề giáo viên gắn (`Exam.examKind = ARENA_1..4`) hoặc bốc ngẫu nhiên (`Exam.source = 'ARENA'`, ẩn khỏi Kho đề và báo cáo).
+- Điểm tích lũy = gốc (100/170/300/450) × q² × (1 + thưởng ≤ 20%), q = điểm/điểm tối đa.
+  Kiểm thử quét mọi mức: hơn 1 điểm (thang 10) luôn được nhiều hơn, dù chậm nhất.
+- Chỉ tính lần đầu làm một đề. Từ trận thứ 3 cùng loại trong ngày: nửa điểm.
+- Giờ do máy chủ giữ; quá hạn 60 giây thì chỉ chấm phần đã tự lưu.
+- Chấm lại đề → điểm tích lũy tính lại. Xóa đề → điểm tích lũy vẫn còn.
+- XP chung của trận dùng chung trần 50 XP/ngày với đề tự luyện.
+- Kỳ xếp hạng theo giờ Việt Nam: tuần (thứ Hai), tháng, mùa (1/7 đến 30/6).
+
+Kiểm thử: hàm thuần + dịch vụ trên Postgres 16 thật, gọi HTTP thật, chơi thử một trận trên Chrome.

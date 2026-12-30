@@ -17,6 +17,7 @@ import {
   IconPen,
   IconUpload,
   IconSettings,
+  IconBolt,
 } from '@/components/Icons';
 
 export default function TeacherLayout({
@@ -53,6 +54,7 @@ export default function TeacherLayout({
     { href: '/teacher/exams/matrix', label: 'Tạo đề thi (ma trận)', icon: <IconGrid /> },
     { href: '/teacher/exams/compose', label: 'Soạn đề', icon: <IconPen /> },
     { href: '/teacher/exams/import', label: 'Nhập đề thi', icon: <IconUpload /> },
+    { href: '/teacher/arena', label: 'Đấu trường', icon: <IconBolt /> },
     { href: '/settings', label: 'Cài đặt', icon: <IconSettings /> },
   ];
 

@@ -39,4 +39,9 @@ export class RegisterDto {
   @IsOptional()
   @IsString()
   otp?: string;
+
+  // Mã mời (bắt buộc khi đăng ký GIÁO VIÊN)
+  @IsOptional()
+  @IsString()
+  inviteCode?: string;
 }

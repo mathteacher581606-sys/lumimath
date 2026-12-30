@@ -12,6 +12,7 @@ import {
   Req,
   Res,
   UseGuards,
+  PayloadTooLargeException,
 } from '@nestjs/common';
 import { Response } from 'express';
 import { Role } from '@prisma/client';
@@ -19,6 +20,7 @@ import { CoursesService } from './courses.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
+import { readBody } from '../common/security';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { CreateCourseDto } from './dto/create-course.dto';
 import { UpdateCourseDto } from './dto/update-course.dto';
@@ -405,14 +407,12 @@ export class CoursesController {
     @CurrentUser() user: any,
     @Req() req: any,
   ) {
-    const chunks: Buffer[] = [];
-    for await (const chunk of req) {
-      chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
-    }
+    const buffer = await readBody(req, 10 * 1024 * 1024);
+    if (!buffer) throw new PayloadTooLargeException('File quá lớn (tối đa 10MB)');
     return this.coursesService.importStudents(
       courseId,
       user.id,
-      Buffer.concat(chunks),
+      buffer,
     );
   }
 

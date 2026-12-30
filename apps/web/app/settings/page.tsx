@@ -449,11 +449,12 @@ function PasswordPanel({ isStudent, onLogout }: { isStudent: boolean; onLogout: 
     }
     setBusy(true);
     try {
-      await apiFetch('/auth/change-password', {
+      const d = await apiFetch('/auth/change-password', {
         method: 'POST',
         body: JSON.stringify({ currentPassword, newPassword }),
       });
-      setMsg({ type: 'ok', text: 'Đổi mật khẩu thành công' });
+      if (d?.accessToken) localStorage.setItem('token', d.accessToken);
+      setMsg({ type: 'ok', text: 'Đổi mật khẩu thành công. Các thiết bị khác đã được đăng xuất.' });
       setCurrentPassword('');
       setNewPassword('');
       setConfirm('');

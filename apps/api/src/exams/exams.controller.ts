@@ -13,21 +13,26 @@ import {
   Req,
   Res,
   UseGuards,
+  PayloadTooLargeException,
 } from '@nestjs/common';
 import { Response } from 'express';
 import { Role } from '@prisma/client';
 import { ExamsService } from './exams.service';
+import { ArenaService } from './arena.service';
 import { PracticeService } from './practice.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
+import { readBody } from '../common/security';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { CreateExamDto } from './dto/create-exam.dto';
 
 @Controller('exams')
 export class ExamsController {
   constructor(private readonly examsService: ExamsService,
-    private practice: PracticeService,) {}
+    private practice: PracticeService,
+    private arena: ArenaService,
+  ) {}
 
   // ===== Giới hạn biên dịch (chống làm treo TeX Live / đầy ổ đĩa) =====
   // Mỗi tài khoản: tối đa N lần biên dịch / 10 phút (ảnh đã có trong bộ nhớ đệm vẫn được tính
@@ -363,18 +368,20 @@ export class ExamsController {
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(Role.STUDENT)
   @Post(':id/submit')
-  submitAttempt(
+  async submitAttempt(
     @Param('id') id: string,
     @CurrentUser() user: any,
     @Body() body: any,
   ) {
-    return this.examsService.submitAttempt(
+    const r = await this.examsService.submitAttempt(
       id,
       user.id,
       body?.attemptId,
       body?.answers,
       body?.timeSpent,
     );
+    if (r.arena) await this.arena.settle(r.arena.matchId);
+    return r;
   }
 
   // Tự lưu tiến trình giữa chừng
@@ -505,11 +512,8 @@ export class ExamsController {
   @Roles(Role.TEACHER)
   @Post('matrices/import-excel')
   async importMatrixExcel(@CurrentUser() user: any, @Req() req: any) {
-    const chunks: Buffer[] = [];
-    for await (const chunk of req) {
-      chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
-    }
-    const buffer = Buffer.concat(chunks);
+    const buffer = await readBody(req, 10 * 1024 * 1024);
+    if (!buffer) throw new PayloadTooLargeException('File quá lớn (tối đa 10MB)');
     if (!buffer.length) throw new BadRequestException('Không có file Excel');
     return this.examsService.importMatrixExcel(user.id, buffer);
   }

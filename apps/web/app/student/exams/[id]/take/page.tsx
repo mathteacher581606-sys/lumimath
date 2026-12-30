@@ -109,7 +109,8 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
       // Làm tiếp bài dở: chỉ còn phần thời gian chưa dùng
       const totalSec = (data.duration || 45) * 60;
       const usedSec = data.resume ? Math.max(0, data.savedTimeSpent || 0) : 0;
-      const remain = Math.max(0, totalSec - usedSec);
+      // Đấu trường: giờ do máy chủ giữ, thoát ra vẫn trôi
+      const remain = data.arena ? data.arena.remaining : Math.max(0, totalSec - usedSec);
       deadlineRef.current = Date.now() + remain * 1000;
       setTimeLeft(remain);
       // RESUME: khôi phục đáp án + thời gian đã làm dở
@@ -397,6 +398,11 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
           timeSpent,
         }),
       });
+      if (data.arena) {
+        if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+        router.replace(`/student/arena/${data.arena.matchId}`);
+        return;
+      }
       setResult(data);
       // Nộp xong thì thoát toàn màn hình để học sinh xem kết quả thoải mái
       if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
@@ -431,8 +437,8 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
       // Có ảnh tự luận chưa nộp → không nộp non (sẽ mất ảnh); giữ bài để học sinh vào lại
       if (Object.values(essayFilesRef.current).some((arr) => arr.length > 0)) return;
       const timeSpent = Math.round((Date.now() - startTimeRef.current) / 1000);
-      // Đề tự luyện: đóng trang chỉ LƯU để lần sau làm tiếp, không nộp
-      if (exam.selfPractice) {
+      // Đề tự luyện, Đấu trường: đóng trang chỉ LƯU để lần sau làm tiếp, không nộp
+      if (exam.selfPractice || exam.arena) {
         fetch(`/api/exams/${examId}/attempts/${exam.attemptId}/autosave`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
@@ -465,7 +471,7 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
     return () => {
       window.removeEventListener('beforeunload', submitNow);
       // Bấm sang trang khác trong web: lưu ngay đề tự luyện, không đợi lần tự lưu kế tiếp
-      if (exam.selfPractice) submitNow();
+      if (exam.selfPractice || exam.arena) submitNow();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [exam, result, examId]);
@@ -847,7 +853,10 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
       {exam.resume && (
         <div className="ex-alert is-ok">
           <span>
-            <strong>Đã khôi phục bài làm dở.</strong> Đáp án và thời gian đã làm được giữ nguyên, bài được tự lưu mỗi 15 giây.
+            <strong>Đã khôi phục bài làm dở.</strong>{' '}
+            {exam.arena
+              ? 'Đáp án đã lưu được giữ nguyên. Đồng hồ trận đấu vẫn chạy trong lúc em thoát ra.'
+              : 'Đáp án và thời gian đã làm được giữ nguyên, bài được tự lưu mỗi 15 giây.'}
           </span>
         </div>
       )}

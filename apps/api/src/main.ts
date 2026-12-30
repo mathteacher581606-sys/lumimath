@@ -66,9 +66,23 @@ async function bootstrap() {
   });
 
   // API chạy sau Cloudflare Tunnel (cloudflared → localhost) nên IP thật của học sinh
-  // nằm ở X-Forwarded-For / CF-Connecting-IP. Bật trust proxy để rate-limit tính theo
-  // TỪNG học sinh — nếu không, mọi người dùng chung 1 IP 127.0.0.1 và cả lớp sẽ bị 429.
-  app.set('trust proxy', true);
+  // nằm ở X-Forwarded-For. Rate-limit cần IP thật của TỪNG học sinh, nếu không cả lớp dùng chung 127.0.0.1.
+  // Chỉ tin các proxy NỘI BỘ: Express lấy địa chỉ ngoài gần nhất (do Cloudflare ghi). Trước đây đặt
+  // "true" thì lấy địa chỉ đầu tiên, là thứ người gửi tự bịa được để né giới hạn đăng nhập.
+  app.set('trust proxy', ['loopback', 'linklocal', 'uniquelocal']);
+  app.disable('x-powered-by');
+
+  // Chưa đăng nhập thì không được gửi dữ liệu lớn (chống làm đầy RAM của VPS 2GB)
+  app.use((req: any, res: any, next: any) => {
+    const auth = /^Bearer\s+\S+/.test(req.headers.authorization || '');
+    const size = Number(req.headers['content-length'] || 0);
+    const chunked = !!req.headers['transfer-encoding'];
+    if (!auth && (size > 1024 * 1024 || chunked)) {
+      res.status(413).json({ message: 'Dữ liệu gửi lên quá lớn' });
+      return;
+    }
+    next();
+  });
 
   // Nâng giới hạn body (mặc định chỉ 100kb → lỗi "request entity too large"
   // khi dán file .tex lớn). Upload file đọc raw stream riêng nên không bị ảnh hưởng.
