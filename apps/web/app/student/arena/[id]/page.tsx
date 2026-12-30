@@ -4,9 +4,18 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { apiFetch } from '@/lib/api';
+import PasscodeGate from '@/components/PasscodeGate';
 import { clock, ExamBoard, num, signed, TYPE_LABEL } from '@/components/arena/shared';
 
 export default function ArenaResultPage() {
+  return (
+    <PasscodeGate title="Đấu trường ôn thi tốt nghiệp">
+      <ArenaResultPageBody />
+    </PasscodeGate>
+  );
+}
+
+function ArenaResultPageBody() {
   const { id } = useParams() as { id: string };
   const router = useRouter();
   const [m, setM] = useState<any>(null);

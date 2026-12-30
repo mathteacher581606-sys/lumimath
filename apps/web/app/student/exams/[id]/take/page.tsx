@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { apiFetch } from '@/lib/api';
+import { apiFetch, deviceId } from '@/lib/api';
 import { formatAnswer } from '@/lib/answer';
 import LatexRenderer from '@/components/LatexRenderer';
 import ImageUploader, { UpImage } from '@/components/ImageUploader';
@@ -26,9 +26,14 @@ export default function TakeExamPage() {
   const [data, setData] = useState<any>(null);
   const [err, setErr] = useState('');
   useEffect(() => {
-    apiFetch(`/exams/${examId}/start`, { method: 'POST' })
-      .then(setData)
+    apiFetch(`/exams/${examId}/start`, { method: 'POST', body: JSON.stringify({ device: deviceId() }) })
+      .then((d) => {
+        // Đã rời trang quá số lần: máy chủ nộp bài rồi, chuyển sang trang kết quả
+        if (d.closed) router.replace(d.mock ? `/student/mock/${d.mock.sessionId}` : `/student/arena/${d.arena?.matchId}`);
+        else setData(d);
+      })
       .catch((e: any) => setErr(e?.message || 'Không mở được đề thi'));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [examId]);
   if (err) {
     return (
@@ -104,13 +109,17 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
 
   async function startExam() {
     try {
-      const data = preloaded || (await apiFetch(`/exams/${examId}/start`, { method: 'POST' }));
+      const data = preloaded || (await apiFetch(`/exams/${examId}/start`, { method: 'POST', body: JSON.stringify({ device: deviceId() }) }));
       setExam(data);
       // Làm tiếp bài dở: chỉ còn phần thời gian chưa dùng
       const totalSec = (data.duration || 45) * 60;
       const usedSec = data.resume ? Math.max(0, data.savedTimeSpent || 0) : 0;
-      // Đấu trường: giờ do máy chủ giữ, thoát ra vẫn trôi
-      const remain = data.arena ? data.arena.remaining : Math.max(0, totalSec - usedSec);
+      // Số lần rời trang do máy chủ đếm: tải lại trang không về 0
+      warningsRef.current = data.leaves || 0;
+      setWarnings(data.leaves || 0);
+      // Đấu trường, kỳ thi thử: giờ do máy chủ giữ, thoát ra vẫn trôi
+      const timed = data.arena || data.mock;
+      const remain = timed ? timed.remaining : Math.max(0, totalSec - usedSec);
       deadlineRef.current = Date.now() + remain * 1000;
       setTimeLeft(data.untimed ? usedSec : remain);
       // RESUME: khôi phục đáp án + thời gian đã làm dở
@@ -158,6 +167,33 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
     }
   }
 
+  // Bài vừa được mở ở máy / cửa sổ khác: khóa phòng thi ở đây
+  const [seatLost, setSeatLost] = useState(false);
+  function lostSeat(e: any): boolean {
+    if (e?.status !== 409) return false;
+    submittedRef.current = true; // không lưu, không nộp, không đếm rời trang từ máy này nữa
+    setSeatLost(true);
+    return true;
+  }
+
+  // Báo rời trang / quay lại cho máy chủ (trận Đấu trường, kỳ thi thử)
+  function reportLeave(body: any) {
+    const ex = examRef.current;
+    if (!ex?.seat) return;
+    apiFetch(`/exams/${ex.examId}/attempts/${ex.attemptId}/leave`, {
+      method: 'POST',
+      keepalive: true, // vẫn gửi được khi trang đang đóng
+      body: JSON.stringify({ ...body, seat: ex.seat }),
+    })
+      .then((r) => {
+        if (body.back) return;
+        warningsRef.current = Math.max(warningsRef.current, r.count);
+        setWarnings(warningsRef.current);
+        if (r.submitted) doSubmitRef.current(); // máy chủ đã nộp: chuyển sang trang kết quả
+      })
+      .catch(lostSeat);
+  }
+
   // ===== TỰ LƯU TIẾN TRÌNH MỖI 15 GIÂY (resume nếu mất mạng/tắt máy) =====
   useEffect(() => {
     if (!exam || result) return;
@@ -169,10 +205,14 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
           body: JSON.stringify({
             answers: withEssayText(answersRef.current),
             timeSpent: Math.round((Date.now() - startTimeRef.current) / 1000),
+            seat: exam.seat,
           }),
         });
-      } catch (e) {
-        /* lỗi mạng — bỏ qua, lần sau thử lại */
+      } catch (e: any) {
+        if (lostSeat(e)) return;
+        // Thầy cô đóng kỳ thi sớm: nộp luôn phần đã lưu
+        if (e?.status === 403 && exam.mock) doSubmitRef.current();
+        /* lỗi mạng: bỏ qua, lần sau thử lại */
       }
     };
     const t = setInterval(autosave, 15000);
@@ -254,9 +294,12 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
       const nw = warningsRef.current + 1;
       warningsRef.current = nw;
       setWarnings(nw);
+      reportLeave({ reason, answers: withEssayText(answersRef.current) });
       if (nw > MAX_WARNINGS) {
         setWarnMsg(`${reason} quá ${MAX_WARNINGS} lần cảnh báo — bài thi đang được tự động nộp.`);
-        doSubmitRef.current();
+        // Máy chủ nộp và ghi lý do (reportLeave); 4 giây không thấy trả lời thì trình duyệt tự nộp
+        if (exam.seat) setTimeout(() => doSubmitRef.current(), 4000);
+        else doSubmitRef.current();
       } else if (nw === MAX_WARNINGS) {
         setWarnMsg(`Cảnh báo ${nw}/${MAX_WARNINGS}: ${reason}. Đây là cảnh báo cuối — vi phạm thêm 1 lần nữa bài sẽ tự nộp.`);
       } else {
@@ -267,6 +310,7 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
       if (document.hidden) strike('Em đã rời khỏi trang làm bài');
     };
     const onVisibilityBack = () => {
+      if (!document.hidden && !submittedRef.current) reportLeave({ back: true });
       // Quay lại từ camera mà trình duyệt không báo "cancel"/"change" → vẫn gia hạn ngắn
       if (!document.hidden && Date.now() < pickingUntilRef.current) pickingUntilRef.current = Date.now() + 8000;
     };
@@ -400,8 +444,14 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
           attemptId: examRef.current.attemptId,
           answers: finalAnswers,
           timeSpent,
+          seat: examRef.current.seat,
         }),
       });
+      if (data.mock) {
+        if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+        router.replace(`/student/mock/${data.mock.sessionId}`);
+        return;
+      }
       if (data.arena) {
         if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
         router.replace(`/student/arena/${data.arena.matchId}`);
@@ -419,6 +469,7 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
         /* đề không thuộc bài giao nào → bỏ qua */
       }
     } catch (e: any) {
+      if (lostSeat(e)) return;
       setSubmitError(e.message || 'Nộp bài không thành công, em thử lại nhé');
       submittedRef.current = false;
     } finally {
@@ -442,11 +493,11 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
       if (Object.values(essayFilesRef.current).some((arr) => arr.length > 0)) return;
       const timeSpent = Math.round((Date.now() - startTimeRef.current) / 1000);
       // Đề tự luyện, Đấu trường: đóng trang chỉ LƯU để lần sau làm tiếp, không nộp
-      if (exam.selfPractice || exam.arena) {
+      if (exam.selfPractice || exam.arena || exam.mock) {
         fetch(`/api/exams/${examId}/attempts/${exam.attemptId}/autosave`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-          body: JSON.stringify({ answers: withEssayText(answersRef.current), timeSpent }),
+          body: JSON.stringify({ answers: withEssayText(answersRef.current), timeSpent, seat: exam.seat }),
           keepalive: true,
         }).catch(() => {});
         return;
@@ -475,7 +526,9 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
     return () => {
       window.removeEventListener('beforeunload', submitNow);
       // Bấm sang trang khác trong web: lưu ngay đề tự luyện, không đợi lần tự lưu kế tiếp
-      if (exam.selfPractice || exam.arena) submitNow();
+      if (exam.selfPractice || exam.arena || exam.mock) submitNow();
+      // Bấm sang mục khác trong web cũng là rời phòng thi
+      if (exam.seat && !submittedRef.current) reportLeave({ reason: 'Em đã sang trang khác', answers: withEssayText(answersRef.current) });
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [exam, result, examId]);
@@ -549,6 +602,18 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
     } finally {
       setPdfBusy(false);
     }
+  }
+
+  if (seatLost) {
+    return (
+      <div className="page-container ex-msg-page">
+        <div className="sh-box" role="alert">
+          <h1 style={{ fontSize: 22 }}>Bài thi đang mở ở máy hoặc cửa sổ khác</h1>
+          <p>Phần em đã làm vẫn được lưu. Em làm tiếp ở máy kia, hoặc bấm nút dưới để chuyển về máy này. Thầy cô sẽ thấy bài có đổi máy.</p>
+          <button type="button" className="btn" style={{ width: 'auto' }} onClick={() => window.location.reload()}>Làm tiếp ở máy này</button>
+        </div>
+      </div>
+    );
   }
 
   // ============ KẾT QUẢ ============
@@ -838,6 +903,11 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
           </button>
         </div>
       )}
+      {exam.shuffled && !exam.resume && (
+        <div className="ex-alert" role="note">
+          <span>Đề của em được xáo thứ tự riêng. Khi xem lại bài, câu hỏi và phương án hiện theo thứ tự gốc.</span>
+        </div>
+      )}
       {warnMsg && (
         <div className="ex-alert is-warn" role="alert">
           <span>{warnMsg}</span>
@@ -922,7 +992,8 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
 
                 {q.type === 'MCQ' && q.options && (
                   <div className="ex-opts" role="radiogroup" aria-labelledby={`q-h-${q.itemId}`}>
-                    {q.options.map((opt: any) => {
+                    {q.options.map((opt: any, oi: number) => {
+                      const letter = exam.shuffled ? 'ABCDEFGH'[oi] : opt.id;
                       const sel = answers[q.itemId] === opt.id;
                       const right = ck && ck.answer === opt.id;
                       const wrong = ck && sel && !ck.correct;
@@ -939,10 +1010,10 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
                             onChange={() => setAnswer(q.itemId, opt.id)}
                           />
                           <span className="ex-opt-key" aria-hidden="true">
-                            {opt.id}
+                            {letter}
                           </span>
                           <span className="ex-opt-text">
-                            <span className="sr-only">{opt.id}. </span>
+                            <span className="sr-only">{letter}. </span>
                             <LatexRenderer content={opt.text} />
                           </span>
                         </label>
@@ -954,7 +1025,8 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
                 {q.type === 'MULTI_ANSWER' && q.options && (
                   <div className="ex-opts">
                     <p className="ex-hint">Chọn tất cả các đáp án đúng (có thể chọn nhiều)</p>
-                    {q.options.map((opt: any) => {
+                    {q.options.map((opt: any, oi: number) => {
+                      const letter = exam.shuffled ? 'ABCDEFGH'[oi] : opt.id;
                       const selected = Array.isArray(answers[q.itemId])
                         ? answers[q.itemId].includes(opt.id)
                         : answers[q.itemId] === opt.id;
@@ -967,10 +1039,10 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
                             onChange={() => toggleMulti(q.itemId, opt.id)}
                           />
                           <span className="ex-opt-key" aria-hidden="true">
-                            {opt.id}
+                            {letter}
                           </span>
                           <span className="ex-opt-text">
-                            <span className="sr-only">{opt.id}. </span>
+                            <span className="sr-only">{letter}. </span>
                             <LatexRenderer content={opt.text} />
                           </span>
                         </label>

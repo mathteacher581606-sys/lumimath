@@ -164,3 +164,21 @@ export function IconUpload() {
     </svg>
   );
 }
+
+export function IconKey() {
+  return (
+    <svg {...base}>
+      <circle cx="8" cy="15" r="4" />
+      <path d="M10.8 12.2L20 3M16 7l3 3M13.5 9.5l2 2" />
+    </svg>
+  );
+}
+
+export function IconCalendar() {
+  return (
+    <svg {...base}>
+      <rect x="3" y="5" width="18" height="16" rx="2" />
+      <path d="M3 10h18M8 3v4M16 3v4" />
+    </svg>
+  );
+}

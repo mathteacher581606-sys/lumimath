@@ -56,6 +56,7 @@ export default function StudentLayout({
   // '/student' chỉ active khi ĐÚNG trang chủ (không lan sang các trang con)
   const isActive = (href: string) => {
     if (href === '/student') return pathname === '/student';
+    if (href === '/student/exams' && pathname.startsWith('/student/mock/')) return true;
     return pathname === href || pathname.startsWith(href + '/');
   };
 

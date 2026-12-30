@@ -35,10 +35,42 @@ export async function apiFetch(path: string, options: RequestInit = {}) {
 
   if (!res.ok) {
     const err = await res.json().catch(() => ({ message: 'Lỗi không xác định' }));
-    throw new Error(err.message || 'Lỗi');
+    // Kèm mã lỗi để nơi gọi phân biệt (409: bài đang mở ở máy khác, 403: hết giờ...)
+    throw Object.assign(new Error(err.message || 'Lỗi'), { status: res.status });
   }
 
   return res.json();
+}
+
+/** Tải tệp có đăng nhập (Excel...) về máy. */
+export async function downloadFile(path: string, filename: string) {
+  const res = await fetch(`${API_URL}${path}`, { headers: { Authorization: `Bearer ${getToken() || ''}` } });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.message || 'Chưa tải được tệp');
+  }
+  const url = URL.createObjectURL(await res.blob());
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+/** Mã nhận ra trình duyệt này (chỉ để biết bài thi có bị đổi máy hay không). */
+export function deviceId(): string {
+  try {
+    let id = localStorage.getItem('lumimath-device');
+    if (!id) {
+      id = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      localStorage.setItem('lumimath-device', id);
+    }
+    return id;
+  } catch {
+    return '';
+  }
 }
 
 export function saveAuth(token: string, user: any) {

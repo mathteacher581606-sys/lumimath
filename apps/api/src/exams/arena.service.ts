@@ -118,7 +118,7 @@ export class ArenaService {
   private async myExams(teacherIds: string[]) {
     const list = await this.prisma.exam.findMany({
       where: { teacherId: { in: teacherIds }, examKind: { startsWith: 'ARENA_' }, archivedAt: null },
-      select: { id: true, title: true, examKind: true, teacherId: true, totalScore: true, _count: { select: { items: true } } },
+      select: { id: true, title: true, examKind: true, teacherId: true, totalScore: true, shuffleOnline: true, _count: { select: { items: true } } },
       orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
     });
     const count = new Map<string, number>();
@@ -573,6 +573,7 @@ export class ArenaService {
         name: l.name,
         matches: played.find((p) => p.level === l.level)?._count._all || 0,
         missing: missingFor(l, pool),
+        shuffle: exams.some((e) => arenaKindLevel(e.examKind) === l.level && e.shuffleOnline),
         exams: exams
           .filter((e) => arenaKindLevel(e.examKind) === l.level)
           .map((e) => ({
@@ -621,7 +622,10 @@ export class ArenaService {
     const [matches, again] = await Promise.all([
       this.prisma.arenaMatch.findMany({
         where: { ...own, counted: true, finishedAt: { not: null } },
-        select: { studentId: true, examId: true, attemptId: true, score: true, maxScore: true, seconds: true },
+        select: {
+          studentId: true, examId: true, attemptId: true, score: true, maxScore: true, seconds: true,
+          attempt: { select: { leaveCount: true, antiCheat: true } },
+        },
       }),
       this.prisma.examAttempt.groupBy({
         by: ['studentId', 'examId'],
@@ -642,6 +646,7 @@ export class ArenaService {
               score: m.score || 0,
               pass: !!m.maxScore && (m.score || 0) / m.maxScore >= PASS - 1e-9,
               seconds: m.seconds,
+              watch: m.attempt ? this.exams.watchLog(m.attempt) : null,
               again: a?._count._all || 0,
               best: a?._max.score ?? null,
             },
@@ -676,6 +681,17 @@ export class ArenaService {
       }),
       rows,
     };
+  }
+
+  /** Bật / tắt xáo câu và phương án cho mọi thử thách của một loại. */
+  async setShuffle(teacherId: string, dto: any) {
+    const lv = levelOf(dto?.level);
+    if (!lv) throw new BadRequestException('Không có loại đề này');
+    const r = await this.prisma.exam.updateMany({
+      where: { teacherId, examKind: `ARENA_${lv.level}`, archivedAt: null },
+      data: { shuffleOnline: !!dto?.on },
+    });
+    return { updated: r.count };
   }
 
   async teacherExamBoard(teacherId: string, examId: string) {

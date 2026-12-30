@@ -1,12 +1,13 @@
-import { Body, Controller, Get, Param, Post, Query, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
 import { Role } from '@prisma/client';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
+import { PasscodeGuard } from './access.service';
 import { ArenaService } from './arena.service';
 
-@UseGuards(JwtAuthGuard, RolesGuard)
+@UseGuards(JwtAuthGuard, RolesGuard, PasscodeGuard)
 @Controller('arena')
 export class ArenaController {
   constructor(private arena: ArenaService) {}
@@ -61,6 +62,13 @@ export class ArenaController {
   @Get('teacher/scores')
   scores(@CurrentUser() user: any, @Query() query: any) {
     return this.arena.teacherScores(user.id, query);
+  }
+
+  // Xáo đề cho mọi thử thách của một loại: { level, on }
+  @Roles(Role.TEACHER)
+  @Patch('teacher/shuffle')
+  shuffle(@CurrentUser() user: any, @Body() body: any) {
+    return this.arena.setShuffle(user.id, body);
   }
 
   @Roles(Role.TEACHER)

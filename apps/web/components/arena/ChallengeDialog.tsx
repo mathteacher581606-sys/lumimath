@@ -106,7 +106,7 @@ export default function ChallengeDialog({ lv, item, pass, onClose }: { lv: any; 
             {item.done
               ? 'Em đã làm đề này nên lần này không tính điểm tích lũy.'
               : `Chỉ tính kết quả lần đầu, thầy cô xem được điểm này. Đạt từ ${pass * 100}% là vượt ải và được cộng điểm tích lũy, thấp hơn sẽ bị trừ.`}{' '}
-            Đồng hồ chạy ngay khi vào thi và không dừng khi em thoát ra.
+            Đồng hồ chạy ngay khi vào thi và không dừng khi em thoát ra. Rời trang quá 5 lần thì bài tự nộp.
           </p>
         </>
       )}

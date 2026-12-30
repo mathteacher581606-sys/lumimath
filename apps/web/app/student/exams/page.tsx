@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { apiFetch } from '@/lib/api';
+import MockCards from '@/components/mock/MockCards';
 import PracticeBuilder from '@/components/practice/PracticeBuilder';
 
 export default function StudentExams() {
@@ -46,9 +47,11 @@ export default function StudentExams() {
       <div>
         <h1 className="page-title">Thi thử online</h1>
         <p className="page-subtitle" style={{ marginBottom: 0 }}>
-          Làm đề trực tuyến, chấm điểm tự động ngay sau khi nộp bài.
+          Dự kỳ thi thử theo lịch của thầy cô, tự tạo đề luyện, hoặc làm đề đang mở.
         </p>
       </div>
+
+      <MockCards />
 
       <PracticeBuilder />
 

@@ -18,6 +18,8 @@ import {
   IconUpload,
   IconSettings,
   IconBolt,
+  IconCalendar,
+  IconKey,
 } from '@/components/Icons';
 
 export default function TeacherLayout({
@@ -54,7 +56,9 @@ export default function TeacherLayout({
     { href: '/teacher/exams/matrix', label: 'Tạo đề thi (ma trận)', icon: <IconGrid /> },
     { href: '/teacher/exams/compose', label: 'Soạn đề', icon: <IconPen /> },
     { href: '/teacher/exams/import', label: 'Nhập đề thi', icon: <IconUpload /> },
+    { href: '/teacher/mock', label: 'Kỳ thi thử', icon: <IconCalendar /> },
     { href: '/teacher/arena', label: 'Đấu trường', icon: <IconBolt /> },
+    { href: '/teacher/passcodes', label: 'Passcode', icon: <IconKey /> },
     { href: '/settings', label: 'Cài đặt', icon: <IconSettings /> },
   ];
 
@@ -65,6 +69,8 @@ export default function TeacherLayout({
     '/teacher/exams/matrix',
     '/teacher/exams/compose',
     '/teacher/exams/import',
+    '/teacher/mock',
+    '/teacher/passcodes',
   ]);
   const navItems = assistantOnly
     ? navItemsAll.filter((it) => !assistantBlocked.has(it.href))

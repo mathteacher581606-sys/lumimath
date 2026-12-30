@@ -99,7 +99,7 @@ export class ReportsController {
       where: {
         teacherId: user.id,
         // Đề học sinh tự luyện không tính là đề của giáo viên
-        OR: [{ source: null }, { source: { notIn: ['PRACTICE', 'ARENA'] } }],
+        OR: [{ source: null }, { source: { notIn: ['PRACTICE', 'ARENA', 'MOCK'] } }],
       },
       select: { id: true, title: true, totalScore: true },
       orderBy: { createdAt: 'desc' },
@@ -230,7 +230,7 @@ export class ReportsController {
       where: {
         teacherId,
         // Đề học sinh tự luyện không tính là đề của giáo viên
-        OR: [{ source: null }, { source: { notIn: ['PRACTICE', 'ARENA'] } }],
+        OR: [{ source: null }, { source: { notIn: ['PRACTICE', 'ARENA', 'MOCK'] } }],
       },
       select: { id: true, title: true, totalScore: true },
       orderBy: { createdAt: 'desc' },

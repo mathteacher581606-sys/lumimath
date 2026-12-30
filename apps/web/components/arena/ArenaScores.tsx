@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { apiFetch } from '@/lib/api';
 import AttemptReview from '@/components/AttemptReview';
+import WatchLog, { watchText } from '@/components/mock/WatchLog';
 import { ArenaDialog } from './ChallengeDialog';
 import { clock, ExamBoard, num } from './shared';
 
@@ -70,7 +71,7 @@ export default function ArenaScores({ courses, classes }: { courses: { id: strin
       ) : (
         <>
           <p className="ar-note" style={{ marginBottom: 8 }}>
-            Điểm lần làm đầu tiên. Màu xanh là đạt từ 75%, dòng nhỏ “+2” là đã luyện lại 2 lần. Bấm điểm để xem bài làm, bấm số thử thách để xem xếp hạng.
+            Điểm lần làm đầu tiên. Màu xanh là đạt từ 75%, dòng nhỏ “+2” là đã luyện lại 2 lần, “rời 3” là rời trang 3 lần khi thi. Bấm điểm để xem bài làm, bấm số thử thách để xem xếp hạng.
           </p>
           <div className="ar-scroll">
             <table className="ar-table ar-scores">
@@ -104,11 +105,12 @@ export default function ArenaScores({ courses, classes }: { courses: { id: strin
                             <button
                               type="button"
                               className={`ar-cell${x.pass ? ' pass' : ''}`}
-                              aria-label={`${r.name}, thử thách số ${c.n}: ${num(x.score)}/${num(c.totalScore)} điểm, ${x.pass ? 'vượt ải' : 'chưa vượt'}${x.again ? `, luyện lại ${x.again} lần` : ''}`}
+                              aria-label={`${r.name}, thử thách số ${c.n}: ${num(x.score)}/${num(c.totalScore)} điểm, ${x.pass ? 'vượt ải' : 'chưa vượt'}${x.again ? `, luyện lại ${x.again} lần` : ''}${watchText(x.watch) ? `. ${watchText(x.watch)}` : ''}`}
                               onClick={() => show({ title: `${r.name}, thử thách số ${c.n}`, sub: c.title, cell: x, total: c.totalScore }, `/exams/${c.id}/attempts/${x.attemptId}/review`, 'review')}
                             >
                               {num(x.score)}
                               {x.again > 0 && <small>+{x.again}</small>}
+                              {x.watch?.leaves > 0 && <small className="mk-away">rời {x.watch.leaves}</small>}
                             </button>
                           ) : (
                             <span className="ar-note">—</span>
@@ -140,6 +142,7 @@ export default function ArenaScores({ courses, classes }: { courses: { id: strin
               {open.cell.again > 0 && ` Đã luyện lại ${open.cell.again} lần, cao nhất ${num(open.cell.best)}/${num(open.total)}.`}
             </p>
           )}
+          {open.cell?.watch && <WatchLog w={open.cell.watch} />}
           {openError ? (
             <p className="sh-error" role="alert">{openError}</p>
           ) : open.board ? (

@@ -83,7 +83,7 @@ export default function SpinDialog({ lv, pass, onClose }: { lv: any; pass: numbe
       )}
       <MinutePicker options={lv.minutes} value={minutes} onChange={setMinutes} />
       <p className="ar-note">
-        Đạt từ {pass * 100}% được cộng điểm tích lũy, thấp hơn sẽ bị trừ, nhiều nhất {num(lv.base * 0.3)} điểm. Đồng hồ chạy ngay khi vào thi.
+        Đạt từ {pass * 100}% được cộng điểm tích lũy, thấp hơn sẽ bị trừ, nhiều nhất {num(lv.base * 0.3)} điểm. Đồng hồ chạy ngay khi vào thi. Rời trang quá 5 lần thì bài tự nộp.
       </p>
       {error && <p className="sh-error" role="alert">{error}</p>}
       <div className="ar-go">

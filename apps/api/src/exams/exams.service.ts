@@ -6,7 +6,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { createHash } from 'crypto';
+import { createHash, randomBytes } from 'crypto';
 import * as fs from 'fs';
 import * as path from 'path';
 import { QuestionType, Role } from '@prisma/client';
@@ -41,6 +41,9 @@ import {
 import { partInstruction } from '../common/exam-format';
 import { articleHead, isMissingLumimath, legacyFallback, LEGACY_PACKAGES, LUMIMATH_PKG, standaloneDoc } from '../common/tex-preamble';
 import * as XLSX from 'xlsx';
+
+// Rời trang quá số lần này thì tự nộp bài
+export const MAX_LEAVES = 5;
 
 // Thư mục lưu cache ảnh TikZ (dùng chung cho mọi người dùng, sống sót qua restart)
 const TIKZ_DIR = path.join(process.cwd(), 'storage', 'tikz');
@@ -910,7 +913,7 @@ export class ExamsService {
     const where: any = {
       teacherId,
       // Ẩn đề luyện tập do học sinh tự tạo (không phải đề của giáo viên)
-      OR: [{ source: null }, { source: { notIn: ['PRACTICE', 'ARENA'] } }],
+      OR: [{ source: null }, { source: { notIn: ['PRACTICE', 'ARENA', 'MOCK'] } }],
       // Mặc định chỉ đề đang dùng; ?archived=1 → danh sách đề đã lưu trữ
       archivedAt: query?.archived === '1' || query?.archived === 'true' ? { not: null } : null,
     };
@@ -2904,6 +2907,7 @@ export class ExamsService {
       topicId?: string | null;
       examKind?: string;
       sections?: any;
+      shuffleOnline?: boolean;
     },
   ) {
     const exam = await this.prisma.exam.findFirst({
@@ -2918,6 +2922,7 @@ export class ExamsService {
       data.published = dto.published;
       data.status = dto.published ? 'PUBLISHED' : 'DRAFT';
     }
+    if (typeof dto.shuffleOnline === 'boolean') data.shuffleOnline = dto.shuffleOnline;
     if (typeof dto.isTemplate === 'boolean') data.isTemplate = dto.isTemplate;
     if (dto.grade !== undefined) {
       data.grade = dto.grade === null ? null : Number(dto.grade);
@@ -3253,10 +3258,21 @@ export class ExamsService {
     };
   }
 
+  // Kỳ thi thử chưa tới giờ công bố điểm: học sinh chưa được thấy điểm, đáp án ở bất kỳ đâu
+  private async scoreHeld(examId: string): Promise<Date | null> {
+    const m = await this.prisma.mockSession.findUnique({ where: { examId }, select: { resultsAt: true } });
+    return m && +m.resultsAt > Date.now() ? m.resultsAt : null;
+  }
+
   // Lịch sử làm bài của học sinh
   async myAttempts(studentId: string, examId?: string) {
     const attempts = await this.prisma.examAttempt.findMany({
-      where: { studentId, submittedAt: { not: null }, ...(examId ? { examId } : {}) },
+      where: {
+        studentId,
+        submittedAt: { not: null },
+        ...(examId ? { examId } : {}),
+        NOT: { mockEntry: { session: { resultsAt: { gt: new Date() } } } },
+      },
       include: {
         exam: {
           select: {
@@ -3310,6 +3326,9 @@ export class ExamsService {
     // Chưa nộp thì KHÔNG trả đáp án
     if (!attempt.submittedAt && !opts?.asTeacher) {
       throw new ForbiddenException('Nộp bài xong mới xem được đáp án');
+    }
+    if (!opts?.asTeacher && (await this.scoreHeld(examId))) {
+      throw new ForbiddenException('Kỳ thi thử chưa tới giờ công bố điểm');
     }
 
     const answers = (attempt.answers as any) || {};
@@ -3799,10 +3818,11 @@ export class ExamsService {
 
   // ============ THI ONLINE (học sinh) ============
 
-  async listAvailableForStudent(studentId: string, grade?: number) {
+  async listAvailableForStudent(studentId: string, grade?: number, hidePractice = false) {
     // Đề Đấu trường chỉ làm trong Đấu trường
     const where: any = { status: 'PUBLISHED', archivedAt: null, NOT: { examKind: { startsWith: 'ARENA_' } } };
     if (grade) where.grade = grade;
+    if (hidePractice) where.examKind = 'STANDARD'; // chưa nhập passcode: không thấy đề Phòng luyện đề
 
     const exams = await this.prisma.exam.findMany({
       where,
@@ -4130,7 +4150,7 @@ export class ExamsService {
     }
   }
 
-  async startAttempt(examId: string, studentId: string) {
+  async startAttempt(examId: string, studentId: string, device?: string) {
     const exam = await this.prisma.exam.findUnique({
       where: { id: examId },
       include: {
@@ -4146,7 +4166,7 @@ export class ExamsService {
     }
 
     // Giới hạn số lần thi (0 = vô hạn)
-    const maxAttempts = exam.source === 'ARENA' || arenaKindLevel(exam.examKind) ? 0 : (exam.maxAttempts ?? 3);
+    const maxAttempts = ['ARENA', 'MOCK'].includes(exam.source || '') || arenaKindLevel(exam.examKind) ? 0 : (exam.maxAttempts ?? 3);
     const usedAttempts = await this.prisma.examAttempt.count({
       where: { examId, studentId, submittedAt: { not: null } },
     });
@@ -4160,16 +4180,21 @@ export class ExamsService {
     const existing = await this.prisma.examAttempt.findFirst({
       where: { examId, studentId, submittedAt: null },
       orderBy: { startedAt: 'desc' },
-      include: { arenaMatch: true },
+      include: { arenaMatch: true, mockEntry: { include: { session: true } } },
     });
     // Đấu trường: lượt làm do máy chủ tạo khi vào trận, giờ chạy liên tục kể cả khi thoát ra
     const match = existing?.arenaMatch || null;
+    const mock = existing?.mockEntry || null;
+    if (exam.source === 'MOCK' && !mock) {
+      throw new ForbiddenException('Em vào mục Thi thử online, chọn kỳ thi để bắt đầu nhé.');
+    }
+    const timed = match || mock; // giờ do máy chủ giữ, có đếm rời trang
     // Luyện tập trong Đấu trường: lượt mở sẵn từ POST /arena/practice, không gắn với trận nào
     const arenaPractice = !match && !!existing && arenaKindLevel(exam.examKind) > 0;
     if (!match && !arenaPractice && (exam.source === 'ARENA' || arenaKindLevel(exam.examKind))) {
       throw new ForbiddenException('Đề này chỉ làm trong Đấu trường. Em vào mục Đấu trường để bắt đầu nhé.');
     }
-    if (!match && !existing && !usedAttempts && !(await this.canTakeExam(exam, studentId))) {
+    if (!timed && !existing && !usedAttempts && !(await this.canTakeExam(exam, studentId))) {
       throw new ForbiddenException('Đề này chưa mở cho em');
     }
     // Đề luyện tự tạo là của riêng học sinh đó (lượt làm được tạo cùng lúc với đề)
@@ -4184,15 +4209,32 @@ export class ExamsService {
         });
 
     // Trả câu hỏi KHÔNG kèm đáp án (trừ chế độ luyện tập: kèm luôn để hiện ngay)
-    const practice = !match && (exam.practiceMode || selfPractice || exam.answersAtEnd === false);
-    const questions = exam.items.map((item) => ({
+    const practice = !timed && (exam.practiceMode || selfPractice || exam.answersAtEnd === false);
+    // Xáo đề (tắt mặc định): thứ tự cố định theo lượt làm, tải lại trang không đổi. Đảo câu trong từng dạng.
+    const shuffled = exam.shuffleOnline && exam.examKind !== 'PRACTICE_TSA';
+    const rnd = seededRandom(attempt.id);
+    let items = exam.items;
+    if (shuffled) {
+      const groups = new Map<string, typeof items>();
+      for (const it of items) {
+        const k = `${it.part}|${it.question.type}`;
+        groups.set(k, [...(groups.get(k) || []), it]);
+      }
+      items = [...groups.values()].flatMap((g) => shuffleWith(g, rnd));
+    }
+    const optionsOf = (q: any) =>
+      shuffled && ['MCQ', 'MULTI_ANSWER'].includes(q.type) && Array.isArray(q.options) && canShuffleOptions(q.options)
+        ? shuffleWith(q.options as any[], rnd)
+        : q.options;
+    const seat = timed ? await this.takeSeat(attempt, device) : null;
+    const questions = items.map((item) => ({
       itemId: item.id,
       order: item.order,
       part: item.part,
       score: item.score,
       type: item.question.type,
       content: item.question.content,
-      options: item.question.options,
+      options: optionsOf(item.question),
       // Chỉ câu trắc nghiệm 1 đáp án mới gửi kèm đáp án (để chấm ngay khi luyện tập);
       // các dạng khác chấm sau khi nộp nên không gửi đáp án xuống trình duyệt.
       ...(practice && item.question.type === QuestionType.MCQ
@@ -4207,6 +4249,12 @@ export class ExamsService {
       attemptId: attempt.id,
       examId: exam.id,
       title: exam.title,
+      shuffled,
+      seat,
+      leaves: attempt.leaveCount,
+      mock: mock
+        ? { sessionId: mock.sessionId, remaining: Math.max(0, Math.round((+mock.deadline - Date.now()) / 1000)) }
+        : null,
       duration: match ? match.minutes : exam.duration + (exam.extraTime || 0), // cộng thêm giờ hỗ trợ
       arena: match
         ? { matchId: match.id, level: match.level, remaining: Math.max(0, Math.round((+match.deadline - Date.now()) / 1000)) }
@@ -4216,12 +4264,12 @@ export class ExamsService {
       totalScore: exam.totalScore,
       maxAttempts,
       attemptsUsed: usedAttempts + 1,
-      practiceMode: !match && (exam.practiceMode || selfPractice),
+      practiceMode: !timed && (exam.practiceMode || selfPractice),
       selfPractice,
       arenaPractice,
       arenaLevel: arenaKindLevel(exam.examKind),
       untimed: arenaPractice, // luyện tập không ép giờ
-      answersAtEnd: match ? true : exam.answersAtEnd,
+      answersAtEnd: timed ? true : exam.answersAtEnd,
       passMark: exam.passMark,
       oneTimeResults: exam.oneTimeResults,
       resume: !!existing && (!!existing.timeSpent || Object.keys((existing.answers as any) || {}).length > 0),
@@ -4235,6 +4283,101 @@ export class ExamsService {
     };
   }
 
+  // ===== Chống gian lận cho bài có giờ do máy chủ giữ (trận Đấu trường, kỳ thi thử) =====
+
+  // Mỗi lần mở phòng thi cấp một mã mới: máy / tab mở sau cùng được làm, máy trước bị khóa
+  private async takeSeat(attempt: any, device?: string): Promise<string> {
+    const seat = randomBytes(12).toString('base64url');
+    const ac = (attempt.antiCheat as any) || {};
+    const d = String(device || '').slice(0, 40);
+    const log = Array.isArray(ac.log) ? ac.log : [];
+    let reopened = false;
+    if (d && ac.device && ac.device !== d) log.push({ t: 'device', at: new Date().toISOString() });
+    else if (attempt.seat) {
+      // Mở lại phòng thi trên cùng máy (tải lại trang, đóng rồi vào lại) là một lần rời trang.
+      // Lần rời đã được trình duyệt báo rồi thì chỉ ghi là đã quay lại, không đếm hai lần.
+      const last = [...log].reverse().find((x) => x.t === 'leave');
+      if (last && last.sec == null && !last.back) last.sec = Math.max(0, Math.round((Date.now() - +new Date(last.at)) / 1000));
+      else {
+        reopened = true;
+        log.push({ t: 'leave', at: new Date().toISOString(), why: 'Đóng hoặc tải lại trang', sec: null, back: true });
+      }
+    }
+    const up = await this.prisma.examAttempt.update({
+      where: { id: attempt.id },
+      data: { ...(reopened ? { leaveCount: { increment: 1 } } : {}), seat, antiCheat: { ...ac, device: d || ac.device || null, log: log.slice(-60) } },
+    });
+    attempt.leaveCount = up.leaveCount;
+    return seat;
+  }
+
+  /** Mở lại phòng thi khi đã quá số lần rời trang: nộp phần đã lưu, không mở đề nữa. */
+  async forceSubmit(examId: string, studentId: string, attemptId: string) {
+    const a = await this.prisma.examAttempt.findFirst({ where: { id: attemptId, examId, studentId } });
+    if (!a) throw new NotFoundException('Không tìm thấy bài làm');
+    return this.submitAttempt(examId, studentId, attemptId, (a.answers as any) || {});
+  }
+
+  /** Bài đang mở ở máy khác thì từ chối lưu / nộp từ máy này. */
+  async checkSeat(attemptId: string, studentId: string, seat?: string) {
+    const a = await this.prisma.examAttempt.findFirst({
+      where: { id: String(attemptId || ''), studentId, submittedAt: null },
+      select: { seat: true },
+    });
+    if (a?.seat && a.seat !== seat) {
+      throw new ConflictException('Bài thi đang mở ở máy hoặc cửa sổ khác. Em làm tiếp ở đó, hoặc tải lại trang để chuyển về máy này.');
+    }
+  }
+
+  /**
+   * Học sinh rời trang (body.back = quay lại). Máy chủ đếm nên tải lại trang không mất;
+   * quá MAX_LEAVES lần thì nộp luôn bằng đáp án hiện có.
+   */
+  async recordLeave(examId: string, studentId: string, attemptId: string, body: any) {
+    const a = await this.prisma.examAttempt.findFirst({
+      where: { id: attemptId, examId, studentId },
+      include: { arenaMatch: true, mockEntry: true },
+    });
+    if (!a || !(a.arenaMatch || a.mockEntry)) throw new NotFoundException('Không tìm thấy bài làm');
+    if (a.submittedAt) return { count: a.leaveCount, max: MAX_LEAVES, submitted: true, result: null };
+    const ac = (a.antiCheat as any) || {};
+    const log: any[] = Array.isArray(ac.log) ? ac.log : [];
+    if (body?.back) {
+      const last = [...log].reverse().find((x) => x.t === 'leave');
+      if (last && last.sec == null && !last.back) {
+        last.sec = Math.max(0, Math.round((Date.now() - +new Date(last.at)) / 1000));
+        await this.prisma.examAttempt.updateMany({ where: { id: a.id, submittedAt: null }, data: { antiCheat: { ...ac, log } } });
+      }
+      return { count: a.leaveCount, max: MAX_LEAVES, submitted: false, result: null };
+    }
+    log.push({ t: 'leave', at: new Date().toISOString(), why: String(body?.reason || '').slice(0, 80), sec: null });
+    const over = this.arenaOver(a.arenaMatch || a.mockEntry);
+    const sent = body?.answers;
+    const answers = !over && sent && typeof sent === 'object' && Object.keys(sent).length ? sent : (a.answers as any) || {};
+    const up = await this.prisma.examAttempt.update({
+      where: { id: a.id },
+      data: {
+        leaveCount: { increment: 1 },
+        antiCheat: { ...ac, log: log.slice(-60) },
+      },
+    });
+    if (up.leaveCount <= MAX_LEAVES) return { count: up.leaveCount, max: MAX_LEAVES, submitted: false, result: null };
+    const result = await this.submitAttempt(examId, studentId, attemptId, answers);
+    return { count: up.leaveCount, max: MAX_LEAVES, submitted: true, result };
+  }
+
+  /** Nhật ký rời trang rút gọn cho thầy cô. */
+  watchLog(a: { leaveCount: number; antiCheat: any }) {
+    const ac = (a.antiCheat as any) || {};
+    const log: any[] = Array.isArray(ac.log) ? ac.log : [];
+    return {
+      leaves: a.leaveCount,
+      forced: a.leaveCount > MAX_LEAVES, // quá số lần thì máy chủ luôn tự nộp
+      devices: log.filter((x) => x.t === 'device').length,
+      log: log.map((x) => ({ type: x.t, at: x.at, seconds: x.sec ?? null, back: !!x.back || x.sec != null, reason: x.why || '' })),
+    };
+  }
+
   // Tự lưu tiến trình giữa chừng (đáp án JSON từng câu + thời gian đã dùng)
   async autosaveAttempt(
     examId: string,
@@ -4245,10 +4388,10 @@ export class ExamsService {
   ) {
     const attempt = await this.prisma.examAttempt.findFirst({
       where: { id: attemptId, examId, studentId, submittedAt: null },
-      include: { arenaMatch: { select: { deadline: true } } },
+      include: { arenaMatch: { select: { deadline: true } }, mockEntry: { select: { deadline: true } } },
     });
     if (!attempt) throw new NotFoundException('Không tìm thấy bài làm đang mở');
-    if (this.arenaOver(attempt.arenaMatch)) throw new ForbiddenException('Đã hết giờ trận đấu');
+    if (this.arenaOver(attempt.arenaMatch || attempt.mockEntry)) throw new ForbiddenException('Đã hết giờ làm bài');
     return this.prisma.examAttempt.update({
       where: { id: attemptId },
       data: {
@@ -4283,6 +4426,7 @@ export class ExamsService {
       throw new NotFoundException('Không tìm thấy câu hỏi');
     }
     const isTeacher = exam.teacherId === studentId;
+    if (!isTeacher && exam.source === 'MOCK') throw new ForbiddenException('Kỳ thi thử chỉ chấm sau khi nộp bài');
     let arenaPractice = false;
     if (!isTeacher && (exam.source === 'ARENA' || arenaKindLevel(exam.examKind))) {
       // Chỉ lượt LUYỆN TẬP đang mở mới được xem đáp án từng câu; đang trong trận thì không
@@ -4400,6 +4544,7 @@ export class ExamsService {
         ...(attemptIds ? { id: { in: attemptIds } } : {}),
       },
     });
+    const held = await this.scoreHeld(examId);
     let changed = 0;
     const details: any[] = [];
     const scores: Record<string, number> = {};
@@ -4428,6 +4573,7 @@ export class ExamsService {
           where: { id: attempt.id },
           data: { rawScore: raw, score: newScore, regradedAt: new Date() },
         });
+        if (!held)
         await this.prisma.notification.create({
           data: {
             userId: attempt.studentId,
@@ -4499,7 +4645,7 @@ export class ExamsService {
       data: { rawScore: raw, score: newScore, regradedAt: new Date() },
     });
     if (oldScore !== newScore) await this.refreshArenaExp(examId);
-    if (oldScore !== newScore && attempt.submittedAt) {
+    if (oldScore !== newScore && attempt.submittedAt && !(await this.scoreHeld(examId))) {
       await this.prisma.notification.create({
         data: {
           userId: attempt.studentId,
@@ -4589,9 +4735,10 @@ export class ExamsService {
 
     const attempt = await this.prisma.examAttempt.findFirst({
       where: { id: attemptId, examId, studentId },
-      include: { arenaMatch: true },
+      include: { arenaMatch: true, mockEntry: true },
     });
     if (!attempt) throw new NotFoundException('Không tìm thấy bài làm');
+    const mock = attempt.mockEntry;
     const match = attempt.arenaMatch;
     const inArena = !!match || arenaKindLevel(exam.examKind) > 0; // trận đấu hoặc luyện tập trong Đấu trường
     if (match && !attempt.submittedAt) {
@@ -4599,6 +4746,10 @@ export class ExamsService {
       if (this.arenaOver(match)) answers = (attempt.answers as any) || {};
       // Thời gian đo bằng đồng hồ máy chủ, không tin số trình duyệt gửi lên
       timeSpent = Math.min(match.minutes * 60, Math.round((Date.now() - +match.startedAt) / 1000));
+    }
+    if (mock && !attempt.submittedAt) {
+      if (this.arenaOver(mock)) answers = (attempt.answers as any) || {};
+      timeSpent = Math.round((Math.min(Date.now(), +mock.deadline) - +mock.startedAt) / 1000);
     }
 
     // Mỗi lượt chỉ nộp MỘT lần: nộp lại (bấm hai lần, mạng chập chờn, hoặc cố sửa sau khi xem
@@ -4611,7 +4762,7 @@ export class ExamsService {
       });
       first = claimed.count === 1;
     }
-    let stored: Omit<typeof attempt, 'arenaMatch'> = attempt;
+    let stored: Omit<typeof attempt, 'arenaMatch' | 'mockEntry'> = attempt;
     if (!first) {
       stored = (await this.prisma.examAttempt.findUnique({ where: { id: attemptId } })) || attempt;
       answers = (stored.answers as any) || {};
@@ -4701,6 +4852,10 @@ export class ExamsService {
         where: { id: attemptId },
         data: { rawScore, score: rawScore, late }, // fudge/phạt = 0 lúc nộp
       });
+    }
+    // Kỳ thi thử: điểm, đáp án, XP chờ tới giờ công bố (GET /mock/:id/result)
+    if (mock) return { attemptId, mock: { sessionId: mock.sessionId } } as any;
+    if (first) {
       // Cộng XP, level, thành tích. Đề tự luyện: tối đa 50 XP mỗi ngày
       if (exam.source === 'PRACTICE' || inArena) {
         const today = await this.prisma.examAttempt.findMany({

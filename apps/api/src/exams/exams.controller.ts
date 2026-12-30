@@ -17,9 +17,10 @@ import {
 } from '@nestjs/common';
 import { Response } from 'express';
 import { Role } from '@prisma/client';
-import { ExamsService } from './exams.service';
+import { ExamsService, MAX_LEAVES } from './exams.service';
 import { ArenaService } from './arena.service';
 import { PracticeService } from './practice.service';
+import { AccessService, PasscodeGuard } from './access.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
@@ -32,6 +33,7 @@ export class ExamsController {
   constructor(private readonly examsService: ExamsService,
     private practice: PracticeService,
     private arena: ArenaService,
+    private access: AccessService,
   ) {}
 
   // ===== Giới hạn biên dịch (chống làm treo TeX Live / đầy ổ đĩa) =====
@@ -118,15 +120,16 @@ export class ExamsController {
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(Role.STUDENT)
   @Get('available')
-  listAvailable(@CurrentUser() user: any, @Query('grade') grade?: string) {
+  async listAvailable(@CurrentUser() user: any, @Query('grade') grade?: string) {
     return this.examsService.listAvailableForStudent(
       user.id,
       grade ? Number(grade) : undefined,
+      await this.access.locked(user.id),
     );
   }
 
   // Phòng luyện đề (TSA/HSA)
-  @UseGuards(JwtAuthGuard, RolesGuard)
+  @UseGuards(JwtAuthGuard, RolesGuard, PasscodeGuard)
   @Roles(Role.STUDENT)
   @Get('practice-room')
   listPracticeRoom(@CurrentUser() user: any, @Query('kind') kind?: string) {
@@ -134,7 +137,7 @@ export class ExamsController {
   }
 
   // Tiến bộ + thống kê theo dạng câu/chuyên đề trong phòng luyện (khai báo trước :id)
-  @UseGuards(JwtAuthGuard, RolesGuard)
+  @UseGuards(JwtAuthGuard, RolesGuard, PasscodeGuard)
   @Roles(Role.STUDENT)
   @Get('practice-room/progress')
   practiceProgress(@CurrentUser() user: any, @Query('kind') kind?: string) {
@@ -142,7 +145,7 @@ export class ExamsController {
   }
 
   // Bảng xếp hạng lớp (cùng khóa học). examId bỏ trống = xếp hạng tổng hợp
-  @UseGuards(JwtAuthGuard, RolesGuard)
+  @UseGuards(JwtAuthGuard, RolesGuard, PasscodeGuard)
   @Roles(Role.STUDENT)
   @Get('practice-room/leaderboard')
   practiceLeaderboard(
@@ -360,8 +363,13 @@ export class ExamsController {
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(Role.STUDENT)
   @Post(':id/start')
-  startAttempt(@Param('id') id: string, @CurrentUser() user: any) {
-    return this.examsService.startAttempt(id, user.id);
+  async startAttempt(@Param('id') id: string, @CurrentUser() user: any, @Body() body: any) {
+    await this.access.checkExam(user.id, id);
+    const r = await this.examsService.startAttempt(id, user.id, body?.device);
+    if (!r.seat || r.leaves <= MAX_LEAVES) return r;
+    const done: any = await this.examsService.forceSubmit(id, user.id, r.attemptId);
+    if (done.arena) await this.arena.settle(done.arena.matchId);
+    return { closed: true, arena: done.arena || null, mock: done.mock || null };
   }
 
   // Nộp bài thi (chấm điểm tự động)
@@ -373,6 +381,7 @@ export class ExamsController {
     @CurrentUser() user: any,
     @Body() body: any,
   ) {
+    await this.examsService.checkSeat(body?.attemptId, user.id, body?.seat);
     const r = await this.examsService.submitAttempt(
       id,
       user.id,
@@ -384,16 +393,33 @@ export class ExamsController {
     return r;
   }
 
-  // Tự lưu tiến trình giữa chừng
+  // Rời trang / quay lại khi đang thi: { reason, answers, seat } hoặc { back: true, seat }
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(Role.STUDENT)
-  @Post(':id/attempts/:attemptId/autosave')
-  autosaveAttempt(
+  @Post(':id/attempts/:attemptId/leave')
+  async leave(
     @Param('id') id: string,
     @Param('attemptId') attemptId: string,
     @CurrentUser() user: any,
     @Body() body: any,
   ) {
+    await this.examsService.checkSeat(attemptId, user.id, body?.seat);
+    const { result, ...r } = await this.examsService.recordLeave(id, user.id, attemptId, body);
+    if (result?.arena) await this.arena.settle(result.arena.matchId);
+    return r;
+  }
+
+  // Tự lưu tiến trình giữa chừng
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.STUDENT)
+  @Post(':id/attempts/:attemptId/autosave')
+  async autosaveAttempt(
+    @Param('id') id: string,
+    @Param('attemptId') attemptId: string,
+    @CurrentUser() user: any,
+    @Body() body: any,
+  ) {
+    await this.examsService.checkSeat(attemptId, user.id, body?.seat);
     return this.examsService.autosaveAttempt(
       id,
       user.id,

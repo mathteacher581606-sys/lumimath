@@ -15,6 +15,16 @@ export default function TeacherArenaPage() {
     apiFetch('/arena/teacher').then(setData).catch((e) => setError(e.message || 'Chưa tải được Đấu trường'));
   }, []);
 
+  async function toggleShuffle(l: any) {
+    setError('');
+    try {
+      await apiFetch('/arena/teacher/shuffle', { method: 'PATCH', body: JSON.stringify({ level: l.level, on: !l.shuffle }) });
+      setData((d: any) => ({ ...d, levels: d.levels.map((x: any) => (x.level === l.level ? { ...x, shuffle: !l.shuffle } : x)) }));
+    } catch (e: any) {
+      setError(e.message || 'Chưa đổi được');
+    }
+  }
+
   return (
     <div className="page-container ar">
       <header>
@@ -40,6 +50,7 @@ export default function TeacherArenaPage() {
                     <th scope="col">Đề ngẫu nhiên</th>
                     <th scope="col" className="n">Thử thách</th>
                     <th scope="col" className="n">Trận mùa này</th>
+                    <th scope="col">Xáo đề</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -53,11 +64,15 @@ export default function TeacherArenaPage() {
                       </td>
                       <td className="n">{num(l.exams.length)}</td>
                       <td className="n">{num(l.matches)}</td>
+                      <td>
+                        <button type="button" className={`pb-chip${l.shuffle ? ' on' : ''}`} aria-pressed={l.shuffle} disabled={!l.exams.length} aria-label={`Xáo đề loại ${l.level}`} onClick={() => toggleShuffle(l)}>{l.shuffle ? 'Đang bật' : 'Đang tắt'}</button>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
+            <p className="ar-note" style={{ marginTop: 10 }}>Bật xáo đề thì mỗi học sinh có thứ tự câu và phương án riêng. Phương án kiểu “Cả A và B” giữ nguyên chỗ.</p>
           </section>
 
           <section className="card" aria-labelledby="ta-bank-h">

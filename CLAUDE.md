@@ -119,6 +119,7 @@ Các feature đã xong (xem chi tiết trong `specs/`):
 | 022 | Học sinh tự tạo đề luyện | `exams/practice.service.ts` + `practice-pick.ts` (hàm thuần), `components/practice/PracticeBuilder.tsx`; đề có `source='PRACTICE'` (không vào kho đề, báo cáo, thông báo); không bốc câu của đề nháp / bài chưa hết hạn; tối đa 50 XP/ngày; mỗi lượt thi chỉ nộp một lần; `User.aiAutoGrade` |
 | 023 | Rà soát bảo mật | `common/security.ts` (`jwtSecret`, `readBody`, `FailCounter`); đăng ký GV cần `TEACHER_INVITE_CODE` trong .env; `User.passwordChangedAt`; chi tiết bài chưa nộp không được trả đáp án |
 | 024 | Đấu trường ôn thi TN THPT | `exams/arena-rules.ts` (hàm thuần) + `arena.service.ts`, bảng `ArenaMatch`; đề gắn `examKind=ARENA_1..4`, đề ngẫu nhiên `source='ARENA'`; giờ do máy chủ giữ; mỗi đề gắn = “Thử thách số n”, chỉ tính lần đầu, sau đó luyện lại; bảng điểm GV `/arena/teacher/scores` |
+| 025 | Kỳ thi thử · passcode · chống gian lận | `exams/mock.service.ts` + `mock-rules.ts`, `exams/access.service.ts` (`PasscodeGuard`); bảng `MockSession`, `MockEntry`, `AccessCode`, `AppSetting`; đề kỳ thi là bản sao `source='MOCK'`; chưa tới `resultsAt` thì không lộ điểm ở bất kỳ API học sinh nào; `ExamAttempt.leaveCount/seat`, `Exam.shuffleOnline` |
 
 ## 8. Nhận việc từ file task
 

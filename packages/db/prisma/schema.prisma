@@ -84,6 +84,10 @@ model User {
   matrices        ExamMatrix[]
   attempts        ExamAttempt[]
   arenaMatches    ArenaMatch[]
+  mockSessions    MockSession[]
+  mockEntries     MockEntry[]
+  accessCodes     AccessCode[]    @relation("CodeOwner")
+  usedCodes       AccessCode[]    @relation("CodeUser")
   achievements    Achievement[]
   notifications   Notification[]
   comments        LessonComment[]
@@ -623,6 +627,8 @@ model Exam {
   lessons     Lesson[]
   assignments Assignment[]
   arenaMatches ArenaMatch[]
+  mockSession  MockSession?
+  shuffleOnline Boolean @default(false) // thi online: mỗi em một thứ tự câu và phương án
 
   @@index([teacherId])
   @@index([folderId])
@@ -691,6 +697,9 @@ model ExamAttempt {
   resultsViewedAt DateTime? // lần cuối HS xem kết quả (cho one_time_results)
   regradedAt   DateTime? // lần chấm lại gần nhất
   arenaMatch   ArenaMatch?
+  mockEntry    MockEntry?
+  leaveCount   Int      @default(0) // số lần rời trang (trận Đấu trường, kỳ thi thử)
+  seat         String?  // mã phòng thi đang mở; máy khác vào thì mã đổi, máy cũ bị khóa
 
   @@index([studentId])
   @@index([examId])
@@ -722,6 +731,63 @@ model ArenaMatch {
   @@index([studentId, finishedAt])
   @@index([teacherId, finishedAt])
   @@index([examId])
+}
+
+// Kỳ thi thử có lịch. Đề là BẢN SAO kín (Exam.source = 'MOCK'), sửa đề gốc không ảnh hưởng kỳ đang thi.
+model MockSession {
+  id        String   @id @default(cuid())
+  teacherId String
+  teacher   User     @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  title     String
+  examId    String   @unique
+  exam      Exam     @relation(fields: [examId], references: [id], onDelete: Cascade)
+  courseId  String?  // null = mọi học sinh trong các khóa của thầy cô
+  minutes   Int
+  openAt    DateTime
+  closeAt   DateTime
+  resultsAt DateTime // từ lúc này học sinh mới xem được điểm, lời giải, xếp hạng
+  createdAt DateTime @default(now())
+  entries   MockEntry[]
+
+  @@index([teacherId, openAt])
+}
+
+// Mỗi học sinh một lượt trong một kỳ thi thử
+model MockEntry {
+  id        String      @id @default(cuid())
+  sessionId String
+  session   MockSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  studentId String
+  student   User        @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  attemptId String      @unique
+  attempt   ExamAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  startedAt DateTime    @default(now())
+  deadline  DateTime
+  rewarded  Boolean     @default(false) // đã cộng XP (chỉ cộng sau giờ công bố, để không lộ điểm)
+
+  @@unique([sessionId, studentId])
+  @@index([studentId])
+}
+
+// Passcode mở Đấu trường và Phòng luyện đề: mỗi mã dùng cho một học sinh
+model AccessCode {
+  id        String    @id @default(cuid())
+  code      String    @unique
+  teacherId String
+  teacher   User      @relation("CodeOwner", fields: [teacherId], references: [id], onDelete: Cascade)
+  usedById  String?
+  usedBy    User?     @relation("CodeUser", fields: [usedById], references: [id], onDelete: SetNull)
+  usedAt    DateTime? // có giá trị = mã đã dùng (kể cả khi tài khoản học sinh bị xóa)
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([teacherId])
+  @@index([usedById])
+}
+
+model AppSetting {
+  key   String @id
+  value String
 }
 
 // =========================================================

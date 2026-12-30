@@ -70,6 +70,8 @@ export class PracticeService {
           published: true,
           status: true,
           examKind: true,
+          source: true,
+          mockSession: { select: { resultsAt: true } },
           hideAnswersAt: true,
           lessons: { select: { deadline: true } },
           assignments: {
@@ -90,6 +92,8 @@ export class PracticeService {
     const submitted = new Set(mine.map((m) => m.examId));
     const heldExams = exams
       .filter((e) => {
+        // Kỳ thi thử: giữ kín tới giờ công bố
+        if (e.source === 'MOCK') return later(e.mockSession?.resultsAt);
         // Đề Đấu trường em chưa làm thì giữ kín
         if (arenaKindLevel(e.examKind)) return !submitted.has(e.id);
         const open = e.published || e.status === 'PUBLISHED' || e.assignments.length || e.lessons.length;
@@ -139,7 +143,11 @@ export class PracticeService {
   // Kết quả gần nhất của từng câu, lấy từ 40 bài nộp mới nhất
   async history(studentId: string): Promise<Map<string, Seen>> {
     const attempts = await this.prisma.examAttempt.findMany({
-      where: { studentId, submittedAt: { not: null } },
+      where: {
+        studentId,
+        submittedAt: { not: null },
+        NOT: { mockEntry: { session: { resultsAt: { gt: new Date() } } } }, // điểm chưa công bố
+      },
       orderBy: { submittedAt: 'desc' },
       take: 40,
       select: {

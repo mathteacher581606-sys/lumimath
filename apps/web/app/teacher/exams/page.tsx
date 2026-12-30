@@ -220,6 +220,7 @@ export default function ExamLibraryPage() {
       published: ex.status === 'PUBLISHED' || !!ex.published,
       folderId: ex.folderId || '',
       examKind: ex.examKind || 'STANDARD',
+      shuffleOnline: !!ex.shuffleOnline,
       sectionTitle:
         (Array.isArray(ex.sections) && ex.sections[0]?.title) ||
         (ex.examKind === 'PRACTICE_HSA' ? 'Tư duy định lượng' : 'Tư duy Toán học'),
@@ -247,6 +248,7 @@ export default function ExamLibraryPage() {
           published: !!editForm.published,
           folderId: editForm.folderId || null,
           examKind: editForm.examKind || 'STANDARD',
+          shuffleOnline: !!editForm.shuffleOnline,
           // Đề luyện: 1 phần thi gồm toàn bộ câu, thời gian = thời gian làm bài
           sections:
             (editForm.examKind || '').startsWith('PRACTICE_')
@@ -1007,6 +1009,17 @@ export default function ExamLibraryPage() {
                 />
                 📢 Công khai cho học sinh thi thử
               </label>
+              {editForm.examKind !== 'PRACTICE_TSA' && (
+                <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, marginBottom: 12 }}>
+                  <input
+                    type="checkbox"
+                    checked={!!editForm.shuffleOnline}
+                    onChange={(e) => setEditForm({ ...editForm, shuffleOnline: e.target.checked })}
+                    style={{ width: 'auto' }}
+                  />
+                  Xáo thứ tự câu và phương án cho từng học sinh khi thi online
+                </label>
+              )}
               <button
                 type="button"
                 className="toolbar-btn"

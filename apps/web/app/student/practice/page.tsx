@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { apiFetch } from '@/lib/api';
+import PasscodeGate from '@/components/PasscodeGate';
 import BackButton from '@/components/BackButton';
 import PracticeProgress from '@/components/tsa/PracticeProgress';
 import PracticeRanking from '@/components/tsa/PracticeRanking';
@@ -36,6 +37,14 @@ function shortTitle(t: string) {
 }
 
 export default function PracticeRoomPage() {
+  return (
+    <PasscodeGate title="Phòng luyện đề">
+      <PracticeRoomPageBody />
+    </PasscodeGate>
+  );
+}
+
+function PracticeRoomPageBody() {
   const [kind, setKind] = useState('PRACTICE_TSA');
   const [exams, setExams] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);

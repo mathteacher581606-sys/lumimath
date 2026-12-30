@@ -3,12 +3,21 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { apiFetch } from '@/lib/api';
+import PasscodeGate from '@/components/PasscodeGate';
 import ArenaRanking from '@/components/arena/ArenaRanking';
 import ChallengeDialog from '@/components/arena/ChallengeDialog';
 import SpinDialog from '@/components/arena/SpinDialog';
 import { clock, num, signed, TYPE_LABEL } from '@/components/arena/shared';
 
 export default function ArenaPage() {
+  return (
+    <PasscodeGate title="Đấu trường ôn thi tốt nghiệp">
+      <ArenaPageBody />
+    </PasscodeGate>
+  );
+}
+
+function ArenaPageBody() {
   const [data, setData] = useState<any>(null);
   const [loadError, setLoadError] = useState('');
   const [level, setLevel] = useState(1);
