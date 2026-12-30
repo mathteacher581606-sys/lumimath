@@ -4164,14 +4164,16 @@ export class ExamsService {
     });
     // Đấu trường: lượt làm do máy chủ tạo khi vào trận, giờ chạy liên tục kể cả khi thoát ra
     const match = existing?.arenaMatch || null;
-    if (!match && (exam.source === 'ARENA' || arenaKindLevel(exam.examKind))) {
+    // Luyện tập trong Đấu trường: lượt mở sẵn từ POST /arena/practice, không gắn với trận nào
+    const arenaPractice = !match && !!existing && arenaKindLevel(exam.examKind) > 0;
+    if (!match && !arenaPractice && (exam.source === 'ARENA' || arenaKindLevel(exam.examKind))) {
       throw new ForbiddenException('Đề này chỉ làm trong Đấu trường. Em vào mục Đấu trường để bắt đầu nhé.');
     }
     if (!match && !existing && !usedAttempts && !(await this.canTakeExam(exam, studentId))) {
       throw new ForbiddenException('Đề này chưa mở cho em');
     }
     // Đề luyện tự tạo là của riêng học sinh đó (lượt làm được tạo cùng lúc với đề)
-    const selfPractice = exam.source === 'PRACTICE';
+    const selfPractice = exam.source === 'PRACTICE' || arenaPractice;
     if (selfPractice && !existing && !usedAttempts) {
       throw new ForbiddenException('Đề luyện này không phải của em');
     }
@@ -4216,6 +4218,8 @@ export class ExamsService {
       attemptsUsed: usedAttempts + 1,
       practiceMode: !match && (exam.practiceMode || selfPractice),
       selfPractice,
+      arenaPractice,
+      untimed: arenaPractice, // luyện tập không ép giờ
       answersAtEnd: match ? true : exam.answersAtEnd,
       passMark: exam.passMark,
       oneTimeResults: exam.oneTimeResults,
@@ -4278,10 +4282,18 @@ export class ExamsService {
       throw new NotFoundException('Không tìm thấy câu hỏi');
     }
     const isTeacher = exam.teacherId === studentId;
+    let arenaPractice = false;
     if (!isTeacher && (exam.source === 'ARENA' || arenaKindLevel(exam.examKind))) {
-      throw new ForbiddenException('Đấu trường chỉ chấm sau khi nộp bài');
+      // Chỉ lượt LUYỆN TẬP đang mở mới được xem đáp án từng câu; đang trong trận thì không
+      const open = await this.prisma.examAttempt.findFirst({
+        where: { examId, studentId, submittedAt: null },
+        orderBy: { startedAt: 'desc' },
+        select: { arenaMatch: { select: { id: true } } },
+      });
+      arenaPractice = !!open && !open.arenaMatch;
+      if (!arenaPractice) throw new ForbiddenException('Đấu trường chỉ chấm sau khi nộp bài');
     }
-    if (!isTeacher && !exam.practiceMode && exam.source !== 'PRACTICE' && exam.answersAtEnd !== false) {
+    if (!isTeacher && !arenaPractice && !exam.practiceMode && exam.source !== 'PRACTICE' && exam.answersAtEnd !== false) {
       throw new ForbiddenException('Đề này không bật chế độ xem đáp án từng câu');
     }
     const item = exam.items[0];
@@ -4580,6 +4592,7 @@ export class ExamsService {
     });
     if (!attempt) throw new NotFoundException('Không tìm thấy bài làm');
     const match = attempt.arenaMatch;
+    const inArena = !!match || arenaKindLevel(exam.examKind) > 0; // trận đấu hoặc luyện tập trong Đấu trường
     if (match && !attempt.submittedAt) {
       // Quá giờ (đã bù 60 giây mạng chậm) → chỉ chấm phần đã tự lưu trước khi hết giờ
       if (this.arenaOver(match)) answers = (attempt.answers as any) || {};
@@ -4688,13 +4701,17 @@ export class ExamsService {
         data: { rawScore, score: rawScore, late }, // fudge/phạt = 0 lúc nộp
       });
       // Cộng XP, level, thành tích. Đề tự luyện: tối đa 50 XP mỗi ngày
-      if (exam.source === 'PRACTICE' || match) {
+      if (exam.source === 'PRACTICE' || inArena) {
         const today = await this.prisma.examAttempt.findMany({
           where: {
             studentId,
             id: { not: attemptId },
             submittedAt: { gte: startOfDayVN() },
-            OR: [{ exam: { source: 'PRACTICE' } }, { arenaMatch: { isNot: null } }],
+            OR: [
+              { exam: { source: 'PRACTICE' } },
+              { exam: { examKind: { startsWith: 'ARENA_' } } },
+              { arenaMatch: { isNot: null } },
+            ],
           },
           select: { rawScore: true },
         });
@@ -4710,7 +4727,7 @@ export class ExamsService {
 
     // Chạy nền: chấm AI tự luận + phân tích điểm mạnh/yếu
     // (Đấu trường có lời khuyên riêng, không tốn lượt gọi AI)
-    if (first && !match && (essayCount > 0 || exam.items.length > 0)) {
+    if (first && !inArena && (essayCount > 0 || exam.items.length > 0)) {
       this.processPostSubmit(examId, studentId, attemptId).catch((e) =>
         console.warn('postSubmit loi:', e?.message),
       );
@@ -4740,7 +4757,7 @@ export class ExamsService {
       results,
       answersVisible,
       xp: gamification,
-      pending: match ? null : { essays: essayCount, analysis: true },
+      pending: inArena ? null : { essays: essayCount, analysis: true },
       arena: match ? { matchId: match.id } : null,
     };
   }

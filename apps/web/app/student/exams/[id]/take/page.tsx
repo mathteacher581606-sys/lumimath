@@ -112,7 +112,7 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
       // Đấu trường: giờ do máy chủ giữ, thoát ra vẫn trôi
       const remain = data.arena ? data.arena.remaining : Math.max(0, totalSec - usedSec);
       deadlineRef.current = Date.now() + remain * 1000;
-      setTimeLeft(remain);
+      setTimeLeft(data.untimed ? usedSec : remain);
       // RESUME: khôi phục đáp án + thời gian đã làm dở
       if (data.resume && data.savedAnswers) {
         setAnswers(data.savedAnswers);
@@ -202,6 +202,10 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
   useEffect(() => {
     if (!exam || result) return;
     const tick = () => {
+      if (exam.untimed) {
+        setTimeLeft(Math.round((Date.now() - startTimeRef.current) / 1000)); // không giới hạn giờ: đếm lên
+        return;
+      }
       const left = Math.max(0, Math.ceil((deadlineRef.current - Date.now()) / 1000));
       setTimeLeft(left);
       if (left <= 0) {
@@ -595,7 +599,7 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
               }}
             >
               <span className="mono" style={{ fontWeight: 700, color: 'var(--color-accent)' }}>
-                {exam?.selfPractice && result.xp.xpEarned === 0 ? 'Đã đủ 50 XP luyện tập hôm nay' : `+${result.xp.xpEarned} XP`}
+                {exam?.selfPractice && result.xp.xpEarned === 0 && result.score > 0 ? 'Đã đủ 50 XP luyện tập hôm nay' : `+${result.xp.xpEarned} XP`}
               </span>
               <span style={{ color: 'var(--color-muted)', fontSize: 13 }}>
                 Level {result.xp.level} · Tổng {result.xp.xp} XP
@@ -635,9 +639,9 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
           <button
             className="btn"
             style={{ width: 'auto', marginTop: 16 }}
-            onClick={() => router.push('/student/exams')}
+            onClick={() => router.push(exam?.arenaPractice ? '/student/arena?che-do=luyen' : '/student/exams')}
           >
-            {exam?.selfPractice ? 'Tạo đề luyện khác' : 'Về danh sách đề thi'}
+            {exam?.arenaPractice ? 'Về Đấu trường' : exam?.selfPractice ? 'Tạo đề luyện khác' : 'Về danh sách đề thi'}
           </button>
           {result.answersVisible !== false && (
             <button
@@ -760,7 +764,7 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
   const unanswered = exam.questions
     .map((qq: any, i: number) => ({ n: i + 1, qq }))
     .filter((x: any) => !isAnswered(x.qq));
-  const timerCls = timeLeft < 60 ? 'is-danger' : timeLeft < 300 ? 'is-warn' : '';
+  const timerCls = exam.untimed ? '' : timeLeft < 60 ? 'is-danger' : timeLeft < 300 ? 'is-warn' : '';
 
   function goTo(i: number) {
     setCurrent(i);
@@ -806,10 +810,10 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
             <span style={{ width: `${total ? (doneCount / total) * 100 : 0}%` }} />
           </div>
         </div>
-        <div className={`ex-timer ${timerCls}`} role="timer" aria-label={`Thời gian còn lại ${formatTime(timeLeft)}`}>
+        <div className={`ex-timer ${timerCls}`} role="timer" aria-label={`Thời gian ${exam.untimed ? 'đã làm' : 'còn lại'} ${formatTime(timeLeft)}`}>
           <span className="ex-timer-num">{formatTime(timeLeft)}</span>
           <span className="ex-timer-cap">
-            {timeLeft < 60 ? 'Sắp hết giờ' : timeLeft < 300 ? 'Còn dưới 5 phút' : 'Còn lại'}
+            {exam.untimed ? 'Đã làm' : timeLeft < 60 ? 'Sắp hết giờ' : timeLeft < 300 ? 'Còn dưới 5 phút' : 'Còn lại'}
           </span>
         </div>
         <button type="button" className="btn sh-btn-accent ex-submit-top" onClick={() => setConfirmOpen(true)} disabled={submitting}>
@@ -864,7 +868,9 @@ function TakeExam({ preloaded }: { preloaded?: any }) {
         <div className="ex-alert">
           <span>
             <strong>Chế độ luyện tập:</strong> câu trắc nghiệm chọn xong là biết đúng/sai và xem lời giải ngay; câu Đúng/Sai, trả lời ngắn được chấm khi nộp bài.{' '}
-            {exam.selfPractice
+            {exam.arenaPractice
+              ? 'Không giới hạn thời gian, không tính điểm tích lũy. Thoát ra lúc nào cũng được, bài tự lưu.'
+              : exam.selfPractice
               ? 'Điểm chỉ để em tự theo dõi, thầy cô không thấy trong báo cáo. Thoát ra lúc nào cũng được, bài tự lưu.'
               : 'Không tính điểm.'}
           </span>

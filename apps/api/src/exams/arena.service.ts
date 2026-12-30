@@ -82,7 +82,13 @@ export class ArenaService {
     const at = m.attempt.submittedAt;
     const [before, season] = await Promise.all([
       this.prisma.examAttempt.count({
-        where: { examId: m.examId!, studentId: m.studentId, id: { not: m.attempt.id }, submittedAt: { not: null } },
+        where: {
+          examId: m.examId!,
+          studentId: m.studentId,
+          id: { not: m.attempt.id },
+          // Đã nộp lần nào, hoặc đã mở ra luyện tập (kể cả chưa nộp) đều là đã biết đề
+          OR: [{ submittedAt: { not: null } }, { arenaMatch: null }],
+        },
       }),
       this.prisma.arenaMatch.aggregate({
         where: { studentId: m.studentId, finishedAt: { gte: periodStart('season', +at) } },
@@ -146,14 +152,22 @@ export class ArenaService {
         _count: { _all: true },
       }),
     ]);
-    const done = new Set(
-      (
-        await this.prisma.examAttempt.findMany({
-          where: { studentId, submittedAt: { not: null }, examId: { in: exams.map((e) => e.id) } },
-          select: { examId: true },
-        })
-      ).map((d) => d.examId),
-    );
+    const tries = await this.prisma.examAttempt.findMany({
+          where: { studentId, examId: { in: exams.map((e) => e.id) } },
+          orderBy: { startedAt: 'desc' },
+          select: { examId: true, submittedAt: true, score: true, arenaMatch: { select: { id: true } } },
+        });
+    const done = new Set(tries.filter((d) => d.submittedAt || !d.arenaMatch).map((d) => d.examId));
+    // Luyện tập: lượt không gắn với trận nào
+    const practiceOf = (examId: string) => {
+      const list = tries.filter((d) => d.examId === examId && !d.arenaMatch);
+      const sent = list.filter((d) => d.submittedAt);
+      return {
+        open: list.some((d) => !d.submittedAt),
+        times: sent.length,
+        best: sent.length ? Math.max(...sent.map((d) => d.score || 0)) : null,
+      };
+    };
     // Ngân hàng của thầy cô nào đủ câu để bốc loại đề nào
     const random: Record<number, { id: string; fullName: string }[]> = { 1: [], 2: [], 3: [], 4: [] };
     for (const t of teachers) {
@@ -172,7 +186,7 @@ export class ArenaService {
         random: random[level],
         exams: exams
           .filter((e) => arenaKindLevel(e.examKind) === level)
-          .map((e) => ({ id: e.id, title: e.title, totalScore: e.totalScore, count: e._count.items, done: done.has(e.id) })),
+          .map((e) => ({ id: e.id, title: e.title, totalScore: e.totalScore, count: e._count.items, done: done.has(e.id), practice: practiceOf(e.id) })),
       })),
       pass: PASS,
       open: open && { ...open, remaining: Math.max(0, Math.round((+open.deadline - Date.now()) / 1000)) },
@@ -255,10 +269,6 @@ export class ArenaService {
         });
         examId = e.id;
       }
-      // Lượt làm thường còn dở của đề này (trước khi đề được đưa vào Đấu trường) không được dùng lại
-      await tx.examAttempt.deleteMany({
-        where: { examId: examId!, studentId, submittedAt: null, arenaMatch: null },
-      });
       const now = new Date();
       const attempt = await tx.examAttempt.create({ data: { examId: examId!, studentId, answers: {}, startedAt: now } });
       const match = await tx.arenaMatch.create({
@@ -279,6 +289,31 @@ export class ArenaService {
     return res;
   }
 
+  /** Luyện tập với đề thầy cô đã đưa vào Đấu trường: không giờ, xem đáp án từng câu, không tính điểm tích lũy. */
+  async startPractice(studentId: string, dto: any) {
+    await this.closeExpired(studentId);
+    // Đang trong trận mà mở luyện tập thì xem được đáp án
+    const open = await this.prisma.arenaMatch.count({
+      where: { studentId, finishedAt: null, attemptId: { not: null } },
+    });
+    if (open) throw new BadRequestException('Em đang có một trận chưa xong. Làm nốt trận đó rồi hãy luyện tập nhé.');
+    const [exam, teachers] = await Promise.all([
+      this.prisma.exam.findUnique({
+        where: { id: String(dto?.examId || '') },
+        select: { id: true, teacherId: true, examKind: true, archivedAt: true },
+      }),
+      this.practice.teachers(studentId),
+    ]);
+    if (!exam || exam.archivedAt || !arenaKindLevel(exam.examKind) || !teachers.some((t) => t.id === exam.teacherId)) {
+      throw new NotFoundException('Đề này không còn trong Đấu trường của em');
+    }
+    const mine = { examId: exam.id, studentId, submittedAt: null };
+    if (!(await this.prisma.examAttempt.count({ where: mine }))) {
+      await this.prisma.examAttempt.create({ data: { examId: exam.id, studentId, answers: {} } });
+    }
+    return { examId: exam.id };
+  }
+
   /** Lời thách đấu của bạn: thông tin đề để chọn thời gian. */
   async challenge(studentId: string, examId: string) {
     const [m, teachers, done] = await Promise.all([
@@ -287,7 +322,7 @@ export class ArenaService {
         select: { level: true, teacherId: true, exam: { select: { title: true } } },
       }),
       this.practice.teachers(studentId),
-      this.prisma.examAttempt.count({ where: { examId, studentId, submittedAt: { not: null } } }),
+      this.prisma.examAttempt.count({ where: { examId, studentId, OR: [{ submittedAt: { not: null } }, { arenaMatch: null }] } }),
     ]);
     if (!m || !teachers.some((t) => t.id === m.teacherId)) {
       throw new NotFoundException('Lời thách đấu này không dành cho lớp của em, hoặc đề đã bị gỡ.');

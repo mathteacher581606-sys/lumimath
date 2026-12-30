@@ -73,7 +73,7 @@ export default function ArenaResultPage() {
           <span>điểm tích lũy</span>
           <span className="ar-note">
             {!m.counted
-              ? 'Em đã làm đề này trước đó nên trận này không cộng, không trừ điểm tích lũy.'
+              ? 'Em đã làm hoặc đã luyện đề này trước đó nên trận này không cộng, không trừ điểm tích lũy.'
               : m.expBase < 0
                 ? `Bài đạt ${pct}% tổng điểm. Dưới 75% thì bị trừ điểm tích lũy${m.exp > m.expBase ? ', và chỉ trừ tới 0' : ''}.`
                 : `${num(m.expBase)} từ điểm bài làm, ${num(m.expTime)} thưởng thời gian.`}

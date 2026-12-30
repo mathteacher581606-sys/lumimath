@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { apiFetch } from '@/lib/api';
+import ArenaPractice from '@/components/arena/ArenaPractice';
 import ArenaRanking from '@/components/arena/ArenaRanking';
 import { clock, num, signed, TYPE_LABEL } from '@/components/arena/shared';
 
@@ -11,6 +12,7 @@ export default function ArenaPage() {
   const router = useRouter();
   const [data, setData] = useState<any>(null);
   const [loadError, setLoadError] = useState('');
+  const [mode, setMode] = useState<'fight' | 'practice'>('fight');
   const [level, setLevel] = useState(1);
   const [minutes, setMinutes] = useState(0);
   const [source, setSource] = useState(''); // 'random:<mã thầy cô>' hoặc 'exam:<mã đề>'
@@ -33,6 +35,7 @@ export default function ArenaPage() {
     apiFetch('/arena/home')
       .then(async (d) => {
         setData(d);
+        if (qs.get('che-do') === 'luyen') setMode('practice');
         choose(d, Number(qs.get('loai')) || 1);
         const id = qs.get('thach');
         if (!id) return;
@@ -102,6 +105,14 @@ export default function ArenaPage() {
       ) : (
         !data.open && (
           <>
+            <div className="pb-chips" role="group" aria-label="Chế độ">
+              <button type="button" className={`pb-chip${mode === 'fight' ? ' on' : ''}`} aria-pressed={mode === 'fight'} onClick={() => setMode('fight')}>Thi đấu</button>
+              <button type="button" className={`pb-chip${mode === 'practice' ? ' on' : ''}`} aria-pressed={mode === 'practice'} onClick={() => setMode('practice')}>Luyện tập</button>
+            </div>
+            {mode === 'practice' ? (
+              <ArenaPractice levels={data.levels} />
+            ) : (
+              <>
             <div className="ar-levels" role="group" aria-label="Loại đề">
               {data.levels.map((l: any) => (
                 <button key={l.level} type="button" className={`ar-level${l.level === level ? ' on' : ''}`} aria-pressed={l.level === level} onClick={() => choose(data, l.level)}>
@@ -141,7 +152,7 @@ export default function ArenaPage() {
                         <span className="ar-dot" />
                         <span>
                           Lời thách đấu của bạn em
-                          <small>{challenge.done ? 'Em đã làm đề này, làm lại không tính điểm tích lũy' : challenge.title}</small>
+                          <small>{challenge.done ? 'Em đã làm hoặc đã luyện đề này, đấu lại không tính điểm tích lũy' : challenge.title}</small>
                         </span>
                       </button>
                     )}
@@ -159,7 +170,7 @@ export default function ArenaPage() {
                         <span className="ar-dot" />
                         <span>
                           {e.title}
-                          <small>{e.done ? 'Đã làm, làm lại không tính điểm tích lũy' : `${e.count} câu, thầy cô chọn`}</small>
+                          <small>{e.done ? 'Đã làm hoặc đã luyện, không tính điểm tích lũy' : `${e.count} câu, thầy cô chọn`}</small>
                         </span>
                       </button>
                     ))}
@@ -178,11 +189,13 @@ export default function ArenaPage() {
                 <span className="ar-note">Đồng hồ chạy ngay khi vào trận và không dừng khi em thoát ra.</span>
               </div>
             </section>
+              </>
+            )}
           </>
         )
       )}
 
-      {data.hasTeacher && (
+      {data.hasTeacher && mode === 'fight' && (
         <details className="ar-rule">
           <summary>Cách tính điểm tích lũy</summary>
           <ul>
@@ -190,7 +203,7 @@ export default function ArenaPage() {
             <li>Thời gian chỉ là phần thưởng, nhiều nhất 20%: chọn mốc ngắn hơn, nộp sớm hơn. Nộp quá nhanh so với đề thì không thưởng.</li>
             <li>Bài dưới {data.pass * 100}% tổng điểm bị trừ điểm tích lũy, càng thấp trừ càng nhiều. Bỏ trận giữa chừng vẫn chấm phần đã làm. Điểm tích lũy không xuống dưới 0.</li>
             <li>Loại đề càng khó, điểm cộng càng cao và điểm trừ cũng càng nhiều. Em chọn loại vừa sức nhé.</li>
-            <li>Không giới hạn số trận. Riêng làm lại đúng một đề đã làm thì không cộng, không trừ, vì em đã xem đáp án.</li>
+            <li>Không giới hạn số trận. Riêng đề đã làm hoặc đã mở ra luyện tập thì không cộng, không trừ, vì em đã xem đáp án.</li>
           </ul>
         </details>
       )}

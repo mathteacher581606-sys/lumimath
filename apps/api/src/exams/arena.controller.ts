@@ -24,6 +24,13 @@ export class ArenaController {
     return this.arena.start(user.id, body);
   }
 
+  // { examId }: luyện tập với đề đã đưa vào Đấu trường
+  @Roles(Role.STUDENT)
+  @Post('practice')
+  practice(@CurrentUser() user: any, @Body() body: any) {
+    return this.arena.startPractice(user.id, body);
+  }
+
   @Roles(Role.STUDENT)
   @Get('challenge/:examId')
   challenge(@CurrentUser() user: any, @Param('examId') examId: string) {
