@@ -2,6 +2,7 @@ import { BadRequestException, ForbiddenException, HttpException, Injectable, Not
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { ExamsService } from './exams.service';
+import { WRONG_REASONS } from './study-rules';
 import { hasAnswer } from './practice-pick';
 import { falling, isBlank, suspects, topicStats, worstQuestions, type Resp } from './insight-rules';
 
@@ -233,9 +234,15 @@ export class InsightService {
     const who = (id: string) => ({ id, name: name.get(id)?.fullName || '', className: name.get(id)?.className || null });
     const t = topicStats(resp);
     const worst = worstQuestions(resp);
-    const [topics, info] = await Promise.all([
+    const [topics, info, why] = await Promise.all([
       this.prisma.topic.findMany({ where: { id: { in: t.rows.map((r) => r.topicId) } }, select: { id: true, name: true, grade: true } }),
       this.questionInfo(worst.map((w) => w.questionId), teacherId),
+      // Các em tự ghi vì sao sai
+      this.prisma.wrongReason.groupBy({
+        by: ['reason'],
+        where: { student, question: { bank: { teacherId } }, updatedAt: { gte: new Date(Date.now() - days * DAY) } },
+        _count: { _all: true },
+      }),
     ]);
     const idle = students
       .filter((s) => !last.get(s.id) || Date.now() - +last.get(s.id)! > 7 * DAY)
@@ -255,6 +262,9 @@ export class InsightService {
         weak: weak.map((w) => ({ ...who(w.studentId), right: w.right, count: w.count })),
       })),
       fewTopics: t.few,
+      reasons: why
+        .map((r) => ({ label: WRONG_REASONS[r.reason] || r.reason, count: r._count._all }))
+        .sort((a, b) => b.count - a.count),
       questions: worst.flatMap((w) => {
         const q = info.find((i) => i.id === w.questionId);
         if (!q) return [];

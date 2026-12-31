@@ -91,6 +91,14 @@ export default function ClassView() {
         {d.fewTopics > 0 && <p className="ar-note" style={{ marginTop: 8 }}>{d.fewTopics} chủ đề khác mới có dưới 5 câu trả lời nên chưa xếp.</p>}
       </section>
 
+      {d.reasons.length > 0 && (
+        <section className="card" aria-labelledby="in-r">
+          <h2 id="in-r">Vì sao các em sai</h2>
+          <ul className="in-people">{d.reasons.map((r: any) => <li key={r.label}><span>{r.label}</span><span>{num(r.count)} câu</span></li>)}</ul>
+          <p className="ar-note" style={{ marginTop: 8 }}>Do các em tự chọn khi xem lại bài.</p>
+        </section>
+      )}
+
       <section className="card" aria-labelledby="in-w">
         <h2 id="in-w">Câu nên chữa trên lớp</h2>
         {d.questions.length ? (

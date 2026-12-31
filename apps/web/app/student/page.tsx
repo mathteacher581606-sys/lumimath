@@ -60,6 +60,7 @@ export default function StudentDashboard() {
   const [me, setMe] = useState<any>(null);
   const [dash, setDash] = useState<any>(null);
   const [practice, setPractice] = useState<any>(null);
+  const [study, setStudy] = useState<any>(null);
   const [quests, setQuests] = useState<any>(null);
   const [weekly, setWeekly] = useState<any>(null);
   const [achievements, setAchievements] = useState<any>(null);
@@ -71,6 +72,7 @@ export default function StudentDashboard() {
     setMe(getUser());
     apiFetch('/exams/dashboard').then(setDash).catch(() => setDash({ upcoming: [], streakDays: 0, activeDays: [] }));
     apiFetch('/exams/practice/recommend').then(setPractice).catch(() => setPractice({ weakTopics: [], message: 'Chưa phân tích được.' }));
+    apiFetch('/study/home').then(setStudy).catch(() => {});
     apiFetch('/gamification/daily-quests').then(setQuests).catch(() => setQuests({ quests: [] }));
     apiFetch('/gamification/achievements').then(setAchievements).catch(() => {});
     apiFetch('/courses/my-weekly-tasks').then(setWeekly).catch(() => setWeekly({ upcoming: [], todo: [] }));
@@ -240,6 +242,29 @@ export default function StudentDashboard() {
       )}
 
       <div className="sh-grid">
+        {/* Góc ôn tập: câu sai đến hạn, mục tiêu, việc tuần này */}
+        {study && (
+          <section className="sh-box" aria-labelledby="sh-st">
+            <h2 id="sh-st">Góc ôn tập</h2>
+            <p>
+              {study.due > 0
+                ? <><b>{study.due} câu sai</b> cần ôn lại hôm nay.</>
+                : study.learning > 0
+                  ? 'Hôm nay không có câu sai nào đến hạn ôn.'
+                  : 'Câu em làm sai sẽ được nhắc ôn lại ở đây.'}
+            </p>
+            <p className="sh-muted">
+              {study.goal
+                ? `Mục tiêu ${String(study.goal.target).replace('.', ',')} điểm${study.goal.current !== null ? `, gần đây đạt ${String(study.goal.current).replace('.', ',')}` : ''}.${study.goal.daysLeft > 0 ? ` Còn ${study.goal.daysLeft} ngày tới ngày thi.` : ''}${study.week.total ? ` Tuần này đã xong ${study.week.done}/${study.week.total} việc.` : ''}`
+                : 'Em chưa đặt mục tiêu điểm.'}
+            </p>
+            <div className="st-links">
+              {study.due > 0 && <Link href="/student/study?muc=sai" className="btn sh-btn-accent">Ôn câu sai</Link>}
+              <Link href="/student/study" className={study.due > 0 ? 'ar-link st-go' : 'btn sh-btn-accent'}>{study.goal ? 'Xem kế hoạch tuần' : 'Đặt mục tiêu'}</Link>
+            </div>
+          </section>
+        )}
+
         {/* Nhiệm vụ hằng ngày */}
         <section className="sh-box" aria-labelledby="sh-q">
           <h2 id="sh-q">Nhiệm vụ hằng ngày</h2>

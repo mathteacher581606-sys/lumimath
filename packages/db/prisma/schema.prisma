@@ -98,6 +98,11 @@ model User {
   dailyQuests     DailyQuest[]
   commentTemplates CommentTemplate[]
 
+  wrongReasons    WrongReason[]
+  questionAsks    QuestionAsk[]
+  studyGoal       StudyGoal?
+  studyPlans      StudyPlan[]
+
   @@index([role])
   @@index([studentCode])
   @@index([teacherCode])
@@ -176,6 +181,8 @@ model Lesson {
   hidden      Boolean  @default(false) // bài nháp: học sinh không thấy
   publishAt   DateTime? // hẹn giờ mở bài; trước thời điểm này học sinh chỉ thấy tên bài
   assignments Assignment[]
+
+  theories    TopicTheory[]
 
   @@index([courseId])
 }
@@ -543,6 +550,7 @@ model Topic {
   parent    Topic?   @relation("TopicTree", fields: [parentId], references: [id])
   children  Topic[]  @relation("TopicTree")
   order     Int      @default(0)
+  theory    TopicTheory?
   createdAt DateTime @default(now())
 
   questions Question[]
@@ -577,6 +585,10 @@ model Question {
   examItems     ExamItem[]
   reports       QuestionReport[]
   review        QuestionReview?
+
+  wrongReasons  WrongReason[]
+  asks          QuestionAsk[]
+  explains      QuestionExplain[]
 
   @@index([bankId])
   @@index([type])
@@ -890,4 +902,90 @@ model DailyQuest {
   createdAt DateTime @default(now())
 
   @@unique([studentId, questKey, date])
+}
+
+// ===== Góc ôn tập (027) =====
+
+// Vì sao em sai câu này: CARELESS | METHOD | READING | FORMULA | TIME
+model WrongReason {
+  id         String   @id @default(cuid())
+  studentId  String
+  student    User     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  questionId String
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  reason     String
+  updatedAt  DateTime @updatedAt
+
+  @@unique([questionId, studentId])
+  @@index([studentId])
+}
+
+// Lý thuyết của chủ đề: tóm tắt công thức và / hoặc một bài giảng có sẵn. Chủ đề con dùng chung của chủ đề cha.
+model TopicTheory {
+  topicId   String   @id
+  topic     Topic    @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  content   String?  @db.Text
+  lessonId  String?
+  lesson    Lesson?  @relation(fields: [lessonId], references: [id], onDelete: SetNull)
+  updatedAt DateTime @updatedAt
+}
+
+// "Em chưa hiểu câu này"
+model QuestionAsk {
+  id         String    @id @default(cuid())
+  questionId String
+  question   Question  @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  studentId  String
+  student    User      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  teacherId  String    // chủ ngân hàng chứa câu
+  examId     String?   // bài làm lúc hỏi, để dẫn học sinh quay lại xem
+  attemptId  String?
+  itemId     String?
+  text       String    @db.Text
+  images     String[]  @default([])
+  status     String    @default("OPEN") // OPEN | ANSWERED
+  explainId  String?
+  explain    QuestionExplain? @relation(fields: [explainId], references: [id], onDelete: SetNull)
+  createdAt  DateTime  @default(now())
+
+  @@index([teacherId, status])
+  @@index([studentId])
+  @@index([questionId])
+}
+
+// Thầy cô giải thích thêm cho một câu. shared = mọi em đã làm câu đó đều xem được.
+model QuestionExplain {
+  id         String   @id @default(cuid())
+  questionId String
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  teacherId  String
+  text       String   @db.Text
+  images     String[] @default([])
+  shared     Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  asks       QuestionAsk[]
+
+  @@index([questionId])
+  @@index([teacherId])
+}
+
+model StudyGoal {
+  studentId String    @id
+  student   User      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  target    Float     // thang 10
+  examDate  DateTime?
+  pace      Int       @default(2) // 1 nhẹ | 2 vừa | 3 nhiều
+  updatedAt DateTime  @updatedAt
+}
+
+// Việc của một tuần (tuần bắt đầu thứ Hai, giờ Việt Nam). Tiến độ tính từ bài làm, không lưu ở đây.
+model StudyPlan {
+  id        String   @id @default(cuid())
+  studentId String
+  student   User     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  week      String   // yyyy-mm-dd của thứ Hai
+  items     Json
+  createdAt DateTime @default(now())
+
+  @@unique([studentId, week])
 }

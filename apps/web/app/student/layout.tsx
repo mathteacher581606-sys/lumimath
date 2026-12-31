@@ -14,6 +14,7 @@ import {
   IconHistory,
   IconTrophy,
   IconBolt,
+  IconChart,
   IconSettings,
 } from '@/components/Icons';
 
@@ -44,6 +45,7 @@ export default function StudentLayout({
     // Tách riêng: Trang chủ (bảng điều khiển) và Khóa học của tôi (danh sách khóa đã đăng ký)
     { href: '/student', label: 'Trang chủ', icon: <IconHome /> },
     { href: '/student/my-courses', label: 'Khóa học của tôi', icon: <IconBook /> },
+    { href: '/student/study', label: 'Góc ôn tập', icon: <IconChart /> },
     { href: '/student/courses', label: 'Khám phá', icon: <IconCompass /> },
     { href: '/student/exams', label: 'Thi thử online', icon: <IconPen /> },
     { href: '/student/practice', label: 'Phòng luyện đề', icon: <IconTrophy /> },

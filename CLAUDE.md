@@ -121,6 +121,7 @@ Các feature đã xong (xem chi tiết trong `specs/`):
 | 024 | Đấu trường ôn thi TN THPT | `exams/arena-rules.ts` (hàm thuần) + `arena.service.ts`, bảng `ArenaMatch`; đề gắn `examKind=ARENA_1..4`, đề ngẫu nhiên `source='ARENA'`; giờ do máy chủ giữ; mỗi đề gắn = “Thử thách số n”, chỉ tính lần đầu, sau đó luyện lại; bảng điểm GV `/arena/teacher/scores` |
 | 025 | Kỳ thi thử · passcode · chống gian lận | `exams/mock.service.ts` + `mock-rules.ts`, `exams/access.service.ts` (`PasscodeGuard`); bảng `MockSession`, `MockEntry`, `AccessCode`, `AppSetting`; đề kỳ thi là bản sao `source='MOCK'`; chưa tới `resultsAt` thì không lộ điểm ở bất kỳ API học sinh nào; `ExamAttempt.leaveCount/seat`, `Exam.shuffleOnline` |
 | 026 | Báo lỗi câu · Phân tích lớp · Thử thách ngày · Vinh danh | `exams/insight.service.ts` + `insight-rules.ts`, `season-rules.ts` (hàm thuần), trang `/teacher/insight`; bảng `QuestionReport`, `QuestionReview`, `ArenaDaily`; `rawScore` chỉ là phần tự chấm, tổng phải cộng `essayPoints()` |
+| 027 | Góc ôn tập | `exams/study-rules.ts` (hàm thuần), `study/theory/ask.service.ts`, trang `/student/study`; sổ câu sai TÍNH LẠI từ bài làm (không lưu bảng), hẹn ôn 1/3/7/21 ngày; lý thuyết gắn chủ đề, chủ đề con dùng của cha; hỏi thầy theo câu, trả lời ở `/teacher/insight?muc=hoi`; bảng `WrongReason`, `TopicTheory`, `QuestionAsk`, `QuestionExplain`, `StudyGoal`, `StudyPlan` |
 
 ## 8. Nhận việc từ file task
 

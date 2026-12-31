@@ -723,7 +723,7 @@ export default function TsaExamRoom({ data, examId }: { data: any; examId: strin
           </div>
           {showReview && (
             <div className="tsa-panel" style={{ marginTop: 16 }}>
-              <AttemptReview results={rs} answersVisible={result.answersVisible !== false} />
+              <AttemptReview results={rs} answersVisible={result.answersVisible !== false} attemptId={result.attemptId} />
             </div>
           )}
         </div>

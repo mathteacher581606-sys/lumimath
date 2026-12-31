@@ -1,10 +1,12 @@
 'use client';
 
 import { plainMath } from '@/lib/plain-math';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { apiFetch } from '@/lib/api';
 import LatexRenderer from '@/components/LatexRenderer';
 import { formatAnswer } from '@/lib/answer';
 import ReportQuestion from '@/components/ReportQuestion';
+import ItemHelp from '@/components/study/ItemHelp';
 
 /**
  * Xem lại bài làm (dùng chung: màn hình kết quả sau khi nộp + Lịch sử làm bài).
@@ -58,9 +60,28 @@ export default function AttemptReview({
   results: any[];
   answersVisible?: boolean;
   lockedMessage?: string;
-  attemptId?: string; // có thì hiện nút "Báo lỗi câu này" (chỉ phía học sinh)
+  attemptId?: string; // có thì hiện phần hỗ trợ dưới mỗi câu và nút "Báo lỗi câu này" (chỉ phía học sinh)
 }) {
   const [filter, setFilter] = useState<'all' | 'wrong' | 'right'>('all');
+
+  // Lý do sai, lý thuyết, hỏi thầy cô. Không tải được thì vẫn xem bài bình thường.
+  const [help, setHelp] = useState<any>(null);
+  useEffect(() => {
+    let live = true;
+    setHelp(null);
+    if (attemptId) apiFetch(`/study/attempt/${attemptId}`).then((d) => live && setHelp(d)).catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [attemptId]);
+  // ?cau=<mã câu>: mở từ thông báo hoặc sổ câu sai thì nhảy thẳng tới câu đó
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('cau');
+    if (!id || (attemptId && !help) || !(results || []).some((r) => r.itemId === id)) return;
+    const t = setTimeout(() => jump(id), 300);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [help]);
 
   const rows = useMemo(
     () => (results || []).map((r, i) => ({ r, n: i + 1, st: statusOf(r) })),
@@ -194,6 +215,9 @@ export default function AttemptReview({
               <strong>Lời giải</strong>
               <LatexRenderer content={r.solution} />
             </div>
+          )}
+          {attemptId && help?.items[r.itemId] && (
+            <ItemHelp attemptId={attemptId} itemId={r.itemId} n={n} wrong={st === 'wrong' || st === 'partial'} help={help.items[r.itemId]} reasons={help.reasons} canAsk={help.canAsk && answersVisible} />
           )}
           {attemptId && answersVisible && <ReportQuestion attemptId={attemptId} itemId={r.itemId} n={n} />}
         </article>

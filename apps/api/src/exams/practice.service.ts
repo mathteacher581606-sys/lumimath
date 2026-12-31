@@ -122,7 +122,7 @@ export class PracticeService {
     return out;
   }
 
-  private async pool(teacherId: string, studentId: string): Promise<Pool> {
+  async pool(teacherId: string, studentId: string): Promise<Pool> {
     const [rows, held] = await Promise.all([
       this.prisma.question.findMany({
         where: { bank: { teacherId }, type: { in: PRACTICE_TYPES as any } },
@@ -192,7 +192,7 @@ export class PracticeService {
     return out;
   }
 
-  private topicRows(teacherId: string) {
+  topicRows(teacherId: string) {
     return this.prisma.topic.findMany({
       where: { bank: { teacherId } },
       select: { id: true, name: true, parentId: true, grade: true },
@@ -287,12 +287,7 @@ export class PracticeService {
     if (!teachers.length) throw new ForbiddenException('Em cần vào lớp của thầy cô trước khi luyện tập');
 
     await this.noLiveExam(studentId);
-    const open = await this.prisma.exam.count({
-      where: { source: 'PRACTICE', attempts: { some: { studentId, submittedAt: null } } },
-    });
-    if (open >= MAX_OPEN) {
-      throw new BadRequestException(`Em đang có ${open} đề luyện làm dở. Làm nốt hoặc bỏ bớt rồi tạo đề mới nhé.`);
-    }
+    await this.noManyOpen(studentId);
 
     const seen = await this.history(studentId);
     let teacherId = teachers.find((t) => t.id === dto?.teacherId)?.id || teachers[0].id;
@@ -349,8 +344,30 @@ export class PracticeService {
     return { examId, title, count: picked.length, requested: want };
   }
 
+  private async noManyOpen(studentId: string) {
+    const open = await this.prisma.exam.count({
+      where: { source: 'PRACTICE', attempts: { some: { studentId, submittedAt: null } } },
+    });
+    if (open >= MAX_OPEN) {
+      throw new BadRequestException(`Em đang có ${open} đề luyện làm dở. Làm nốt hoặc bỏ bớt rồi tạo đề mới nhé.`);
+    }
+  }
+
+  /** Đề luyện từ danh sách câu đã chọn sẵn (ôn câu sai đến hạn). Cùng tên, còn làm dở thì mở lại đề đó. */
+  async createFrom(studentId: string, teacherId: string, title: string, list: PoolQuestion[]): Promise<string> {
+    await this.noLiveExam(studentId);
+    const same = await this.prisma.exam.findFirst({
+      where: { source: 'PRACTICE', title, teacherId, attempts: { some: { studentId, submittedAt: null } } },
+      select: { id: true },
+    });
+    if (same) return same.id;
+    await this.noManyOpen(studentId);
+    const order = [...list].sort((a, b) => PRACTICE_TYPES.indexOf(a.type) - PRACTICE_TYPES.indexOf(b.type));
+    return this.prisma.$transaction((tx) => this.makeExam(tx, studentId, teacherId, title, order));
+  }
+
   // Bài luyện hiện đáp án từng câu, nên không mở được khi đang thi tính điểm
-  private async noLiveExam(studentId: string) {
+  async noLiveExam(studentId: string) {
     const [a, b] = await Promise.all([
       this.prisma.arenaMatch.count({ where: { studentId, finishedAt: null, attempt: { submittedAt: null }, deadline: { gt: new Date() } } }),
       this.prisma.mockEntry.count({ where: { studentId, attempt: { submittedAt: null }, deadline: { gt: new Date() } } }),
